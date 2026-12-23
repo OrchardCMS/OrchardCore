@@ -1,4 +1,9 @@
-# Layers (`OrchardCore.Layers`)
+---
+features:
+  OrchardCore.Layers: Layers
+---
+
+# Layers
 
 The Layers can be managed from the **Design → Widgets** page in the admin.
 
@@ -22,9 +27,12 @@ In the rule you may specify multiple conditions which must evaluate to true, or 
 
 _There can be multiple Rules in place for one Layer._
 
-!!! note
-    Layer rules have been upgraded from a single JavaScript rule to conditions during RC2, so this document may differ depending on your version.
-    A migration converts existing JavaScript rules into either matching conditions or JavaScript conditions.
+:::note
+
+Layer rules have been upgraded from a single JavaScript rule to conditions during RC2, so this document may differ depending on your version.
+A migration converts existing JavaScript rules into either matching conditions or JavaScript conditions.
+
+:::
 
 ## Conditions
 
@@ -56,21 +64,29 @@ The zones that are listed can be set in the **Design → Settings → Zones** ad
 
 You must have declared the corresponding zones as sections in your theme:
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% render_section "Header", required: false %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% render_section "Header", required: false %}
+```
 
-    ``` html
-    @await RenderSectionAsync("Header", required: false)
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+@await RenderSectionAsync("Header", required: false)
+```
+
+:::
+
+::::
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NCvytsdED_o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NCvytsdED_o" title="Adding widgets anywhere in the Orchard Core layout with layers - Dojo Course 3 (08)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video shows widgets on the right pages with layers and zones.
 
@@ -82,7 +98,7 @@ This video builds a landing page with flows, widgets and layers.
 <!-- video:build-a-landing-page -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ta8TipzNdOs" title="Build a Landing Page With Flows, Widgets and Layers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Recipe Configuration
+## Recipe configuration
 
 Layer settings can be configured using the `Settings` recipe step:
 

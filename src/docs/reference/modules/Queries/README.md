@@ -1,4 +1,11 @@
-# Queries (`OrchardCore.Queries`)
+---
+features:
+  OrchardCore.Queries.Core: Queries Core Services
+  OrchardCore.Queries: Queries
+  OrchardCore.Queries.Sql: SQL Queries
+---
+
+# Queries
 
 The queries module provides a management UI and APIs for querying data.
 
@@ -100,8 +107,11 @@ For Lucene queries with custom object schema, you are limited to elements stored
 
 For SQL queries, you can expose any column where property name is a column alias from the query.
 
-!!! note
-    When returning documents from a SQL query, make sure your query returns a list of document IDs. This is commonly available in the `DocumentId` column, but check the tables you're querying.
+:::note
+
+When returning documents from a SQL query, make sure your query returns a list of document IDs. This is commonly available in the `DocumentId` column, but check the tables you're querying.
+
+:::
 
 Here is an example of a custom Query from a manually added table in a database :
 
@@ -140,12 +150,17 @@ For SQL and Lucene queries you can then define a custom field type name in their
 }
 ```
 
-## SQL Queries (`OrchardCore.Queries.Sql`)
+## SQL queries {#sql-queries-orchardcorequeriessql}
+
+**Feature ID:** `OrchardCore.Queries.Sql`
 
 This feature provides a new type of query targeting the SQL database.
 
-!!! note
-    SQL queries can be used as a data source for custom widgets. If parameterized, widgets can control queries by providing values for the query parameters. For example, in the Blog Theme, the `RecentBlogPosts` Query has a parameter for SQL `LIMIT`: `SELECT DocumentId FROM ContentItemIndex WHERE ContentType='BlogPost' AND Published = 1 ORDER BY CreatedUtc DESC LIMIT @limit:3`. This allows you to add a numeric field 'Limit' to your custom widget and then provide the value of that field to the query.
+:::note
+
+SQL queries can be used as a data source for custom widgets. If parameterized, widgets can control queries by providing values for the query parameters. For example, in the Blog Theme, the `RecentBlogPosts` Query has a parameter for SQL `LIMIT`: `SELECT DocumentId FROM ContentItemIndex WHERE ContentType='BlogPost' AND Published = 1 ORDER BY CreatedUtc DESC LIMIT @limit:3`. This allows you to add a numeric field 'Limit' to your custom widget and then provide the value of that field to the query.
+
+:::
 
 ### Queries recipe step
 
@@ -187,7 +202,7 @@ The `query` filter allows you to pass in parameters to your parameterized querie
 {% assign fiveBlogPosts = Queries.ContentItems | query: contentType: "BlogPost", limit: 5 %}
 ```
 
-## Razor Helpers
+## Razor helpers
 
 The `QueryAsync` and `ContentQueryAsync` Orchard Helper extension methods (in the `OrchardCore.Queries` and `OrchardCore.ContentManagement` namespaces respectively) allow you to run queries directly from razor pages.
 
@@ -204,7 +219,7 @@ For example, to run a query called `RecentBlogPosts`, and display the results:
 
 > The Razor Helper is accessible on the `Orchard` property if the view is using Orchard Core's Razor base class, or by injecting `OrchardCore.IOrchardHelper` in all other cases.
 
-## Executing SQL Queries
+## Executing SQL queries
 
 ### RDBMS support
 
@@ -236,7 +251,7 @@ where Published = true and ContentType = 'BlogPost' and PublishedUtc > now()
 group by day(CreatedUtc), month(CreatedUtc), year(CreatedUtc)
 ```
 
-## SQL Parameters
+## SQL parameters
 
 Parameters can be provided when running queries.  
 Parameters are safe to use as they will always be parsed before being included in a query.  
@@ -329,11 +344,11 @@ The following JavaScript functions are available with this module.
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6ZaqWmq8Pog" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6ZaqWmq8Pog" title="Demoing the capabilities of Orchard Core Beta 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" title="Listing and querying content items on the UI in Orchard Core - Dojo Course 3 (16)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/IYKEeYxeNck" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/IYKEeYxeNck" title="Querying Orchard Core content items and index tables - Dojo Course 3 (32)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video saves search and database queries to reuse them.
 

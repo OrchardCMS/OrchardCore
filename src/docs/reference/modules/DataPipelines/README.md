@@ -1,4 +1,10 @@
-# Data Pipelines (`OrchardCore.DataPipelines`)
+---
+features:
+  OrchardCore.DataPipelines.Core: Data Pipelines Core
+  OrchardCore.DataPipelines: Data Pipelines
+---
+
+# Data pipelines
 
 The Data Pipelines module lets administrators design pipelines that read data, transform it, and deliver it, without writing code. A pipeline can, for example, read the orders of the last 30 days, join them with their customers, compute their totals, write them to an Excel workbook and upload it to an SFTP server every night, or import the rows of a CSV file of the media library as content items.
 
@@ -75,8 +81,11 @@ Runs never execute the draft: they execute the **published version**. **Publish*
 - **Discard draft** drops the changes made since the pipeline was last published.
 - **Versions** lists the published versions. A version can be viewed, read-only, and restored, which copies it into the draft; it runs once the draft is published again.
 
-!!! warning
-    A published pipeline runs with the access of the user who published it: it reads and writes the data this user may read and write. Publishing a pipeline vouches for what it does, which is why the **Manage data pipelines** permission is security critical.
+:::warning
+
+A published pipeline runs with the access of the user who published it: it reads and writes the data this user may read and write. Publishing a pipeline vouches for what it does, which is why the **Manage data pipelines** permission is security critical.
+
+:::
 
 ### Previews
 
@@ -163,8 +172,11 @@ Writing a workbook uses about 16 MB of memory, whatever the number of rows. A wo
 
 The destinations record what they delivered, such as the path of a saved file or the URL a file was sent to, in the history of the run.
 
-!!! warning
-    The FTP and web API steps warn when the connection isn't encrypted: the credentials and the files then travel in clear text. The web API step sends its requests from the server, to the URL it is given.
+:::warning
+
+The FTP and web API steps warn when the connection isn't encrypted: the credentials and the files then travel in clear text. The web API step sends its requests from the server, to the URL it is given.
+
+:::
 
 The headers of the **Send to a web API** step can't hold credentials: the `Authorization` and `Proxy-Authorization` headers are set with the authentication settings, so they are stored as secrets, and the `Host`, `Content-Length`, `Transfer-Encoding` and `Connection` headers are set by the step. The step uses the `DataPipelines` named `HttpClient`, which can be configured, such as with a proxy, with `services.AddHttpClient("DataPipelines")`.
 
@@ -259,7 +271,7 @@ Runs are deleted `RunRetentionDays` days after they ended (30 by default).
 
 When the Workflows feature is enabled, the Data Pipelines feature adds two activities, in the **Data** category.
 
-### Run Data Pipeline Task
+### Run data pipeline task
 
 Queues a run of the published version of a pipeline. The run executes in the background, with the access of the user who published the pipeline.
 
@@ -272,7 +284,7 @@ Queues a run of the published version of a pipeline. The run executes in the bac
 
 The task takes the **Failed** outcome at once when the pipeline doesn't exist, was never published, or is disabled.
 
-### Data Pipeline Run Completed Event
+### Data pipeline run completed event
 
 Starts or resumes a workflow when a run ends, such as to notify someone when a run fails.
 
@@ -369,8 +381,11 @@ To save these files to the media library, add their extensions to the `AllowedFi
 }
 ```
 
-!!! warning
-    The files of the media library are served to anyone who knows their URL, unless the [Secure Media](../Media/README.md#secure-media) feature restricts them. Use the **Share a download link** step for data that must only reach some users.
+:::warning
+
+The files of the media library are served to anyone who knows their URL, unless the [Secure Media](../Media/README.md#secure-media) feature restricts them. Use the **Share a download link** step for data that must only reach some users.
+
+:::
 
 ## Recipes and deployment
 
@@ -466,7 +481,7 @@ services.Configure<DataPipelineOptions>(options =>
 
 ## Extending data pipelines
 
-A module extends data pipelines with services it registers in its startup. Each extension point is described below, or in the [Data Sources](../DataSources/README.md) page for the parts of the Data Pipelines Core feature, which other modules, such as reports, use too:
+A module extends data pipelines with services it registers in its startup. Each extension point is described below, or in the [Data sources](../DataSources/README.md) page for the parts of the Data Pipelines Core feature, which other modules, such as reports, use too:
 
 | To add | Implement | Register with | See |
 |--------|-----------|---------------|-----|
@@ -622,8 +637,11 @@ public override async Task ExecuteAsync(DataPipelineStepContext context)
 }
 ```
 
-!!! note
-    A step reads and writes data for the user the run is for, `Run.User`: the user who published the pipeline, or the designer during a preview. A step that reads or writes data of the site must check this user's permissions, as the built-in steps do.
+:::note
+
+A step reads and writes data for the user the run is for, `Run.User`: the user who published the pipeline, or the designer during a preview. A step that reads or writes data of the site must check this user's permissions, as the built-in steps do.
+
+:::
 
 ### Giving a step type its icon
 

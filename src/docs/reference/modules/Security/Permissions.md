@@ -1,9 +1,9 @@
-# Orchard Core Permissions
+# Orchard Core permissions
 
 Orchard Core provides a comprehensive set of permissions to manage various aspects of the system. Below is a list of permissions along with their descriptions. Note that security critical permissions allow users to elevate their permissions and should be assigned with caution.
 
 
-| Permission Group                                                                                          | Permission                                                 | Description                                                |
+| Permission group                                                                                          | Permission                                                 | Description                                                |
 |-----------------------------------------------------------------------------------------------------------|------------------------------------------------------------|------------------------------------------------------------|
 | Admin (OrchardCore.Admin)                                                                                 | AccessAdminPanel                                           | Access admin panel                                         |
 |                                                                                                           | ManageAdminSettings                                        | Manage Admin Settings                                      |
@@ -136,14 +136,14 @@ Orchard Core provides a comprehensive set of permissions to manage various aspec
 | X (Twitter) Integration (OrchardCore.Twitter)                                                             | ManageTwitterSignin                                        | Manage Sign in with X (Twitter) settings                   |
 |                                                                                                           | ManageTwitter                                              | Manage X (Twitter) settings                                |
 
-### Writing New Permissions
+## Writing new permissions
 
 When creating new permissions in Orchard Core, it is crucial to ensure that each permission name is unique across the system. This helps maintain clarity and prevents conflicts that could arise from duplicate permission names. 
 
-#### Steps to Create a New Permission:
-1. **Define the Permission**: Clearly define the purpose and scope of the new permission.
-2. **Check for Uniqueness**: Before finalizing the permission name, check it against the list of existing permissions to ensure it is unique. This can be done by reviewing the current permissions documentation or querying the system.
-3. **Implement the Permission**: Once the name is confirmed to be unique, proceed with implementing the permission in the codebase.
+### Steps to create a new permission:
+1. **Define the permission**: Clearly define the purpose and scope of the new permission.
+2. **Check for uniqueness**: Before finalizing the permission name, check it against the list of existing permissions to ensure it is unique. This can be done by reviewing the current permissions documentation or querying the system.
+3. **Implement the permission**: Once the name is confirmed to be unique, proceed with implementing the permission in the codebase.
 
 **Note**: Always document new permissions thoroughly, including their descriptions and any security implications, especially if they are security critical permissions that allow users to elevate their permissions.
 

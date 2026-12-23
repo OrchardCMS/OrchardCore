@@ -15,11 +15,14 @@ A recipe is a file that changes a site in one go: it can turn on features, add c
 | | |
 | --- | --- |
 | **Menu** | **Tools → Recipes** |
-| **Permission** | *Manage Recipes*. Administrators have it by default. |
+| **Permission** | *Manage recipes*. Administrators have it by default. |
 | **Feature** | **Recipes** (`OrchardCore.Recipes`), always on. It uses **Recipes Core Services** (`OrchardCore.Recipes.Core`), turned on for you. |
 
-!!! warning "Recipes change the site at once"
-    Running a recipe applies all its changes immediately: it can replace content, settings and other configuration, and there is no undo. *Manage Recipes* is marked as a security-critical permission. Read the recipe's description first, and try it on a test site.
+:::warning[Recipes change the site at once]
+
+Running a recipe applies all its changes immediately: it can replace content, settings and other configuration, and there is no undo. *Manage recipes* is marked as a security-critical permission. Read the recipe's description first, and try it on a test site.
+
+:::
 
 ## Find a recipe
 
@@ -62,11 +65,11 @@ Your list may contain more, from other modules. These come with Orchard Core:
 | **Admin** | **Admin Dashboard Widget Sample** | Adds a sample widget to the admin dashboard, see [Dashboard](../design/dashboard.md). |
 | **Menu** | **Add Permissions to Menus** | Adds the menu item permission part to the **Link menu item** and **HTML menu item** content types, so a menu item can be shown only to people with a given permission. Use it when your menu items don't offer that option, see [Menus](../design/menus.md). |
 | **The Blog Theme** | **Blog - Lucene Search** | Turns on **Search** and **Lucene**, creates a Lucene index named **Search** for the blog's content types, makes it the default search index, builds it, and lets anonymous visitors search it. See [Site search](../search/site-search.md). |
-| **The Blog Theme** | **Blog - Lucene query** | Runs **Blog - Lucene Search**, then replaces the blog's **RecentBlogPosts** query with a Lucene query. See [Queries](../search/queries.md). |
+| **The Blog Theme** | **Blog - Lucene Query** | Runs **Blog - Lucene Search**, then replaces the blog's **RecentBlogPosts** query with a Lucene query. See [Queries](../search/queries.md). |
 | **The Blog Theme** | **Blog - Elasticsearch Search** | The same as **Blog - Lucene Search** with Elasticsearch. Needs the Elasticsearch connection set up by IT. |
-| **The Blog Theme** | **Blog - Elasticsearch query** | Runs **Blog - Elasticsearch Search** and replaces **RecentBlogPosts** with an Elasticsearch query. |
+| **The Blog Theme** | **Blog - Elasticsearch Query** | Runs **Blog - Elasticsearch Search** and replaces **RecentBlogPosts** with an Elasticsearch query. |
 | **The Blog Theme** | **Blog - SQL Search** | Turns on **SQL Queries**. |
-| **The Blog Theme** | **Blog - SQL query** | Runs **Blog - SQL Search** and replaces **RecentBlogPosts** with a SQL query. |
+| **The Blog Theme** | **Blog - SQL Query** | Runs **Blog - SQL Search** and replaces **RecentBlogPosts** with a SQL query. |
 | **Workflows** | **Workflow Variables Samples** | Adds sample workflows that show how workflow variables work, see [Workflows](../forms-and-automation/workflows.md). |
 | **OpenApi** | **OpenAPI Documentation — Bearer/PKCE** | For developers. Sets up the OpenID Connect server so the API documentation pages can call the API. |
 | **OpenApi** | **OpenApi Generation** | For developers. Turns on every feature that has an API and allows reading the API description without signing in. |
@@ -75,8 +78,11 @@ Your list may contain more, from other modules. These come with Orchard Core:
 
 The **Blog** recipes are meant for sites set up with the **Blog** recipe, which has the blog content types and the **RecentBlogPosts** query.
 
-!!! warning "Developer recipes"
-    The OpenAPI and Media API recipes contain example addresses such as `https://localhost:5001`, and their descriptions tell developers to replace them first. Running them unchanged on a live site configures the wrong addresses and changes security settings. Leave them to your developer.
+:::warning[Developer recipes]
+
+The OpenAPI and Media API recipes contain example addresses such as `https://localhost:5001`, and their descriptions tell developers to replace them first. Running them unchanged on a live site configures the wrong addresses and changes security settings. Leave them to your developer.
+
+:::
 
 ## Run a recipe file you were given
 

@@ -1,4 +1,9 @@
-# OrchardCore.Logging.Serilog
+---
+packages:
+  - OrchardCore.Logging.Serilog
+---
+
+# Serilog logging
 
 `OrchardCore.Logging.Serilog` integrates [Serilog](https://serilog.net/) structured logging with OrchardCore.
 
@@ -8,7 +13,7 @@ Add a reference to `OrchardCore.Logging.Serilog`.
 
 ### Add serilog configuration in `appsettings.json`
 
-``` json
+```json
   "Serilog": {
     "MinimumLevel": {
       "Default": "Warning",
@@ -42,7 +47,7 @@ Add a reference to `OrchardCore.Logging.Serilog`.
 
 ### Modify `program.cs` to use Serilog
 
-``` csharp
+```csharp
         using Serilog;
         ...
         public static IHost BuildHost(string[] args) =>
@@ -59,7 +64,7 @@ Add a reference to `OrchardCore.Logging.Serilog`.
 
 ### Modify `startup.cs` to include TenantName in LogContext
 
-``` csharp
+```csharp
         using OrchardCore.Logging;
         ...
         public void Configure(IApplicationBuilder app, IHostEnvironment env)

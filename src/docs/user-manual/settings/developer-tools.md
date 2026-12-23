@@ -38,7 +38,7 @@ GraphQL is a way for other applications, such as a mobile app or a separate webs
 2. Type a query in the left pane, for example `{ article { displayText } }` to list the titles of your articles.
 3. Click the run button (the triangle) at the top.
 
-The answer contains only the content your account is allowed to see. Changing data through GraphQL (mutations) needs the *Execute GraphQL Mutations.* permission. Other applications send their queries to the address `/api/graphql` of your site; your developer sets up how they sign in.
+The answer contains only the content your account is allowed to see. Changing data through GraphQL (mutations) needs the *Execute GraphQL mutations.* permission. Other applications send their queries to the address `/api/graphql` of your site; your developer sets up how they sign in.
 
 ## Browse the API documentation (OpenAPI)
 
@@ -81,7 +81,7 @@ Uploading images from the application needs the media permissions of [Media](../
 
 ## Features your IT team sets up
 
-These features have no screen in the admin. They connect the site to services of the hosting environment, and they need configuration files or settings on the server. Turn them on only when your developer or IT team asks; see the Technical Manual.
+These features have no screen in the admin. They connect the site to services of the hosting environment, and they need configuration files or settings on the server. Turn them on only when your developer or IT team asks; see the technical manual.
 
 | Feature | What it does for your site |
 | --- | --- |

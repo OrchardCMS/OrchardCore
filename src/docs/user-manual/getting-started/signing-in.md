@@ -75,8 +75,11 @@ The **Forgot your password?** link appears under the login form when the adminis
 9. Click **Click here to log in**.
 10. Sign in with the new password.
 
-!!! note
-    If the site requires confirmed email addresses and yours is not confirmed, the site answers *Before you can reset your password, you need to verify your email address.* Confirm your email first. If no email arrives at all, the site's email settings may not be set up: tell your administrator.
+:::note
+
+If the site requires confirmed email addresses and yours is not confirmed, the site answers *Before you can reset your password, you need to verify your email address.* Confirm your email first. If no email arrives at all, the site's email settings may not be set up: tell your administrator.
+
+:::
 
 ## Create an account
 
@@ -168,7 +171,7 @@ The site shows *The password has been changed successfully.* If the new password
 
 ## Change your email address
 
-The user menu shows **Change Email** when the administrator allows it and the **Users Change Email** feature (`OrchardCore.Users.ChangeEmail`) is on.
+The user menu shows **Change email** when the administrator allows it and the **Users Change Email** feature (`OrchardCore.Users.ChangeEmail`) is on.
 
 1. Open the user menu.
 2. Click **Change email**.
@@ -219,8 +222,11 @@ Once a method is verified, click **Enable** at the top of the card to turn two-f
 | **Reset codes** | Under **Recovery options**. Creates a new set of recovery codes; the old ones stop working. A warning appears when you have three or fewer codes left. |
 | **Disable two-factor authentication** | Turns the second step off. Not shown when the site requires two-factor authentication for you; the button then reads **Enabled**. |
 
-!!! warning "Required by your site"
-    If the site requires two-factor authentication for everyone or for one of your roles, you are sent to this page after signing in, with the message *Two-factor authentication must be enabled before proceeding.*, until you set up a method.
+:::warning[Required by your site]
+
+If the site requires two-factor authentication for everyone or for one of your roles, you are sent to this page after signing in, with the message *Two-factor authentication must be enabled before proceeding.*, until you set up a method.
+
+:::
 
 ### Manage linked services
 

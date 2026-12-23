@@ -7,7 +7,7 @@ This is exactly how the built-in `TheBlogTheme` was created: it is a port of the
 ## Prerequisites
 
 - An Orchard Core CMS application ([Create a CMS application](../../guides/create-cms-application/README.md)).
-- An empty theme project added to your solution ([Create a Theme](../../getting-started/theme.md)).
+- An empty theme project added to your solution ([Create a theme](../../getting-started/theme.md)).
 - The HTML template you want to convert, with its CSS, JavaScript and image assets.
 
 In the examples below, the theme is named `MyTheme`.
@@ -90,7 +90,7 @@ public sealed class Startup : StartupBase
 
 If the template depends on a library like Bootstrap, define it as a separate resource and declare it as a dependency with `SetDependencies()`, so it is always included in the right order. See [Resources](../../reference/modules/Resources/README.md) for all the options (CDN URLs, integrity hashes, etc.).
 
-## 3. Convert the HTML page into a Layout
+## 3. Convert the HTML page into a layout
 
 The layout is the markup shared by every page of the site: the `<head>` element, header, navigation, footer, and the container in which each page renders its own content.
 
@@ -103,81 +103,89 @@ Take the template's main HTML page (usually `index.html`), copy it to `Views/Lay
 
 A typical result looks like this:
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    <!DOCTYPE html>
-    <html lang="{{ Culture.Name }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <title>{{ "PageTitle" | shape_new | shape_stringify }}</title>
-        {% resources type: "Meta" %}
-        {% link type: "image/x-icon", rel: "shortcut icon", href: "~/MyTheme/favicon.ico" %}
-        {% style name: "MyTheme" %}
-        {% script name: "MyTheme", at: "Foot" %}
-        {% resources type: "HeadScript" %}
-        {% resources type: "HeadLink" %}
-        {% resources type: "Stylesheet" %}
-        {% render_section "HeadMeta", required: false %}
-    </head>
-    <body dir="{{ Culture.Dir }}">
-        <nav class="navbar navbar-expand-lg" id="mainNav">
-            <div class="container">
-                <a class="navbar-brand" href="{{ '~/' | href }}">{{ Site.SiteName }}</a>
-                {% shape "menu", alias: "alias:main-menu" %}
-            </div>
-        </nav>
-        {% render_section "Header", required: false %}
+:::tab[Liquid]
+
+```liquid
+<!DOCTYPE html>
+<html lang="{{ Culture.Name }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ "PageTitle" | shape_new | shape_stringify }}</title>
+    {% resources type: "Meta" %}
+    {% link type: "image/x-icon", rel: "shortcut icon", href: "~/MyTheme/favicon.ico" %}
+    {% style name: "MyTheme" %}
+    {% script name: "MyTheme", at: "Foot" %}
+    {% resources type: "HeadScript" %}
+    {% resources type: "HeadLink" %}
+    {% resources type: "Stylesheet" %}
+    {% render_section "HeadMeta", required: false %}
+</head>
+<body dir="{{ Culture.Dir }}">
+    <nav class="navbar navbar-expand-lg" id="mainNav">
         <div class="container">
-            {% render_section "Messages", required: false %}
-            {% render_body %}
+            <a class="navbar-brand" href="{{ '~/' | href }}">{{ Site.SiteName }}</a>
+            {% shape "menu", alias: "alias:main-menu" %}
         </div>
-        <footer>
-            {% render_section "Footer", required: false %}
-        </footer>
-        {% resources type: "FootScript" %}
-    </body>
-    </html>
-    ```
+    </nav>
+    {% render_section "Header", required: false %}
+    <div class="container">
+        {% render_section "Messages", required: false %}
+        {% render_body %}
+    </div>
+    <footer>
+        {% render_section "Footer", required: false %}
+    </footer>
+    {% resources type: "FootScript" %}
+</body>
+</html>
+```
 
-=== "Razor"
+:::
 
-    ``` html
-    <!DOCTYPE html>
-    <html lang="@Orchard.CultureName()">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <title>@RenderTitleSegments(Site.SiteName, "before")</title>
-        <resources type="Meta" />
-        <link type="image/x-icon" rel="shortcut icon" href="~/MyTheme/favicon.ico" />
-        <style asp-name="MyTheme"></style>
-        <script asp-name="MyTheme" at="Foot"></script>
-        <resources type="HeadScript" />
-        <resources type="HeadLink" />
-        <resources type="Stylesheet" />
-        @await RenderSectionAsync("HeadMeta", required: false)
-    </head>
-    <body dir="@Orchard.CultureDir()">
-        <nav class="navbar navbar-expand-lg" id="mainNav">
-            <div class="container">
-                <a class="navbar-brand" href="~/">@Site.SiteName</a>
-                <menu alias="alias:main-menu" />
-            </div>
-        </nav>
-        @await RenderSectionAsync("Header", required: false)
+:::tab[Razor]
+
+```html
+<!DOCTYPE html>
+<html lang="@Orchard.CultureName()">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>@RenderTitleSegments(Site.SiteName, "before")</title>
+    <resources type="Meta" />
+    <link type="image/x-icon" rel="shortcut icon" href="~/MyTheme/favicon.ico" />
+    <style asp-name="MyTheme"></style>
+    <script asp-name="MyTheme" at="Foot"></script>
+    <resources type="HeadScript" />
+    <resources type="HeadLink" />
+    <resources type="Stylesheet" />
+    @await RenderSectionAsync("HeadMeta", required: false)
+</head>
+<body dir="@Orchard.CultureDir()">
+    <nav class="navbar navbar-expand-lg" id="mainNav">
         <div class="container">
-            @await RenderSectionAsync("Messages", required: false)
-            @await RenderBodyAsync()
+            <a class="navbar-brand" href="~/">@Site.SiteName</a>
+            <menu alias="alias:main-menu" />
         </div>
-        <footer>
-            @await RenderSectionAsync("Footer", required: false)
-        </footer>
-        <resources type="FootScript" />
-    </body>
-    </html>
-    ```
+    </nav>
+    @await RenderSectionAsync("Header", required: false)
+    <div class="container">
+        @await RenderSectionAsync("Messages", required: false)
+        @await RenderBodyAsync()
+    </div>
+    <footer>
+        @await RenderSectionAsync("Footer", required: false)
+    </footer>
+    <resources type="FootScript" />
+</body>
+</html>
+```
+
+:::
+
+::::
 
 Some notable replacements:
 
@@ -216,23 +224,31 @@ For Razor, use the same file names with the `.cshtml` extension (e.g. `Content-B
 
 Copy the corresponding markup from the HTML template into these files, then replace the sample text and images with the content item's fields and parts:
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    <article>
-        <h1>{{ Model.ContentItem.DisplayText }}</h1>
-        {{ Model.Content.HtmlBodyPart | shape_render }}
-    </article>
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+<article>
+    <h1>{{ Model.ContentItem.DisplayText }}</h1>
+    {{ Model.Content.HtmlBodyPart | shape_render }}
+</article>
+```
 
-    ``` html
-    <article>
-        <h1>@Model.ContentItem.DisplayText</h1>
-        @await DisplayAsync(Model.Content.HtmlBodyPart)
-    </article>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<article>
+    <h1>@Model.ContentItem.DisplayText</h1>
+    @await DisplayAsync(Model.Content.HtmlBodyPart)
+</article>
+```
+
+:::
+
+::::
 
 Use the [placement](../../reference/modules/Placement/README.md) file (`placement.json`) to control which shapes are rendered, in which order, and to hide the ones the design doesn't need.
 

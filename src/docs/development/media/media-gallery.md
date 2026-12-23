@@ -1,4 +1,4 @@
-# Media Gallery Refactor Plan
+# Media gallery refactor plan
 
 ## Background
 
@@ -29,7 +29,7 @@ This document records the agreed target architecture and the ordered implementat
 
 ---
 
-## Current Architecture
+## Current architecture
 
 ```
 Razor wrapper views
@@ -59,7 +59,7 @@ media-field app  (orchardcore-media-field → media-field2.js)
 
 ---
 
-## Target Architecture
+## Target architecture
 
 ```
 Razor wrapper views
@@ -93,7 +93,7 @@ media-picker app  (orchardcore-media-picker → media-picker2.js, type="module")
 
 ---
 
-## Key Design Decisions
+## Key design decisions
 
 ### 1. `openMediaPicker` as a named ESM export in `media-picker` — no window global
 
@@ -195,7 +195,7 @@ After the migration `mountMediaAppAsPicker` is consumed only by `media-picker`'s
 
 ---
 
-## Implementation Steps
+## Implementation steps
 
 ### Phase 1 — Rename `media-field` → `media-picker`
 
@@ -307,7 +307,7 @@ the built output no longer includes a separate stylesheet for either app.
 
 ---
 
-## Files Affected (full list)
+## Files affected (full list)
 
 ### `OrchardCore.Media`
 
@@ -349,7 +349,7 @@ the built output no longer includes a separate stylesheet for either app.
 
 ---
 
-## Out of Scope
+## Out of scope
 
 - Merging the trumbowyg wwwroot outputs into a single shared resource owned by the Media module.
   The source deduplication in Phase 6 is sufficient; the two-module resource split is an

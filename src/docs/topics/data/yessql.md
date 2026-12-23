@@ -6,7 +6,7 @@ Orchard Core does not use an ORM like Entity Framework. Most of its persistent a
 
 When an object is saved, YesSql serializes it to JSON and stores it as a row in a document table. The default collection uses the `Document` table; named collections use separate document tables. Each tenant can use a table prefix:
 
-| Id | Type | Content | Version |
+| ID | Type | Content | Version |
 | --- | --- | --- | --- |
 | 42 | `OrchardCore.ContentManagement.ContentItem, OrchardCore.ContentManagement.Abstractions` | `{ "ContentItemId": "4tavbc...", "DisplayText": "My blog post", ... }` | 3 |
 

@@ -99,8 +99,11 @@ The settings then point to the new secrets and no longer keep the values. If a s
 - **Move**: move the secret to another store (see below).
 - **Delete**: removes the secret after you confirm. To delete several, check them and pick **Delete** in the **Actions** menu.
 
-!!! warning
-    Before you delete a secret, make sure no setting uses it. Settings that point to a deleted secret stop working, for example the site can no longer send email.
+:::warning
+
+Before you delete a secret, make sure no setting uses it. Settings that point to a deleted secret stop working, for example the site can no longer send email.
+
+:::
 
 ## Get warned before a secret expires
 
@@ -122,8 +125,11 @@ The **Results** list shows **Moved** or **Failed** for each secret. A move check
 
 If only one store is available, the screen says *There is no other writable store to move secrets to. Enable another secret store, such as Azure Key Vault, first.*
 
-!!! note
-    Moving deletes the secret from the source with that store's normal delete. Copies in database backups or in the vault's deleted-items retention are not erased. If old copies must stop working, change the credential with the service that issued it.
+:::note
+
+Moving deletes the secret from the source with that store's normal delete. Copies in database backups or in the vault's deleted-items retention are not erased. If old copies must stop working, change the credential with the service that issued it.
+
+:::
 
 ## Video
 

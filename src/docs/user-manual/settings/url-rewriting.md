@@ -22,8 +22,11 @@ There are two kinds of rules:
 
 ![The URL Rewriting rules](images/url-rewriting.webp)
 
-!!! tip "Changing the address of a single content item?"
-    To give a page a new address, change its permalink instead; see [URLs and the home page](../content/urls-and-homepage.md). Use URL rewriting for addresses that no longer belong to a content item, or for whole groups of addresses.
+:::tip[Changing the address of a single content item?]
+
+To give a page a new address, change its permalink instead; see [URLs and the home page](../content/urls-and-homepage.md). Use URL rewriting for addresses that no longer belong to a content item, or for whole groups of addresses.
+
+:::
 
 ## How patterns work
 
@@ -55,8 +58,11 @@ You see *Rule created successfully.* and the site reloads so the rule applies.
 | **Redirect type** | **Found (302)** and **Temporary redirect (307)** for a temporary move. **Moved permanently (301)** and **Permanent redirect (308)** for a permanent move: browsers and search engines remember it. |
 | **The substitution URL pattern** | Required. The address to send visitors to, such as `/new-page` or a full address on another site, with `$1`, `$2` for the captured parts. |
 
-!!! warning "Permanent redirects stick"
-    Browsers remember a permanent redirect (301 or 308) and may keep following it even after you delete the rule. Use **Found (302)** while you try a rule, and switch to a permanent type once it is right.
+:::warning[Permanent redirects stick]
+
+Browsers remember a permanent redirect (301 or 308) and may keep following it even after you delete the rule. Use **Found (302)** while you try a rule, and switch to a permanent type once it is right.
+
+:::
 
 ## Add a rewrite rule
 

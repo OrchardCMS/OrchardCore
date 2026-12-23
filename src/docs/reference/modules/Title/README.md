@@ -1,4 +1,9 @@
-# Title (`OrchardCore.Title`)
+---
+features:
+  OrchardCore.Title: Title
+---
+
+# Title
 
 The `Title` module provides a **Title Part** that lets you customize the DisplayText property of a content item. The DisplayText property is used throughout the Admin interface to help you recognize your content items.
 
@@ -6,7 +11,7 @@ The `Title` module provides a **Title Part** that lets you customize the Display
 
 Attach this part to your content items to customize the DisplayText property of a ContentItem.
 
-### TitlePart Settings
+### TitlePart settings
 
 By default, attaching the TitlePart will allow content editors to manually edit the DisplayText (title) of a ContentItem.
 
@@ -22,12 +27,12 @@ The Pattern has access to the current ContentItem and is executed on ContentItem
 
 The following shapes are rendered when the **Title Part** is attached to a content type.
 
-| Name        | Display Type | Default Location | Model Type           |
+| Name        | Display type | Default location | Model type           |
 |-------------|--------------|------------------|----------------------|
 | `TitlePart` | `Detail`     | `Header:5`       | `TitlePartViewModel` |
 | `TitlePart` | `Summary`    | `Header:10`      | `TitlePartViewModel` |
 
-### View Model
+### View model
 
 The following properties are available in the `TitlePartViewModel` class.
 

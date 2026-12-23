@@ -27,7 +27,7 @@ assignees: ''
       - Prerequisites for running the new version.
       - Upgrade steps.
       - A What's Changed section that simply lists all commits (PRs). You can generate this by adding a temporary tag (e.g., `2.1.1-temp`;  **don't** prefix it with `v` since that can cause a NuGet publish to trigger) to the latest commit in the release branch (e.g., `release/2.1`), then generating release notes for [a draft release](https://github.com/OrchardCMS/OrchardCore/releases/new). Be sure to remove the tag immediately after this.
-  - **Update Documentation Navigation**: Add the release notes page to the `mkdocs.yml` navigation and remove it from `not_in_nav`.
+  - **Update Documentation Navigation**: Add the release notes page to `src/docs-site/sidebars.mjs`, and remove it from `NOT_IN_NAVIGATION` in `src/docs-site/scripts/check-docs.mjs`.
   - **Version Mentions**: Update all references to the new version throughout the documentation, including:
     - [Status in the root README](https://docs.orchardcore.net/en/latest/#status)
     - CLI templates and commands.
@@ -72,6 +72,7 @@ assignees: ''
 
 ## Step 6: Housekeeping
 
+- [ ] **Update the Documentation of the Version**: From 4.0 on, the release tag starts the [**Create Documentation Version PR** workflow](https://github.com/OrchardCMS/OrchardCore/actions/workflows/create_docs_version_pr.yml), which opens a pull request to `main` with the docs of the patch release. Merge it to put them online. For a patch of an earlier version, edit its pages in `src/docs-site/versioned_docs` on `main`.
 - [ ] Assign the milestone for the release version to this issue. Create one if it doesn't exist.
 - [ ] Assign the milestone to the issues that were released in the version.
 - [ ] Close the milestone.

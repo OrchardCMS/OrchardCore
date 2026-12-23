@@ -2,8 +2,11 @@
 
 Giving feedback on pull requests, i.e. reviewing them, is a very important contribution too. While it's mostly core contributors doing reviews, don't shy away from a review if you aren't one! Anybody can review pull requests, only core contributors can merge them.
 
-!!! tip
-    Reviews also show up as green blobs under your GitHub profile, did you know that? :)
+:::tip
+
+Reviews also show up as green blobs under your GitHub profile, did you know that? :)
+
+:::
 
 ## Guidelines for reviewing code
 
@@ -15,8 +18,11 @@ If the PR is coming from a fork, working with its code locally won't be as trivi
 
 ## Tips on managing pull requests
 
-!!! note
-    Adding labels and otherwise updating a pull request, as well as merging them are only available for core contributors. Otherwise, anybody can review the changes in pull requests and comment on them.
+:::note
+
+Adding labels and otherwise updating a pull request, as well as merging them are only available for core contributors. Otherwise, anybody can review the changes in pull requests and comment on them.
+
+:::
 
 - [Here's a list](https://github.com/OrchardCMS/OrchardCore/pulls?q=is%3Apr+is%3Aopen+reviewed-by%3A%40me) of open PRs reviewed by you. Maybe check them because perhaps it's time to ping the authors since maybe they forgot to follow up. Or maybe you forgot to merge a PR?
 - Change the PR's title if it contains errors or is unclear/incorrect.
@@ -27,7 +33,7 @@ If the PR is coming from a fork, working with its code locally won't be as trivi
 - You can add the [Feedback section](contributing-code.md) to your review comment (i.e. the one that you send your per-line comments with) to remind the author about the practices.
 - You can ask [CodeRabbit](https://coderabbit.ai/) for an AI code review with a `@coderabbitai review` comment under any PR.
 
-## Backporting Pull Requests to Another Branch
+## Backporting pull requests to another branch
 
 Occasionally, you may find it necessary to cherry-pick a pull request into a release branch after it has been merged into `main`. To facilitate this process, we've established a dedicated workflow called `backport`.
 

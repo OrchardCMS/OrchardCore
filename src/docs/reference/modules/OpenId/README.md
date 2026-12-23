@@ -1,25 +1,35 @@
-# OpenID (`OrchardCore.OpenId`)
+---
+features:
+  OrchardCore.OpenId: OpenID Connect Core Services
+  OrchardCore.OpenId.Client: OpenID Connect Client Integration
+  OrchardCore.OpenId.Management: OpenID Connect Management UI
+  OrchardCore.OpenId.Server: OpenID Connect Authorization Server
+  OrchardCore.OpenId.Secrets: OpenID Connect Secrets
+  OrchardCore.OpenId.Validation: OpenID Connect Token Validation
+---
 
-## OpenID Connect Module
+# OpenID
+
+## OpenID Connect module
 
 `OrchardCore.OpenId` provides robust OpenID Connect functionality, enabling Orchard Core to act as an OpenID Connect server and client. The following features are available:
 
 - **OpenID Connect Core Services**
-- **OpenID Connect Authorization server**
+- **OpenID Connect Authorization Server**
 - **OpenID Connect Management UI**
-- **OpenID Connect Authorization server**
+- **OpenID Connect Authorization Server**
 - **OpenID Connect Client Integration**
 - **OpenID Connect Secrets**
 
-## Core OpenID Connect Services
+## Core OpenID Connect services
 
 This feature provides the essential services that underpin all other OpenID Connect features within Orchard Core. It includes fundamental components needed for secure communication, token handling, and user authentication.
 
-## OpenID Connect Management UI
+## OpenID Connect management UI
 
 Adds a management interface to the Orchard Core admin dashboard, enabling users to manage OpenID Connect applications, define and modify scopes, and configure application permissions through a user-friendly UI.
 
-## OpenID Connect Authorization Server
+## OpenID Connect authorization server
 
 Allows Orchard Core to function as an OpenID Connect authorization server, also referred to as an identity provider (IdP). This feature enables authentication and the issuance of tokens, conforming to OpenID Connect and OAuth 2.0 standards.
 
@@ -36,13 +46,13 @@ Supported flows include:
 - [Client Credentials Grant](https://tools.ietf.org/html/rfc6749)
 - [Resource Owner Password Grant](https://tools.ietf.org/html/rfc6749)
 
-## OpenID Connect Secrets
+## OpenID Connect secrets
 
 The optional `OrchardCore.OpenId.Secrets` feature is included in the `OrchardCore.OpenId` module. It depends on `OrchardCore.OpenId.Server` and `OrchardCore.Secrets` and must be enabled explicitly. It allows selecting signing and encryption keys from secrets in the OpenID Connect server settings.
 
 See [OpenID Connect Secrets](../Secrets/README.md#openid-connect-secrets-orchardcoreopenidsecrets) for setup and certificate migration details.
 
-## OpenID Connect Token Validation
+## OpenID Connect token validation
 
 This feature is responsible for validating tokens issued either by Orchard Core's own OpenID Connect authorization server or by other trusted servers. It supports JSON Web Tokens (JWT) and OpenID Connect discovery, ensuring secure and reliable token validation across distributed applications.
 
@@ -52,26 +62,26 @@ Configuration can be set through the _OpenID Connect_ settings menu in the admin
 
 Available settings are:
 
-- Token Format:
-  - Data Protection: this format - enabled by default - uses non-standard opaque tokens encrypted by the ASP.NET Core Data Protection stack.
+- Token format:
+  - Data protection: this format - enabled by default - uses non-standard opaque tokens encrypted by the ASP.NET Core Data Protection stack.
   - Json Web Token: this format uses signed JWT standard tokens. The tokens are encrypted by default but access token encryption can be turned off
 to allow third-party resource servers to use the JWT tokens produced by the Orchard OpenID server.
 - Authority: Orchard URL used by Orchard to act as an identity server.
-- Signing Certificate Store Location: CurrentUser/LocalMachine <https://msdn.microsoft.com/en-us/library/system.security.cryptography.x509certificates.storelocation(v=vs.110).aspx>
-- Signing Certificate Store Name: AddressBook/AuthRootCertificateAuthority/Disallowed/My/Root/TrustedPeople/TrustedPublisher <https://msdn.microsoft.com/en-us/library/system.security.cryptography.x509certificates.storename(v=vs.110).aspx>
-- Encryption Certificate Thumbprint: the thumbprint of the signing certificate (it is recommended to not use same certificate that is being used for SSL).
-- Encryption Certificate Store Location: CurrentUser/LocalMachine <https://msdn.microsoft.com/en-us/library/system.security.cryptography.x509certificates.storelocation(v=vs.110).aspx>
-- Encryption Certificate Store Name: AddressBook/AuthRootCertificateAuthority/Disallowed/My/Root/TrustedPeople/TrustedPublisher <https://msdn.microsoft.com/en-us/library/system.security.cryptography.x509certificates.storename(v=vs.110).aspx>
-- Encryption Certificate Thumbprint: the thumbprint of the encryption certificate (it is recommended to not use same certificate that is being used for SSL).
+- Signing certificate store location: CurrentUser/LocalMachine <https://msdn.microsoft.com/en-us/library/system.security.cryptography.x509certificates.storelocation(v=vs.110).aspx>
+- Signing certificate store name: AddressBook/AuthRootCertificateAuthority/Disallowed/My/Root/TrustedPeople/TrustedPublisher <https://msdn.microsoft.com/en-us/library/system.security.cryptography.x509certificates.storename(v=vs.110).aspx>
+- Encryption certificate thumbprint: the thumbprint of the signing certificate (it is recommended to not use same certificate that is being used for SSL).
+- Encryption certificate store location: CurrentUser/LocalMachine <https://msdn.microsoft.com/en-us/library/system.security.cryptography.x509certificates.storelocation(v=vs.110).aspx>
+- Encryption certificate store name: AddressBook/AuthRootCertificateAuthority/Disallowed/My/Root/TrustedPeople/TrustedPublisher <https://msdn.microsoft.com/en-us/library/system.security.cryptography.x509certificates.storename(v=vs.110).aspx>
+- Encryption certificate thumbprint: the thumbprint of the encryption certificate (it is recommended to not use same certificate that is being used for SSL).
 - Enable Token Endpoint.
 - Enable Authorization Endpoint.
 - Enable Logout Endpoint.
 - Enable User Info Endpoint.
-- Allow Password Flow: It requires that the Token Endpoint is enabled. More info at <https://tools.ietf.org/html/rfc6749#section-1.3.3>
-- Allow Client Credentials Flow: It requires that the Token Endpoint is enabled. More info at <https://tools.ietf.org/html/rfc6749#section-1.3.4>
-- Allow Authorization Code Flow: It requires that the Authorization and Token Endpoints are enabled. More info at <http://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth>
-- Allow Implicit Flow: It requires that the Authorization Endpoint is enabled. More info at <http://openid.net/specs/openid-connect-core-1_0.html#ImplicitFlowAuth>
-- Allow Refresh Token Flow: It allows refreshing the access token using a refresh token. It can be used in combination with Password Flow, Authorization Code Flow, and Hybrid Flow. More info at <http://openid.net/specs/openid-connect-core-1_0.html#RefreshTokens>
+- Allow password flow: It requires that the Token Endpoint is enabled. More info at <https://tools.ietf.org/html/rfc6749#section-1.3.3>
+- Allow client credentials flow: It requires that the Token Endpoint is enabled. More info at <https://tools.ietf.org/html/rfc6749#section-1.3.4>
+- Allow authorization code flow: It requires that the Authorization and Token Endpoints are enabled. More info at <http://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth>
+- Allow implicit flow: It requires that the Authorization Endpoint is enabled. More info at <http://openid.net/specs/openid-connect-core-1_0.html#ImplicitFlowAuth>
+- Allow refresh token flow: It allows refreshing the access token using a refresh token. It can be used in combination with Password Flow, Authorization Code Flow, and Hybrid Flow. More info at <http://openid.net/specs/openid-connect-core-1_0.html#RefreshTokens>
 - Require Proof Key for Code Exchange: Global setting that applies PKCE to all registered clients whether or not the 'Require PKCE' flag was set in the Application settings page.
 
 A sample of OpenID Connect Settings recipe step:
@@ -106,7 +116,7 @@ A sample of OpenID Connect Settings recipe step:
 }
 ```
 
-### OpenID Connect Client Integration Configuration
+### OpenID Connect client integration configuration
 
 OpenID Connect apps can be set through OpenID Connect Apps menu in the admin dashboard (through the Management Interface feature)
 and also through a recipe step.
@@ -114,24 +124,24 @@ and also through a recipe step.
 OpenID Connect apps require the following configuration.
 
 - Id: Unique identifier.
-- Client Id: Client identifier of the application. It has to be provided by a client when requesting a valid token.
-- Display Name: Display name associated with the current application.
+- Client ID: Client identifier of the application. It has to be provided by a client when requesting a valid token.
+- Display name: Display name associated with the current application.
 - Type: There are two options:
   - Confidential: Confidential applications MUST send their client secret when communicating with the token and revocation endpoints. This guarantees that only the legit client can exchange an authorization code or get a refresh token.
   - Public: Public applications don't use client secret on their communications.
-- Client Secret: Client secret is a password associated with the application. It will be required when the application is configured as Confidential.
+- Client secret: Client secret is a password associated with the application. It will be required when the application is configured as Confidential.
 - Flows: If general OpenID Connect settings allow this flow, an app can also enable this flow.
-  - Allow Password Flow: It requires that the Token Endpoint is enabled. More info at <https://tools.ietf.org/html/rfc6749#section-1.3.3>
-  - Allow Client Credentials Flow: It requires that the Token Endpoint is enabled. More info at <https://tools.ietf.org/html/rfc6749#section-1.3.4>
-  - Allow Authorization Code Flow: It requires that the Authorization and Token Endpoints are enabled. More info at <http://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth>
-  - Allow Implicit Flow: It requires that the Authorization Endpoint is enabled. More info at <http://openid.net/specs/openid-connect-core-1_0.html#ImplicitFlowAuth>
-  - Allow Refresh Token Flow: It allows refreshing the access token using a refresh token. It can be used in combination with Password Flow, Authorization Code Flow, and Hybrid Flow. More info at <http://openid.net/specs/openid-connect-core-1_0.html#RefreshTokens>
+  - Allow password flow: It requires that the Token Endpoint is enabled. More info at <https://tools.ietf.org/html/rfc6749#section-1.3.3>
+  - Allow client credentials flow: It requires that the Token Endpoint is enabled. More info at <https://tools.ietf.org/html/rfc6749#section-1.3.4>
+  - Allow authorization code flow: It requires that the Authorization and Token Endpoints are enabled. More info at <http://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth>
+  - Allow implicit flow: It requires that the Authorization Endpoint is enabled. More info at <http://openid.net/specs/openid-connect-core-1_0.html#ImplicitFlowAuth>
+  - Allow refresh token flow: It allows refreshing the access token using a refresh token. It can be used in combination with Password Flow, Authorization Code Flow, and Hybrid Flow. More info at <http://openid.net/specs/openid-connect-core-1_0.html#RefreshTokens>
 - Normalized RoleNames: This configuration is only required if Client Credentials Flow is enabled. It determines the roles assigned to the app when it is authenticated using that flow.
-- Redirect Options: Those options are only required when Implicit Flow, Authorization Code Flow or Allow Hybrid Flow is required.
-- Logout Redirect Uri: logout callback URL.
-- Redirect Uri: callback URL.
-- Skip Consent: sets whether a consent form has to be completed by the user after log in.
-- Advanced Parameters: Allows setting additional parameters that can be sent with the authorize request. Note: The default parameters are set from the options above.
+- Redirect options: Those options are only required when Implicit Flow, Authorization Code Flow or Allow Hybrid Flow is required.
+- Logout redirect uri: logout callback URL.
+- Redirect uri: callback URL.
+- Skip consent: sets whether a consent form has to be completed by the user after log in.
+- Advanced parameters: Allows setting additional parameters that can be sent with the authorize request. Note: The default parameters are set from the options above.
 - Require PKCE: Applies PKCE for the registered application. Ensure that the client library being used supports PKCE.
 
 A sample of OpenID Connect App recipe step:
@@ -157,7 +167,7 @@ A sample of OpenID Connect App recipe step:
 }
 ```
 
-### OpenID Connect Scopes Configuration
+### OpenID Connect scopes configuration
 
 Scopes can be set through OpenID Connect Scopes menu in the admin dashboard (through the Management Interface feature) and also through a recipe step.
 
@@ -183,7 +193,7 @@ A sample of OpenID Connect Scope recipe step:
     }
 ```
 
-### Configuring Certificates
+### Configuring certificates
 
 #### Windows / IIS
 
@@ -244,13 +254,13 @@ Import-PfxCertificate -FilePath C:\securelocation\connect.example.com.pfx cert:\
         - Advanced
         - Locations: Choose iis server machine name
         - Find Now
-        - Search Results: Choose your iisServerMachineName\IIS_IUSRS (just one example)
+        - Search results: Choose your iisServerMachineName\IIS_IUSRS (just one example)
         - OK
     4. Check Allow Read under Permissions
 - `WinHttpCertCfg.exe` (grants Full Control)
     1. For example: `winhttpcertcfg -g -c LOCAL_MACHINE\My -s connect.example.com -a AppPoolIdentityName` <https://msdn.microsoft.com/en-us/library/windows/desktop/aa384088(v=vs.85).aspx>
 
-### Use the Certificate in Azure
+### Use the certificate in Azure
 
 To use the certificate on an Azure hosted site.
 
@@ -260,7 +270,7 @@ To use the certificate on an Azure hosted site.
     - Value: [Thumbprint of the certificate]
 3. Select the certificate under `CurrentUser` > `My` certificate store.
 
-## Token Validation
+## Token validation
 
 - Validates tokens issued by the Orchard OpenID server
   - Configure the validation feature to transparently use the server configuration of another tenant, which has the authorization server feature enabled.
@@ -284,27 +294,27 @@ A sample of Token Validation Settings recipe step:
     }
 ```
 
-## OIDC Client
+## OIDC client
 
 Authenticates users from an external OpenID Connect identity provider.
 If the site allows new users to register, a local user and the external login are linked.
 If an "email" claim is received, and a local user is found, then the external login is linked to that account, after authenticating.
 
-### OpenId Configuration
+### OpenID configuration
 
 Configuration can be set through the _OpenID Connect_ settings menu in the admin dashboard and also through a recipe step.
 
 Available settings are:
 
-- Display Name: Display name of the IdP. It is shown in the login form.
+- Display name: Display name of the IdP. It is shown in the login form.
 - Authority: Authority to use when making OpenIdConnect calls.
 - ClientId: The `client_id` part of the query.
 - CallbackPath: The request path within the application's base path where the user agent will be returned after sign out from the identity provider. See `post_logout_redirect_uri` from <http://openid.net/specs/openid-connect-session-1_0.html#RedirectionAfterLogout>
 - SignedOut CallbackPath: the callback endpoint for signout. Defaults to `/signout-callback-oidc`.
-- SignedOut Redirect Uri: The URI where the user agent will be redirected to after application is signed out from the identity provider. The redirect will happen after the `SignedOutCallbackPath` is invoked.
+- SignedOut redirect uri: The URI where the user agent will be redirected to after application is signed out from the identity provider. The redirect will happen after the `SignedOutCallbackPath` is invoked.
 - Scopes: Extra scopes except openid and profile.
-- Response Mode: Configure Response Mode see: <http://openid.net/specs/openid-connect-core-1_0.html#ImplicitAuthResponse>. If fragment or query only Code Authentication Flow is allowed.
-- Supported Flows: Select one of the OIDC flows:
+- Response mode: Configure Response Mode see: <http://openid.net/specs/openid-connect-core-1_0.html#ImplicitAuthResponse>. If fragment or query only Code Authentication Flow is allowed.
+- Supported flows: Select one of the OIDC flows:
   - Code Authentication Flow (see: <http://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth>)
   - Hybrid Authentication Flow (see: <http://openid.net/specs/openid-connect-core-1_0.html#HybridAuthRequest>)
     - Use `code id_token` response type (example: <http://openid.net/specs/openid-connect-core-1_0.html#code-id_token-tokenExample>)
@@ -313,8 +323,8 @@ Available settings are:
   - Implicit Authentication Flow (see: <http://openid.net/specs/openid-connect-core-1_0.html#ImplicitAuthRequest>)
     - Use `id_token` response type (example: <http://openid.net/specs/openid-connect-core-1_0.html#id_tokenExample>)
     - Use `id_token token` response type (example: <http://openid.net/specs/openid-connect-core-1_0.html#id_token-tokenExample>)
-- Client Secret: It is used with one of the 'confidential' flows, code or hybrid.
-- Pushed Authorization: Whether a pushed authorization request (PAR, see <https://datatracker.ietf.org/doc/html/rfc9126>) is sent before the user is redirected to the identity provider. `UseIfAvailable` (the default) uses PAR when the provider advertises a PAR endpoint, `Disable` never uses it, and `Require` fails the sign-in when the provider doesn't support it. Disable it when the provider's PAR endpoint doesn't work.
+- Client secret: It is used with one of the 'confidential' flows, code or hybrid.
+- Pushed authorization: Whether a pushed authorization request (PAR, see <https://datatracker.ietf.org/doc/html/rfc9126>) is sent before the user is redirected to the identity provider. `UseIfAvailable` (the default) uses PAR when the provider advertises a PAR endpoint, `Disable` never uses it, and `Require` fails the sign-in when the provider doesn't support it. Disable it when the provider's PAR endpoint doesn't work.
 
 A sample of OpenID Connect Client Settings recipe step:
 
@@ -334,11 +344,11 @@ A sample of OpenID Connect Client Settings recipe step:
 }
 ```
 
-## Settings Recipe Step
+## Settings recipe step
 
 All OpenID Connect settings can be configured using the generic `Settings` recipe step:
 
-### Server Settings
+### Server settings
 
 ```json
 {
@@ -405,7 +415,7 @@ All OpenID Connect settings can be configured using the generic `Settings` recip
 | `UseRollingRefreshTokens`        | Boolean | Whether to use rolling refresh tokens.                                                    |
 | `UseReferenceAccessTokens`       | Boolean | Whether to use reference access tokens.                                                   |
 
-### Client Settings
+### Client settings
 
 ```json
 {
@@ -441,7 +451,7 @@ All OpenID Connect settings can be configured using the generic `Settings` recip
 | `ResponseMode`          | String | The response mode. Values: `form_post`, `fragment`, `query`.                                                                     |
 | `Scopes`                | String | Space-separated list of scopes to request.                                                                                       |
 
-### Validation Settings
+### Validation settings
 
 ```json
 {

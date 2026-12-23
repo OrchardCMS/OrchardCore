@@ -1,11 +1,16 @@
-# GraphQL (OrchardCore.GraphQL)
+---
+features:
+  OrchardCore.Apis.GraphQL: GraphQL
+---
+
+# GraphQL
 
 ## GraphQL
 
 The GraphQL module allows client applications to query the content handled by an Orchard website.  
 It enables the GraphiQL Explorer view to test GraphQL queries, and provides HTTP endpoints to send client queries.
 
-## HTTP Methods, Headers, and Body
+## HTTP methods, headers, and body
 
 ### GET request
 
@@ -71,7 +76,7 @@ cookie and OAuth 2.0 authentication. This means it's compatible with the OpenId 
 
 By default anonymous users are not able to execute a GraphQL query.
 
-## Configuring Contents
+## Configuring contents
 
 When identifying content types for GraphQL exposure, we identify those without a stereotype to provide you with control over the behavior of stereotyped content types. A new option, `DiscoverableSterotypes`, has been introduced in `GraphQLContentOptions`. This allows you to specify stereotypes that should be discoverable by default.
 

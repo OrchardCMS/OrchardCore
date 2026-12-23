@@ -19,8 +19,11 @@ This page is the full reference for forms. For a step-by-step walkthrough, see [
 | **Permission** | The permissions to edit the content item or the widgets the form lives in |
 | **Feature** | **Forms** (`OrchardCore.Forms`), which also turns on **Widgets** and **Flows** |
 
-!!! tip "Don't see the form widgets?"
-    They appear in the **Add widget** list only when the **Forms** feature is on. See [Features](../getting-started/features.md).
+:::tip[Don't see the form widgets?]
+
+They appear in the **Add widget** list only when the **Forms** feature is on. See [Features](../getting-started/features.md).
+
+:::
 
 ## How a form works
 
@@ -62,9 +65,9 @@ These are all the widgets the Forms feature adds. Each one is a widget, so you a
 
 Below the fields, the Form's own **Flow** holds the widgets of the form.
 
-### Input, Text Area and Select
+### Input, text area and select
 
-These three share a **Content** tab and a **Visibility Settings** tab.
+These three share a **Content** tab and a **Visibility settings** tab.
 
 | Field | What it does |
 | --- | --- |
@@ -91,7 +94,7 @@ The **Select** widget adds:
 | **Editor** | **Dropdown** (a drop-down list), **Checkbox** (several choices can be ticked) or **Radio** (one choice among buttons). |
 | **Options** | The choices. Click **Add an option**, then type the **Option text** (what visitors see) and the **Value** (what is sent). Drag options to reorder them, mark one with **Set as default** to preselect it, or remove one. **Edit data** shows the options as text, to paste a long list at once. |
 
-### Label, Button, Validation and Validation Summary
+### Label, button, validation and validation summary
 
 | Widget | Fields |
 | --- | --- |
@@ -105,7 +108,7 @@ The **Select** widget adds:
 
 This example puts a contact form with a name, an email address and a message on a page. To receive the answers, you also need the workflow described in [Handle what visitors send](#handle-what-visitors-send).
 
-1. Open **Content → Content Items**, and create or edit a **Page**.
+1. Open **Content → Content items**, and create or edit a **Page**.
 2. In its **Flow**, click the **+** button (**Add widget**) and choose **Form**.
 3. In the Form widget, give it a **Title** such as *Contact form*. Leave **Method** on **POST** and **Anti forgery token** checked. Leave **Action** empty for now.
 4. Inside the Form widget's own Flow, click **Add widget** and choose **Validation Summary**, so visitors see what's wrong if they forget a field.
@@ -118,14 +121,17 @@ This example puts a contact form with a name, an email address and a message on 
 
 The page now shows the form. It doesn't send anything yet: create the workflow, then paste its URL in the Form's **Action** and publish the page again.
 
-!!! note
-    The form widgets don't check required fields by themselves. A field is required because the workflow checks it (with the **Validate Form Field Task**) and sends the visitor back with an error when it's empty.
+:::note
+
+The form widgets don't check required fields by themselves. A field is required because the workflow checks it (with the **Validate Form Field Task**) and sends the visitor back with an error when it's empty.
+
+:::
 
 ## Show or hide a field depending on another
 
-On the **Visibility Settings** tab of an **Input**, **Text Area** or **Select**, you can show a field only when it matters, for example a *Company name* field only when *I am writing for* is set to *A company*. The rules run in the visitor's browser, as they fill in the form.
+On the **Visibility settings** tab of an **Input**, **Text Area** or **Select**, you can show a field only when it matters, for example a *Company name* field only when *I am writing for* is set to *A company*. The rules run in the visitor's browser, as they fill in the form.
 
-1. Edit the field to show or hide and open its **Visibility Settings** tab.
+1. Edit the field to show or hide and open its **Visibility settings** tab.
 2. Set **Action** to **Conditionally show** or **Conditionally hide**. (**Always visible** turns the rules off.)
 3. Click **New Group**, then **New Rule**.
 4. In the rule, pick the other field in **Select Field**, a comparison in **Select Operator**, and type the **Value** to compare with. Check **Case sensitive** if upper and lower case matter.
@@ -179,8 +185,11 @@ The **Action** of a Form widget can be any URL, not only a workflow's: a page of
 
 Anti-forgery tokens protect against forms sent from other sites; the captcha protects against robots filling in your own form. Use both on public forms.
 
-!!! example "See it in practice"
-    [Add a contact form](../use-cases/contact-form.md) walks through this step by step.
+:::info[See it in practice]
+
+[Add a contact form](../use-cases/contact-form.md) walks through this step by step.
+
+:::
 
 ## Videos
 

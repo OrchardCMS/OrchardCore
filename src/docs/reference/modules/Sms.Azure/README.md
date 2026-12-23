@@ -1,8 +1,13 @@
-# Azure Communication Services SMS (`OrchardCore.Sms.Azure`)
+---
+features:
+  OrchardCore.Sms.Azure: Azure Communication Services SMS
+---
+
+# Azure Communication Services SMS
 
 This feature provides SMS providers for sending SMS through [Azure Communication Services SMS](https://learn.microsoft.com/en-us/azure/communication-services/concepts/sms/concepts).
 
-## **Azure Communication Services** Provider Configuration
+## **Azure Communication Services** provider configuration
 
 Enabling this feature will introduce a new tab labeled **Azure Communication Services** within the SMS settings, allowing you to configure the service. To access these settings from the admin dashboard, navigate to **Settings → Communication → SMS** and click on the **Azure Communication Services** tab. The following are the available settings.
 
@@ -11,8 +16,7 @@ Enabling this feature will introduce a new tab labeled **Azure Communication Ser
 | `Azure`        | This provider enables tenant-specific Azure Communication Services for sending SMS. Configure the SMS settings to activate this provider. |
 | `DefaultAzure` | This provider sets default Azure Communication Service configurations for all tenants.                                                    |
 
-
-## Recipe Configuration
+## Recipe configuration
 
 Azure SMS settings can be configured using the `Settings` recipe step:
 
@@ -37,7 +41,7 @@ Azure SMS settings can be configured using the `Settings` recipe step:
 | `ConnectionString` | String  | The Azure Communication Services connection string. **Required.** |
 | `PhoneNumber`      | String  | The phone number to send SMS messages from. **Required.**         |
 
-## **Default Azure Communication Services** Provider Configuration
+## **Default Azure Communication Services** provider configuration
 
 You may configure the **Default Azure Communication Services** using any configuration provider via the following settings:
 
@@ -56,8 +60,11 @@ You may configure the **Default Azure Communication Services** using any configu
 
 For more information about configurations, please refer to [Configuration](../Configuration/README.md).
 
-!!! note
-    Configuration of the **Default Azure Communication Services** provider cannot be performed through Admin Settings. Instead, use the configuration provider for setup. Note that the provider will only appear if the configuration is present.
+:::note
+
+Configuration of the **Default Azure Communication Services** provider cannot be performed through Admin Settings. Instead, use the configuration provider for setup. Note that the provider will only appear if the configuration is present.
+
+:::
 
 ## Video
 

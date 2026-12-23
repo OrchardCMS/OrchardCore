@@ -1,4 +1,10 @@
-# Shortcodes (`OrchardCore.Shortcodes`)
+---
+features:
+  OrchardCore.Shortcodes: Shortcodes
+  OrchardCore.Shortcodes.Templates: Shortcode Templates
+---
+
+# Shortcodes
 
 Adds Shortcode capabilities.
 
@@ -6,7 +12,7 @@ Shortcodes are small pieces of code wrapped into \[brackets\] that can add some 
 
 Shortcodes can be implemented by enabling the Shortcode Templates feature or through code.
 
-## Shortcode Templates
+## Shortcode templates
 
 Shortcode templates with [Liquid](../Liquid/README.md) are created through the **Design → Shortcodes** menu.
 
@@ -21,7 +27,7 @@ Shortcode templates are designed to be able to override a code based Shortcode o
 | `Return Shortcode` | The Shortcode value to return from the Shortcode picker when selected. Defaults to Name. |
 | `Content`          | The Liquid template for your Shortcode.                                                  |
 
-### Template Arguments
+### Template arguments
 
 | Parameter | Description                                                                          |
 |-----------|--------------------------------------------------------------------------------------|
@@ -29,7 +35,7 @@ Shortcode templates are designed to be able to override a code based Shortcode o
 | `Content` | The inner content provided by the user, if any.                                      |
 | `Context` | The context made available to the Shortcode from the caller, e.g. an `HtmlBodyPart`. |
 
-### Example Shortcode Templates
+### Example shortcode templates
 
 #### `[display_text]`
 
@@ -40,8 +46,11 @@ Shortcode templates are designed to be able to override a code based Shortcode o
 | `Usage`   | [display_text]                                          |
 | `Content` | `{{ Context.ContentItem.DisplayText }}`<br>`{{ More }}` |
 
-!!! note
-    The `ContentItem` `Context` is only available when the caller, i.e. an `HtmlBodyPart`, has passed the `ContentItem` value to the `Context`.
+:::note
+
+The `ContentItem` `Context` is only available when the caller, i.e. an `HtmlBodyPart`, has passed the `ContentItem` value to the `Context`.
+
+:::
 
 #### `[site_name]`
 
@@ -59,11 +68,11 @@ Shortcode templates are designed to be able to override a code based Shortcode o
 | `Name`    | primary                                                                                                                                                                                                                            |
 | `Hint`    | Formats text in the themes primary color.                                                                                                                                                                                          |
 | `Usage`   | [primary text]&lt;br&lt;[primary]text[/primary]                                                                                                                                                                                    |
-| `Content` | `{% capture output %}`<br>`{% if Args.Text != nil %}`<br>`<span class="text-primary">{{Args.Text}}</span>`<br>`{% else %}`<br>`<span class="text-primary">{{Content}}</span>`<br>`{% endif %}`<br>`{% endcapture %}`<br>`{{ output | sanitize | raw }}` |
+| `Content` | `{% capture output %}`<br>`{% if Args.Text != nil %}`<br>`<span class="text-primary">{{Args.Text}}</span>`<br>`{% else %}`<br>`<span class="text-primary">{{Content}}</span>`<br>`{% endif %}`<br>`{% endcapture %}`<br>`{{ output \| sanitize \| raw }}` |
 
 ## Shortcodes via code
 
-### Shortcode Delegate
+### Shortcode delegate
 
 Shortcodes can be registered in code via a `ShortcodeDelegate` using the `AddShortcode` extension method.
 
@@ -75,7 +84,7 @@ Shortcodes can be registered in code via a `ShortcodeDelegate` using the `AddSho
 
 In this example, we register a `[bold]` Shortcode Delegate and describe the Shortcode.
 
-``` csharp
+```csharp
 services.AddShortcode("bold", (args, content, ctx) => {
     var text = args.NamedOrDefault("text");
     if (!String.IsNullOrEmpty(text))
@@ -99,7 +108,7 @@ Shortcodes may also be used by implementing the `IShortcodeProvider` interface a
 
 In this example we register an `ImageShortcodeProvider` as `[image]` and describe the Shortcode.
 
-``` csharp
+```csharp
 services.AddShortcode<ImageShortcodeProvider>("image", describe => {
     describe.DefaultValue = "[image] [/image]";
     describe.Hint = "Add a image from the media library.";
@@ -120,7 +129,7 @@ services.AddShortcode<ImageShortcodeProvider>("image", describe => {
 });
 ```
 
-## Available Shortcodes
+## Available shortcodes
 
 ### `[image]`
 
@@ -193,7 +202,7 @@ For example, if the current locale is `en-CA` and you specified this shortcode: 
 You can disable this behavior by passing `false` as the second argument of the shortcode.
 `[locale en false]English Text[/locale]` would render nothing if the current culture is not exactly `en`.
 
-## Rendering Shortcodes
+## Rendering shortcodes
 
 Shortcodes are automatically rendered when using a `Shape` produced by a display driver that supports Shortcodes.
 
@@ -202,39 +211,55 @@ Shortcodes are automatically rendered when using a `Shape` produced by a display
 - `MarkdownBodyPart`
 - `MarkdownField`
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {{ Model.Content.HtmlBodyPart | shape_render }}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{{ Model.Content.HtmlBodyPart | shape_render }}
+```
 
-    ``` html
-    @await DisplayAsync(Model.Content.HtmlBodyPart)
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+@await DisplayAsync(Model.Content.HtmlBodyPart)
+```
+
+:::
+
+::::
 
 Shortcodes can also be rendered via a liquid filter or html helper
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {{ Model.ContentItem.Content.RawHtml.Content.Html | shortcode | raw }}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{{ Model.ContentItem.Content.RawHtml.Content.Html | shortcode | raw }}
+```
 
-    ``` html
-    @Html.Raw(await Orchard.ShortcodesToHtmlAsync((string)Model.ContentItem.Content.RawHtml.Content.Html))
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+@Html.Raw(await Orchard.ShortcodesToHtmlAsync((string)Model.ContentItem.Content.RawHtml.Content.Html))
+```
+
+:::
+
+::::
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/hsTJSIxUmZo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/hsTJSIxUmZo" title="Shortcodes - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ofPKGsW5Ftg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ofPKGsW5Ftg" title="Add your own IShortcodeProvider implementation - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/H0jBMH8tj3A" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/H0jBMH8tj3A" title="Managing media files in Orchard Core - Dojo Course 3 (10)" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video embeds images and links in your text with the built-in shortcodes.
 

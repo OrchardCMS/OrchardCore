@@ -56,7 +56,7 @@ The part is added right away; there is nothing else to save. See [Content types]
 
 ## Translate a page
 
-1. Open **Content → Content Items**.
+1. Open **Content → Content items**.
 2. On the page's row, click **Localizations**.
 3. Click **+** next to **French (France) | fr-FR**.
 4. Translate the **Title** and the content.
@@ -79,7 +79,7 @@ With **Content culture picker** on and more than one culture, **The Default Them
 2. otherwise, if **Homepage redirect** is ticked, the translation of the home page in that culture;
 3. otherwise, the same page.
 
-**The Blog Theme** and **The Agency Theme** don't show the picker. To add it to one of them, or to your own theme, ask your developer; it's a small change to the theme's layout. See the Technical Manual.
+**The Blog Theme** and **The Agency Theme** don't show the picker. To add it to one of them, or to your own theme, ask your developer; it's a small change to the theme's layout. See the technical manual.
 
 ### The picker's settings
 

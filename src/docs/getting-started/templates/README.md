@@ -1,4 +1,4 @@
-# Code Generation Templates
+# Code generation templates
 
 Orchard Core Templates use `dotnet new` template configurations for creating new websites, themes and modules from the command shell.
 
@@ -8,23 +8,23 @@ More information about `dotnet new` can be found at <https://docs.microsoft.com/
 
 Once the .NET Core SDK has been installed, type the following command to install the templates for creating Orchard Core web applications:
 
-```CMD
+```batch
 dotnet new install OrchardCore.ProjectTemplates@3.0.1
 ```
 
 This will use the most stable release of Orchard Core. In order to use the latest `main` branch of Orchard Core, the following command can be used:
 
-```CMD
+```batch
 dotnet new install OrchardCore.ProjectTemplates@3.0.1-* --nuget-source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json  
 ```
 
 ## Create a new website
 
-### From Command Shell (automated way)
+### From command shell (automated way)
 
-#### Generate an Orchard CMS Web Application
+#### Generate an Orchard CMS web application
 
-```CMD
+```batch
 dotnet new occms
 ```
 
@@ -32,7 +32,7 @@ The above command will use the default options.
 
 You can pass the following CLI parameters for setup options:
 
-```CMD
+```batch
 Orchard Core Cms Web App (C#)
 Author: Orchard Project
 Options:
@@ -49,17 +49,17 @@ Options:
 
 Logging can be ignored with this command:
 
-```CMD
+```batch
 dotnet new occms --logger none
 ```
 
-#### Generate a modular ASP.NET MVC Core Web Application
+#### Generate a modular ASP.NET MVC core web application
 
-```CMD
+```batch
 dotnet new ocmvc  
 ```
 
-### From Visual Studio (New Project dialog)
+### From Visual Studio (new project dialog)
 
 The templates can also be used from the New Project dialog in Visual Studio.
 
@@ -67,15 +67,18 @@ The templates can also be used from the New Project dialog in Visual Studio.
 
 Fire up Visual Studio, create a new solution file (`.sln`) by creating a new ASP.NET Core Web Application:
 
-![image](../assets/images/templates/orchard-screencast-1.gif)
+![Creating an ASP.NET Core web application from the Start Page of Visual Studio](../assets/images/templates/orchard-screencast-1.gif)
 
 Now that we created a new Web Application we need to add proper dependencies so that this new Web Application be targeted as an Orchard Core application.
 Orchard Core can be added through two distinct NuGet meta packages: `OrchardCore.Application.Cms.Core.Targets` and `OrchardCore.Application.Cms.Targets`. For additional information regarding these packages, please refer to [this link](../starter-recipes.md). You must add one of these NuGet packages in your Web Application.
 
-!!! note
-    If you want to use the `preview` packages, [configure the OrchardCore Preview URL in your Package sources](../preview-package-source.md)
+:::note
 
-![image](../assets/images/templates/orchard-screencast-2.gif)
+If you want to use the `preview` packages, [configure the OrchardCore preview URL in your package sources](../preview-package-source.md)
+
+:::
+
+![Adding the Orchard Core packages to the web project in Visual Studio](../assets/images/templates/orchard-screencast-2.gif)
 
 Visual Studio may automatically include Models, Views, and Controllers folders with boilerplate code, depending on the template used to create the web application. To prevent potential conflicts with OrchardCore services, it is advisable to delete these folders.
 Finally, we will need to register Orchard CMS service in our `Program.cs` file like this:
@@ -107,11 +110,11 @@ app.Run();
 
 ## Create a new CMS module
 
-### New module from Command Shell (automated way)
+### New module from command shell (automated way)
 
 #### Module commands
 
-```CMD
+```batch
 dotnet new ocmodulecms
 ```
 
@@ -119,7 +122,7 @@ The above command will use the default options.
 
 You can pass the following CLI parameters for setup options:
 
-```CMD
+```batch
 Orchard Core Module (C#)
 Author: Orchard Project
 Options:
@@ -136,7 +139,7 @@ Options:
                          Default: 3.0.1
 ```
 
-```CMD
+```batch
 dotnet new ocmodulecms -n ModuleName.OrchardCore
 
 dotnet new ocmodulecms -n ModuleName.OrchardCore --AddPart true
@@ -144,19 +147,25 @@ dotnet new ocmodulecms -n ModuleName.OrchardCore --AddPart true
 dotnet new ocmodulecms -n ModuleName.OrchardCore --AddPart true --PartName Test 
 ```
 
-!!! note
-    `Part` is appended automatically to the end of the supplied `PartName`.
+:::note
+
+`Part` is appended automatically to the end of the supplied `PartName`.
+
+:::
 
 ### New module from Visual Studio (manual way)
 
 Fire up Visual Studio, open Orchard Core solution file (`.sln`), select `OrchardCore.Modules` folder, right click and select "add --> new project" and create a new .NET Standard Class Library:
 
-![image](../assets/images/templates/38450533-6c0fbc98-39ed-11e8-91a5-d26a1105b91a.png)
+![The Add New Project dialog of Visual Studio, with Class Library (.NET Standard) selected and the project named MyModule.OrchardCore](../assets/images/templates/38450533-6c0fbc98-39ed-11e8-91a5-d26a1105b91a.png)
 
 For marking this new Class Library as an Orchard Module, we will now need to reference `OrchardCore.Module.Targets` NuGet package.
 
-!!! note
-    If you want to use the `preview` packages, [configure the OrchardCore Preview URL in your Package sources](../preview-package-source.md)
+:::note
+
+If you want to use the `preview` packages, [configure the OrchardCore preview URL in your package sources](../preview-package-source.md)
+
+:::
 
 Each of these `*.Targets` NuGet packages are used to mark a Class Library as a specific Orchard Core functionality.  
 `OrchardCore.Module.Targets` is the one we are interested in for now.  
@@ -165,11 +174,11 @@ For doing so you will need to right click on `MyModule.OrchardCore` project and 
 To find the packages in Nuget Package Manager you will need to check "include prerelease" and make sure you have Orchard Core feed that we added earlier selected.  
 Once you have found it, click on the Install button on the right panel next to Version : Latest prerelease x.x.x.x
 
-![image](../assets/images/templates/38450558-f4b83098-39ed-11e8-93c7-0fd9e5112dff.png)
+![The NuGet Package Manager of Visual Studio, with the OrchardCore.Module.Targets prerelease package selected](../assets/images/templates/38450558-f4b83098-39ed-11e8-93c7-0fd9e5112dff.png)
 
 Once done, your new module will look like this:
 
-![image](../assets/images/templates/38450628-31c8e2b0-39ef-11e8-9de7-c15f0c6544c5.png)
+![Solution Explorer with the new MyModule.OrchardCore project, next to the module attribute of a Manifest.cs file](../assets/images/templates/38450628-31c8e2b0-39ef-11e8-9de7-c15f0c6544c5.png)
 
 For Orchard Core to identify this module it will now require a `Manifest.cs` file. Here is an example of that file:
 
@@ -193,11 +202,11 @@ Last step is to add our new module to the `OrchardCore.Cms.Web` project as a ref
 
 ## Create a new theme
 
-### New theme From Command Shell (automated way)
+### New theme from command shell (automated way)
 
 #### Theme commands
 
-```CMD
+```batch
 dotnet new octheme -n "ThemeName.OrchardCore"
 ```
 

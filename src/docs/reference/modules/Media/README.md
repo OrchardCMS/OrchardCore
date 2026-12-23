@@ -1,4 +1,16 @@
-# Media (`OrchardCore.Media`)
+---
+features:
+  OrchardCore.Media: Media
+  OrchardCore.Media.Indexing: Media Indexing
+  OrchardCore.Media.Indexing.Text: Text Media Indexing
+  OrchardCore.Media.Cache: Media Cache
+  OrchardCore.Media.Slugify: Media Slugify
+  OrchardCore.Media.Security: Secure Media
+  OrchardCore.Media.Tus: Media TUS Uploads
+  OrchardCore.Media.SignalR: Media SignalR
+---
+
+# Media
 
 The Media module provides a UI to upload and organize binary files that can be used while creating content.
 
@@ -28,11 +40,11 @@ or when using your added content
 
 Renders an `<img src />` HTML tag.
 
-#### img_tag Input
+#### img_tag input
 
 `{{ 'animals/kittens.jpg' | asset_url | img_tag }}`
 
-#### img_tag Output
+#### img_tag output
 
 `<img src="~/media/animals/kittens.jpg" />`
 
@@ -47,11 +59,11 @@ You can add as many html attributes as you want with the img_tag.
 
 Convert the input URL to create a resized image with the specified size arguments.
 
-#### resize_url Input
+#### resize_url input
 
 `{{ 'animals/kittens.jpg' | asset_url | resize_url: width:100, height:240 | img_tag }}`
 
-#### resize_url Output
+#### resize_url output
 
 `<img src="~/media/animals/kittens.jpg?width=100&height=240" />`
 
@@ -60,8 +72,11 @@ Convert the input URL to create a resized image with the specified size argument
 Refer [Query string tokens](#query-string-tokens) to understand the valid values for a width or height command,
 and when a query string must utilize a token.
 
-!!! note
-    You cannot mix named and indexed arguments. If any of the arguments is named, all arguments must be named.
+:::note
+
+You cannot mix named and indexed arguments. If any of the arguments is named, all arguments must be named.
+
+:::
 
 #### `width` (or first argument)
 
@@ -85,7 +100,7 @@ If only one dimension is passed, the original aspect ratio will be maintained.
 Pads the image to fit the bounds of the container without resizing the original source.  
 When downscaling, performs the same functionality as `pad`.
 
-##### `max` (Default)
+##### `max` (default)
 
 Constrains the resized image to fit the bounds of its container maintaining the original aspect ratio.
 
@@ -101,11 +116,11 @@ Stretches the resized image to fit the bounds of its container.
 
 Resizes the image using the same functionality as `max` then removes any image area falling outside the bounds of its container.
 
-#### mode Input
+#### mode input
 
 `{{ 'animals/kittens.jpg' | asset_url | resize_url: width:100, height:240, mode:'crop' }}`
 
-#### mode Output
+#### mode output
 
 `<img src="~/media/animals/kittens.jpg?width=100&height=240&rmode=crop" />`
 
@@ -113,8 +128,11 @@ Resizes the image using the same functionality as `max` then removes any image a
 
 The quality used when compressing the image.
 
-!!! note
-    The quality argument is only supported for `JPG` images, but can be combined with the `format` argument to convert to `JPG`
+:::note
+
+The quality argument is only supported for `JPG` images, but can be combined with the `format` argument to convert to `JPG`
+
+:::
 
 #### `format` (or fifth argument)
 
@@ -124,11 +142,11 @@ Supported formats include `gif`, `jpg`, `png`, and `webp`.
 
 Can be combined with the `quality` argument to convert an image to a `JPG` and reduce the quality.
 
-#### quality/format Input
+#### quality/format input
 
 `{{ 'animals/kittens.jpg' | asset_url | resize_url: width:100, height:240, mode:'crop', quality: 50, format:'jpg' }}`
 
-#### quality/format Output
+#### quality/format output
 
 `<img src="~/media/animals/kittens.jpg?width=100&height=240&rmode=crop&quality=50&format=jpg" />`
 
@@ -136,14 +154,14 @@ Can be combined with the `quality` argument to convert an image to a `JPG` and r
 
 The anchor of the new image.
 
-#### anchor Input
+#### anchor input
 
 ```
 {% assign anchor = Model.ContentItem.Content.Blog.Image.Anchors.first %}
 {{ 'animals/kittens.jpg' | asset_url | resize_url: width:100, height:240, mode:'crop', anchor:anchor }}
 ```
 
-#### anchor Output
+#### anchor output
 
 `<img src="~/media/animals/kittens.jpg?width=100&height=240&rmode=crop&rxy=0.5,0.5" />`
 
@@ -151,13 +169,13 @@ The anchor of the new image.
 
 The background color of the new image when `mode` is `pad` or `boxpad`. Examples of valid values: `white`, `ffff00`, `ffff0080`, `128,64,32` and `128,64,32,16`.
 
-#### `bgcolor` Input
+#### `bgcolor` input
 
 ```
 {{ 'animals/kittens.jpg' | asset_url | resize_url: width:100, height:240, mode:'pad', bgcolor:'white' }}
 ```
 
-#### `bgcolor` Output
+#### `bgcolor` output
 
 `<img src="~/media/animals/kittens.jpg?width=100&height=240&rmode=pad&bgcolor=white" />`
 
@@ -165,11 +183,11 @@ The background color of the new image when `mode` is `pad` or `boxpad`. Examples
 
 A [Media Profile](#media-profiles) can be specified as a named argument to provide preset formatting commands.
 
-#### `profile` Input
+#### `profile` input
 
 `{{ 'animals/kittens.jpg' | asset_url | resize_url: profile : 'medium' }}`
 
-#### `profile` Output
+#### `profile` output
 
 `<img src="~/media/animals/kittens.jpg?width=240&height=240" />`
 
@@ -177,18 +195,21 @@ A [Media Profile](#media-profiles) can be specified as a named argument to provi
 
 Appends a version hash for an asset. Can be piped together with the other media filters.
 
-#### version Input
+#### version input
 
 `{{ 'animals/kittens.jpg' | asset_url | append_version | img_tag }}`
 
-#### version Output
+#### version output
 
 `<img src="~/media/animals/kittens.jpg?v=Ailxbj_jQtYc9LRXKa21DygRzmQqc3OfN1XxSaQ3UWE" />`
 
-## Razor Helpers
+## Razor helpers
 
-!!! note
-    When using tag helpers in Razor, you must take a direct reference to the `OrchardCore.Media` NuGet package in each theme or module that uses the tag helpers. This is not required when using Liquid.
+:::note
+
+When using tag helpers in Razor, you must take a direct reference to the `OrchardCore.Media` NuGet package in each theme or module that uses the tag helpers. This is not required when using Liquid.
+
+:::
 
 To obtain the correct URL for an asset, use the `AssetUrl` helper extension method on the view's base `Orchard` property, e.g.:
 
@@ -270,10 +291,9 @@ Or when using the MVC tag helpers and the image is resolved from static assets, 
 
 > The Razor Helper is accessible on the `Orchard` property if the view is using Orchard Core's Razor base class, or by injecting `OrchardCore.IOrchardHelper` in all other cases.
 
-### Razor Anchor Tag Helper
+### Razor anchor tag helper
 
 The `AnchorTagHelper` in the Media module allows you to generate links (`<a>`) to files in the Media Library using logical paths, automatically resolving the correct URL.
-
 
 `asset-href` attribute is used to specify a logical path in the Media Library. It will be converted to a public `href` URL at render time, e.g.:
 
@@ -291,12 +311,14 @@ Rendered HTML:
 
 `<a href="/media/demo/site-gusta-la-oscuridad-Libro.png?v=-xU7_qsnn4HeHXjHT1gPmep-7Ik68F_ZKYcNO9ChXXg" target="_blank" class="btn btn-link btn-sm view-button"> View </a>`
 
-!!! note
-    - The generated URL includes a version query string for cache busting.
-    - You can use standard HTML attributes like `class`, `target`, `rel`, etc.
+:::note
 
+- The generated URL includes a version query string for cache busting.
+- You can use standard HTML attributes like `class`, `target`, `rel`, etc.
 
-## Deployment Step Editor
+:::
+
+## Deployment step editor
 
 Keep these things in mind when working with the deployment step editor:
 
@@ -459,7 +481,7 @@ same time this can exhaust the temporary volume.
 
 The base location is configurable through the framework-level `OrchardCore:TempDirectory` section, so you can point
 temporary storage at a larger or shared volume (such as a mounted Azure Files or AWS EFS/FSx share). This setting
-applies to all temporary file consumers, not just media. See [Temporary File Storage](../../core/temporary-file-storage.md)
+applies to all temporary file consumers, not just media. See [Temporary file storage](../../core/temporary-file-storage.md)
 for configuration, mount instructions, and how to consume `ITempDirectoryProvider` from your own code.
 
 `AllowedFileExtensions` and `RestrictedFileExtensions` are case-insensitive and must not overlap. An overlap causes Media options validation to fail when the tenant starts. Extensions in neither list are rejected.
@@ -468,8 +490,11 @@ Configuration arrays replace the defaults rather than extending them. When setti
 
 Users need the existing media upload and folder permissions for all uploads. They additionally need `UploadRestrictedMedia` for extensions in `RestrictedFileExtensions`. The Media Gallery publishes the effective extension list for the current user, and the server enforces the same policy for regular uploads, API copy/rename operations, remote publishing, and TUS uploads, including completion.
 
-!!! warning
-    Permission-gating risky or active file types is defense in depth, not file sanitization. Validate file contents separately, use a restrictive content security policy, and configure the web server and storage provider appropriately for the file types you accept.
+:::warning
+
+Permission-gating risky or active file types is defense in depth, not file sanitization. Validate file contents separately, use a restrictive content security policy, and configure the web server and storage provider appropriately for the file types you accept.
+
+:::
 
 Recipe media imports are trusted system operations and do not use an ambient HTTP user. They may import extensions from either configured list, but extensions absent from both lists are rejected.
 The `TargetPath` (or its `Path` alias) must be a relative file path within the media store. Rooted paths,
@@ -506,8 +531,11 @@ services.Replace(ServiceDescriptor.Singleton<IImageProcessingEngine, MyImageProc
 
 The default engine supports resizing to `jpg`/`jpeg`, `png`, `gif` and `webp`. Any other or unspecified format falls back to JPEG. The `bmp` and `tga` formats are no longer supported.
 
-!!! note
-    The Media Library `StaticFileOptions` configuration is separated from the configuration for static files contained in module `wwwroot` folders.
+:::note
+
+The Media Library `StaticFileOptions` configuration is separated from the configuration for static files contained in module `wwwroot` folders.
+
+:::
 
 To configure `wwwroot` static file options apply:
 
@@ -515,11 +543,11 @@ To configure `wwwroot` static file options apply:
 services.Configure<StaticFileOptions>(o => ...);
 ```
 
-## Media Gallery
+## Media gallery
 
-For documentation on the Media Gallery admin UI, including authentication (cookie or bearer/PKCE), file operations, upload behavior, TUS resumable uploads, SignalR real-time updates, multi-instance deployment, and media field editor types, see the [Media Gallery documentation](MediaGallery.md).
+For documentation on the Media Gallery admin UI, including authentication (cookie or bearer/PKCE), file operations, upload behavior, TUS resumable uploads, SignalR real-time updates, multi-instance deployment, and media field editor types, see the [Media gallery documentation](MediaGallery.md).
 
-## Media Profiles
+## Media profiles
 
 Media profiles allow you to define preset image resizing and formatting commands.
 
@@ -527,28 +555,38 @@ You can create a media profile from the **Media → Profiles** menu.
 
 When specifying a media profile with either the Liquid, Razor helper, or tag helper, you provide the profile name and any additional commands which you want to apply to the media item.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% resize_url profile: 'medium' %}
-    {% resize_url profile: 'medium', mode: 'crop' %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% resize_url profile: 'medium' %}
+{% resize_url profile: 'medium', mode: 'crop' %}
+```
 
-    ``` html
-    @await Orchard.AssetProfileUrlAsync(Model.Paths[0], "medium");
-    @await Orchard.AssetProfileUrlAsync(Model.Paths[0], "medium", resizeMode: ResizeMode.Crop);
-    ```
+:::
 
-=== "Tag"
+:::tab[Razor]
 
-    ``` html
-    <img asset-src="Model.Paths[0]" img-profile="medium" />
-    <img asset-src="Model.Paths[0]" img-profile="medium" img-resize-mode="Crop"/>
-    ```
+```html
+@await Orchard.AssetProfileUrlAsync(Model.Paths[0], "medium");
+@await Orchard.AssetProfileUrlAsync(Model.Paths[0], "medium", resizeMode: ResizeMode.Crop);
+```
 
-## Media Text
+:::
+
+:::tab[Tag]
+
+```html
+<img asset-src="Model.Paths[0]" img-profile="medium" />
+<img asset-src="Model.Paths[0]" img-profile="medium" img-resize-mode="Crop"/>
+```
+
+:::
+
+::::
+
+## Media text
 
 Media text is an optional setting, on by default, on the `MediaField`.
 
@@ -560,7 +598,7 @@ When the setting is enabled the template must read and provide the value to the 
 
 The `MediaTexts[]` is kept in sync with the `Paths[]` array and the index for a given path represents the index of a `MediaText` value.
 
-## Image Anchors
+## Image anchors
 
 Image anchors are an optional setting, off by default, on the `MediaField`.
 
@@ -572,18 +610,26 @@ When the setting is enabled the template must read and provide the value to the 
 
 The `Anchors[]` is a less well known property of a `MediaField` and can be accessed via the `GetAnchors()` extension, or directly.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% assign anchor = Model.ContentItem.Content.Blog.Image.Anchors.first %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% assign anchor = Model.ContentItem.Content.Blog.Image.Anchors.first %}
+```
 
-    ``` html
-    var anchors = @Model.Field.GetAnchors();
-    var anchors = (Anchor[])Model.ContentItem.Content.Blog.Image.Anchors.ToObject<Anchor[]>();
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+var anchors = @Model.Field.GetAnchors();
+var anchors = (Anchor[])Model.ContentItem.Content.Blog.Image.Anchors.ToObject<Anchor[]>();
+```
+
+:::
+
+::::
 
 The `Anchors[]` is kept in sync with the `Paths[]` array and the index for a given path represents the index of a `Anchor` value.
 
@@ -604,10 +650,13 @@ When the query string is signed with a token any width, height value may be used
 
 `<img src="/media/kittens.jpg?width=101&height=241&token=0J3hyv6jIPEsSdlvTCrf30fIdygkpmrF6mphqgYQyas%3D">`
 
-!!! note
-    Prior to tokens the width or height values are limited to `16`, `32`, `50`, `100`, `160`, `240`, `480`, `600`, `1024`, `2048`.
+:::note
 
-## Media Content Search
+Prior to tokens the width or height values are limited to `16`, `32`, `50`, `100`, `160`, `240`, `480`, `600`, `1024`, `2048`.
+
+:::
+
+## Media content search
 
 Media can be optionally indexed for search as well if files are referenced via Media Fields. The following data can be indexed for each file referenced from a Media Field:
 
@@ -622,11 +671,17 @@ File extraction is available through explicit features:
 
 Enable the feature that corresponds to the file types you want to extract and index.
 
-!!! note
-    Standalone files, i.e. files that are just uploaded to the Media Library but never referenced from a content item via a Media Field, can't be indexed.
+:::note
 
-!!! note
-    You need an indexing implementation enabled for Media Indexing and search to work. The below guide assumes you're using [Lucene](../Lucene/README.md).
+Standalone files, i.e. files that are just uploaded to the Media Library but never referenced from a content item via a Media Field, can't be indexed.
+
+:::
+
+:::note
+
+You need an indexing implementation enabled for Media Indexing and search to work. The below guide assumes you're using [Lucene](../Lucene/README.md).
+
+:::
 
 To set up indexing for Media do the following:
 
@@ -635,7 +690,7 @@ To set up indexing for Media do the following:
 3. Configure the new field to be used for search. You can do this from the admin under Search, Settings, Search, and adding the name of the new field under "Default search fields" (arriving at something like "Content.ContentItem.FullText, BlogPost.File.MediaText, BlogPost.File.FileText").
 4. Try searching for content only available in the Media Text of selected media files, or referenced PDF files. You should see corresponding results.
 
-## Manage Media Permissions
+## Manage media permissions
 
 The Media module uses a small permission hierarchy to distinguish between media library access, folder management, and read-only access.
 
@@ -663,18 +718,21 @@ The `ManageMediaFolder` permission is the broadest media permission and effectiv
 
 The `ViewMediaContent`, `ViewRootMediaContent`, `ViewOthersMediaContent`, and `ViewOwnMediaContent` permissions are only available when the **Secure Media** feature is enabled.
 
-## Secure Media
+## Secure media
 
 The Secure Media feature enhances security and control over media files within the Media module.
 
-!!! warning
-    When you enable **Secure Media** for the first time, access changes immediately.
+:::warning
 
-    - Users without newly assigned view permissions lose access to media files.
-    - By default, only **Administrators** can view all media.
-    - The **Authenticated** role gets `ViewOwnMediaContent` by default, which allows access only to the user's own media.
+When you enable **Secure Media** for the first time, access changes immediately.
 
-    After enabling the feature, review and update role permissions in the [Roles module](../Roles/README.md).
+- Users without newly assigned view permissions lose access to media files.
+- By default, only **Administrators** can view all media.
+- The **Authenticated** role gets `ViewOwnMediaContent` by default, which allows access only to the user's own media.
+
+After enabling the feature, review and update role permissions in the [Roles module](../Roles/README.md).
+
+:::
 
 When enabled, administrators can assign finer-grained view permissions for the root media folder and each first-level folder within the media root. This allows access to be restricted by folder even inside the Media Library, ensuring that only authorized users can view media files in specific locations.
 
@@ -684,15 +742,15 @@ These view permissions only exist when the **Secure Media** feature is enabled.
 
 Media files attached to content items also adhere to the `ViewContent` permission of the respective content item automatically.
 
-### Handling Unauthorized Access
+### Handling unauthorized access
 
 A middleware component validates access to secure media requests and returns `404 Not Found` for any unauthorized request (including unauthenticated requests). This both restricts access and conceals file existence.
 
-### Configurable Cache-Control for Secured Files
+### Configurable Cache-Control for secured files
 
 The `Cache-Control` header for secured files is set to `no-store` by default, preventing their caching. This can be changed with the `MaxSecureFilesBrowserCacheDays` configuration, [see above](#configuration).
 
-### Standard, Gallery, and Attached editors
+### Standard, gallery, and attached editors
 
 Media Fields support three common editing patterns with different editing experiences, storage behavior, and authorization behavior.
 
@@ -757,7 +815,7 @@ Example:
 
 Omit `ContentTypes` to evaluate every content type that contains a Media Field configured with the **Attached** editor.
 
-## File Upload Limit
+## File upload limit
 
 In ASP.NET Core, file upload size limits are enforced at multiple levels — FormOptions, Kestrel/IIS server settings, and sometimes controller-level attributes. By default:
 
@@ -814,11 +872,11 @@ To increase the limit, you can use one of the following approaches:
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/H0jBMH8tj3A" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/H0jBMH8tj3A" title="Managing media files in Orchard Core - Dojo Course 3 (10)" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/monQap7FuiU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/monQap7FuiU" title="Using media file storage services from code in Orchard Core - Dojo Course 3 (27)" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/LVsdTvurGEY" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/LVsdTvurGEY" title="Secure Media feature - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video gives an overview of how Orchard Core manages the files of your site.
 
@@ -860,7 +918,7 @@ This video builds a product catalog with content types, categories and search.
 <!-- video:build-a-product-catalog -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8SKaGmirXX4" title="Build a Product Catalog: Types, Categories and Search" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Media Indexing
+## Media indexing
 
 The base `Media Indexing` feature indexes media text stored by media fields. Additional file extraction is enabled by feature:
 
@@ -870,13 +928,13 @@ The base `Media Indexing` feature indexes media text stored by media fields. Add
 | `OrchardCore.Media.Indexing.Text` | `.txt`, `.md` |
 | `OrchardCore.Media.Indexing.OpenXML` | `.docx`, `.pptx` |
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/BQHUlvPFRR4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/BQHUlvPFRR4" title="New ImageSharp.Web Features - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/K0_i4vj00yM" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/K0_i4vj00yM" title="Media crop picker and alt text editor - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bDxL2LPJPzk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bDxL2LPJPzk" title="Media search indexing - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Nb5GUqM7ZzI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Nb5GUqM7ZzI" title="Media options admin page - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Credits
 

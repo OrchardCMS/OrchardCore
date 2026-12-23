@@ -16,7 +16,7 @@ The **Settings → General** screen holds the basic facts about your site: its n
 | | |
 | --- | --- |
 | **Menu** | **Settings → General**, **Settings → Admin**, **Settings → Debugging** |
-| **Permission** | *Manage general settings* (General), *Manage Admin Settings* (Admin), *Manage debugging settings* (Debugging). The Administrator role has all three by default. |
+| **Permission** | *Manage general settings* (General), *Manage admin settings* (Admin), *Manage debugging settings* (Debugging). The Administrator role has all three by default. |
 | **Feature** | **Settings** (`OrchardCore.Settings`, always on) and **Admin** (`OrchardCore.Admin`) |
 
 ## How settings changes apply
@@ -25,8 +25,11 @@ Every settings screen has a **Save** button at the bottom. After a successful sa
 
 Some screens show a yellow warning at the top: *The website might be restarted upon saving the settings, potentially leading to temporary unresponsiveness during the process.* On these screens, saving reloads the site so the new values take effect. The site may answer slowly for a few seconds; nothing is lost. **Settings → General** is one of these screens. Others are listed on their own pages, for example [Security](security.md) and [Analytics and social](analytics-and-social.md).
 
-!!! note
-    Some settings can also be fixed by your developer or IT team in the site configuration. When that is the case, the screen may tell you that the current values come from configuration, and what you save there may not change what the site uses.
+:::note
+
+Some settings can also be fixed by your developer or IT team in the site configuration. When that is the case, the screen may tell you that the current values come from configuration, and what you save there may not change what the site uses.
+
+:::
 
 ## Change the site name, time zone and page size
 
@@ -40,14 +43,17 @@ Some screens show a yellow warning at the top: *The website might be restarted u
 | --- | --- |
 | **Site name** | The name of your site. Themes often show it in the header and in the browser tab. |
 | **Page title format** | Optional. A Liquid template that builds the title shown in the browser tab for every page. Leave it empty to use the page's own title as it is. Ask your designer before changing it. |
-| **Base URL** | Optional. The full address of the site, such as `https://www.example.com`. It must start with `http://` or `https://` and can't contain a `?` query or a `#` part, otherwise you see *The Base URL must be a fully qualified URL.* Features that build links outside a web request, such as emails, use it. |
+| **Base URL** | Optional. The full address of the site, such as `https://www.example.com`. It must start with `http://` or `https://` and can't contain a `?` query or a `#` part, otherwise you see *The base URL must be a fully qualified URL.* Features that build links outside a web request, such as emails, use it. |
 | **Default time zone** | The time zone used to show and edit dates and times in the admin and on the site. **Local to server** uses the time zone of the computer that runs the site. Daylight saving time is applied automatically. [Background tasks](background-tasks.md) also follow this time zone. |
 | **Page size** | Required. How many items a list shows per page, for example the content items list. It must be greater than zero, and can't be larger than the maximum page size your IT team set (the hint under **Page size options** shows it, for example *Values cannot exceed the maximum page size of 100.*). |
 | **Page size selection** | Check **Allow users to change the page size on listing pages** to show a selector on lists so each person can pick how many items they see. |
 | **Page size options** | Shown when page size selection is allowed, and then required. The choices of the selector, separated by commas, for example `10, 25, 50, 100`. Each value must be a positive number no larger than the maximum page size. |
 
-!!! warning "Base url"
-    Type the address people really use to reach the site. A wrong base URL breaks the links in the emails and messages the site sends.
+:::warning[Base url]
+
+Type the address people really use to reach the site. A wrong base URL breaks the links in the emails and messages the site sends.
+
+:::
 
 ## Set the options for scripts and stylesheets
 
@@ -60,8 +66,8 @@ The **Resources** tab controls how the site loads its scripts and stylesheets (t
 | Field | What it does |
 | --- | --- |
 | **Use resources cache busting** | On by default. Adds a version to the address of each script and stylesheet, so browsers download a fresh copy when the file changes instead of using an old saved copy. |
-| **Use framework CDN (Content Delivery Network)** | Loads common libraries, such as jQuery, from a public CDN instead of from your own site. |
-| **Site CDN (Content Delivery Network) base url** | Optional. An address, such as `https://cdn.mysite.com`, placed in front of your site's own scripts and stylesheets so they are served by your CDN. It must be a full address. It is ignored when it is empty or when **Resource debug mode** is on. |
+| **Use framework CDN (content delivery network)** | Loads common libraries, such as jQuery, from a public CDN instead of from your own site. |
+| **Site CDN (content delivery network) base URL** | Optional. An address, such as `https://cdn.mysite.com`, placed in front of your site's own scripts and stylesheets so they are served by your CDN. It must be a full address. It is ignored when it is empty or when **Resource debug mode** is on. |
 | **Resource debug mode** | **From environment — disabled in Production, enabled otherwise** (default), **Enabled — use debuggable version of resources**, or **Disabled — use minified version of resources**. The debuggable files are larger but easier for a developer to read; the minified files are smaller and load faster. |
 
 ## Turn the dynamic cache on or off
@@ -79,8 +85,11 @@ The **Dynamic Cache** feature (`OrchardCore.DynamicCache`, on by default in most
 | **Enabled with cache debug mode** | The cache is on, and the page source contains notes that show which parts came from the cache. For developers. |
 | **Disabled** | The cache is off. Every page is built from scratch, which is slower. |
 
-!!! tip
-    If you change a menu or a widget and the site still shows the old version, the change usually appears after the cached copy expires or is cleared. Turning the cache off for a moment helps you check whether caching is the cause.
+:::tip
+
+If you change a menu or a widget and the site still shows the old version, the change usually appears after the cached copy expires or is cleared. Turning the cache off for a moment helps you check whether caching is the cause.
+
+:::
 
 ## Change how the admin looks and behaves
 

@@ -1,4 +1,10 @@
-# Liquid (`OrchardCore.Liquid`)
+---
+features:
+  OrchardCore.Liquid: Liquid
+  OrchardCore.Liquid.Core: Liquid Core Services
+---
+
+# Liquid
 
 This module provides a way to create templates securely from the admin site.  
 For more information about the Liquid syntax, please refer to this site: <https://shopify.github.io/liquid/>.
@@ -22,7 +28,7 @@ All outputs are encoded into HTML by default.
 This means that any HTML reserved chars will be converted to the corresponding HTML entities.  
 If you need to render some raw HTML chars you can use the `raw` filter.
 
-## Content Item Filters
+## Content item filters
 
 All the default filters that are available in the standard Liquid syntax are available in OrchardCore.  
 On top of that each Orchard module can provide custom filters for their own purpose.
@@ -78,7 +84,7 @@ Output
 Blog
 ```
 
-## String Filters
+## String filters
 
 ### `transliterate`
 Convert Unicode text (e.g. Greek, Cyrillic, Arabic, Chinese, etc.) into its closest ASCII/Latin representation using the <https://github.com/anyascii/anyascii> library.
@@ -94,7 +100,6 @@ Output
 ```text
 Ellinika
 ```
-
 
 ### `slugify`
 
@@ -150,7 +155,7 @@ Output
 Wednesday, 02 August 2017 11:54:48
 ```
 
-## Html Filters
+## HTML filters
 
 ### `absolute_url`
 
@@ -273,7 +278,7 @@ Renders Shortcodes. Should be combined with the `raw` filter.
 {{ Model.ContentItem.Content.RawHtml.Content.Html | shortcode | raw }}
 ```
 
-## Localization Filters
+## Localization filters
 
 ### `t`
 
@@ -305,7 +310,7 @@ Output
 Bonjour John!
 ```
 
-## Json Filters
+## JSON filters
 
 ### `json`
 
@@ -342,7 +347,7 @@ Example:
 {% endfor %}
 ```
 
-## Data Protection Filters
+## Data protection filters
 
 ### `encrypt`
 
@@ -447,7 +452,7 @@ The following properties are available on the `User` object.
 | `Identity.Name`   | `admin` | The name of the authenticated user.   |
 | `Identity.Claims` |         | The claims of the authenticated user. |
 
-##### user_email filter
+#### user_email filter
 
 Returns the user's email.
 
@@ -455,7 +460,7 @@ Returns the user's email.
 {{ User | user_email }}
 ```
 
-##### user_id filter
+#### user_id filter
 
 Returns the user's unique identifier.
 
@@ -463,7 +468,7 @@ Returns the user's unique identifier.
 {{ User | user_id }}
 ```
 
-#### User Object Properties
+#### User object properties
 
 When using the `users_by_id` or `users_by_name` filters to load user objects from the database, the following properties are available:
 
@@ -548,8 +553,11 @@ Checks if the user has a claim of the specified type
 {{ User | has_claim: "email_verified", "true" }}
 ```
 
-!!! warning
-    To avoid false negatives for Administrator users, ensure you use the `has_permission` filter instead of `has_claim` when checking if a user has a permission. This ensures accurate permission evaluation, especially for administrators who may not have explicit claims but still possess full access rights.
+:::warning
+
+To avoid false negatives for Administrator users, ensure you use the `has_permission` filter instead of `has_claim` when checking if a user has a permission. This ensures accurate permission evaluation, especially for administrators who may not have explicit claims but still possess full access rights.
+
+:::
 
 ### Site
 
@@ -614,7 +622,7 @@ The following properties are available on the `Culture` object.
 | `SupportedCultures`        | `['en-US', 'fr' ]`        | The list of the currently supported cultures in the site. Each result can be chained with other properties listed in this table. |
 | `DefaultCulture`           | `en-US`                   | The default culture as defined in the settings.                                                                                  |
 
-##### Usage
+#### Usage
 
 Here is an example of how to print the names of supported cultures and find which one is currently used:
 
@@ -691,7 +699,7 @@ Here is an example of how to use the `TrackingConsent` object in a Liquid templa
 {% endif %}
 ```
 
-## Data Localization Filters
+## Data localization filters
 
 ### `d`
 
@@ -745,7 +753,7 @@ For `it` culture, it will return:
 New Articolo
 ```
 
-## Shape Filters
+## Shape filters
 
 These filters let you create and filter shapes.
 
@@ -803,7 +811,7 @@ Input
 {% assign my_shape = "MyCustomShape" | shape_new | shape_properties: prop_value1: "some value", prop_value2: 5 %}
 ```
 
-## Layout Tags
+## Layout tags
 
 ### `layout`
 
@@ -867,7 +875,7 @@ You can also use `position: "after"` to append the segment at the end of the tit
 
 The page title is rendered when the `page_title` tag is called.
 
-## Shape Tags
+## Shape tags
 
 ### `shape_clear_alternates`
 
@@ -1101,7 +1109,7 @@ Input
 
 The content of this block can then be reused from the Layout using the `{% render_section "Header" %}` code.
 
-## Tag Helper tags
+## Tag helper tags
 
 ASP.NET Core MVC provides a set of tag helpers to render predefined HTML outputs. The Liquid module provides a way to call into these Tag Helpers using custom liquid tags.
 
@@ -1220,7 +1228,7 @@ Block Tag example
 {% endblock %}
 ```
 
-## Razor Helpers
+## Razor helpers
 
 ### `LiquidToHtmlAsync`
 
@@ -1278,16 +1286,19 @@ A type needing services to configure the options implements `IConfigureOptions<T
 
 Templates can read the public properties and fields of any object reachable from their model, without registering its type. Member names are matched without considering their case, and the accessor of a custom registration takes precedence over them.
 
-!!! warning
-    A template can read everything that is reachable from its model, so don't expose a service or a secret in the model of a shape. To restrict what templates read from a type, register an accessor for all its members, like `User` and `Site` do:
+:::warning
 
-    ```csharp
-    options.ConfigureMemberAccess(strategy => strategy.Register<Account, FluidValue>((account, name, context) => name switch
-    {
-        nameof(Account.DisplayName) => StringValue.Create(account.DisplayName),
-        _ => NilValue.Instance,
-    }));
-    ```
+A template can read everything that is reachable from its model, so don't expose a service or a secret in the model of a shape. To restrict what templates read from a type, register an accessor for all its members, like `User` and `Site` do:
+
+```csharp
+options.ConfigureMemberAccess(strategy => strategy.Register<Account, FluidValue>((account, name, context) => name switch
+{
+    nameof(Account.DisplayName) => StringValue.Create(account.DisplayName),
+    _ => NilValue.Instance,
+}));
+```
+
+:::
 
 Custom tags and blocks are registered on the `LiquidViewParser`, with `LiquidViewOptions.LiquidViewParserConfiguration`, and write to an `IFluidOutput`.
 
@@ -1329,7 +1340,7 @@ MIT License
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pi_WiSqp5x4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pi_WiSqp5x4" title="Automating tasks in Orchard Core with Workflows and Liquid markup - Dojo Course 3 (12)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video explains the objects, filters and tags of Liquid in Orchard Core.
 

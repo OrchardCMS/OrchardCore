@@ -7,7 +7,7 @@ description: Authors OrchardCore documentation — User Manual pages for people 
 
 This skill guides you through writing OrchardCore documentation following project conventions.
 
-Docs are **MkDocs** + **Material for MkDocs**. Config: `mkdocs.yml` at repo root; pages live under `src/docs/`. The nav is **explicit** in `mkdocs.yml` — a new `.md` file is invisible until you add it to `nav:`.
+The docs site is built with **Docusaurus**. The pages live under `src/docs/`; the site (configuration, navigation, theme, older versions) is in `src/docs-site/`. The navigation is **explicit** in `src/docs-site/sidebars.mjs`: the build fails for a page that isn't there.
 
 ## Two manuals
 
@@ -53,8 +53,8 @@ Short introduction.
 
 - Quote labels exactly as they appear on screen (everything is in sentence case, except the names of workflow activities and events, see `src/docs/contributing/writing-ui-text.md`).
 - Sentence-case task headings; one action per step; **Click** buttons, **Choose** from lists, **Tick**/**Clear** checkboxes, **Type** text.
-- `technical_manual` paths are relative to `src/docs/`. The hook `.scripts/docs/manuals.py` turns them into the boxes linking the two manuals; never write those boxes by hand.
-- Add the page to the `User Manual` section of `nav` in `mkdocs.yml`, under the job it belongs to, with the page title as nav title. A new feature also needs its row in `user-manual/getting-started/features.md`.
+- `technical_manual` paths are relative to `src/docs/`. The plugin `src/docs-site/plugins/remark-manuals.mjs` turns them into the boxes linking the two manuals; never write those boxes by hand.
+- Add the page to the `userManual` list of `src/docs-site/sidebars.mjs`, under the job it belongs to, with the page title as label. A new feature also needs its row in `user-manual/getting-started/features.md`.
 - When a label, menu path or feature is renamed or removed, search `src/docs/user-manual/` for the old text and fix every page.
 
 ## Where pages live
@@ -80,7 +80,12 @@ Module name in the path drops the `OrchardCore.` prefix: `OrchardCore.Title` →
 Create the file under the right section. For a module, use the header convention:
 
 ```markdown
-# Title (`OrchardCore.Title`)
+---
+features:
+  OrchardCore.Title: Title
+---
+
+# Title
 
 Short description of what the module does.
 
@@ -88,70 +93,87 @@ Short description of what the module does.
 ...
 ```
 
-### Step 2: Add it to the nav
+### Step 2: Add it to the navigation
 
-Edit `mkdocs.yml` `nav:` under the matching parent. Format `- Page Title: path/to/file.md`:
+Edit `src/docs-site/sidebars.mjs`, under the matching section. A page is `page('Label', 'path/without/extension')`:
 
-```yaml
-nav:
-  - Reference:
-      - Modules:
-          - Core Modules:
-              - Display Management: reference/modules/DisplayManagement/README.md
-              - My Module: reference/modules/MyModule/README.md   # added
+```js
+section('Core Modules', [
+  page('Display Management', 'reference/modules/DisplayManagement/README'),
+  page('My Module', 'reference/modules/MyModule/README'), // added
+]),
 ```
 
 ### Step 3: Build / preview
 
+In `src/docs-site` (Node.js 22+):
+
 ```bash
-pip install -r src/docs/requirements.txt   # first time (Python 3.11+)
-python -m mkdocs serve                      # http://127.0.0.1:8000
-python -m mkdocs build                      # static site
+npm ci          # first time
+npm start       # preview of the current docs, updated as you save
+npm run build   # static site; DOCS_VERSIONS=current leaves out the older versions
 ```
 
 ## Workflow B: document a new module
 
-1. Create `src/docs/reference/modules/<Name>/README.md` (no `OrchardCore.` prefix) with the `# Name (`OrchardCore.Name`)` header.
+1. Create `src/docs/reference/modules/<Name>/README.md` (no `OrchardCore.` prefix) titled with the name of the module, and list its features (ID and name, from `Manifest.cs`) under `features` in the front matter. Never put a feature or module ID in a title or a heading.
 2. Link it from `src/docs/reference/modules/README.md` (the module index).
-3. Add a `nav:` entry in `mkdocs.yml` under the right category (CMS Modules / Core Modules / Content Parts / …).
+3. Add a `page(...)` entry in `src/docs-site/sidebars.mjs` under the right category (CMS Modules / Core Modules / Content Parts / …).
 4. If it's a content part, also link from `reference/modules/ContentParts/README.md`.
 
 Module docs are **not** auto-discovered from the manifest — every link is manual.
 
 ## Markdown conventions
 
-### Admonitions
+Pages are plain Markdown (CommonMark), so `{{ }}` and `List<T>` need no escaping.
+
+### Notes
 
 ```markdown
-!!! note
-    A neutral aside.
+:::note
 
-!!! warning
-    Something that can bite.
+A neutral aside.
 
-!!! tip
-    A helpful suggestion.
+:::
+
+:::warning[A title of its own]
+
+Something that can bite.
+
+:::
 ```
+
+Types: `note`, `tip`, `info`, `warning`, `danger`.
 
 ### Tabbed content
 
-```markdown
-=== "App.razor"
+The outer block needs more colons than the blocks inside:
 
-    ```razor
-    <!DOCTYPE html>
-    ```
+````markdown
+::::tabs
 
-=== "_Imports.razor"
+:::tab[App.razor]
 
-    ```csharp
-    @using System.Net.Http
-    ```
+```razor
+<!DOCTYPE html>
 ```
+
+:::
+
+:::tab[_Imports.razor]
+
+```csharp
+@using System.Net.Http
+```
+
+:::
+
+::::
+````
 
 ### Code fences
 
-Always tag the language: ` ```csharp `, ` ```json `, ` ```bash `, ` ```liquid `.
+Always tag the language: ` ```csharp `, ` ```json `, ` ```bash `, ` ```liquid `. `title="Startup.cs"` shows a file name and `{2,4-6}` highlights lines.
 
 ### YouTube embeds
 
@@ -163,7 +185,7 @@ Screenshots follow the specification in `AGENTS.md` (Screenshots) and `src/docs/
 
 ## Docs theme
 
-The docs theme lives in `src/docs/theme/` (template overrides), `src/docs/assets/css/` and `src/docs/assets/js/`. `assets/css/theme.css` holds its tokens: every color and radius is a `--oc-*` custom property defined there for the light and dark (`slate`) schemes, and the other stylesheets use the tokens.
+The docs theme lives in `src/docs-site/src/`: `css/custom.css`, `components/`, and `theme/` (overrides of Docusaurus components). `custom.css` holds its tokens: every color and radius is a `--oc-*` or `--ifm-*` custom property defined there for the light and dark modes, and the rules and components use the tokens.
 
 When you change the theme, or the HTML of a page such as the cards on the home page, avoid the habits that make a design look generated:
 
@@ -175,25 +197,28 @@ When you change the theme, or the HTML of a page such as the cards on the home p
 6. No badges or pills unless they carry a status the reader acts on.
 7. No row of stat cards at the top of a page.
 8. No cards inside cards, and don't wrap every section in a card.
-9. No icon in front of every heading or list item.
+9. No icon in front of every heading or list item. In the menu, only the top-level entries have one.
 10. No glassmorphism, heavy blur, glow or colored shadows.
 11. No labels, captions or helper text that restate the obvious.
 12. No grid of identical cards for content that isn't a collection.
 13. Sentence case headings, and no ALL-CAPS eyebrow or label above a section.
 14. No hover effect that moves the layout (scale or shift).
-15. Colors, type and radii come from the tokens in `theme.css`, never one-off values or inline styles.
+15. Colors, type and radii come from the tokens in `custom.css`, never one-off values or inline styles.
 16. No fake live indicators, such as pulsing dots, for things that aren't real-time.
 
 Check the result at phone and desktop widths, in light and dark mode.
 
 ## Moving / renaming a page
 
-Add a redirect so old links survive. In `mkdocs.yml` under `plugins: redirects: redirect_maps:`:
+Add a redirect so old links survive, in `src/docs-site/redirects.json` under `current`:
 
-```yaml
-redirect_maps:
-  'old/path/README.md': 'new/path/README.md'
+```json
+"old/path/README.md": "new/path/README.md"
 ```
+
+## Versions
+
+`src/docs` is the version in development (`/en/latest/`). `src/docs-site/versioned_docs` holds the docs of released versions: leave them alone unless something is wrong for that version. The `create_docs_version_pr.yml` workflow publishes the docs of every release tag as a version, with `npm run new-version`.
 
 ## Quick Reference
 
@@ -201,34 +226,38 @@ redirect_maps:
 
 | Item | Value |
 |------|-------|
-| Generator | MkDocs + Material for MkDocs |
-| Config | `mkdocs.yml` (root) |
-| Docs dir | `src/docs` |
-| Deps | `src/docs/requirements.txt` |
-| Serve | `python -m mkdocs serve` |
-| Build | `python -m mkdocs build` |
-
-### Enabled Markdown extensions
-
-Admonitions (`!!! type`), `pymdownx.superfences` (code), `pymdownx.tabbed` (`=== "Tab"`), `pymdownx.snippets` (file embed), `pymdownx.tasklist`, `toc` with permalinks.
+| Generator | Docusaurus |
+| Site | `src/docs-site` |
+| Config | `src/docs-site/docusaurus.config.js` |
+| Navigation | `src/docs-site/sidebars.mjs` |
+| Pages | `src/docs` |
+| Serve | `npm start` |
+| Build | `npm run build` |
 
 ### Module header
 
 ```markdown
-# <Display Name> (`OrchardCore.<Id>`)
+---
+features:
+  OrchardCore.<Id>: <Feature name in Manifest.cs>
+---
+
+# <Display Name>
 ```
 
 ## Gotchas
 
-- A new page must be added to `nav:` in `mkdocs.yml` or it won't appear (build warns about pages not in nav).
-- Tabbed content needs a blank line after `=== "Label"` and 4-space indentation of the block.
+- A new page must be added to `src/docs-site/sidebars.mjs`, or the build fails.
+- A block that holds other blocks (tabs, a note with a note) needs more colons than they have. Leave a blank line around the `:::` lines.
 - Use repo-relative Markdown links between docs pages (`../Placement/README.md`), not absolute URLs.
-- When moving a page, add a `redirect_maps` entry — broken inbound links otherwise.
-- Match the module-header convention exactly; the docs are scanned for consistency.
+- When moving a page, add a `redirects.json` entry — broken inbound links otherwise.
+- Match the module-header convention exactly: `npm run check` rejects a title with an `OrchardCore.*` name. A library lists its NuGet packages under `packages` instead of `features`, and a section about another feature has a `**Feature ID:**` line under its heading.
+- Titles, headings, sidebar labels, table headers, tab labels and link texts are in sentence case: only the first word, names and acronyms are capitalized (`## Create a content type`). On-screen names, such as features and menu paths, keep the casing the app shows.
+- The site meets WCAG 2.2 AA in light and dark mode. Describe every image, give every video its own `title`, don't skip heading levels, and check the contrast of any color you add to the theme (4.5:1 for text, 3:1 for icons and borders that carry meaning).
 
 ## References
 
-- `references/docs-structure.md` — full directory map, nav anatomy, extensions, redirects
+- `references/docs-structure.md` — full directory map, navigation, redirects
 - `src/docs/contributing/contributing-documentation.md` (repo) — official guide
-- `mkdocs.yml` (repo root) — config + nav
+- `src/docs-site/` — the site: config, navigation, theme, versions
 - `AGENTS.md` (repo root) — build commands

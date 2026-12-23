@@ -1,6 +1,14 @@
-# Facebook/Meta (`OrchardCore.Facebook`)
+---
+features:
+  OrchardCore.Facebook: Meta Core Components
+  OrchardCore.Facebook.Login: Meta Login
+  OrchardCore.Facebook.Widgets: Meta Social Plugins Widgets
+  OrchardCore.Facebook.Pixel: Meta Pixel
+---
 
-## Facebook/Meta Module
+# Facebook/Meta
+
+## Facebook/Meta module
 
 `OrchardCore.Facebook` provides the following features:
 
@@ -10,7 +18,7 @@
 
 Configuration can be set through the **Settings → Integrations → Meta app** settings menu in the admin dashboard.
 
-## Core Components
+## Core components
 
 Registers the Meta App with site.
 
@@ -18,8 +26,8 @@ Available settings are:
 
 - AppId: Meta application id.
 - AppSecret: The application secret.
-- Javascript SDK Version: The FB SDK to load
-- Javascript Sdk js: The sdk js file to load
+- JavaScript SDK version: The FB SDK to load
+- JavaScript sdk js: The sdk js file to load
 - Init on every page: If set the sdk is loaded on every page, otherwise on demand.
 - Parameters for the FB.init() call: a comma separated key-values that are passed to the FB.init() function
 
@@ -29,7 +37,7 @@ AppId and AppSecret settings are available in the [Meta for developers applicati
 
 It registers the sdk with ResourceManager (resources: fb and fbsdk), so you can use it from liquid or razor templates
 
-## Meta Login
+## Meta login
 
 Authenticates users from Meta.  
 If the site allows to register new users, a local user is created and the Meta login is linked.  
@@ -42,13 +50,13 @@ Available settings are:
 - CallbackPath: The request path within the application's base path where the user-agent will be returned. The middleware will process this request when it arrives.  
 If no value is provided, setup Meta app to use the default path /signin-facebook.
 
-## Users Registration
+## Users registration
 
 - Enable the `OrchardCore.Users.Registration` feature when you also want local site registration.
 - New external-user creation and profile generation are controlled from the Users module's [`ExternalRegistrationSettings`](../Users/README.md#external-authentication-settings).
 - An existing user can link the account through the External Logins link from the user menu.
 
-## Meta Social Plugins Widgets
+## Meta social plugins widgets
 
 This modules adds a `FacebookPlugin` part that can be used to integrate the [Social Plugins](https://developers.facebook.com/docs/plugins)  
 It defines the following widgets:
@@ -76,7 +84,7 @@ From the **Settings → Integrations → Meta Pixel** settings page, in addition
 - **Conversions API access token**: The access token generated from the [Events Manager](https://business.facebook.com/events_manager2) for the pixel's dataset. This value is stored encrypted.
 - **Test event code**: Optional. The test event code from the Events Manager's "Test Events" tab. When set, events are sent tagged for testing and show up in the test console instead of counting as production data. Remove it before going live.
 
-#### Meta Conversions API Event workflow task
+#### Meta Conversions API event workflow task
 
 When the `OrchardCore.Workflows` feature is also enabled, a **Meta Conversions API Event** task becomes available in the workflow editor, under the **Meta** category. Add it to any workflow to send a server-side event (e.g. `Purchase`, `Lead`) to Meta when that workflow runs.
 
@@ -89,7 +97,7 @@ The task accepts:
 
 The task produces two outcomes, `Done` and `Failed`, depending on whether the API call succeeded.
 
-## Recipe Configuration
+## Recipe configuration
 
 Facebook settings can be configured using the `Settings` recipe step:
 
@@ -120,7 +128,7 @@ Facebook settings can be configured using the `Settings` recipe step:
 }
 ```
 
-### Core Settings
+### Core settings
 
 | Property       | Type    | Description                                                        |
 |----------------|---------|--------------------------------------------------------------------|
@@ -131,14 +139,14 @@ Facebook settings can be configured using the `Settings` recipe step:
 | `SdkJs`        | String  | The name of the SDK JavaScript file to load. **Required.**         |
 | `Version`      | String  | The Facebook Graph API version to use (e.g., `v3.2`).              |
 
-### Login Settings
+### Login settings
 
 | Property       | Type    | Description                                                                  |
 |----------------|---------|------------------------------------------------------------------------------|
 | `CallbackPath` | String  | The request path where the user-agent will be returned after authentication. |
 | `SaveTokens`   | Boolean | Whether to save the access and refresh tokens.                               |
 
-### Pixel Settings
+### Pixel settings
 
 | Property                      | Type   | Description                                                                                          |
 |-------------------------------|--------|--------------------------------------------------------------------------------------------------------|
@@ -146,7 +154,7 @@ Facebook settings can be configured using the `Settings` recipe step:
 | `ConversionsApiAccessToken`   | String | The Meta Conversions API access token, generated from the Events Manager. Stored encrypted.            |
 | `ConversionsApiTestEventCode` | String | Optional test event code from the Events Manager "Test Events" tab. Remove it before going live.       |
 
-## Meta Settings Configuration
+## Meta settings configuration
 
 The `OrchardCore.Facebook` module allows the user to use configuration values to override the settings configured from the admin area by calling the `ConfigureFacebookSettings()` extension method on `OrchardCoreBuilder` when initializing the app.
 

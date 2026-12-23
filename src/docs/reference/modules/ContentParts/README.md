@@ -1,8 +1,8 @@
-# Content Parts
+# Content parts
 
 Orchard Core allows you to add Parts to a content type.
 
-## Available Parts
+## Available parts
 
 | Name                                                   | Description                                                                                              |
 |--------------------------------------------------------|----------------------------------------------------------------------------------------------------------|
@@ -27,11 +27,11 @@ Orchard Core allows you to add Parts to a content type.
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bayT58i7DVY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bayT58i7DVY" title="Developing the basics of an Orchard Core content part and content type  - Dojo Course 3 (28)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zp1veioH1CQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zp1veioH1CQ" title="Creating the display and editor of an Orchard Core content part - Dojo Course 3 (29)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Wjizx4XU2V4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Wjizx4XU2V4" title="Adding a handler for an Orchard Core content part - Dojo Course 3 (30)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 This video explains how content types model the content of your site.
 

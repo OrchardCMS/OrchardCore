@@ -20,7 +20,8 @@
     <File Path="src/OrchardCore/Directory.Build.targets" />
   </Folder>
   <Folder Name="/docs/">
-    <File Path="mkdocs.yml" />
+    <File Path="src/docs-site/docusaurus.config.js" />
+    <File Path="src/docs-site/sidebars.mjs" />
     <Project Path="src/docs/OrchardCore.Docs.csproj" />
   </Folder>
   <Folder Name="/scripts/" />

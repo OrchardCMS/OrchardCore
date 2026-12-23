@@ -17,8 +17,11 @@ Data sources are what lets a [data pipeline](data-pipelines.md) read the data of
 | **Permission** | *Manage data pipelines* to add them to a pipeline, plus the permissions to see the data itself (see each data source below) |
 | **Feature** | **Data Pipelines Core** (`OrchardCore.DataPipelines.Core`), turned on automatically with **Data Pipelines** (`OrchardCore.DataPipelines`) |
 
-!!! note "No screen of its own"
-    You don't turn **Data pipelines Core** on yourself: it turns on by itself when a feature that needs it, such as **Data pipelines**, is turned on, and **Tools → Features** shows it only then. It has no page for data sources. The only screen it adds is **Tools → Shared links**, described in [Shared links](shared-links.md).
+:::note[No screen of its own]
+
+You don't turn **Data Pipelines Core** on yourself: it turns on by itself when a feature that needs it, such as **Data pipelines**, is turned on, and **Tools → Features** shows it only then. It has no page for data sources. The only screen it adds is **Tools → Shared links**, described in [Shared links](shared-links.md).
+
+:::
 
 ## Where you choose a data source
 
@@ -82,12 +85,15 @@ To show the user names of content items, add a **Join** step with **Owner** on t
 
 Data source **Queries**, available when **Queries** (`OrchardCore.Queries`) is on. Each saved query is a data set, named after the query and grouped by its kind (such as **Sql** or **Lucene**). Its description says whether it returns content items. See [Queries](../search/queries.md) to create saved queries.
 
-- **Who sees it**: you see a query when your role may run it, that is, has its *Execute Api - {query name}* permission, *Execute Api - All queries* or *Manage queries*.
+- **Who sees it**: you see a query when your role may run it, that is, has its *Execute Api - {query name}* permission, *Execute API - all queries* or *Manage queries*.
 - **Fields**: a query that returns content items has the common content item fields listed above (without the parts and fields). For any other query, the fields are worked out from a sample of its results.
 - **Parameters**: when a query takes parameters, type them in the **Parameters** box of the **Read a data source** step, one `name=value` per line, for example `limit=10`.
 
-!!! note
-    A query runs as a whole before its rows are passed on, so a query that returns a very large number of rows uses a lot of server memory. Limit the results in the query itself.
+:::note
+
+A query runs as a whole before its rows are passed on, so a query that returns a very large number of rows uses a lot of server memory. Limit the results in the query itself.
+
+:::
 
 ## Field types
 
@@ -165,4 +171,4 @@ The **Functions and operators** list in the editor shows what each function does
 
 ## More data sources
 
-Developers can add data sources of their own, such as the records of a custom module or an outside service, and other features (for example reports from other modules) can read the same data sources. They then appear in the **Add a data source** dialog like the built-in ones. Your developer sets this up; see the Technical Manual.
+Developers can add data sources of their own, such as the records of a custom module or an outside service, and other features (for example reports from other modules) can read the same data sources. They then appear in the **Add a data source** dialog like the built-in ones. Your developer sets this up; see the technical manual.

@@ -1,0 +1,29 @@
+.scopes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  font-size: 0.85rem;
+}
+
+.label {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.5rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.scope input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--oc-teal);
+  cursor: pointer;
+}

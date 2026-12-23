@@ -1,4 +1,4 @@
-# Media Field Picker Upload Plan
+# Media field picker upload plan
 
 ## Background
 
@@ -21,13 +21,13 @@ Do not change the Attached Media Field.
 
 The Attached Media Field already uploads directly into the field state and does not require a second selection step after upload. Changing it to match issue #11940 would not solve an existing problem and would risk regressing a better workflow.
 
-## Current Behavior
+## Current behavior
 
-### Attached Media Field
+### Attached media field
 
 The Attached Media Field uploads files directly and appends them to the field model immediately. There is no separate picker confirmation step.
 
-### Standard and Gallery Media Fields
+### Standard and gallery media fields
 
 The Standard and Gallery Media Fields open `MediaPickerModal`, which embeds the Vue 3 media app as a picker.
 
@@ -43,20 +43,20 @@ This is the gap described in issue #11940.
 
 ## Scope
 
-### In Scope
+### In scope
 
 - Auto-select files uploaded during the current picker session
 - Surface newly uploaded files at the top of the list while the picker is open
 - Preserve the user's ability to deselect uploaded files before clicking `Ok`
 - Keep behavior consistent across Standard and Gallery Media Fields
 
-### Out of Scope
+### Out of scope
 
 - Any workflow changes to Attached Media Field
 - Global sorting changes for the standalone Media library outside picker mode
 - Changes to persisted media ordering in the library
 
-## Implementation Plan
+## Implementation plan
 
 ### 1. Add picker-session upload tracking in the media app
 
@@ -113,7 +113,7 @@ This keeps the requested UX local to the picker and avoids surprising users in t
 
 This keeps the behavior centralized and reduces the chance that Basic and Gallery diverge again.
 
-## Files Likely To Change
+## Files likely to change
 
 - `src/OrchardCore.Modules/OrchardCore.Media/Assets/media-gallery/src/main.ts`
 - `src/OrchardCore.Modules/OrchardCore.Media/Assets/media-gallery/src/services/Globals.ts`
@@ -122,9 +122,9 @@ This keeps the behavior centralized and reduces the chance that Basic and Galler
 - `src/OrchardCore.Modules/OrchardCore.Media/Assets/media-field/src/components/MediaPickerModal.vue`
 - tests for both `media-gallery` and `media-field`
 
-## Testing Plan
+## Testing plan
 
-### Media App Tests
+### Media app tests
 
 Add or update tests to cover:
 
@@ -134,7 +134,7 @@ Add or update tests to cover:
 - session-uploaded files are rendered before the normal list ordering
 - standalone media-gallery mode remains unchanged
 
-### Media Field Tests
+### Media field tests
 
 Add or update tests to cover:
 
@@ -144,7 +144,7 @@ Add or update tests to cover:
 - Gallery Media Field receives the uploaded selection correctly
 - Attached Media Field behavior is unchanged
 
-### Manual Verification
+### Manual verification
 
 Verify the following scenarios in the admin UI:
 
@@ -154,14 +154,14 @@ Verify the following scenarios in the admin UI:
 4. Confirm the Attached Media Field still inserts uploaded files directly with no picker changes.
 5. Confirm standalone Media library sorting is unchanged outside picker mode.
 
-## Risks and Constraints
+## Risks and constraints
 
 - The current media app sorting pipeline is generic, so adding picker-specific ordering must not leak into standalone mode.
 - Upload success handling differs between XHR and TUS flows, so both paths must participate in the same picker-session behavior.
 - Selection updates must avoid duplicate entries and must remain consistent with the existing `getSelectedFiles()` contract.
 - The implementation should not require the media field components to understand media-gallery internal state.
 
-## Acceptance Criteria
+## Acceptance criteria
 
 - In Standard and Gallery Media Fields, files uploaded during the current picker session are selected automatically.
 - In Standard and Gallery Media Fields, newly uploaded files are shown first in the picker.
@@ -170,7 +170,7 @@ Verify the following scenarios in the admin UI:
 - Attached Media Field behavior remains unchanged.
 - Standalone Media App behavior remains unchanged.
 
-## Proposed Delivery Order
+## Proposed delivery order
 
 1. Extend picker/media-gallery session state and contract.
 2. Implement auto-selection on upload success for both XHR and TUS.

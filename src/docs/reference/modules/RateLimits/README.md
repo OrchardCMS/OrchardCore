@@ -1,4 +1,9 @@
-# Rate Limits (`OrchardCore.RateLimits`)
+---
+features:
+  OrchardCore.RateLimits: Rate Limits
+---
+
+# Rate limits
 
 The Rate Limits module centralizes ASP.NET Core request rate limiting for Orchard Core tenants.
 
@@ -36,7 +41,7 @@ Signed-in users are not affected, as each of them has their own budget. Anonymou
 
 When the site runs behind a reverse proxy, a load balancer, or a CDN, the remote IP address of every request is the address of the proxy, unless the forwarded headers are processed. All the anonymous visitors then share a single budget, and the limits apply to the whole site instead of each visitor.
 
-Enable the [Reverse Proxy](../ReverseProxy/README.md) feature with the `X-Forwarded-For` header, or configure the ASP.NET Core forwarded headers middleware, so that the rate limits see the address of each client. Only trust the forwarded headers sent by your own proxies, otherwise clients can choose the address they are counted against.
+Enable the [Reverse proxy](../ReverseProxy/README.md) feature with the `X-Forwarded-For` header, or configure the ASP.NET Core forwarded headers middleware, so that the rate limits see the address of each client. Only trust the forwarded headers sent by your own proxies, otherwise clients can choose the address they are counted against.
 
 ## Tenant policies
 
@@ -145,8 +150,11 @@ Choose **Fixed window** when simplicity matters more than smoothing.
 | `Window seconds` | How long one window lasts. | `60` means "per minute", `300` means "per 5 minutes". |
 | `Queue limit` | How many extra requests may wait after the limit is reached. | Use `0` when you want extra requests rejected immediately instead of waiting. |
 
-!!! tip
-    Fixed window is usually the easiest limiter for non-technical administrators to reason about because the rule reads naturally: "allow X requests every Y seconds."
+:::tip
+
+Fixed window is usually the easiest limiter for non-technical administrators to reason about because the rule reads naturally: "allow X requests every Y seconds."
+
+:::
 
 ### Sliding window
 
@@ -173,8 +181,11 @@ Choose **Sliding window** when a fixed window feels too abrupt.
 | `Segments per window` | How many smaller slices exist inside the full window. | More segments make recovery smoother, but `4` to `10` is usually enough for most cases. |
 | `Queue limit` | How many extra requests may wait after the limit is reached. | Use `0` if you prefer an immediate rejection instead of making requests wait. |
 
-!!! note
-    `Segments per window` does not increase the limit. It only controls how gradually old requests fall out of the rolling window.
+:::note
+
+`Segments per window` does not increase the limit. It only controls how gradually old requests fall out of the rolling window.
+
+:::
 
 ### Concurrency
 
@@ -201,8 +212,11 @@ Choose **Concurrency** when you need to protect server capacity or downstream de
 | `Queue limit` | How many extra requests may wait for a free slot. | Use `0` when you want requests above the live limit to fail immediately. |
 | `Queue processing order` | Which waiting request gets the next free slot first. | **Oldest first** is the fairest default. **Newest first** can make sense when only the latest request is still useful. |
 
-!!! warning
-    Concurrency does **not** mean "requests per minute." It means "requests running right now."
+:::warning
+
+Concurrency does **not** mean "requests per minute." It means "requests running right now."
+
+:::
 
 ### Token bucket
 
@@ -244,8 +258,11 @@ then the rule is roughly:
 
 > A client can spend up to 20 requests at once, and then regains up to 5 more requests every 10 seconds.
 
-!!! tip
-    If you are unsure, start with **Fixed window**. Move to **Sliding window** when boundary effects matter, to **Concurrency** when work duration is the real bottleneck, and to **Token bucket** when you need burst tolerance.
+:::tip
+
+If you are unsure, start with **Fixed window**. Move to **Sliding window** when boundary effects matter, to **Concurrency** when work duration is the real bottleneck, and to **Token bucket** when you need burst tolerance.
+
+:::
 
 ## Example policies
 

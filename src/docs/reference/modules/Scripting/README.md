@@ -1,4 +1,9 @@
-# Scripting (`OrchardCore.Scripting`)
+---
+features:
+  OrchardCore.Scripting: Scripting
+---
+
+# Scripting
 
 ## Purpose
 
@@ -69,7 +74,9 @@ The File scripting engine provides methods to read file contents.
 | `text`   | `file:text('../wwwroot/template.html')` | Returns the content of a text file.           |
 | `base64` | `file:base64('../wwwroot/image.jpg')`   | Returns the base64 encoded content of a file. |
 
-## JavaScript `OrchardCore.Scripting.JavaScript`
+## JavaScript {#javascript-orchardcorescriptingjavascript}
+
+**NuGet package:** `OrchardCore.Scripting.JavaScript`
 
 The JavaScript scripting module implements an `IScriptingEngine` that uses [Jint](https://github.com/sebastienros/jint) to evaluate scripts.
 
@@ -153,13 +160,16 @@ fails instead of being built from a finished request's services.
 Execution constraints are unaffected: Jint rewinds a statement counter and a timeout deadline at the start
 of every evaluation, on a reused engine exactly as on a new one.
 
-!!! warning
-    **The reset is not an isolation boundary.** It reverts the global bindings; it does not revert what a
-    script did to the built-in prototypes (`Object.prototype.x = 1`, a frozen intrinsic), to
-    `Symbol.for`, or to an object graph reachable from a global it left in place. Engines are only ever
-    reused within one tenant, whose scripts are authored by its administrators and already run at a single
-    trust level — this is the same trust level as before, not a wider one. Do not use it to run scripts that
-    distrust each other.
+:::warning
+
+**The reset is not an isolation boundary.** It reverts the global bindings; it does not revert what a
+script did to the built-in prototypes (`Object.prototype.x = 1`, a frozen intrinsic), to
+`Symbol.for`, or to an object graph reachable from a global it left in place. Engines are only ever
+reused within one tenant, whose scripts are authored by its administrators and already run at a single
+trust level — this is the same trust level as before, not a wider one. Do not use it to run scripts that
+distrust each other.
+
+:::
 
 One thing to watch when writing a caller or a global method: **the value an evaluation returns must not
 depend on the engine still being in the state that produced it.** Results are converted to CLR values, which
@@ -215,8 +225,11 @@ Here is a list of javascript methods provided by Orchard Modules.
 | `encrypt(value: String): String`                        | Encrypts the specified value using the ASP.NET Core Data Protection API. Returns a Base64-encoded ciphertext.                   |
 | `decrypt(value: String): String`                        | Decrypts a Base64-encoded string previously encrypted with the `encrypt` function. Returns an empty string if decryption fails. |
 
-!!! warning
-    The `protect` function is intended for use during development and testing scenarios only. **Storing secrets in recipe files for production environments is not recommended** and should be avoided. Use a secure secret management solution (e.g., Azure Key Vault, environment variables) for production deployments.
+:::warning
+
+The `protect` function is intended for use during development and testing scenarios only. **Storing secrets in recipe files for production environments is not recommended** and should be avoided. Use a secure secret management solution (e.g., Azure Key Vault, environment variables) for production deployments.
+
+:::
 
 **Example (protect):**
 
@@ -245,7 +258,9 @@ To read the value back later using JavaScript:
 var plainText = decrypt(encryptedValue);
 ```
 
-#### Content (`OrchardCore.Contents`)
+#### Content {#content-orchardcorecontents}
+
+**Feature ID:** `OrchardCore.Contents`
 
 | Function                                                                                                   | Description                                                         |
 |------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------|
@@ -255,7 +270,9 @@ var plainText = decrypt(encryptedValue);
 | `deleteContentItemAsync(contentItem: IContent): Promise`                                                   | Deletes an existing content item                                    |
 | `getUrlPrefix(path: String): String`                                                                       | Prefixes the path with the Tenant prefix (if specified)             |
 
-#### Layers (`OrchardCore.Layers`)
+#### Layers {#layers-orchardcorelayers}
+
+**Feature ID:** `OrchardCore.Layers`
 
 | Function                         | Description                                                                                                                          |
 |----------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
@@ -265,33 +282,41 @@ var plainText = decrypt(encryptedValue);
 | `url(url: String): Boolean`      | Returns true if the current URL matches the provided URL. Add a `*` to the end of the URL parameter to match any URL that starts with the provided value. |
 | `culture(name: String): Boolean` | Returns true if the current culture name or the current culture's parent name matches the `name` argument                            |
 
-#### Queries (`OrchardCore.Queries`)
+#### Queries {#queries-orchardcorequeries}
+
+**Feature ID:** `OrchardCore.Queries`
 
 | Function                                                                                               | Description                      |
 |--------------------------------------------------------------------------------------------------------|----------------------------------|
 | `executeQueryAsync(name: String, parameters: Dictionary<string,object>): Promise<IEnumerable<object>>` | Returns the result of the query. |
 
-#### HTTP (`OrchardCore.Workflows.Http`)
+#### HTTP {#http-orchardcoreworkflowshttp}
+
+**Feature ID:** `OrchardCore.Workflows.Http`
 
 | Function                                                             | Description                                                                                                                                                                 |
 |----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `httpContext(): HttpContext`                                         | Returns the `HttpContext` which encapsulates all HTTP-specific information about an individual HTTP request.                                                                |
-| `queryString(name: String): String`                                  | Array`                                                                                                                                                                      | Returns the entire query string (including the leading `?`) when invoked with no arguments, or the value(s) of the parameter name passed in as an argument. |
+| `queryString(name: String): String \| Array`                                                                                                                                                                      | Returns the entire query string (including the leading `?`) when invoked with no arguments, or the value(s) of the parameter name passed in as an argument. |
 | `responseWriteAsync(text: String): Promise`                          | Writes the argument string directly to the HTTP response stream.                                                                                                            |
 | `absoluteUrl(relativePath: String): String`                          | Returns the absolute URL for the relative path argument.                                                                                                                    |
 | `readBodyAsync(): Promise<String>`                                   | Returns the raw HTTP request body.                                                                                                                                          |
-| `requestForm(name: String): String`                                  | Array`                                                                                                                                                                      | Returns the value(s) of the form field name passed in as an argument. |
+| `requestForm(name: String): String \| Array`                                                                                                                                                                      | Returns the value(s) of the form field name passed in as an argument. |
 | `deserializeRequestDataAsync(): Promise<Dictionary<string, object>>` | Deserializes the request data as a Dictionary<string, object> for requests that send JSON or form data. Replaces deprecated queryStringAsJson and requestFormAsJson methods |
 
-#### Recipes (`OrchardCore.Recipes`)
+#### Recipes {#recipes-orchardcorerecipes}
+
+**Feature ID:** `OrchardCore.Recipes`
 
 | Function                                                   | Description                                                                                                                                                                                                            |
 |------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `variables(): string`                                      | Declare variables at the root of a recipe. Ex: `"variables": { "blogContentItemId": "[js:uuid()]" }`  Retrieve a variable value like this: `"ContentItemId": "[js: variables('blogContentItemId')]"`                   |
-| `parameters(): string`                                     | Retrieves the parameters specified during the setup. Ex: `"Owner": "[js: parameters('AdminUserId')]"` See the available [Setup Recipe parameters](../Setup/README.md#recipe-parameters)                                |
+| `parameters(): string`                                     | Retrieves the parameters specified during the setup. Ex: `"Owner": "[js: parameters('AdminUserId')]"` See the available [Setup recipe parameters](../Setup/README.md#recipe-parameters)                                |
 | `configuration(key: String, defaultValue: String): string` | Retrieves the specified configuration setting by its key, optionally providing a default. Ex: `[js: configuration('Admin:AdminUrlPrefix', 'Admin')]` See [IShellConfiguration](../Configuration/README.md) |
 
-#### Workflows (`OrchardCore.Workflows.Http`)
+#### Workflows {#workflows-orchardcoreworkflowshttp}
+
+**Feature ID:** `OrchardCore.Workflows.Http`
 
 The following JavaScript functions are available by default to any workflow activity that supports script expressions:
 

@@ -1,4 +1,9 @@
-# Rules (`OrchardCore.Rules`)
+---
+features:
+  OrchardCore.Rules: Rules
+---
+
+# Rules
 
 The Rules module provides a reusable condition model, evaluation services, operators, and admin display drivers for building rules from nested conditions.
 
@@ -21,8 +26,11 @@ Use nested groups to compose more complex expressions:
 
 The root rule and both group types evaluate their children in list order. Root and All groups stop at the first false result. Any groups stop at the first true result.
 
-!!! note
-    An empty rule, empty All group, or empty Any group evaluates to `false`. Add a Boolean condition set to `true` when an explicit "always" rule is required.
+:::note
+
+An empty rule, empty All group, or empty Any group evaluates to `false`. Add a Boolean condition set to `true` when an explicit "always" rule is required.
+
+:::
 
 For example, the following rule represents `(authenticated OR homepage) AND URL starts with /docs`:
 
@@ -85,8 +93,11 @@ URL, Culture, Role, and Content type conditions support these string operators:
 
 Each operator has a **Case sensitive** option. Case-insensitive comparisons are the default.
 
-!!! warning
-    A Content type condition only observes content items that have already passed through the content display pipeline for the current request. It ignores widgets and display types other than `Detail`. When no applicable content type has been observed, the condition compares an empty string; consequently, a negative operator can succeed.
+:::warning
+
+A Content type condition only observes content items that have already passed through the content display pipeline for the current request. It ignores widgets and display types other than `Detail`. When no applicable content type has been observed, the condition compares an empty string; consequently, a negative operator can succeed.
+
+:::
 
 ## JavaScript conditions
 
@@ -399,7 +410,7 @@ Register it with `AddRule` or `AddRuleCondition`; both register polymorphic JSON
 
 Ensure that the expression is valid JavaScript, that all referenced global methods are registered by enabled features, and that the result can be converted to a Boolean. Layers-specific functions such as `url()` are not supplied by the Rules feature alone.
 
-### A Content type condition does not match
+### A content type condition does not match
 
 Confirm that the content item is rendered with the `Detail` display type and is not a widget. The evaluator only knows about applicable content types observed during the current request.
 
@@ -409,7 +420,7 @@ Grant a role the `ManageLayers` permission. The Rules feature itself has no mana
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Iq6VbXZg0B0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Iq6VbXZg0B0" title="Rules Module - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video writes the rule conditions that decide when a layer shows.
 

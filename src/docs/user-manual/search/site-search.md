@@ -20,7 +20,7 @@ This page is the full reference for site search and indexes. For a step-by-step 
 | | |
 | --- | --- |
 | **Menu** | **Search → Indexes**; **Settings → Search → Site search**; **Settings → Search → Azure AI Search** |
-| **Permission** | *Manage Indexes* for the indexes and the **Azure AI Search** menu item. *Manage Search Settings* for the site search settings. The Azure AI Search connection form itself is shown only to administrators. Administrators have these permissions by default. |
+| **Permission** | *Manage indexes* for the indexes and the **Azure AI Search** menu item. *Manage search settings* for the site search settings. The Azure AI Search connection form itself is shown only to administrators. Administrators have these permissions by default. |
 | **Feature** | **Indexing** (`OrchardCore.Indexing`), **Search** (`OrchardCore.Search`), and at least one search engine: **Lucene** (`OrchardCore.Lucene`), **Elasticsearch** (`OrchardCore.Elasticsearch`) or **Azure AI Search** (`OrchardCore.AzureAI`) |
 
 ## Choose a search engine
@@ -33,8 +33,11 @@ Each search engine is a feature. Turn on the ones you need in **Tools → Featur
 | **Elasticsearch** | On an Elasticsearch server. | Install or rent an Elasticsearch server and add its address and credentials to the site's configuration. Until then, the Elasticsearch screens show *Elasticsearch is not configured*. |
 | **Azure AI Search** | In an Azure AI Search service in Microsoft Azure. | Create the Azure AI Search service. IT either puts the connection in the site's configuration, or gives you the endpoint and key to type in **Settings → Search → Azure AI Search** (see below). |
 
-!!! note "SQL"
-    The site's own database can't be used as a search index. To list content with database queries, see [Queries](queries.md).
+:::note[SQL]
+
+The site's own database can't be used as a search index. To list content with database queries, see [Queries](queries.md).
+
+:::
 
 ## Create an index
 
@@ -59,7 +62,7 @@ The index is created in the search engine and filled in the background, so it ca
 | **Analyzer** | How the text is split into words for searching. Lucene and Elasticsearch offer the analyzers your IT team set up (by default `standardanalyzer` for Lucene and `standard` for Elasticsearch). Azure AI Search offers a language analyzer for each language. |
 | **Store source data** | Lucene and Elasticsearch only. Keeps a copy of the indexed values in the index, so they can be shown in query results. |
 
-### Default Query Settings
+### Default query settings
 
 These settings decide how the search page reads what a visitor types.
 
@@ -107,7 +110,7 @@ To fix an index by hand, open **Search → Indexes** and use the row's **Actions
 | **Reset** | Starts indexing every content item again, without deleting the index first. |
 | **Rebuild** | Deletes the index in the search engine, creates it again and indexes every content item. Use it after changing the analyzer, the index settings of a content type, or media indexing. Search results are incomplete until it finishes. |
 | **Force delete** | Deletes the index even when the search engine can't be reached. |
-| **Query index** | Lucene and Elasticsearch: opens **Run Lucene Query** or **Run Elasticsearch Query** for this index, see [Queries](queries.md). |
+| **Query index** | Lucene and Elasticsearch: opens **Run Lucene query** or **Run Elasticsearch query** for this index, see [Queries](queries.md). |
 | **Index info** | Elasticsearch: shows the technical details of the index, for reference only. |
 
 **Synchronize**, **Reset**, **Rebuild** and **Force delete** ask you to confirm; synchronizing, resetting and rebuilding run in the background. To act on several indexes, tick them and use the **Actions** button above the list: **Synchronize**, **Reset**, **Rebuild** or **Delete**.
@@ -177,7 +180,7 @@ When your IT team gives you the connection details instead of putting them in th
 
 When IT has already configured Azure AI Search, the page says so and offers **Use custom Azure AI Search settings** to use different settings for this site. When IT has turned this screen off, the menu item doesn't appear.
 
-## Pick content with search in a Content Picker field
+## Pick content with search in a content picker field
 
 **Lucene Content Picker** (`OrchardCore.Search.Lucene.ContentPicker`) and **Elasticsearch Content Picker** (`OrchardCore.Search.Elasticsearch.ContentPicker`) add an editor to the **Content Picker** field that finds items through a search index, handy when there are many items to choose from. In the field's settings on the content type, choose **Lucene** or **Elasticsearch** as the editor, then pick the **Index** to search. See [Fields](../content/fields.md).
 
@@ -189,8 +192,11 @@ Deployment plans have steps that export index definitions and rebuild or reset i
 
 - **Lucene (Obsolete)** (`OrchardCore.Search.Lucene`), **Elasticsearch (Obsolete)** (`OrchardCore.Search.Elasticsearch`) and **Azure AI Search (Obsolete)** (`OrchardCore.Search.AzureAI`) are older names kept so existing sites keep working. Each turns on the current feature; you don't need to turn them on.
 
-!!! example "See it in practice"
-    [Add site search](../use-cases/site-search.md) walks through this step by step.
+:::info[See it in practice]
+
+[Add site search](../use-cases/site-search.md) walks through this step by step.
+
+:::
 
 ## Videos
 

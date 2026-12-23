@@ -1,0 +1,14 @@
+.table {
+  margin-bottom: var(--ifm-spacing-vertical);
+  overflow-x: auto;
+  border: 1px solid var(--ifm-table-border-color);
+  border-radius: var(--oc-radius);
+}
+
+.table > table {
+  display: table;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  overflow: visible;
+}

@@ -1,18 +1,18 @@
-# OrchardCore Source Generators
+# OrchardCore source generators
 
 OrchardCore includes source generators that optimize performance by generating code at compile time, eliminating reflection overhead in critical paths.
 
-## Arguments Source Generation
+## Arguments source generation
 
 ### Overview
 
 The `Arguments` class is used throughout OrchardCore to convert objects into named argument collections for shapes and other scenarios. Source generation provides compile-time generated property access to avoid reflection overhead.
 
-### Recommended: Use Named Types with `[GenerateArguments]`
+### Recommended: Use named types with `[GenerateArguments]`
 
 **This is the preferred approach** for production code. Mark your classes with the `[GenerateArguments]` attribute to generate optimized `INamedEnumerable<object>` implementations.
 
-#### Quick Start
+#### Quick start
 
 ```csharp
 using OrchardCore.DisplayManagement;
@@ -48,7 +48,7 @@ var shape = await shapeFactory.CreateAsync("MyShape", args);
 - ✅ **Lazy evaluation** - Properties accessed on-demand
 - ✅ **Type safety** - Strongly typed arguments with IntelliSense
 
-### Alternative: Anonymous Types with Interceptors
+### Alternative: Anonymous types with interceptors
 
 For .NET 9+ projects, anonymous types are automatically optimized using C# interceptors:
 
@@ -68,7 +68,7 @@ var shape = await factory.CreateAsync("MyShape", new
 
 **How it works:** The interceptor generator detects `Arguments.From(anonymousType)` calls and generates optimized code using type inference to cast to the actual anonymous type, avoiding both reflection and dynamic overhead.
 
-### Fallback: Reflection with Caching
+### Fallback: Reflection with caching
 
 If you don't use source generation or interceptors, OrchardCore automatically uses cached reflection:
 
@@ -79,7 +79,7 @@ var args = Arguments.From(new { Title = "Test", Count = 5 });
 
 This is suitable for prototyping or infrequent usage where performance isn't critical.
 
-## Build-Time Analyzers
+## Build-time analyzers
 
 `OrchardCore.SourceGenerators` also ships analyzers that catch invalid OrchardCore shape patterns during build.
 
@@ -87,8 +87,11 @@ This is suitable for prototyping or infrequent usage where performance isn't cri
 
 OrchardCore creates strongly typed shapes by subclassing the model type with Castle DynamicProxy. If a view model used with proxy-based shape APIs is `sealed` and does not implement `IShape`, the proxy cannot be generated and shape creation fails at runtime.
 
-!!! note
-    `OCSG` stands for `OrchardCore Source Generators`.
+:::note
+
+`OCSG` stands for `OrchardCore Source Generators`.
+
+:::
 
 The `OCSG001` analyzer makes this discoverable at build time for APIs such as `Initialize<TModel>(...)` and proxy-based `CreateAsync<TModel>(...)` overloads.
 
@@ -116,12 +119,11 @@ warning OCSG001: Type 'DebugSettingsViewModel' is sealed and does not implement 
 - Implement `IShape` on the model if it is intentionally a shape type.
 - Use a non-proxy pattern such as `View(...)`, `Copy(...)`, or `Dynamic(...)` when a proxy-backed shape is not required.
 
-
-## Real-World Examples
+## Real-world examples
 
 OrchardCore modules use source-generated models extensively. For example:
 
-### Pager Shape
+### Pager shape
 
 ```csharp
 [GenerateArguments]
@@ -133,7 +135,7 @@ public partial class PagerSlim
 }
 ```
 
-### Content Zone Arguments
+### Content zone arguments
 
 ```csharp
 [GenerateArguments]
@@ -143,7 +145,7 @@ internal sealed partial class ContentZoneArguments
 }
 ```
 
-### Navigation Arguments
+### Navigation arguments
 
 ```csharp
 [GenerateArguments]
@@ -154,7 +156,7 @@ internal sealed partial class NavigationArguments
 }
 ```
 
-## What Gets Generated
+## What gets generated
 
 When you mark a class with `[GenerateArguments]`, the generator creates an optimized implementation that extends `PropertyBasedNamedEnumerable`:
 
@@ -185,16 +187,16 @@ public partial class MyData : PropertyBasedNamedEnumerable
 }
 ```
 
-**Key Features:**
+**Key features:**
 
 - Extends `PropertyBasedNamedEnumerable` helper class that implements all `INamedEnumerable<object>` logic
 - Properties accessed directly via switch expression (no reflection)
 - Property names stored as static array
 - Lazy dictionary initialization only when named access is needed
 
-## Migration Guide
+## Migration guide
 
-### From Anonymous Types to Named Types
+### From anonymous types to named types
 
 ```csharp
 // Before:
@@ -216,7 +218,7 @@ var args = new MyShapeArguments { Title = "Hello", Count = 5 };
 var shape = await factory.CreateAsync("MyShape", args);
 ```
 
-### Benefits of Migration
+### Benefits of migration
 
 - ✅ **Better IntelliSense** - Strongly typed arguments with autocomplete
 - ✅ **Compile-time safety** - Typos caught at build time
@@ -225,9 +227,9 @@ var shape = await factory.CreateAsync("MyShape", args);
 - ✅ **Testability** - Easier to unit test with named types
 - ✅ **No reflection** - Direct property access
 
-## Interceptors for Anonymous Types (.NET 9+)
+## Interceptors for anonymous types (.NET 9+)
 
-### How It Works
+### How it works
 
 The interceptor uses type inference to cast anonymous objects without knowing their compiler-generated type names:
 
@@ -259,7 +261,7 @@ This clever trick:
 - .NET 9.0 or later
 - C# 13 or later (no preview features needed)
 
-### Verifying Interceptors
+### Verifying interceptors
 
 Check for generated files after building:
 
@@ -270,9 +272,9 @@ obj/Debug/net11.0/generated/
       ArgumentsFromInterceptors.g.cs
 ```
 
-## Architecture Details
+## Architecture details
 
-### PropertyBasedNamedEnumerable Helper Class
+### PropertyBasedNamedEnumerable helper class
 
 Generated classes extend this abstract base class which:
 
@@ -282,7 +284,7 @@ Generated classes extend this abstract base class which:
 - Only requires derived classes to implement 3 simple methods
 - Minimal allocation design - no intermediate dictionaries or arrays until accessed
 
-### Linear Search for Property Access
+### Linear search for property access
 
 The generated code uses a linear search (sequential scan) when looking up properties by name:
 
@@ -312,7 +314,7 @@ For typical OrchardCore shape arguments (2-15 properties):
 - **Good cache locality** - Sequential memory access
 - **Adequate performance** - For small property counts, sequential scan is fast
 
-## Best Practices
+## Best practices
 
 1. **Use `[GenerateArguments]` for production code** - Recommended for reusable shape arguments
 2. **Use descriptive names** - `UserRegistrationEmailData` over `Data`
@@ -360,7 +362,7 @@ var enumerable = (INamedEnumerable<object>)args;
 var title = enumerable.Named["Title"]; // Unnecessary
 ```
 
-## When to Use Each Approach
+## When to use each approach
 
 ```
 Production code with reusable types?
@@ -371,7 +373,7 @@ Production code with reusable types?
       └─ No → Reflection with caching (acceptable for rare usage)
 ```
 
-## Available Generators
+## Available generators
 
 ### ArgumentsProviderGenerator
 
@@ -414,9 +416,9 @@ Reports `OCSG002` when `OrchardCore.Modules.FeatureAttribute` targets a feature 
 
 **Purpose:** Catch silently ignored cross-module feature targets at build time
 
-## Advanced Usage
+## Advanced usage
 
-### Nested Types
+### Nested types
 
 The generator supports nested types:
 

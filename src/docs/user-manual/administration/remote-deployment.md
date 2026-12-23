@@ -16,11 +16,14 @@ Remote deployment sends a deployment plan from one site straight to another, wit
 | | |
 | --- | --- |
 | **Menu** | **Tools → Deployments → Remote clients** (receiving site); **Tools → Deployments → Remote instances** (sending site) |
-| **Permission** | *Manage remote clients* for remote clients. *Manage remote instances* for remote instances. *Export Data* to send a plan. Administrators have them by default. |
+| **Permission** | *Manage remote clients* for remote clients. *Manage remote instances* for remote instances. *Export data* to send a plan. Administrators have them by default. |
 | **Feature** | **Remote Deployment** (`OrchardCore.Deployment.Remote`), on both sites. It turns on **Deployment** (`OrchardCore.Deployment`). |
 
-!!! warning "The receiving site imports at once"
-    The receiving site imports every package sent with a valid client name and key, with no confirmation, just like [Package Import](import-and-export.md#import-a-package). Use a long, random key, use a different key for each sending site, use `https://` addresses, and delete clients you no longer use.
+:::warning[The receiving site imports at once]
+
+The receiving site imports every package sent with a valid client name and key, with no confirmation, just like [Package import](import-and-export.md#import-a-package). Use a long, random key, use a different key for each sending site, use `https://` addresses, and delete clients you no longer use.
+
+:::
 
 ## Allow a site to receive deployments
 
@@ -85,8 +88,11 @@ You can also send single content items from the content list with **Export to de
 
 When you change a key, change it on both sites.
 
-!!! example "See it in practice"
-    [Copy content between sites](../use-cases/copy-content-between-sites.md) walks through this step by step.
+:::info[See it in practice]
+
+[Copy content between sites](../use-cases/copy-content-between-sites.md) walks through this step by step.
+
+:::
 
 ## Video
 

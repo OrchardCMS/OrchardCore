@@ -1,9 +1,12 @@
-# Gulp Pipeline
+# Gulp pipeline
 
-!!! warning "DEPRECATED"
-    The Gulp pipeline has been removed as of Orchard Core 2.1. Please use the [Assets Manager](../assets-manager/README.md) instead.
-    
-    This documentation is kept for historical reference only.
+:::warning[DEPRECATED]
+
+The Gulp pipeline has been removed as of Orchard Core 2.1. Please use the [Assets manager](../assets-manager/README.md) instead.
+
+This documentation is kept for historical reference only.
+
+:::
 
 Orchard Core included a processing pipeline for client-side assets (typically scripts and stylesheets) which was used to perform front-end development workflow tasks such as transpilation, minification and bundling of client-side assets in both core projects and extensions (i.e. modules and themes).
 
@@ -18,7 +21,7 @@ Physically, the client-side asset pipeline consists of two files in the Orchard 
 
 In Visual Studio you will find these files in **Solution Explorer** in a solution folder named `Solution Items`:
 
-![](images/solution-items.png)
+![Solution Explorer with gulpfile.js, package.json and README.md in the Solution Items folder](images/solution-items.png)
 
 There are several reasons why the pipeline has been implemented at the solution level rather than in each extension that needs to process client-side assets.
 
@@ -32,7 +35,7 @@ The client-side asset pipeline is not configured by default to be invoked automa
 
 The Gulp pipeline is removed and can no longer be executed.
 
-To build/watch assets locally, use the [Assets Manager](../assets-manager/README.md):
+To build/watch assets locally, use the [Assets manager](../assets-manager/README.md):
 
 1. Follow its prerequisites (Node + Corepack/Yarn).
 2. From the repo root run `yarn build` (or `yarn watch -n <asset-name>`).
@@ -47,15 +50,15 @@ To open Task Runner Explorer, select **View → Other Windows → Task Runner Ex
 
 Initially you may see an error message in Task Runner Explorer:
 
-![](images/gulpfile-failed-to-load.png)
+![Task Runner Explorer showing "No tasks found" under Gulpfile.js](images/gulpfile-failed-to-load.png)
 
 This can happen if you have not installed the necessary dependency packages (see the notes above) or if you have recently installed dependency packages and Task Runner Explorer has not yet retried the parsing of the Gulp file after that. Once you have installed all the dependency packages, just click the refresh icon and wait for it to reload:
 
-![](images/task-runner-explorer-refresh.png)
+![The refresh icon of Task Runner Explorer, a circular arrow](images/task-runner-explorer-refresh.png)
 
 When Task Runner Explorer has correctly parsed the Gulp file you will see the list of tasks contained inside it:
 
-![](images/gulpfile-loaded.png)
+![Task Runner Explorer listing the tasks of Gulpfile.js: default, build, build-assets, help, rebuild, rebuild-assets and watch](images/gulpfile-loaded.png)
 
 You can now double-click one of the tasks to execute it.
 

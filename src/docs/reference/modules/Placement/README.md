@@ -1,4 +1,9 @@
-# OrchardCore.DisplayManagement
+---
+packages:
+  - OrchardCore.DisplayManagement
+---
+
+# Placement
 
 This article is about Display management and placement files.
 
@@ -6,8 +11,11 @@ This article is about Display management and placement files.
 
 Any module or theme can contain an optional `placement.json` file providing custom placement logic.
 
-!!! note
-    The `placement.json` file must be added at the root of a module or a theme.
+:::note
+
+The `placement.json` file must be added at the root of a module or a theme.
+
+:::
 
 ### Format
 
@@ -33,8 +41,11 @@ Currently you can filter shapes by:
 - `displayType` (Optional): The display type, like `Summary` and `Detail` for the most common ones.
 - `differentiator` (Optional): The differentiator which is used to distinguish shape types that are reused for multiple elements, like field names.
 
-!!! note
-    Shape type (placement.json property name) DOES NOT necessarily align with with your part type. For instance, if you created a Content Part `GalleryPart` without a part driver, your shape type will be `ContentPart` with differentiator `GalleryPart`. So your placement.json would look like
+:::note
+
+Shape type (placement.json property name) DOES NOT necessarily align with with your part type. For instance, if you created a Content Part `GalleryPart` without a part driver, your shape type will be `ContentPart` with differentiator `GalleryPart`. So your placement.json would look like
+
+:::
 
 ```json
 {
@@ -173,7 +184,7 @@ The `place` value follows the format `Zone:Position`, where:
 
 Examples:
 
-| Place Value      | Zone    | Position                | Description                                              |
+| Place value      | Zone    | Position                | Description                                              |
 |------------------|---------|-------------------------|----------------------------------------------------------|
 | `Content`        | Content | *(empty, treated as 0)* | Places in Content zone at default position               |
 | `Content:5`      | Content | 5                       | Places in Content zone at position 5                     |
@@ -213,8 +224,11 @@ Use the **terminal sentinels** when an item must sort truly first or truly last 
 
 Like `before`/`after`, the sentinels support sub-ordering: `end.50` sorts before `end.100`, and a bare `end` sorts before both (the same way bare `after` sorts before `after.50`).
 
-!!! note
-    Position ordering within a zone is determined solely by the position value. The module or project name does not affect the order of shapes within a zone.
+:::note
+
+Position ordering within a zone is determined solely by the position value. The module or project name does not affect the order of shapes within a zone.
+
+:::
 
 ```json
 {
@@ -242,7 +256,7 @@ The placement info chosen for a shape is based on the following order:
 2. Active theme (This will be the active front end theme if you're viewing the front end, or the active admin theme if you're viewing the admin)
 3. Modules (Ordered by dependencies)
 
-### Placing Fields
+### Placing fields
 
 Fields have a custom differentiator as their shape is used in many places.  
 It is built using the `Part` it's contained in, and the name of the `Field`.  
@@ -271,7 +285,7 @@ For a field named `City` attached to an `Address` part:
 }
 ```
 
-### Field Display Modes
+### Field display modes
 
 The placement rules are stricter for non-standard display modes.
 
@@ -293,8 +307,8 @@ The placement rules are stricter for non-standard display modes.
 
 You can find information about shape differentiators in the [Templates documentation](../../modules/Templates/README.md#content-field-differentiator)
 
-## Related Articles
-- [Display Management](../DisplayManagement/README.md)
+## Related articles
+- [Display management](../DisplayManagement/README.md)
 
 ## Editor shape placement
 
@@ -322,25 +336,28 @@ To apply a position modifier, or column width modifier, apply the appropriate va
 
 Fields or Parts which do not have a grouping will fall into the default `Content` group when other fields apply a grouping.
 
-A single card is rendered as a card too. In the admin theme, cards render as fieldsets styled as Bootstrap cards, titled by a legend with the name of the card, and the shapes of the default `Content` group render as they are. See [Admin Theme Conventions](../../themes/admin-theme.md#cards).
+A single card is rendered as a card too. In the admin theme, cards render as fieldsets styled as Bootstrap cards, titled by a legend with the name of the card, and the shapes of the default `Content` group render as they are. See [Admin theme conventions](../../themes/admin-theme.md#cards).
 
 Display drivers declare the card of their editor shapes with the fluent API, naming it with a localization source, whose translation is its title: `.Location(l => l.Zone("Content", "1").Card(SettingsLocalizationSources.Cache, "10"))`. Card names written in placement files are translated with Data Localization. See [Translating tab and card names](#translating-tab-and-card-names).
 
-!!! warning "Shape position vs. group position"
-    The **position** (the number after `:`) controls the order of shapes **within a zone**. The **group position** (the number after `;`) controls the order of the **groups themselves** (e.g., which tab appears first). These are two different things.
+:::warning[Shape position vs. group position]
 
-    For example, in `Parts:2#Settings;1`:
+The **position** (the number after `:`) controls the order of shapes **within a zone**. The **group position** (the number after `;`) controls the order of the **groups themselves** (e.g., which tab appears first). These are two different things.
 
-    - `:2` → The shape renders at position **2** within the zone (after shapes at position 1).
-    - `#Settings;1` → The **Settings tab** is ordered at group position **1** among other tabs.
+For example, in `Parts:2#Settings;1`:
 
-    If multiple shapes share the same position value (e.g., all use `:1`), their order will depend on module registration order, which may not be predictable. Always use **distinct positions** for shapes that need a specific order within a zone.
+- `:2` → The shape renders at position **2** within the zone (after shapes at position 1).
+- `#Settings;1` → The **Settings tab** is ordered at group position **1** among other tabs.
+
+If multiple shapes share the same position value (e.g., all use `:1`), their order will depend on module registration order, which may not be predictable. Always use **distinct positions** for shapes that need a specific order within a zone.
+
+:::
 
 ### Examples
 
 In the following example we place the `MediaField_Edit` shape in a tab called `Media`, and position the `Media` tab first, and the `Content` tab second.
 
-``` json
+```json
 
 {
     "MediaField_Edit" : [
@@ -365,7 +382,7 @@ In the following example we place the `MediaField_Edit` shape in a tab called `M
 
 In the following example we place the `MediaField_Edit` shape in a card called `Media`, and position the `Media` card first, and the `Content` card second.
 
-``` json
+```json
 
 {
     "MediaField_Edit" : [
@@ -391,7 +408,7 @@ In the following example we place the `MediaField_Edit` shape in a card called `
 In the following example we place the `MediaField_Edit` shape in a column called `Media`, and position the `Media` column first, and the `Content` column second.
 We also specify that the `Content` column will take 9 columns, of the default 12 column grid.
 
-``` json
+```json
 
 {
     "MediaField_Edit" : [
@@ -414,9 +431,12 @@ We also specify that the `Content` column will take 9 columns, of the default 12
 }
 ```
 
-!!! note
-    By default the columns will break responsively at the `md` breakpoint, and a modifier will be parsed to `col-md-9`.
-    If you want to change the breakpoint, you could also specify `Content_lg-9`, which is parsed to `col-lg-9`.
+:::note
+
+By default the columns will break responsively at the `md` breakpoint, and a modifier will be parsed to `col-md-9`.
+If you want to change the breakpoint, you could also specify `Content_lg-9`, which is parsed to `col-lg-9`.
+
+:::
 
 #### Column layout behavior
 
@@ -433,7 +453,7 @@ Shapes **without** a column modifier are rendered as **full-width content outsid
 
 **Example: Three equal-width columns with a full-width field below**
 
-``` json
+```json
 {
     "TextField_Edit" : [
         {
@@ -463,7 +483,7 @@ This produces:
 
 **Example: Two columns with different widths**
 
-``` json
+```json
 {
     "TextField_Edit" : [
         {
@@ -480,25 +500,31 @@ This produces:
 
 This produces a row with a 3/12 width column (FieldA) and a 9/12 width column (FieldB).
 
-!!! note
-    The column name (e.g., `Col`, `Sidebar`, `Main`) is just an identifier used for CSS targeting via the generated class `column-{name}`. You can use any name — it does not affect positioning. To put multiple fields in separate columns, give each field a column modifier; the position (`;N`) controls their order in the row.
+:::note
 
-!!! warning
-    All column-specified shapes within the same grouping level (same tab/card) share a single row. If you need multiple separate column rows, place them in different cards.
+The column name (e.g., `Col`, `Sidebar`, `Main`) is just an identifier used for CSS targeting via the generated class `column-{name}`. You can use any name — it does not affect positioning. To put multiple fields in separate columns, give each field a column modifier; the position (`;N`) controls their order in the row.
+
+:::
+
+:::warning
+
+All column-specified shapes within the same grouping level (same tab/card) share a single row. If you need multiple separate column rows, place them in different cards.
+
+:::
 
 ### Dynamic part placement
 
 In the following example we place a dynamic part (part without driver, i.e. created in json) `GalleryPart` in a zone called `MyGalleryZone`. When displaying that part inside Content template we would execute:
 
-=== Content-Product.Detail.html
+**Content-Product.Detail.html**
 
-``` html
+```html
 @await DisplayAsync(Model.MyGalleryZone)
 ```
 
 Dynamic parts use `ContentPart` shape for detail display with differentiator of Part name, so the placement file would look like this:
 
-``` json
+```json
 {
   "ContentPart": [
     {
@@ -513,15 +539,15 @@ This setup would then show your template (e.g. `GalleryPart.cshtml` or `GalleryP
 
 If we would like to show the same part in a summary display content template (or any other that isn't `Detail` display type):
 
-=== Content-Product.Summary.html
+**Content-Product.Summary.html**
 
-``` html
+```html
 @await DisplayAsync(Model.MyGalleryZone)
 ```
 
 Our placement would look like this (note the `_Summary` suffix to ContentPart name; change your suffix accordingly):
 
-``` json
+```json
 {
   "ContentPart_Summary": [
     {
@@ -564,7 +590,7 @@ A tab or card named with a string, such as `.Tab("Settings")` or `.Location("Con
 
 #### Names supplied by data
 
-The tab and card names of the `placement.json` files of the enabled modules and themes, of the placement rules stored by the Placements feature, and of the custom user settings tabs, are data. They are translated with [Data Localization](../DataLocalization/README.md), in the `Tabs and Cards` category, where they are listed for translation.
+The tab and card names of the `placement.json` files of the enabled modules and themes, of the placement rules stored by the Placements feature, and of the custom user settings tabs, are data. They are translated with [Data localization](../DataLocalization/README.md), in the `Tabs and Cards` category, where they are listed for translation.
 
 When such a name has a data translation, the group is shown with it, even when a driver names the same group with a source. Otherwise, the group is shown with the translation of its source, if a driver declares one, or else with its name. When the `OrchardCore.DataLocalization` feature is disabled, the names supplied by data aren't translated.
 
@@ -599,7 +625,7 @@ public sealed class DataLocalizationStartup : StartupBase
 }
 ```
 
-## Fluent Location API
+## Fluent location API
 
 When setting placement locations in display drivers, you can use the `PlacementLocationBuilder` fluent API as an alternative to manually constructing location strings. This makes the placement intent more explicit and reduces mistakes.
 
@@ -628,11 +654,17 @@ The builder starts with `.Zone()` and all methods return the same `PlacementLoca
 | `.Column("Left", "1", "9")` | Groups into a column with position and width       | `\|Left_9;1`      |
 | `.Group("search")`          | Assigns a group identifier for filtering           | `@search`         |
 
-!!! note
-    The `.Column()` method parameters are: `name`, `position`, `width`. For example, `.Column("Left", "1", "9")` creates a column named "Left" at position 1 with width 9.
+:::note
 
-!!! note
-    `.Tab()` and `.Card()` also accept a `LocalizationSource`, such as `.Tab(CommonLocalizationSources.Settings, "1")`: the group is named `Settings` in the location, and shown with the translation of the source. See [Translating tab and card names](#translating-tab-and-card-names).
+The `.Column()` method parameters are: `name`, `position`, `width`. For example, `.Column("Left", "1", "9")` creates a column named "Left" at position 1 with width 9.
+
+:::
+
+:::note
+
+`.Tab()` and `.Card()` also accept a `LocalizationSource`, such as `.Tab(CommonLocalizationSources.Settings, "1")`: the group is named `Settings` in the location, and shown with the translation of the source. See [Translating tab and card names](#translating-tab-and-card-names).
+
+:::
 
 Methods can be called in any order after `.Zone()`. Levels can be skipped (e.g., `.Zone().Card()` without a `.Tab()` is valid).
 
@@ -686,11 +718,11 @@ Set location per display type:
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/h0lZMQkUApo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/h0lZMQkUApo" title="Tabs, Cards, and Columns for the Admin - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YR8QzyAEgo4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YR8QzyAEgo4" title="Configuring part and field shape display with Placement in Orchard Core - Dojo Course 3 (25)" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pGLggL_T9jc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pGLggL_T9jc" title="Filters and injecting shapes into the Orchard Core layout - Dojo Course 3 (33)" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video decides where parts and fields appear with placement files.
 

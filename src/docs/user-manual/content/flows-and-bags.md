@@ -14,11 +14,11 @@ The **Flow** and **Bag** parts let a content item hold other content, edited rig
 - A **Flow** builds the body of a page from **widgets**: paragraphs, images, buttons, quotes, forms, containers. You stack them, drag them into order, and set the width and alignment of each one. The **Page** type of the Blog recipe uses a flow.
 - A **Bag** holds a collection of items of the types you choose, for example the slides of a slide show, the members of a team or the questions of an FAQ. The theme decides how the collection looks on the site.
 
-The widgets and items live inside the content item: they have no page of their own, don't appear in **Content → Content Items**, and are saved, published and versioned together with the item.
+The widgets and items live inside the content item: they have no page of their own, don't appear in **Content → Content items**, and are saved, published and versioned together with the item.
 
 | | |
 | --- | --- |
-| **Menu** | The editor of a content item whose type has a **Flow** or **Bag** part (**Content → Content Items**). Settings: **Design → Content definition → Content types** |
+| **Menu** | The editor of a content item whose type has a **Flow** or **Bag** part (**Content → Content items**). Settings: **Design → Content definition → Content types** |
 | **Permission** | The permission to edit the content item; *Edit content types* to change the part settings |
 | **Feature** | **Flows** (`OrchardCore.Flows`), which also turns on **Widgets** (`OrchardCore.Widgets`) |
 
@@ -36,8 +36,11 @@ To add a widget between two others, click the **+** button (**Insert Widget**) i
 
 When the flow uses the **Blocks** editor, the **+** button opens a **Select widget** window instead of a list: search by name, browse the categories on the left, and click **Add** on a widget's card.
 
-!!! note
-    The list offers only content types with the **Widget** stereotype, limited to the ones chosen in the part settings. When a widget type is **Securable**, the site saves your additions, changes and removals of those widgets only if your role has the matching permissions for that type.
+:::note
+
+The list offers only content types with the **Widget** stereotype, limited to the ones chosen in the part settings. When a widget type is **Securable**, the site saves your additions, changes and removals of those widgets only if your role has the matching permissions for that type.
+
+:::
 
 ## Arrange widgets in a flow
 
@@ -66,7 +69,7 @@ With the **Blocks** editor, the button reads **Add block** (or the text set in t
 
 Drag an item by its handle to reorder the bag, use the arrow buttons to collapse or expand it, and click the trash button to remove it after you confirm.
 
-## Set up a Flow part
+## Set up a flow part
 
 1. Open **Design → Content definition → Content types** and click **Edit** on the type.
 2. Add the part with **Add parts** (**Flow**), or click **Edit** on its row if the type already has it.
@@ -81,7 +84,7 @@ Drag an item by its handle to reorder the bag, use the arrow buttons to collapse
 
 The **Blocks** picker shows each widget type's **Description**, **Category** and **Thumbnail**, which you set in the widget type's settings (see [Content types](content-types.md#change-a-content-types-settings)).
 
-## Set up a Bag part
+## Set up a bag part
 
 The **Bag** part is reusable: a type can have several bags, each with its own name (add them with **Add named part**, see [Content types](content-types.md#add-a-named-part)).
 
@@ -102,8 +105,11 @@ Unlike a flow, a bag can hold any content type, not only widgets. A good habit i
 
 If a widget's content type no longer exists (or is no longer allowed in the flow), the editor leaves the widget out and shows a warning that it has no matching content type definition and that publishing may erase it. Fix the content type first, or ask your site builder, before you save or publish the item.
 
-!!! example "See it in practice"
-    [Build a landing page](../use-cases/landing-page-with-widgets.md) walks through this step by step.
+:::info[See it in practice]
+
+[Build a landing page](../use-cases/landing-page-with-widgets.md) walks through this step by step.
+
+:::
 
 ## Videos
 

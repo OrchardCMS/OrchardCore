@@ -1,8 +1,13 @@
-# Security (`OrchardCore.Security`)
+---
+features:
+  OrchardCore.Security: Security
+---
+
+# Security
 
 This module adds `HTTP` headers to follow security best practices.
 
-## Security Settings
+## Security settings
 
 Enabling the `OrchardCore.Security` module will allow the user to set the following settings:
 
@@ -13,10 +18,13 @@ Enabling the `OrchardCore.Security` module will allow the user to set the follow
 | `PermissionsPolicy`     | Gets or sets the `Permissions-Policy` HTTP header.      |
 | `ReferrerPolicy`        | Gets or sets the `Referrer-Policy` HTTP header.         |
 
-!!! note
-    The `Content-Security-Policy` HTTP header contains the `frame-ancestors` directive which obsoleted the `X-Frame-Options` HTTP header.
+:::note
 
-## Recipe Configuration
+The `Content-Security-Policy` HTTP header contains the `frame-ancestors` directive which obsoleted the `X-Frame-Options` HTTP header.
+
+:::
+
+## Recipe configuration
 
 Security settings can be configured using the `Settings` recipe step:
 
@@ -49,7 +57,7 @@ Security settings can be configured using the `Settings` recipe step:
 | `ContentSecurityPolicy` | Object | The Content-Security-Policy header directives as key-value pairs. |
 | `PermissionsPolicy`     | Object | The Permissions-Policy header directives as key-value pairs.      |
 
-## Security Settings Configuration
+## Security settings configuration
 
 The `OrchardCore.Security` module allows the user to use configuration values to override the `AdminSettings` by calling `ConfigureSecuritySettings()` extension method.
 
@@ -73,4 +81,4 @@ For more information please refer to [Configuration](../Configuration/README.md)
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nYfNq8sTIAg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nYfNq8sTIAg" title="Security Module - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

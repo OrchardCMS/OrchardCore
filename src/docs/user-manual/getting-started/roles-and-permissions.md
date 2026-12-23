@@ -14,14 +14,14 @@ Two people who sign in to the same site often see different admin menus. That is
 | | |
 | --- | --- |
 | **Menu** | **Access control → Roles** (to look at roles), **Access control → Users** (to give roles to people) |
-| **Permission** | *View Roles* to look at roles, *Manage Roles* to change them |
+| **Permission** | *View roles* to look at roles, *Manage roles* to change them |
 | **Feature** | **Roles** (`OrchardCore.Roles`) |
 
 ## How access works
 
 ![The editor of the Editor role, with its permissions grouped by feature](images/role-editor.webp)
 
-- A **permission** allows one thing, for example *Publish or unpublish content for others* or *Manage Media*. Each feature brings its own permissions.
+- A **permission** allows one thing, for example *Publish or unpublish content for others* or *Manage media*. Each feature brings its own permissions.
 - A **role** is a named set of permissions, such as *Editor*. An administrator ticks the permissions each role has.
 - A **user** has any number of roles. You get every permission of every role you have, added together. No role takes a permission away.
 - On top of your own roles, everyone who is signed in also gets the permissions of the **Authenticated** role, and everyone, signed in or not, gets those of the **Anonymous** role.
@@ -37,7 +37,7 @@ Every site has three **system roles**, which can't be deleted. The starter recip
 | Role | Kind | What it can do by default |
 | --- | --- | --- |
 | **Administrator** | System | Everything. The role always has every permission, and its permissions can't be edited. |
-| **Authenticated** | System | Given to everyone who is signed in, without being assigned. By default: view content. With the matching features on, also: manage their own notifications (**Notifications**), view their own media (**Secure Media**) and see audit trail events about their own account (**Users Audit trail**). The Headless recipe also lets it run GraphQL and run every query through the API. |
+| **Authenticated** | System | Given to everyone who is signed in, without being assigned. By default: view content. With the matching features on, also: manage their own notifications (**Notifications**), view their own media (**Secure Media**) and see audit trail events about their own account (**Users Audit Trail**). The Headless recipe also lets it run GraphQL and run every query through the API. |
 | **Anonymous** | System | Applies to every visitor, including people who aren't signed in. By default: view published content. |
 | **Editor** | Starter | Opens the admin and manages content written by anyone: edit, publish, unpublish, delete, clone and preview. Also manages media, menus, templates, placements, shortcode templates, queries, Liquid templates and the admin menu, translates content and runs workflows. |
 | **Author** | Starter | Opens the admin and creates content: edits, publishes, unpublishes, deletes, clones and previews **their own** content items, and manages their own media. |
@@ -46,11 +46,17 @@ Every site has three **system roles**, which can't be deleted. The starter recip
 
 Editor, Author, Contributor and Moderator can also edit their own profile and, with the **Notifications** feature, manage their own notifications. With **Content Localization** on, Authors and Contributors can also translate their own content items.
 
-!!! note "Authors and Contributors don't see **Content → Content Items**"
-    By default, only **Administrator** and **Editor** have *List content items*, so the content lists are hidden from Authors and Contributors. Before they start, an administrator adds *List content items* to their role, or the per-type permission such as *List Article content items* to show only some types. See [Roles](../users/roles.md).
+:::note[Authors and Contributors don't see **Content → Content items**]
 
-!!! note
-    The descriptions the starter roles carry (for example *Grants users the ability to moderate content.*) are only labels. What a role can really do is the ticked permissions. To check, open **Access control → Roles** and the role.
+By default, only **Administrator** and **Editor** have *List content items*, so the content lists are hidden from Authors and Contributors. Before they start, an administrator adds *List content items* to their role, or the per-type permission such as *List Article content items* to show only some types. See [Roles](../users/roles.md).
+
+:::
+
+:::note
+
+The descriptions the starter roles carry (for example *Grants users the ability to moderate content.*) are only labels. What a role can really do is the ticked permissions. To check, open **Access control → Roles** and the role.
+
+:::
 
 ## Why a menu or button is missing
 
@@ -80,7 +86,7 @@ Send your administrator a message like this one, filled in with what you found i
 >
 > I need access to **[screen or task, for example: **Content → Content Items**, publishing articles]** for my work on **[what you need to do]**.
 >
-> According to the User Manual, this needs:
+> According to the user manual, this needs:
 >
 > - Permission: **[permission name from the page]**
 > - Feature: **[feature name from the page]**

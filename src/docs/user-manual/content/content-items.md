@@ -13,7 +13,7 @@ Everything you write on the site, such as pages, articles, blog posts or menus, 
 
 | | |
 | --- | --- |
-| **Menu** | **Content → Content Items**, or **Content** a content type, such as **Content → Article** |
+| **Menu** | **Content → Content items**, or **Content** a content type, such as **Content → Article** |
 | **Permission** | *List content items* to open the list. Then, for each action: *Edit own content* / *Edit content for others*, *Publish or unpublish own content* / *Publish or unpublish content for others*, *Delete own content* / *Delete content for others*, *Clone own content* / *Clone content*, *Preview own content* / *Preview content*. |
 | **Feature** | **Contents** (`OrchardCore.Contents`) |
 
@@ -43,7 +43,7 @@ Content types can be set up differently (see [Content types](content-types.md)):
 
 ## Find content
 
-Open **Content → Content Items**. The page is called **Manage content** and lists the content items of every type you may see, most recently changed first. To see one content type only, click it under **Content** in the menu, for example **Content → Article**, or choose it in the content type menu above the list.
+Open **Content → Content items**. The page is called **Manage content** and lists the content items of every type you may see, most recently changed first. To see one content type only, click it under **Content** in the menu, for example **Content → Article**, or choose it in the content type menu above the list.
 
 Each row shows the title, the content type, the status badges, when it was last changed (hover for the exact date and time) and who changed it last. Click the title or **Edit** to open the item. Click the content type badge to list only items of that type.
 
@@ -82,7 +82,7 @@ The menus and the search box stay in step: choosing **Sort → Title** adds `sor
 
 ![The editor of a new Article](images/create-article.webp)
 
-1. Open **Content → Content Items** and click **New** at the top right, then choose a content type. On a single type's list, the button reads **New Article** (or the name of the type).
+1. Open **Content → Content items** and click **New** at the top right, then choose a content type. On a single type's list, the button reads **New Article** (or the name of the type).
 2. Fill in the form. Required boxes are marked, and the boxes depend on the content type: see [Editing text](editing-text.md), [Fields](fields.md) and [URLs and the home page](urls-and-homepage.md).
 3. Click **Save draft** to keep it hidden, or **Publish** to put it on the site.
 
@@ -131,14 +131,17 @@ The **Actions** menu at the end of the row holds:
 | **Delete** | You may delete the item. | Deletes it after you confirm. |
 | **Clone** | You may clone the item. | Makes a copy, saved as a draft. |
 | **Audit trail** | The **Audit trail** feature is on. | Shows the item's history, see [Audit trail](audit-trail.md). |
-| **View as JSON**, **Download as JSON** | The **View Or Download Content As JSON** feature is on and you have *Export Data*. | Shows or downloads the item in a technical format. With a draft, the menu offers the draft and the published version separately. |
+| **View as JSON**, **Download as JSON** | The **View Or Download Content As JSON** feature is on and you have *Export data*. | Shows or downloads the item in a technical format. With a draft, the menu offers the draft and the published version separately. |
 | **Add to deployment plan** | The **Add Content To Deployment Plan** feature is on. | Adds the item to a deployment plan, to copy it to another site. |
 | **Export to deployment target** | The **Export content to deployment target** feature is on. | Sends the item straight to the deployment target set in **Settings → Deployment targets**. |
 
 The last three are for moving content between sites, see [Import and export](../administration/import-and-export.md).
 
-!!! note
-    **Discard draft** also needs the right to delete the item. If you can edit but not delete, the action is listed but the admin refuses it.
+:::note
+
+**Discard draft** also needs the right to delete the item. If you can edit but not delete, the action is listed but the admin refuses it.
+
+:::
 
 ## Clone a content item
 
@@ -179,7 +182,7 @@ Each publish of a versionable content type keeps the previous version. Over time
 | | |
 | --- | --- |
 | **Menu** | **Settings → Content version pruning** |
-| **Permission** | *Manage Content Version Pruning settings* (given to the **Administrator** role by default) |
+| **Permission** | *Manage content version pruning settings* (given to the **Administrator** role by default) |
 | **Feature** | **Content Version Pruning** (`OrchardCore.Contents.VersionPruning`) |
 
 1. Open **Settings → Content version pruning**.
@@ -193,10 +196,13 @@ Each publish of a versionable content type keeps the previous version. Over time
 | **Archived versions to keep per item** | How many of the most recent old versions to keep for each item, whatever their age. The default is 1. Set 0 to keep none. |
 | **Content types to prune** | The content types to clean up. When none is ticked, nothing is deleted. |
 
-The latest version and the published version of an item are never deleted. The cleanup runs as the **Content version pruning Background Task**, which you can see in **Tools → Background tasks**, see [Background tasks](../settings/background-tasks.md).
+The latest version and the published version of an item are never deleted. The cleanup runs as the **Content Version Pruning Background Task**, which you can see in **Tools → Background tasks**, see [Background tasks](../settings/background-tasks.md).
 
-!!! warning
-    Pruned versions are deleted for good. Keep enough days and versions to be able to go back to an older text when you need to.
+:::warning
+
+Pruned versions are deleted for good. Keep enough days and versions to be able to go back to an older text when you need to.
+
+:::
 
 ## Videos
 
