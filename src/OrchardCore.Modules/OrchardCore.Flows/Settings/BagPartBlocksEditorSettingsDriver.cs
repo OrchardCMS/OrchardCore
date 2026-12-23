@@ -16,7 +16,7 @@ public sealed class BagPartBlocksEditorSettingsDriver : ContentTypePartDefinitio
             var settings = contentTypePartDefinition.GetSettings<BagPartBlocksEditorSettings>();
             model.AddButtonText = settings.AddButtonText;
             model.ModalTitleText = settings.ModalTitleText;
-        }).Location("Editor");
+        }).Location(l => l.Zone("Editor").Card(FlowsLocalizationSources.Editor, "30"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

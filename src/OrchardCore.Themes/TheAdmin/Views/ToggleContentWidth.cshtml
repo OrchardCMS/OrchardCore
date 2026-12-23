@@ -1,0 +1,10 @@
+@*
+    The top bar's full width toggle. Hidden unless the scheme in use sets a content width (the scheme's rules show it):
+    it switches the page to the whole width and back, and contentWidth.ts keeps the choice in the admin preferences.
+*@
+<li class="nav-item ta-content-width-toggle">
+    <button type="button" class="btn btn-link nav-link" data-ta-content-width-toggle aria-pressed="false" title="@T["Full width"]">
+        <i class="fa-solid fa-left-right" aria-hidden="true"></i>
+        <span class="visually-hidden">@T["Full width"]</span>
+    </button>
+</li>

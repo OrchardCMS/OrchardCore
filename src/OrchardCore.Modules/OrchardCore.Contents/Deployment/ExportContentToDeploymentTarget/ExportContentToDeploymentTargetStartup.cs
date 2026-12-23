@@ -25,6 +25,6 @@ public sealed class ExportContentToDeploymentTargetStartup : StartupBase
         services.AddScoped<IContentDisplayDriver, ExportContentToDeploymentTargetContentDriver>();
         services.AddDisplayDriver<ContentOptionsViewModel, ExportContentToDeploymentTargetContentsAdminListDisplayDriver>();
 
-        services.AddSiteSettingsPropertyDeploymentStep<ExportContentToDeploymentTargetSettings, ExportContentToDeploymentTargetStartup>(S => S["Export Content To Deployment Target settings"], S => S["Exports the Export Content To Deployment Target settings."]);
+        services.AddSiteSettingsPropertyDeploymentStep<ExportContentToDeploymentTargetSettings, ExportContentToDeploymentTargetStartup>(S => S["Export content to deployment target settings"], S => S["Exports the export content to deployment target settings."]);
     }
 }

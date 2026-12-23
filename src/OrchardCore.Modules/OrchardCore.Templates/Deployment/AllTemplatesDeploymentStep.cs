@@ -6,16 +6,13 @@ namespace OrchardCore.Templates.Deployment;
 /// <summary>
 /// Adds templates to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllTemplatesDeploymentStep : DeploymentStep
+public class AllTemplatesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<AllTemplatesDeploymentStep>("Development");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<AllTemplatesDeploymentStep>("All Templates");
+    public static string Name => "AllTemplates";
 
-    public AllTemplatesDeploymentStep()
-    {
-        Name = "AllTemplates";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Development;
+
+    public static LocalizationSource Title => TemplatesLocalizationSources.AllTemplates;
+
     public bool ExportAsFiles { get; set; }
 }

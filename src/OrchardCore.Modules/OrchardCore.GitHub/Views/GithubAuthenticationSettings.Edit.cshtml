@@ -5,28 +5,13 @@
     <div class="ocat-end-offset">
         <p class="alert alert-warning" role="alert">
             @T["The website might be restarted upon saving the settings, potentially leading to temporary unresponsiveness during the process."]
-            <a class="seedoc" href="@(OrchardCore.Admin.Constants.DocsUrl)reference/modules/GitHub/#authenticate-with-github" target="_blank">@T["See documentation"]</a>
+            <a class="seedoc" href="@(OrchardCore.Admin.Constants.DocsUrl)reference/modules/GitHub/#authenticate-with-github" target="_blank">@Localize(CommonLocalizationSources.SeeDocumentation)</a>
         </p>
     </div>
 </div>
 
-@if (Model.HasDecryptionError)
-{
-    <div class="ocat-wrapper">
-        <div class="ocat-end-offset">
-            <p class="alert alert-danger">@T["An error occurred while decrypting a setting. Please apply and save."]</p>
-        </div>
-    </div>
-}
-
-<div class="ocat-wrapper">
-    <div class="ocat-end-offset">
-        <h3>@T["GitHub Authentication Settings"]</h3>
-    </div>
-</div>
-
 <div class="ocat-limited-wrapper" asp-validation-class-for="ClientID">
-    <label asp-for="ClientID" class="ocat-label">@T["Client ID"]</label>
+    <label asp-for="ClientID" class="ocat-label ocat-label-required">@T["Client ID"]</label>
     <div class="ocat-limited">
         <input asp-for="ClientID" class="form-control" />
         <span asp-validation-for="ClientID"></span>
@@ -34,11 +19,10 @@
     </div>
 </div>
 
-<div class="ocat-limited-wrapper" asp-validation-class-for="ClientSecret">
+<div class="ocat-wrapper" asp-validation-class-for="ClientSecret">
     <label asp-for="ClientSecret" class="ocat-label">@T["Client secret"]</label>
-    <div class="ocat-limited">
-        <input asp-for="ClientSecret" class="form-control" type="password" value="@Model.ClientSecret" autocomplete="off" />
-        <span asp-validation-for="ClientSecret"></span>
+    <div class="ocat-end">
+        <secret-input asp-for="ClientSecret" secret-name="@GitHubConstants.SecretNames.ClientSecret" />
         <span class="hint">@T["The secret for your app."]</span>
     </div>
 </div>

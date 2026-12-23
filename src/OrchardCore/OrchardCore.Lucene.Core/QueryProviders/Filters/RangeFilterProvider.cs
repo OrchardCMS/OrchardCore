@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Lucene.Net.Search;
+using OrchardCore.Lucene.QueryProviders;
 
 namespace OrchardCore.Lucene.QueryProviders.Filters;
 
@@ -71,21 +72,7 @@ public class RangeFilterProvider : ILuceneBooleanFilterProvider
                 switch (nodeKind)
                 {
                     case JsonValueKind.Number:
-                        if (gt.AsValue().TryGetValue<long>(out var minInt) &&
-                            lt.AsValue().TryGetValue<long>(out var maxInt))
-                        {
-                            rangeQuery = NumericRangeQuery.NewInt64Range(field, minInt, maxInt, includeLower, includeUpper);
-                        }
-                        else if (gt.AsValue().TryGetValue<double>(out var minFloat) &&
-                            lt.AsValue().TryGetValue<double>(out var maxFloat))
-                        {
-                            rangeQuery = NumericRangeQuery.NewDoubleRange(field, minFloat, maxFloat, includeLower, includeUpper);
-                        }
-                        else
-                        {
-                            throw new ArgumentException($"Unsupported range value type: {type}");
-                        }
-
+                        rangeQuery = RangeQueryHelper.CreateNumericRangeQuery(field, gt, lt, includeLower, includeUpper, nodeKind);
                         break;
 
                     case JsonValueKind.String:
@@ -94,7 +81,7 @@ public class RangeFilterProvider : ILuceneBooleanFilterProvider
                         rangeQuery = TermRangeQuery.NewStringRange(field, minString, maxString, includeLower, includeUpper);
                         break;
 
-                    default: throw new ArgumentException($"Unsupported range value type: {type}");
+                    default: throw new ArgumentException($"Unsupported range value type: {nodeKind}");
                 }
 
                 if (boost != null)

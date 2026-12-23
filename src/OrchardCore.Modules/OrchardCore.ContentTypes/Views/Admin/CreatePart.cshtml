@@ -1,25 +1,18 @@
 @model CreatePartViewModel
 
 <zone Name="Title">
-    <breadcrumb name="ContentPartsCreate" title="@T["New Content Part"]">
-        <breadcrumb-item id="ContentParts" action="ListParts" controller="Admin" area="OrchardCore.ContentTypes" permission="@ContentTypesPermissions.ViewContentTypes.Name">@T["Content Parts"]</breadcrumb-item>
+    <breadcrumb name="ContentPartsCreate" title="@T["New content part"]">
+        <breadcrumb-item id="ContentParts" action="ListParts" controller="Admin" area="OrchardCore.ContentTypes" permission="@ContentTypesPermissions.ViewContentTypes.Name">@T["Content parts"]</breadcrumb-item>
     </breadcrumb>
 </zone>
 
 <form asp-action="CreatePart">
     @Html.ValidationSummary()
 
-    <div class="ocat-limited-wrapper">
-        <label asp-for="Name" class="ocat-label">@T["Name"]</label>
-        <div class="ocat-limited">
-            <input asp-for="Name" class="form-control" autofocus="autofocus" />
-            <span class="hint">@T["Use no spaces or special characters. For example, \"MyCustomPart\""]</span>
-        </div>
-    </div>
+    @await DisplayAsync(Model.Editor)
 
-    <div class="ocat-wrapper">
-        <div class="ocat-end-offset">
-            <button class="btn btn-primary create" type="submit">@T["Create"]</button>
-        </div>
+    <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel" role="button" asp-route-action="ListParts">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button class="btn btn-primary create" type="submit">@T["Create"]</button>
     </div>
 </form>

@@ -6,13 +6,9 @@ namespace OrchardCore.Media.Deployment;
 /// <summary>
 /// Adds media profiles to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllMediaProfilesDeploymentStep : DeploymentStep
+public class AllMediaProfilesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<AllMediaProfilesDeploymentStep>("Content Management");
+    public static string Name => "AllMediaProfiles";
 
-    public AllMediaProfilesDeploymentStep()
-    {
-        Name = "AllMediaProfiles";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 }

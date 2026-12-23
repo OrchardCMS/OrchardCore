@@ -6,15 +6,11 @@ namespace OrchardCore.Contents.Deployment.AddToDeploymentPlan;
 /// <summary>
 /// Adds a content item to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class ContentItemDeploymentStep : DeploymentStep
+public class ContentItemDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<ContentItemDeploymentStep>("Content Management");
+    public static string Name => nameof(ContentItemDeploymentStep);
 
-    public ContentItemDeploymentStep()
-    {
-        Name = nameof(ContentItemDeploymentStep);
-        Category = s_category;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 
     public string ContentItemId { get; set; }
 }

@@ -1,3 +1,4 @@
+using OrchardCore.Localization;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -8,6 +9,8 @@ using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.Shapes;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell.Models;
 using OrchardCore.Modules;
@@ -23,6 +26,8 @@ namespace OrchardCore.Tenants.Controllers;
 [Admin("TenantFeatureProfiles/{action}/{id?}", "TenantFeatureProfiles{action}")]
 public sealed class FeatureProfilesController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = "Options.Search";
 
     private readonly IAuthorizationService _authorizationService;
@@ -30,6 +35,8 @@ public sealed class FeatureProfilesController : Controller
     private readonly INotifier _notifier;
     private readonly PagerOptions _pagerOptions;
     private readonly IShapeFactory _shapeFactory;
+    private readonly IDisplayManager<FeatureProfileViewModel> _featureProfileDisplayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -40,21 +47,29 @@ public sealed class FeatureProfilesController : Controller
         INotifier notifier,
         IOptions<PagerOptions> pagerOptions,
         IShapeFactory shapeFactory,
+        IDisplayManager<FeatureProfileViewModel> featureProfileDisplayManager,
+        IUpdateModelAccessor updateModelAccessor,
         IStringLocalizer<FeatureProfilesController> stringLocalizer,
         IHtmlLocalizer<FeatureProfilesController> htmlLocalizer
-        )
+        ,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _featureProfilesManager = featureProfilesManager;
         _notifier = notifier;
         _pagerOptions = pagerOptions.Value;
         _shapeFactory = shapeFactory;
+        _featureProfileDisplayManager = featureProfileDisplayManager;
+        _updateModelAccessor = updateModelAccessor;
         S = stringLocalizer;
         H = htmlLocalizer;
     }
 
     [Admin("TenantFeatureProfiles", "TenantFeatureProfilesIndex")]
-    public async Task<IActionResult> Index(ContentOptions options, PagerParameters pagerParameters)
+    public async Task<IActionResult> Index(
+        ContentOptions options,
+        PagerParameters pagerParameters)
     {
         if (!await _authorizationService.AuthorizeAsync(User, Permissions.ManageTenantFeatureProfiles))
         {
@@ -68,7 +83,11 @@ public sealed class FeatureProfilesController : Controller
 
         if (!string.IsNullOrWhiteSpace(options.Search))
         {
-            featureProfiles = featureProfiles.Where(x => x.Key.Contains(options.Search, StringComparison.OrdinalIgnoreCase)).ToList();
+            // The row shows Name when it is set, so the search has to match it as well as the key.
+            featureProfiles = featureProfiles
+                .Where(x => x.Key.Contains(options.Search, StringComparison.OrdinalIgnoreCase)
+                    || (x.Value.Name != null && x.Value.Name.Contains(options.Search, StringComparison.OrdinalIgnoreCase)))
+                .ToList();
         }
 
         var count = featureProfiles.Count;
@@ -101,8 +120,15 @@ public sealed class FeatureProfilesController : Controller
 
         model.Options.ContentsBulkAction =
         [
-            new SelectListItem(S["Delete"], nameof(ContentsBulkAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
+
+        // The AdminList shape renders the profiles with the configured layout (List, Grid, ...).
+        model.List = new AdminListContext<FeatureProfileEntry>
+        {
+            Source = model.FeatureProfiles,
+            Pager = model.Pager,
+        };
 
         return View(model);
     }
@@ -126,6 +152,8 @@ public sealed class FeatureProfilesController : Controller
         {
             Id = IdGenerator.GenerateId(),
         };
+
+        viewModel.Editor = await _featureProfileDisplayManager.BuildEditorAsync(viewModel, _updateModelAccessor.ModelUpdater, isNew: true);
 
         return View(viewModel);
     }
@@ -161,6 +189,8 @@ public sealed class FeatureProfilesController : Controller
             Name = featureProfile.Name ?? id,
             FeatureRules = JConvert.SerializeObject(featureProfile.FeatureRules, JOptions.Indented),
         };
+
+        model.Editor = await _featureProfileDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         return View(model);
     }
@@ -235,6 +265,8 @@ public sealed class FeatureProfilesController : Controller
             return Forbid();
         }
 
+        model.Editor = await _featureProfileDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew);
+
         var profile = new FeatureProfile();
 
         if (ModelState.IsValid)
@@ -254,7 +286,7 @@ public sealed class FeatureProfilesController : Controller
             }
             catch (Exception)
             {
-                ModelState.AddModelError(nameof(FeatureProfileViewModel.FeatureRules), S["Invalid json supplied."]);
+                ModelState.AddModelError(nameof(FeatureProfileViewModel.FeatureRules), S["Invalid JSON supplied."]);
             }
         }
 

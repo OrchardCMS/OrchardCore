@@ -6,13 +6,9 @@ namespace OrchardCore.Queries.Deployment;
 /// <summary>
 /// Adds all queries to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllQueriesDeploymentStep : DeploymentStep
+public class AllQueriesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<AllQueriesDeploymentStep>("Content Management");
+    public static string Name => "AllQueries";
 
-    public AllQueriesDeploymentStep()
-    {
-        Name = "AllQueries";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 }

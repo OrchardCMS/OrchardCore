@@ -4,21 +4,45 @@ namespace OrchardCore.Tests.Functional.Helpers;
 
 public static class FeatureHelper
 {
-    public static async Task EnableFeatureAsync(this IPage page, string prefix, string featureName)
+    public static Task EnableFeatureAsync(this IPage page, string prefix, string featureName)
     {
-        await page.GotoAsync($"{prefix}/Admin/Features");
-        await page.Locator($"#btn-enable-{featureName.Replace('.', '_')}").ClickAsync();
-
-        // The click submits a form; wait for the resulting navigation so a caller navigating
-        // away immediately afterwards cannot cancel the in-flight enable request.
-        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        return page.SetFeatureStateAsync(prefix, featureName, true);
     }
 
-    public static async Task DisableFeatureAsync(this IPage page, string prefix, string featureName)
+    public static Task DisableFeatureAsync(this IPage page, string prefix, string featureName)
+    {
+        return page.SetFeatureStateAsync(prefix, featureName, false);
+    }
+
+    /// <summary>
+    /// Returns the switch of a feature on the features page.
+    /// </summary>
+    public static ILocator FeatureToggle(this IPage page, string featureName)
+    {
+        return page.Locator($"#feature-toggle-{featureName.Replace('.', '_')}");
+    }
+
+    private static async Task SetFeatureStateAsync(this IPage page, string prefix, string featureName, bool enabled)
     {
         await page.GotoAsync($"{prefix}/Admin/Features");
-        await page.Locator($"#btn-disable-{featureName.Replace('.', '_')}").ClickAsync();
-        await page.Locator("#modalOkButton").ClickAsync();
+
+        var toggle = page.FeatureToggle(featureName);
+
+        if (await toggle.IsCheckedAsync() == enabled)
+        {
+            return;
+        }
+
+        // Turns the switch, saves, and confirms the changes in the dialog listing them.
+        await toggle.SetCheckedAsync(enabled);
+        await page.Locator("#features-save").ClickAsync();
+
+        // The save posts the form and redirects to the features page; wait for that page so a caller navigating
+        // away immediately afterwards cannot cancel the in-flight request.
+        await page.RunAndWaitForResponseAsync(
+            () => page.Locator("#modalOkButton").ClickAsync(),
+            response => response.Request.RedirectedFrom?.Method == "POST");
+
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
     }
 }

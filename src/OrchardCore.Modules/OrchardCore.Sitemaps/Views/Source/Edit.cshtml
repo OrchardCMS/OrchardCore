@@ -3,7 +3,7 @@
 @inject ISitemapManager SitemapManager
 
 <zone Name="Title">
-    <breadcrumb name="SitemapsSourceEdit" title="@T["Edit Sitemap Source"]">
+    <breadcrumb name="SitemapsSourceEdit" title="@T["Edit sitemap source"]">
         <breadcrumb-item id="Sitemaps" action="List" controller="Admin" area="OrchardCore.Sitemaps" permission="@SitemapsPermissions.ManageSitemaps.Name">@T["Sitemaps"]</breadcrumb-item>
         @if (!string.IsNullOrEmpty(Model.SitemapId))
         {
@@ -18,6 +18,23 @@
     <p class="alert alert-warning">@T["The site settings 'Base url' property is empty, but is required to generate sitemaps."]</p>
 }
 
+@{
+    // The shapes of the editor placed in no card, such as the editor of a source whose driver doesn't declare a card,
+    // are grouped in the "General" card.
+    if (Model.Editor.Content is IEnumerable<object> editorShapes)
+    {
+        var generalCard = new OrchardCore.DisplayManagement.Descriptors.GroupingMetadata(CommonLocalizationSources.General, "10");
+
+        foreach (var shape in editorShapes.OfType<OrchardCore.DisplayManagement.IShape>())
+        {
+            if (!shape.Metadata.CardGrouping.HasValue)
+            {
+                shape.Metadata.CardGrouping = generalCard;
+            }
+        }
+    }
+}
+
 <div asp-validation-summary="ModelOnly"></div>
 <form asp-action="Edit" method="post" class="no-multisubmit">
     @await DisplayAsync(Model.Editor.Content)
@@ -25,26 +42,21 @@
     <input type="hidden" asp-for="SitemapId" />
     <input type="hidden" asp-for="SitemapSourceId" />
 
-    <fieldset>
-        <div class="ocat-wrapper">
-            <div class="ocat-end-offset">
-                <button class="btn btn-primary save" type="submit">@T["Save"]</button>
+    <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel"
+           role="button"
+           asp-route-action="Display"
+           asp-route-controller="Admin"
+           asp-route-sitemapId="@Model.SitemapId">@Localize(CommonLocalizationSources.Cancel)</a>
 
-                <a class="btn btn-danger delete"
-                   role="button"
-                   asp-action="Delete"
-                   asp-controller="Source"
-                   asp-route-sitemapId="@Model.SitemapId"
-                   asp-route-sourceId="@Model.SitemapSourceId"
-                   data-url-af="RemoveUrl UnsafeUrl">@T["Delete"]</a>
+        <a class="btn btn-danger delete action-bar-secondary"
+           role="button"
+           asp-action="Delete"
+           asp-controller="Source"
+           asp-route-sitemapId="@Model.SitemapId"
+           asp-route-sourceId="@Model.SitemapSourceId"
+           data-url-af="RemoveUrl UnsafeUrl">@Localize(CommonLocalizationSources.Delete)</a>
 
-                <a class="btn btn-secondary cancel"
-                   role="button"
-                   asp-route-action="Display"
-                   asp-route-controller="Admin"
-                   asp-route-sitemapId="@Model.SitemapId">@T["Cancel"]</a>
-
-            </div>
-        </div>
-    </fieldset>
+        <button class="btn btn-primary save" type="submit">@Localize(CommonLocalizationSources.Save)</button>
+    </div>
 </form>

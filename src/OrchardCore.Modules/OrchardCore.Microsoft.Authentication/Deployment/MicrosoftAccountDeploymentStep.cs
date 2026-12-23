@@ -3,13 +3,9 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Microsoft.Authentication.Deployment;
 
-public sealed class MicrosoftAccountDeploymentStep : DeploymentStep
+public sealed class MicrosoftAccountDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<MicrosoftAccountDeploymentStep>("Microsoft Authentication");
+    public static string Name => "MicrosoftAccount";
 
-    public MicrosoftAccountDeploymentStep()
-    {
-        Name = "MicrosoftAccount";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => MicrosoftAuthenticationLocalizationSources.MicrosoftAuthentication;
 }

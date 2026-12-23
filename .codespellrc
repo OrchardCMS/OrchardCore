@@ -1,0 +1,9 @@
+[codespell]
+# Language codes in the documentation, such as `te` and `fo`.
+ignore-regex = `[a-z]{2,3}`
+# Identifiers, placeholder text, and words of other languages used in tests that aren't misspellings. "initilize" is a
+# function of the "formElementLabelManager" script that custom code can call.
+ignore-words-list = caf,ColumnN,fixe,FromT,IIF,initilize,nome,NotIn,optin,Optin,optio
+# Binary, generated and third-party files, translations, names of contributors, and the release notes of past versions,
+# which quote the titles of pull requests.
+skip = *.ai,*.pdf,*.svg,*.map,*.min.*,*.po,*.pot,yarn.lock,*/bin/*,*/obj/*,*/node_modules/*,*/wwwroot/*,*/Assets/Vendor/*,*/Assets/trumbowyg/*,*/IStandaloneEditorConstructionOptions.json,*/docs/community/contributors/*,*/docs/releases/[1-3].*,*/OrchardCore.Tests/Localization/*

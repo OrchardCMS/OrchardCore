@@ -76,7 +76,7 @@ public class MediaTokenTests
         222,
         12,
         239,
-        106
+        106,
     ];
 
     public MediaTokenTests()

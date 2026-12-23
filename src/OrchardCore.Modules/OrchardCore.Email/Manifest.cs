@@ -6,5 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Provides the necessary infrastructure for configuring email settings.",
-    Category = "Communication"
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/email/",
+    Category = "Communication",
+    Dependencies = new[] { "OrchardCore.Settings" }
 )]

@@ -1,8 +1,14 @@
+@using System.Globalization
+
 @model ArchiveLaterPartViewModel
+@inject OrchardCore.Modules.ILocalClock LocalClock
 
 @if (Model.ScheduledArchiveUtc.HasValue)
 {
-    <div>
-        <span class="hint">@T["Scheduled to be archived on {0}", (object)(await DisplayAsync(await New.DateTime(Utc: Model.ScheduledArchiveUtc)))]</span>
-    </div>
+    var scheduledDate = (await LocalClock.ConvertToLocalAsync(Model.ScheduledArchiveUtc.Value)).ToString("g", CultureInfo.CurrentUICulture);
+
+    @* A fact about the item, so it reads as a badge like the other facts of the row. *@
+    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@T["Scheduled to be archived on {0}", scheduledDate]">
+        <i class="fa-solid fa-box-archive text-secondary" aria-hidden="true"></i> @await DisplayAsync(await New.TimeSpan(Utc: Model.ScheduledArchiveUtc))
+    </span>
 }

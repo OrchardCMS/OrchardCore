@@ -6,17 +6,13 @@ namespace OrchardCore.Lucene.Deployment;
 /// <summary>
 /// Adds rebuild Lucene index task to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class LuceneIndexRebuildDeploymentStep : DeploymentStep
+public class LuceneIndexRebuildDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<LuceneIndexRebuildDeploymentStep>("Search");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<LuceneIndexRebuildDeploymentStep>("Rebuild Lucene Search Indices");
+    public static string Name => "LuceneIndexRebuild";
 
-    public LuceneIndexRebuildDeploymentStep()
-    {
-        Name = "LuceneIndexRebuild";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Search;
+
+    public static LocalizationSource Title => LuceneLocalizationSources.RebuildLuceneSearchIndices;
 
     public bool IncludeAll { get; set; } = true;
 

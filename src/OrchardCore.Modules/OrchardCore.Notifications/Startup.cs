@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
+using OrchardCore.Admin;
 using OrchardCore.Admin.Models;
 using OrchardCore.Data;
 using OrchardCore.Data.Migration;
@@ -8,6 +9,7 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Modules;
 using OrchardCore.Navigation.Core;
+using OrchardCore.Notifications;
 using OrchardCore.Notifications.Activities;
 using OrchardCore.Notifications.Drivers;
 using OrchardCore.Notifications.Endpoints.Management;
@@ -20,6 +22,7 @@ using OrchardCore.Security.Permissions;
 using OrchardCore.Users;
 using OrchardCore.Users.Models;
 using OrchardCore.Workflows.Helpers;
+using OrchardCore.Workflows.Options;
 using YesSql.Filters.Query;
 
 namespace OrchardCore.Notifications;
@@ -36,6 +39,8 @@ public sealed class Startup : StartupBase
     public override void ConfigureServices(IServiceCollection services)
     {
         services.AddScoped<INotificationService, NotificationService>();
+        services.AddScoped<INotificationManager, NotificationManager>();
+        services.AddScoped<INotificationVisibilityEvaluator, NotificationVisibilityEvaluator>();
         services.AddScoped<INotificationMethodProviderAccessor, NotificationMethodProviderAccessor>();
 
         services.AddDataMigration<NotificationMigrations>();
@@ -74,6 +79,7 @@ public sealed class Startup : StartupBase
     public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)
     {
         routes.AddMarkAsReadEndpoint();
+        routes.AddOpenNotificationEndpoint();
     }
 }
 
@@ -82,6 +88,8 @@ public sealed class WorkflowsStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
+        services.Configure<WorkflowOptions>(options => options.CategoryIcons[NotificationsLocalizationSources.Notifications.Value] = "fa-solid fa-bell");
+
         services.AddActivity<NotifyUserTask, NotifyUserTaskDisplayDriver>();
     }
 }
