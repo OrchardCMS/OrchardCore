@@ -24,9 +24,9 @@ public class SecretExpirationWarningFilterTests
     private static readonly DateTime s_now = new(2026, 10, 3, 12, 0, 0, DateTimeKind.Utc);
 
     [Theory]
-    [InlineData("OrchardCore.Admin", "Admin")]
-    [InlineData("OrchardCore.AdminDashboard", "Dashboard")]
-    public async Task Dashboard_AddsWarningWithExpiredAndExpiringCounts(string area, string controller)
+    [InlineData("OrchardCore.Admin", "Admin", null)]
+    [InlineData("OrchardCore.Dashboards", "Dashboard", "Admin")]
+    public async Task Dashboard_AddsWarningWithExpiredAndExpiringCounts(string area, string controller, string dashboardType)
     {
         var manager = new Mock<ISecretManager>();
         manager.Setup(service => service.GetSecretInfosAsync()).ReturnsAsync(
@@ -39,7 +39,7 @@ public class SecretExpirationWarningFilterTests
             new SecretInfo(),
         ]);
         var layout = CreateLayout();
-        var context = CreateContext(area, controller);
+        var context = CreateContext(area, controller, dashboardType: dashboardType);
 
         await ExecuteAsync(manager, layout, context);
 
@@ -77,6 +77,7 @@ public class SecretExpirationWarningFilterTests
     [InlineData("redirect")]
     [InlineData("secrets")]
     [InlineData("otherAdminPage")]
+    [InlineData("otherDashboard")]
     public async Task IneligibleRequest_DoesNotReadSecretMetadata(string request)
     {
         var manager = new Mock<ISecretManager>(MockBehavior.Strict);
@@ -107,6 +108,10 @@ public class SecretExpirationWarningFilterTests
         {
             context = CreateContext("OrchardCore.Features", "Admin", "Features");
         }
+        else if (request == "otherDashboard")
+        {
+            context = CreateContext("OrchardCore.Dashboards", "Dashboard", dashboardType: "MyDashboard");
+        }
 
         await ExecuteAsync(manager, layout, context, authorized: request != "unauthorized");
 
@@ -121,7 +126,7 @@ public class SecretExpirationWarningFilterTests
         return layout;
     }
 
-    private static ResultExecutingContext CreateContext(string area = "OrchardCore.Admin", string controller = "Admin", string action = "Index")
+    private static ResultExecutingContext CreateContext(string area = "OrchardCore.Admin", string controller = "Admin", string action = "Index", string dashboardType = null)
     {
         var httpContext = new DefaultHttpContext
         {
@@ -134,6 +139,7 @@ public class SecretExpirationWarningFilterTests
                 ["area"] = area,
                 ["controller"] = controller,
                 ["action"] = action,
+                ["type"] = dashboardType,
             }), new ActionDescriptor()),
             [],
             new ViewResult(),

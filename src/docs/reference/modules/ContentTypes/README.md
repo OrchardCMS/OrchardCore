@@ -291,7 +291,7 @@ When an element is system-defined, the admin UI hides the corresponding **Remove
 
 ### Example: injecting a system-defined part
 
-The `DashboardPart` is injected into every content type that uses the `DashboardWidget` stereotype, without the user having to attach it manually. This is implemented by the `DashboardPartContentTypeDefinitionHandler` in the `OrchardCore.AdminDashboard` module.
+The `DashboardPart` is injected into every content type that uses the `DashboardWidget` stereotype, without the user having to attach it manually. This is implemented by the `DashboardPartContentTypeDefinitionHandler` in the `OrchardCore.Dashboards` module.
 
 ```csharp
 public sealed class DashboardPartContentTypeDefinitionHandler : IContentDefinitionHandler
@@ -380,7 +380,7 @@ public sealed class DashboardPartContentTypeDefinitionHandler : IContentDefiniti
 }
 ```
 
-With this handler registered, assigning the `DashboardWidget` stereotype to a content type is enough to make it behave as an admin dashboard widget — the `DashboardPart` is always present, is marked as system-defined, and cannot be detached by the user.
+With this handler registered, assigning the `DashboardWidget` stereotype to a content type is enough to make it behave as a dashboard widget — the `DashboardPart` is always present, is marked as system-defined, and cannot be detached by the user.
 
 ## Content Type Settings for Block Pickers
 

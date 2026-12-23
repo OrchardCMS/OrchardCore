@@ -84,13 +84,15 @@ public sealed class SecretExpirationWarningFilter : IAsyncResultFilter
         await next();
     }
 
-    // The admin root is served by the Admin module, or by the Admin Dashboard module when it is enabled.
+    // The admin root is served by the Admin module, or by the 'Admin' type of the Dashboards module when the
+    // Admin Dashboard feature is enabled. The other types of dashboards don't show the warning.
     private static bool IsDashboard(ResultExecutingContext context)
     {
         var values = context.RouteData.Values;
 
         return IsRoute(values, "OrchardCore.Admin", "Admin", "Index") ||
-            IsRoute(values, "OrchardCore.AdminDashboard", "Dashboard", "Index");
+            (IsRoute(values, "OrchardCore.Dashboards", "Dashboard", "Index") &&
+                string.Equals(values["type"] as string, "Admin", StringComparison.OrdinalIgnoreCase));
     }
 
     private static bool IsRoute(RouteValueDictionary values, string area, string controller, string action)

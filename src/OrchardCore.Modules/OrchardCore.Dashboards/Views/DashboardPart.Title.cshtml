@@ -1,0 +1,14 @@
+@model DashboardPartTitleViewModel
+
+@if (Model.ShowTitle)
+{
+    <h5 class="d-inline mb-0">@Model.Title</h5>
+}
+else
+{
+    <h5 class="d-inline mb-0 text-muted" title="@T["The title isn't shown on the dashboard."]">
+        <i class="fa-solid fa-eye-slash fa-xs" aria-hidden="true"></i>
+        @Model.Title
+        <span class="visually-hidden">@T["The title isn't shown on the dashboard."]</span>
+    </h5>
+}
