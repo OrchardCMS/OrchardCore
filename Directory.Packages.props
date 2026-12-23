@@ -26,7 +26,7 @@
     <PackageVersion Include="GraphQL.SystemTextJson" Version="8.8.4" />
     <PackageVersion Include="Jint" Version="4.9.2" />
     <PackageVersion Include="JsonPath.Net" Version="2.2.0" />
-    <PackageVersion Include="HtmlSanitizer" Version="9.1.893-beta" />
+    <PackageVersion Include="HtmlSanitizer" Version="9.1.982" />
     <PackageVersion Include="Parlot" Version="1.5.7" />
     <PackageVersion Include="libphonenumber-csharp" Version="9.0.31" />
     <PackageVersion Include="Lorem.Universal.NET" Version="5.0.0" />
@@ -39,8 +39,8 @@
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.3.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.3.0" />
     <PackageVersion Include="Microsoft.Extensions.Azure" Version="1.14.0" />
-    <PackageVersion Include="Microsoft.Identity.Web" Version="4.10.0" />
-    <PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.19.2" />
+    <PackageVersion Include="Microsoft.Identity.Web" Version="4.16.1" />
+    <PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.23.0" />
     <PackageVersion Include="Microsoft.IO.RecyclableMemoryStream" Version="3.0.1" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.6.0" />
     <PackageVersion Include="MimeKit" Version="4.17.0" />
@@ -85,6 +85,14 @@
   -->
   <ItemGroup>
     <!-- Add packages here that should be used instead of older, vulnerable versions of transitive dependencies. -->
+    <!-- Microsoft.Data.SqlClient, Microsoft.IdentityModel.Tokens -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <!-- YesSql.Provider.MySql -->
+    <PackageVersion Include="MySqlConnector" Version="2.6.2" />
+    <!-- Microsoft.Data.SqlClient, Microsoft.Identity.Web.TokenCache, MimeKit -->
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
+    <!-- Microsoft.AspNetCore.DataProtection, Microsoft.Identity.Web.TokenCache, OpenIddict.*.DataProtection -->
+    <PackageVersion Include="System.Security.Cryptography.Xml" Version="10.0.16" />
   </ItemGroup>
   <!-- These versions are used for the NuGet packages that are dependent on the current TFM -->
   <!-- There may be no TFM in an evaluation phase so we can't use a conditional 'Property' -->
@@ -109,7 +117,7 @@
     <!-- Serilog.AspNetCore -->
     <PackageVersion Include="Serilog.AspNetCore" Version="10.0.0" />
     <PackageVersion Include="System.IO.Hashing" Version="10.0.11" />
-    <PackageVersion Include="System.Text.Json" Version="10.0.11" />
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
   <ItemGroup>
     <!-- Transitive Packages -->
