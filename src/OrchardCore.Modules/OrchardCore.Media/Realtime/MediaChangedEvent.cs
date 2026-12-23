@@ -4,38 +4,37 @@ using OrchardCore.Media.ViewModels;
 namespace OrchardCore.Media.Realtime;
 
 /// <summary>
-/// The payload broadcast to clients when media changes.
+/// The payload broadcast to the viewers of a folder when its content changes.
 /// </summary>
-/// <remarks>
-/// Changes to this shape must be additive: clients ignore unknown properties, and older clients must keep
-/// working against a newer server.
-/// </remarks>
 public sealed class MediaChangedEvent
 {
     /// <summary>
-    /// Gets or sets what happened: <c>fileUploaded</c>, <c>fileDeleted</c>, <c>fileMoved</c>,
-    /// <c>fileCopied</c>, <c>directoryCreated</c> or <c>directoryDeleted</c>.
+    /// Gets or sets what happened: <c>fileUploaded</c>, <c>fileDeleted</c>, <c>fileMoved</c>, <c>fileCopied</c>,
+    /// <c>directoryCreated</c> or <c>directoryDeleted</c>.
     /// </summary>
+    /// <remarks>
+    /// <c>fileMoved</c> is a file renamed in its folder. A file moved to another folder is <c>fileDeleted</c> for the viewers of
+    /// its former folder, and <c>fileUploaded</c> for the viewers of the other one.
+    /// </remarks>
     [JsonPropertyName("action")]
     public string Action { get; set; }
 
     /// <summary>
-    /// Gets or sets the affected path. For moves and copies this is the source.
+    /// Gets or sets the affected path. For a renamed file this is its former path.
     /// </summary>
     [JsonPropertyName("path")]
     public string Path { get; set; }
 
     /// <summary>
-    /// Gets or sets the destination path, for moves and copies.
+    /// Gets or sets the new path of a renamed file.
     /// </summary>
     [JsonPropertyName("newPath")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string NewPath { get; set; }
 
     /// <summary>
-    /// Gets or sets the affected entry, shaped exactly as the <c>GetDirectoryContent</c> endpoint returns
-    /// it, so clients can patch their list without a refetch. Null when the entry could not be resolved —
-    /// clients then fall back to reloading the directory.
+    /// Gets or sets the added file, as the <c>GetDirectoryContent</c> endpoint returns it, or <see langword="null"/> when there
+    /// is none or it couldn't be resolved. Clients then load the folder again.
     /// </summary>
     [JsonPropertyName("item")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

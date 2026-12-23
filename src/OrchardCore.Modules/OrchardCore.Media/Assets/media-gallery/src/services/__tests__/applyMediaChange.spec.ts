@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import type { IFileLibraryItemDto } from "@bloom/media/interfaces";
+import type { IFileLibraryItemDto, IHFileLibraryItemDto } from "@bloom/media/interfaces";
 import { applyMediaChange, toMediaChange } from "../applyMediaChange";
 import { useGlobals } from "../Globals";
 
@@ -28,18 +28,15 @@ describe("toMediaChange", () => {
       .toEqual({ kind: "fileRemoved", filePath: "photos/a.jpg" });
   });
 
-  it("maps a move to the old path plus the new entry", () => {
-    const item = file("docs/a.jpg");
+  it("maps a rename to the old path plus the new entry", () => {
+    const item = file("photos/b.jpg");
 
-    expect(toMediaChange({ action: "fileMoved", path: "photos/a.jpg", newPath: "docs/a.jpg", item }))
+    expect(toMediaChange({ action: "fileMoved", path: "photos/a.jpg", newPath: "photos/b.jpg", item }))
       .toEqual({ kind: "fileMoved", oldPath: "photos/a.jpg", item });
   });
 
-  it("describes a created directory from its path alone", () => {
-    const change = toMediaChange({ action: "directoryCreated", path: "photos/2026" });
-
-    expect(change).toMatchObject({ kind: "directoryAdded", parentPath: "photos" });
-    expect(change).toMatchObject({ item: { name: "2026", directoryPath: "photos/2026", isDirectory: true } });
+  it("gives up on a created directory, which the user may not be allowed to access", () => {
+    expect(toMediaChange({ action: "directoryCreated", path: "photos/2026" })).toBeNull();
   });
 
   it("maps a deleted directory", () => {
@@ -59,9 +56,10 @@ describe("toMediaChange", () => {
 });
 
 describe("applyMediaChange", () => {
-  const { setSelectedDirectory, setFileItems, fileItems } = useGlobals();
+  const { setSelectedDirectory, setFileItems, setAllowedExtensions, setHierarchicalData, hierarchicalDirectories, fileItems } = useGlobals();
 
   beforeEach(() => {
+    setAllowedExtensions("");
     setSelectedDirectory({ directoryPath: "photos" } as IFileLibraryItemDto);
     setFileItems([file("photos/a.jpg"), file("photos/b.jpg")]);
   });
@@ -103,22 +101,35 @@ describe("applyMediaChange", () => {
     expect(paths).toHaveLength(2);
   });
 
-  it("removes a file moved out of the current directory", () => {
-    expect(applyMediaChange({
-      action: "fileMoved",
-      path: "photos/a.jpg",
-      newPath: "docs/a.jpg",
-      item: file("docs/a.jpg"),
-    })).toBe(true);
+  it("leaves out a file whose extension isn't listed", () => {
+    setAllowedExtensions(".jpg, .PNG");
 
-    expect(fileItems.value.map(f => f.filePath)).toEqual(["photos/b.jpg"]);
+    expect(applyMediaChange({ action: "fileUploaded", path: "photos/c.pdf", item: file("photos/c.pdf") })).toBe(true);
+    expect(applyMediaChange({ action: "fileUploaded", path: "photos/d.png", item: file("photos/d.png") })).toBe(true);
+
+    const paths = fileItems.value.map(f => f.filePath);
+    expect(paths).not.toContain("photos/c.pdf");
+    expect(paths).toContain("photos/d.png");
   });
 
-  it("applies directory changes instead of asking for a reload", () => {
-    // Before the store mutations were shared, these fell back to reloading the directory because the
-    // tree handling lived inside the local operations only.
-    expect(applyMediaChange({ action: "directoryCreated", path: "photos/2026" })).toBe(true);
-    expect(applyMediaChange({ action: "directoryDeleted", path: "photos/2026" })).toBe(true);
+  it("doesn't add a created directory to the tree, but removes a deleted one", () => {
+    const directory = (directoryPath: string, children: IHFileLibraryItemDto[] = []): IHFileLibraryItemDto => ({
+      name: directoryPath,
+      directoryPath,
+      filePath: "",
+      isDirectory: true,
+      selected: false,
+      hasChildren: children.length > 0,
+      children,
+    });
+
+    setHierarchicalData(directory("", [directory("docs"), directory("photos")]));
+
+    expect(applyMediaChange({ action: "directoryCreated", path: "secret" })).toBe(false);
+    expect(hierarchicalDirectories.value.children.map(x => x.directoryPath)).toEqual(["docs", "photos"]);
+
+    expect(applyMediaChange({ action: "directoryDeleted", path: "docs" })).toBe(true);
+    expect(hierarchicalDirectories.value.children.map(x => x.directoryPath)).toEqual(["photos"]);
   });
 
   it("asks for a reload when the change cannot be described", () => {

@@ -37,6 +37,13 @@ export function useSignalR() {
     ...(isAuthConfigured() ? { withCredentials: false } : {}),
   });
 
+  // Folder navigation can happen before the initial connection finishes negotiating, or during
+  // the gap while an automatic reconnect is in progress. HubConnection.invoke() throws
+  // synchronously outside the Connected state, so guard on connection.state first rather than
+  // relying on the promise rejection — that avoided throw would otherwise still spam the console
+  // on every folder switch during that window. It's safe to just skip: onConnect / onreconnected
+  // below always (re)subscribe to whatever folder is CURRENTLY selected once the connection is
+  // actually up, so no subscription is permanently lost — it's just deferred to that point.
   const subscribePath = (path: string) => {
     if (app.connection?.state !== HubConnectionState.Connected) {
       return;
@@ -59,9 +66,7 @@ export function useSignalR() {
     app.connection.on("MediaChanged", async (message: unknown) => {
       console.debug("MediaChanged event received", message);
 
-      // The payload carries the affected entry, so the store can usually be patched in place. Only fall
-      // back to a full reload when it cannot be — otherwise every client reloads the directory on every
-      // change, which costs a listing (plus a HasChildren probe per subfolder) per connected client.
+      // The event has what is needed to update the list, so the folder is only loaded again when it can't be applied.
       if (applyMediaChange(message as IMediaChangedMessage)) {
         return;
       }

@@ -8,18 +8,7 @@ using OrchardCore.Media.ViewModels;
 namespace OrchardCore.Media.Realtime;
 
 /// <summary>
-/// Builds the payload broadcast for a media change.
-/// <para>
-/// Historically the payload carried only the action and path, and every receiving client answered with a
-/// full <c>GetDirectoryContent</c> refetch — so a single change cost one directory listing (plus a
-/// <c>HasChildren</c> probe per subfolder) per connected client. Including the affected entry lets the
-/// client patch its store instead, turning that fan-out into a single server-side lookup.
-/// </para>
-/// <para>
-/// The entry is shaped by <see cref="MediaEndpointHelpers.CreateFileResult"/>, the same helper the
-/// <c>GetDirectoryContent</c> endpoint uses, so clients can splice it straight into their list without
-/// having to reconcile two shapes.
-/// </para>
+/// Builds the payload broadcast for a media change, with the added file so that the clients don't have to load the folder again.
 /// </summary>
 public sealed class MediaChangeEventFactory
 {
@@ -40,54 +29,32 @@ public sealed class MediaChangeEventFactory
         _serviceProvider = serviceProvider;
     }
 
-    // Resolved lazily, never in the constructor: the media event handlers are built by the
-    // IMediaFileStore factory itself, so asking for the store while it is being constructed deadlocks
-    // the container on the singleton it is in the middle of creating. By the time an event fires, the
-    // store exists.
-    private IMediaFileStore MediaFileStore => _serviceProvider.GetRequiredService<IMediaFileStore>();
-
     /// <summary>
-    /// Builds a payload for an event that affects a single path, such as a file upload or a deletion.
-    /// </summary>
-    public Task<MediaChangedEvent> CreateAsync(string action, string path, bool includeItem)
-        => CreateAsync(action, path, newPath: null, includeItem);
-
-    /// <summary>
-    /// Builds a payload for an event that moves or copies a file, where <paramref name="newPath"/> is
-    /// the entry the client should add.
+    /// Builds the payload of a change, where <paramref name="newPath"/> is the new path of a renamed file.
     /// </summary>
     public async Task<MediaChangedEvent> CreateAsync(string action, string path, string newPath, bool includeItem)
     {
-        var result = new MediaChangedEvent
+        return new MediaChangedEvent
         {
             Action = action,
             Path = path,
             NewPath = newPath,
+            Item = includeItem ? await CreateItemAsync(newPath ?? path) : null,
         };
-
-        if (includeItem)
-        {
-            // Null when the file is already gone, or when there is no ambient request to resolve the
-            // public URL against. Clients treat a missing item as "refetch", so this degrades to the
-            // previous behaviour rather than to a broken view.
-            result.Item = await CreateItemAsync(newPath ?? path);
-        }
-
-        return result;
     }
 
     private async Task<FileStoreEntryDto> CreateItemAsync(string path)
     {
         var httpContext = _httpContextAccessor.HttpContext;
 
-        // The public URL is built from the request's PathBase, which carries the tenant prefix. Guessing
-        // it outside a request would produce broken URLs on prefixed tenants, so omit the entry instead.
+        // The public URL is built from the 'PathBase' of the request, which has the prefix of the tenant.
         if (httpContext is null || string.IsNullOrEmpty(path))
         {
             return null;
         }
 
-        var mediaFileStore = MediaFileStore;
+        // The file store creates the media event handlers, so it can't be injected in the constructor.
+        var mediaFileStore = _serviceProvider.GetRequiredService<IMediaFileStore>();
 
         var entry = await mediaFileStore.GetFileInfoAsync(path);
 
