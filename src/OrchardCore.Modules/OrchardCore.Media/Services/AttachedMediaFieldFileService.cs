@@ -1,8 +1,11 @@
 using System.IO.Hashing;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentPreview;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.FileStorage;
 using OrchardCore.Media.ViewModels;
 
@@ -18,6 +21,25 @@ public class AttachedMediaFieldFileService
     private readonly IUserAssetFolderNameProvider _userAssetFolderNameProvider;
     private readonly ILogger _logger;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="AttachedMediaFieldFileService"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
+    public AttachedMediaFieldFileService(
+        IMediaFileStore fileStore,
+        IHttpContextAccessor httpContextAccessor,
+        IUserAssetFolderNameProvider userAssetFolderNameProvider)
+        : this(
+            fileStore,
+            httpContextAccessor,
+            userAssetFolderNameProvider,
+            ShellScope.Services?.GetService<ILogger<AttachedMediaFieldFileService>>() ?? NullLogger<AttachedMediaFieldFileService>.Instance)
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
     public AttachedMediaFieldFileService(
         IMediaFileStore fileStore,
         IHttpContextAccessor httpContextAccessor,

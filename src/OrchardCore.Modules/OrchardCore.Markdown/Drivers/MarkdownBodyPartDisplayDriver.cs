@@ -2,11 +2,13 @@ using System.Text.Encodings.Web;
 using Fluid.Values;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.ContentManagement.Display.Models;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Infrastructure.Html;
 using OrchardCore.Liquid;
 using OrchardCore.Markdown.Models;
@@ -31,6 +33,32 @@ public sealed class MarkdownBodyPartDisplayDriver : ContentPartDisplayDriver<Mar
 
     internal readonly IStringLocalizer S;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MarkdownBodyPartDisplayDriver"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
+    public MarkdownBodyPartDisplayDriver(
+        ILiquidTemplateManager liquidTemplateManager,
+        HtmlEncoder htmlEncoder,
+        IHtmlSanitizerService htmlSanitizerService,
+        IShortcodeService shortcodeService,
+        IMarkdownService markdownService,
+        IStringLocalizer<MarkdownBodyPartDisplayDriver> localizer)
+        : this(
+            liquidTemplateManager,
+            htmlEncoder,
+            htmlSanitizerService,
+            shortcodeService,
+            markdownService,
+            ShellScope.Services?.GetRequiredService<IAuthorizationService>(),
+            ShellScope.Services?.GetRequiredService<IHttpContextAccessor>(),
+            localizer)
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
     public MarkdownBodyPartDisplayDriver(ILiquidTemplateManager liquidTemplateManager,
         HtmlEncoder htmlEncoder,
         IHtmlSanitizerService htmlSanitizerService,

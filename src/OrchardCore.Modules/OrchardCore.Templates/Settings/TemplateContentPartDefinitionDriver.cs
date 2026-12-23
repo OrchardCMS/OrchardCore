@@ -1,11 +1,13 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Templates.ViewModels;
 using LiquidPermissions = OrchardCore.Liquid.Permissions;
 
@@ -18,6 +20,22 @@ public sealed class TemplateContentPartDefinitionDriver : ContentPartDefinitionD
     private readonly IAuthorizationService _authorizationService;
     private readonly IHttpContextAccessor _httpContextAccessor;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TemplateContentPartDefinitionDriver"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
+    public TemplateContentPartDefinitionDriver(
+        IStringLocalizer<TemplateContentPartDefinitionDriver> localizer)
+        : this(
+            localizer,
+            ShellScope.Services?.GetRequiredService<IAuthorizationService>(),
+            ShellScope.Services?.GetRequiredService<IHttpContextAccessor>())
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
     public TemplateContentPartDefinitionDriver(
         IStringLocalizer<TemplateContentPartDefinitionDriver> localizer,
         IAuthorizationService authorizationService,

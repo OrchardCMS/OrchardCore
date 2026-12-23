@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Markdown.Models;
 using OrchardCore.Markdown.ViewModels;
 using OrchardCore.Liquid;
@@ -18,6 +20,21 @@ public sealed class MarkdownBodyPartSettingsDisplayDriver : ContentTypePartDefin
 
     internal readonly IStringLocalizer S;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MarkdownBodyPartSettingsDisplayDriver"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
+    public MarkdownBodyPartSettingsDisplayDriver()
+        : this(
+            ShellScope.Services?.GetRequiredService<IAuthorizationService>(),
+            ShellScope.Services?.GetRequiredService<IHttpContextAccessor>(),
+            ShellScope.Services?.GetRequiredService<IStringLocalizer<MarkdownBodyPartSettingsDisplayDriver>>())
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
     public MarkdownBodyPartSettingsDisplayDriver(
         IAuthorizationService authorizationService,
         IHttpContextAccessor httpContextAccessor,

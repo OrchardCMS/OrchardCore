@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.ContentManagement.Display.Models;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Liquid.Models;
 using OrchardCore.Liquid.ViewModels;
 using OrchardCore.Mvc.ModelBinding;
@@ -18,6 +20,24 @@ public sealed class LiquidPartDisplayDriver : ContentPartDisplayDriver<LiquidPar
 
     internal readonly IStringLocalizer S;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LiquidPartDisplayDriver"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
+    public LiquidPartDisplayDriver(
+        ILiquidTemplateManager liquidTemplateManager,
+        IStringLocalizer<LiquidPartDisplayDriver> localizer)
+        : this(
+            liquidTemplateManager,
+            ShellScope.Services?.GetRequiredService<IAuthorizationService>(),
+            ShellScope.Services?.GetRequiredService<IHttpContextAccessor>(),
+            localizer)
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
     public LiquidPartDisplayDriver(
         ILiquidTemplateManager liquidTemplateManager,
         IAuthorizationService authorizationService,
