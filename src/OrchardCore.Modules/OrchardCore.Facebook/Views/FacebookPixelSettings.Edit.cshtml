@@ -1,9 +1,18 @@
-@using OrchardCore.Facebook.Settings
+@using OrchardCore.Facebook.ViewModels
 
-@model FacebookPixelSettings
+@model FacebookPixelSettingsViewModel
+
+@if (Model.HasDecryptionError)
+{
+    <div class="ocat-wrapper">
+        <div class="ocat-end-offset">
+            <p class="alert alert-danger">@T["An error occurred while decrypting a setting. Please apply and save."]</p>
+        </div>
+    </div>
+}
 
 <div class="ocat-wrapper" asp-validation-class-for="PixelId">
-    <label asp-for="PixelId" class="ocat-label">@T["Pixel Identifier"]</label>
+    <label asp-for="PixelId" class="ocat-label">@T["Pixel identifier"]</label>
     <div class="ocat-end">
         <input asp-for="PixelId" class="form-control" autocomplete="off" />
         <span asp-validation-for="PixelId"></span>

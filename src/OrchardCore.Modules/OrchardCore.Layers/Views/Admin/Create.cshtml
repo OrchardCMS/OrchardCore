@@ -1,23 +1,16 @@
 @model LayerEditViewModel
 
-<zone Name="Title"><h1>@RenderTitleSegments(T["Create Layer"])</h1></zone>
+<zone Name="Title">
+    <breadcrumb name="LayersCreate" title="@T["Create layer"]">
+        <breadcrumb-item id="Layers" action="Index" controller="Admin" area="OrchardCore.Layers" permission="@Permissions.ManageLayers.Name">@T["Widgets and layers"]</breadcrumb-item>
+    </breadcrumb>
+</zone>
 
 <form asp-action="Create" method="post" class="no-multisubmit">
-    <div class="ocat-wrapper" asp-validation-class-for="Name">
-        <label asp-for="Name" class="ocat-label">@T["Name"]</label>
-        <div class="ocat-end">
-        <input asp-for="Name" class="form-control" type="text" />
-        <span asp-validation-for="Name"></span>
-        </div>
-    </div>
+    @await DisplayAsync(Model.Editor)
 
-    <div class="ocat-wrapper" asp-validation-class-for="Description">
-        <label asp-for="Description" class="ocat-label">@T["Description"]</label>
-        <div class="ocat-end">
-        <textarea asp-for="Description" class="form-control" rows="3" type="text"></textarea>
-        <span asp-validation-for="Description"></span>
-        </div>
+    <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel" role="button" asp-route-action="Index">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button class="btn btn-primary create" type="submit">@T["Create"]</button>
     </div>
-
-    <input class="btn btn-primary" type="submit" value="@T["Create"]" />
 </form>

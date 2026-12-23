@@ -34,7 +34,7 @@ public sealed class RoleConditionDisplayDriver : DisplayDriver<Condition, RoleCo
                 }
                 m.Value = condition.Value;
                 m.Condition = condition;
-            }).Location("Content");
+            }).Location(l => l.Zone("Content").Card(RulesLocalizationSources.Role, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(RoleCondition condition, UpdateEditorContext context)

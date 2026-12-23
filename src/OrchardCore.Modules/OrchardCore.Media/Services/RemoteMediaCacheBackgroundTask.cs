@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using OrchardCore.BackgroundTasks;
 using OrchardCore.Environment.Shell;
+using OrchardCore.Localization;
 using OrchardCore.Media.Core;
 using OrchardCore.Modules;
 
@@ -12,6 +13,8 @@ namespace OrchardCore.Media.Services;
 [BackgroundTask(Schedule = "30 0 * * *", Description = "Remote media cache cleanup.")]
 public sealed class RemoteMediaCacheBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<RemoteMediaCacheBackgroundTask>("Remote Media Cache Cleaner");
+
     private static readonly EnumerationOptions s_enumerationOptions = new() { RecurseSubdirectories = true };
 
     private readonly IMediaFileStore _mediaFileStore;
@@ -30,7 +33,7 @@ public sealed class RemoteMediaCacheBackgroundTask : IBackgroundTask
         _mediaFileStore = mediaFileStore;
 
         _cachePath = Path.Combine(
-            webHostEnvironment.WebRootPath,
+            webHostEnvironment.GetWebRootPathOrDefault(),
             shellSettings.Name,
             DefaultMediaFileStoreCacheFileProvider.AssetsCachePath);
 
@@ -68,7 +71,8 @@ public sealed class RemoteMediaCacheBackgroundTask : IBackgroundTask
                     continue;
                 }
 
-                var path = Path.GetRelativePath(_cachePath, directoryInfo.FullName);
+                // Cached names are escaped for the local file system, unescape to get the media path.
+                var path = MediaCachePathEscaper.Unescape(Path.GetRelativePath(_cachePath, directoryInfo.FullName));
 
                 // Check if the remote directory doesn't exist.
                 var entry = await _mediaFileStore.GetDirectoryInfoAsync(path);
@@ -89,7 +93,8 @@ public sealed class RemoteMediaCacheBackgroundTask : IBackgroundTask
                     continue;
                 }
 
-                var path = Path.GetRelativePath(_cachePath, fileInfo.FullName);
+                // Cached names are escaped for the local file system, unescape to get the media path.
+                var path = MediaCachePathEscaper.Unescape(Path.GetRelativePath(_cachePath, fileInfo.FullName));
 
                 // Check if the remote media doesn't exist or was updated.
                 var entry = await _mediaFileStore.GetFileInfoAsync(path);

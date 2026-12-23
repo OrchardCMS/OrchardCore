@@ -1,23 +1,16 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.DataLocalization.Deployment;
 
 /// <summary>
 /// Adds translations to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class TranslationsDeploymentStep : DeploymentStep
+public class TranslationsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public TranslationsDeploymentStep()
-    {
-        Name = "Translations";
-    }
+    public static string Name => "Translations";
 
-    public TranslationsDeploymentStep(IStringLocalizer<TranslationsDeploymentStep> S)
-        : this()
-    {
-        Category = S["Internationalization"];
-    }
+    public static LocalizationSource Category => DataLocalizationLocalizationSources.Internationalization;
 
     /// <summary>
     /// Gets or sets whether to include all cultures or selected cultures.

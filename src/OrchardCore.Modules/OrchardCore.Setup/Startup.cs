@@ -37,12 +37,13 @@ public sealed class Startup : StartupBase
         "zh-CN",
         "zh-TW",
         "zh-Hans-CN",
-        "zh-Hant-TW"
+        "zh-Hant-TW",
     ];
 
     public Startup(IShellConfiguration shellConfiguration)
     {
-        var configurationSection = shellConfiguration.GetSection("OrchardCore_Setup");
+        // The 'OrchardCore_Setup' section is deprecated and will be removed in a future major version, use 'Setup' instead.
+        var configurationSection = shellConfiguration.GetSectionCompat("Setup", "OrchardCore_Setup");
 
         _defaultCulture = configurationSection["DefaultCulture"] ?? _defaultCulture;
         _supportedCultures = configurationSection.GetSection("SupportedCultures").Get<List<string>>()?.ToArray() ?? _supportedCultures;

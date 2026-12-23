@@ -10,7 +10,10 @@ using OrchardCore.Admin;
 using OrchardCore.AdminMenu.Services;
 using OrchardCore.AdminMenu.ViewModels;
 using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.Shapes;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using OrchardCore.Routing;
 
@@ -19,12 +22,17 @@ namespace OrchardCore.AdminMenu.Controllers;
 [Admin("AdminMenu/{action}/{id?}", "AdminMenu{action}")]
 public sealed class MenuController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = "Options.Search";
 
     private readonly IAuthorizationService _authorizationService;
     private readonly IAdminMenuService _adminMenuService;
     private readonly PagerOptions _pagerOptions;
     private readonly IShapeFactory _shapeFactory;
+    private readonly IDisplayManager<AdminMenuCreateViewModel> _createDisplayManager;
+    private readonly IDisplayManager<AdminMenuEditViewModel> _editDisplayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly INotifier _notifier;
     private readonly ILogger _logger;
 
@@ -36,29 +44,39 @@ public sealed class MenuController : Controller
         IAdminMenuService adminMenuService,
         IOptions<PagerOptions> pagerOptions,
         IShapeFactory shapeFactory,
+        IDisplayManager<AdminMenuCreateViewModel> createDisplayManager,
+        IDisplayManager<AdminMenuEditViewModel> editDisplayManager,
+        IUpdateModelAccessor updateModelAccessor,
         INotifier notifier,
         IStringLocalizer<MenuController> stringLocalizer,
         IHtmlLocalizer<MenuController> htmlLocalizer,
-        ILogger<MenuController> logger)
+        ILogger<MenuController> logger,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _adminMenuService = adminMenuService;
         _pagerOptions = pagerOptions.Value;
         _shapeFactory = shapeFactory;
+        _createDisplayManager = createDisplayManager;
+        _editDisplayManager = editDisplayManager;
+        _updateModelAccessor = updateModelAccessor;
         _notifier = notifier;
         S = stringLocalizer;
         H = htmlLocalizer;
         _logger = logger;
     }
 
-    public async Task<IActionResult> List(ContentOptions options, PagerParameters pagerParameters)
+    public async Task<IActionResult> List(
+        ContentOptions options,
+        PagerParameters pagerParameters)
     {
         if (!await _authorizationService.AuthorizeAsync(User, AdminMenuPermissions.ManageAdminMenu))
         {
             return Forbid();
         }
 
-        var pager = new Pager(pagerParameters, _pagerOptions.GetPageSize());
+        var pager = new Pager(pagerParameters, _pagerOptions);
 
         var adminMenuList = (await _adminMenuService.GetAdminMenuListAsync()).AdminMenu;
 
@@ -105,8 +123,15 @@ public sealed class MenuController : Controller
 
         model.Options.ContentsBulkAction =
         [
-            new SelectListItem(S["Delete"], nameof(ContentsBulkAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
+
+        // The AdminList shape renders the menus with the configured layout (List, Grid, ...).
+        model.List = new AdminListContext<AdminMenuEntry>
+        {
+            Source = model.AdminMenu,
+            Pager = model.Pager,
+        };
 
         return View(model);
     }
@@ -128,6 +153,8 @@ public sealed class MenuController : Controller
 
         var model = new AdminMenuCreateViewModel();
 
+        model.Editor = await _createDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         return View(model);
     }
 
@@ -138,6 +165,8 @@ public sealed class MenuController : Controller
         {
             return Forbid();
         }
+
+        model.Editor = await _createDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         if (ModelState.IsValid)
         {
@@ -172,6 +201,8 @@ public sealed class MenuController : Controller
             Name = adminMenu.Name,
         };
 
+        model.Editor = await _editDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         return View(model);
     }
 
@@ -190,6 +221,8 @@ public sealed class MenuController : Controller
         {
             return NotFound();
         }
+
+        model.Editor = await _editDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         if (ModelState.IsValid)
         {

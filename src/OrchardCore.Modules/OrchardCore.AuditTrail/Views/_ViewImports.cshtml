@@ -1,7 +1,9 @@
+@using OrchardCore.Localization
 @inherits OrchardCore.DisplayManagement.Razor.RazorPage<TModel>
 
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @addTagHelper *, OrchardCore.DisplayManagement
+@addTagHelper *, OrchardCore.Navigation.Core
 @addTagHelper *, OrchardCore.ResourceManagement
 
 @using System.Globalization
@@ -12,3 +14,6 @@
 @using OrchardCore.AuditTrail.ViewModels
 @using OrchardCore.DisplayManagement
 @using OrchardCore.DisplayManagement.Views
+@using OrchardCore.AuditTrail
+
+@addTagHelper *, OrchardCore.Admin.Abstractions

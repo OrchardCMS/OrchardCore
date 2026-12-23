@@ -138,13 +138,15 @@ public class PlacementProvider : IShapePlacementProvider
             // Only create PlacementInfo if we found matching rules
             if (combinedSource != null)
             {
+                // The tab and card names of stored rules are data, translated with data localization.
                 placement = new PlacementInfo(
                     currentLocation,
                     combinedSource,
                     currentShapeType,
                     null,
                     combinedAlternates,
-                    combinedWrappers
+                    combinedWrappers,
+                    isDataOwned: true
                 );
             }
 

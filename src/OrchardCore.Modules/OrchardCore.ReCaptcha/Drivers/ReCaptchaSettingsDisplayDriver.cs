@@ -44,7 +44,7 @@ public sealed class ReCaptchaSettingsDisplayDriver : SiteDisplayDriver<ReCaptcha
         {
             model.SiteKey = settings.SiteKey;
             model.SecretKey = settings.SecretKey;
-        }).Location("Content")
+        }).Location(l => l.Zone("Content").Card(ReCaptchaLocalizationSources.Keys, "10"))
         .OnGroup(SettingsGroupId);
     }
 

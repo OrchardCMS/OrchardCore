@@ -1,23 +1,18 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Features.Deployment;
 
 /// <summary>
 /// Adds enabled and disabled features to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllFeaturesDeploymentStep : DeploymentStep
+public class AllFeaturesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public AllFeaturesDeploymentStep()
-    {
-        Name = "AllFeatures";
-    }
+    public static string Name => "AllFeatures";
 
-    public AllFeaturesDeploymentStep(IStringLocalizer<AllFeaturesDeploymentStep> S)
-        : this()
-    {
-        Category = S["Infrastructure"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Infrastructure;
+
+    public static LocalizationSource Title => FeaturesLocalizationSources.AllFeatures;
 
     public bool IgnoreDisabledFeatures { get; set; }
 }

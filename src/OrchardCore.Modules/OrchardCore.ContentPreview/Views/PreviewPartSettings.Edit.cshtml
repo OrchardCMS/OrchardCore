@@ -14,28 +14,8 @@
     <label asp-for="Pattern" class="ocat-label">@T["Pattern"]</label>
     <div class="ocat-limited">
         <textarea asp-for="Pattern" rows="5" class="form-control"></textarea>
-        <span class="hint">@T["The pattern used to render the custom preview url of this content type."]</span>
+        <span class="hint">@T["The pattern used to render the custom preview URL of this content type."]</span>
     </div>
 </div>
 
-<script at="Foot">
-    //<![CDATA[
-    function onDocumentReady(callback) {
-        if (document.readyState !== 'loading') {
-            callback();
-        } else {
-            document.addEventListener('DOMContentLoaded', callback);
-        }
-    }
-
-    onDocumentReady(function () {
-        editor = CodeMirror.fromTextArea(document.getElementById('@Html.IdFor(x => x.Pattern)'), {
-            autoRefresh: true,
-            lineNumbers: true,
-            styleActiveLine: true,
-            matchBrackets: true,
-            mode: { name: "liquid" },
-        });
-    });
-    //]]>
-</script>
+<script asp-src="~/OrchardCore.ContentPreview/Scripts/preview-part-settings/preview-part-settings.min.js" debug-src="~/OrchardCore.ContentPreview/Scripts/preview-part-settings/preview-part-settings.js" at="Foot" type="module"></script>

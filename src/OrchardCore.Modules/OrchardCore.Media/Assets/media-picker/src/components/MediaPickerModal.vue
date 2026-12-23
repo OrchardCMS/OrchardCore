@@ -3,8 +3,12 @@
   embedded inside for browsing, uploading, and selecting media items.
 -->
 <template>
+  <!-- focus-trap must stay off: the embedded gallery's own dialogs (rename, move, copy…)
+       teleport to <body>, and an active trap on this modal would yank focus back out of
+       their inputs, making them impossible to type in. -->
   <VueFinalModal
     v-model="visible"
+    :focus-trap="false"
     class="mf-vfm tw:flex tw:items-center tw:justify-center"
     content-class="mf-picker-shell mf-picker-shell-lg"
     @opened="onOpened"
@@ -60,13 +64,19 @@ import { resolvePickerFilePath } from "../services/MediaPath";
 const props = defineProps<{
   fieldId?: string;
   allowedExtensions: string;
+  /** Maximum upload size in bytes. */
+  maxFileSize?: number;
   allowMultiple?: boolean;
+  /** Enables real-time media updates (MediaHub) inside the embedded gallery. */
+  signalrEnabled?: boolean;
   /** JSON-serialized translations for the media-gallery */
   mediaAppTranslations: string;
   /** Base path (e.g., "/") */
   basePath: string;
   /** Upload endpoint URL */
   uploadFilesUrl: string;
+  /** Disables the thumbnails (grid) view in the library browser (OrchardCore_Media:DisableThumbnails). */
+  disableThumbnails?: boolean;
   /** When true, opens the modal immediately on mount (programmatic use). */
   autoOpen?: boolean;
   /** Called with selected items when confirmed (programmatic use). */
@@ -150,7 +160,10 @@ async function onOpened() {
       basePath: props.basePath,
       uploadFilesUrl: props.uploadFilesUrl,
       allowedExtensions: props.allowedExtensions,
+      maxFileSize: props.maxFileSize,
       allowMultiple: allowMultipleSelection.value,
+      signalrEnabled: props.signalrEnabled === true,
+      disableThumbnails: props.disableThumbnails ?? false,
       onSelectionChange: (count: number) => {
         selectedCount.value = count;
       },

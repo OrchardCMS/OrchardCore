@@ -1,0 +1,16 @@
+@using OrchardCore.DisplayManagement.Views
+@using OrchardCore.Features.Models
+
+@model ShapeViewModel<FeatureEntry>
+
+@{
+    var entry = Model.Value;
+    var descriptor = entry.Feature.Descriptor;
+}
+
+@* The name opens the details of the feature beside the list: its id, dependencies, links and status. *@
+<button type="button"
+        class="btn btn-link feature-details-button"
+        aria-controls="feature-details"
+        aria-expanded="false"
+        data-feature-id="@descriptor.Id">@descriptor.Name</button>

@@ -1,18 +1,11 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Sitemaps.Deployment;
 
-public sealed class AllSitemapsDeploymentStep : DeploymentStep
+public sealed class AllSitemapsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public AllSitemapsDeploymentStep()
-    {
-        Name = "AllSitemaps";
-    }
+    public static string Name => "AllSitemaps";
 
-    public AllSitemapsDeploymentStep(IStringLocalizer<AllSitemapsDeploymentStep> S)
-        : this()
-    {
-        Category = S["Content Management"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 }

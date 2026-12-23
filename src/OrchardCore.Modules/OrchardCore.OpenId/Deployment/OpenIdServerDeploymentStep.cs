@@ -1,21 +1,14 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.OpenId.Deployment;
 
 /// <summary>
 /// Adds Open ID settings to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class OpenIdServerDeploymentStep : DeploymentStep
+public class OpenIdServerDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public OpenIdServerDeploymentStep()
-    {
-        Name = "OpenID Server";
-    }
+    public static string Name => "OpenID Server";
 
-    public OpenIdServerDeploymentStep(IStringLocalizer<OpenIdServerDeploymentStep> S)
-        : this()
-    {
-        Category = S["OpenID Connect"];
-    }
+    public static LocalizationSource Category => OpenIdLocalizationSources.OpenIdConnect;
 }

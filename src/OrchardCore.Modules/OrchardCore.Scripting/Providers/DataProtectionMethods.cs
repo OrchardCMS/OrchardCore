@@ -43,7 +43,7 @@ internal sealed class DataProtectionMethods : IGlobalMethodProvider
                     return string.Empty;
                 }
             }),
-        }
+        },
     ];
 
     public IEnumerable<GlobalMethod> GetMethods()

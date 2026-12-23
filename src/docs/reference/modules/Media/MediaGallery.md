@@ -4,7 +4,7 @@ The Media Gallery is a Vue 3 application that provides the admin UI for managing
 
 ## Authentication
 
-The gallery talks to the Media API — the `api/media` endpoints, the TUS upload endpoint, and the media SignalR hub. The API authenticates through one of two schemes, selected by the **Authentication scheme** setting (**Configuration → Settings → Media API**, `MediaApiSettings.AuthenticationScheme`). Exactly one is active at a time:
+The gallery talks to the Media API — the `api/media` endpoints, the TUS upload endpoint, and the media SignalR hub. The API authenticates through one of two schemes, selected by the **Authentication scheme** setting (**Settings → Media → API**, `MediaApiSettings.AuthenticationScheme`). Exactly one is active at a time:
 
 ### Cookie (default)
 
@@ -16,14 +16,18 @@ The API accepts only Bearer tokens via the `"Api"` scheme, and the gallery acqui
 
 If you use this mode, you **must** enable the **OpenID Token Validation** feature (`OrchardCore.OpenId.Validation`) so Orchard Core can validate the `access_token` sent by the SPA and the SignalR client.
 
-To provision this mode, run the **Media API — Bearer/PKCE** recipe (Configuration → Recipes). It switches the authentication scheme to `Bearer`, enables the OpenID Server, Token Validation, and Management features, turns on the authorization-code flow with PKCE required, and registers a public (secret-less) `media_gallery` OpenID application whose redirect URI points at the gallery's silent-renew page. Adjust the recipe's `https://localhost:5001` origins to your tenant's real origin before running it, and make sure gallery users have roles granting the media permissions — the `roles` scope carries them into the token.
+To provision this mode, run the **Media API — Bearer/PKCE** recipe (Tools → Recipes). It switches the authentication scheme to `Bearer`, enables the OpenID Server, Token Validation, and Management features, turns on the authorization-code flow with PKCE required, and registers a public (secret-less) `media_gallery` OpenID application whose redirect URI points at the gallery's silent-renew page. Before running it:
+
+1. Replace `https://localhost:5001` in the `RedirectUris` and `PostLogoutRedirectUris` of the `media_gallery` application with your tenant's real origin. Keep the path `/OrchardCore.Media/media-gallery-oidc-silent.html`: the redirect URI must match exactly, including any tenant URL prefix.
+2. If the recipe doesn't run on the `Default` tenant, replace `Default` in the `OpenIdValidationSettings` step with the name of your tenant. The token validation needs exactly one of `Tenant` or `Authority`: with neither, the `"Api"` scheme isn't registered and every bearer call returns `401`.
+3. Make sure gallery users have roles granting the media permissions — the `roles` scope carries them into the token, and the Media API checks them.
 
 ### Standalone external app
 
 The gallery SPA can also run on its own origin, outside the Orchard admin. Since there is no ambient Orchard cookie on the app origin, the first token acquisition uses an interactive redirect login instead of the hidden iframe; renewal is still silent. Two additional recipes configure this:
 
-- **Media API — Standalone external app** — layers the cross-origin (CORS) configuration and the standalone redirect URIs on top of the Bearer/PKCE recipe. Apply **Media API — Bearer/PKCE** first.
-- **Media API — Standalone external app (localhost dev)** — the same configuration with localhost origins baked in (app at `http://localhost:5173`, the pinned Vite dev port, against a tenant at `https://localhost:5001`), for local development.
+- **Media API — Standalone external app** — layers the cross-origin (CORS) configuration and the standalone redirect URIs on top of the Bearer/PKCE recipe. Apply **Media API — Bearer/PKCE** first. Before running it, replace `https://media.example.com` with the origin of the standalone app (scheme, host and port) and `https://localhost:5001` with your tenant's origin. CORS origins are origins only: no path and no trailing slash. The redirect URIs must match exactly the `callback.html` and `silent-callback.html` pages the app serves.
+- **Media API — Standalone external app (localhost dev)** — the same configuration with localhost origins baked in (app at `http://localhost:5173`, the pinned Vite dev port, against a tenant at `https://localhost:5001`), for local development. Apply **Media API — Bearer/PKCE** first, and don't use it in production: run **Media API — Standalone external app** with your own origins instead.
 
 ## File Operations
 
@@ -48,6 +52,28 @@ The gallery supports the following operations on files:
 - **Sort** — Sort by name, size, MIME type, or last modified date in ascending or descending order.
 - **Pagination** — The file list is paginated. Page size can be configured via the settings popover.
 
+## Display Modes
+
+The gallery opens in the **list view** by default: a table showing a file-type icon, name, last modified date and size, without downloading or rendering the media files themselves. The toolbar toggle switches to the **grid view**, which renders thumbnails for images (other file types show an icon with the file extension). The chosen view and the thumbnail size (from the settings popover) are persisted in the browser (per device/profile) using local storage.
+
+### Disabling thumbnails
+
+The grid (thumbnails) view can be disabled site-wide, e.g. for security or performance reasons, with the `DisableThumbnails` option in the [`OrchardCore:Media` configuration](README.md#configuration) section of `appsettings.json`:
+
+```json
+{
+  "OrchardCore": {
+    "Media": {
+      "DisableThumbnails": true
+    }
+  }
+}
+```
+
+When enabled, the gallery always uses the list view: the grid/list toggle and the thumbnail size setting are hidden, and any grid view preference persisted from a previous session is ignored. The default is `false`.
+
+The option applies to every media browsing surface: the Media Library admin page, the media picker modal opened from media fields and from the HTML/Markdown editors, and the media field gallery editor (whose own grid/list toggle is hidden and locked to the list view as well).
+
 ## Storage Information
 
 The storage info popover (accessible from the toolbar) displays information about the configured storage provider:
@@ -59,6 +85,8 @@ The storage info popover (accessible from the toolbar) displays information abou
 - SignalR and TUS feature status
 
 ## Upload Behavior
+
+`POST api/media/Upload` accepts the destination folder in the `path` query parameter. If the parameter is missing, the endpoint uses the `path` field from the multipart form. To upload to the library root, send `?path=` or omit `path` from both the query and the form.
 
 ### File Size Validation
 
@@ -73,7 +101,9 @@ The `MaxFileSize` setting is enforced at multiple layers:
 
 ### File Extension Validation
 
-The `AllowedFileExtensions` setting is enforced both client-side and server-side. Files with disallowed extensions are rejected before upload begins in the Media Gallery. The server also validates extensions on all upload endpoints.
+The `AllowedFileExtensions` setting is enforced both client-side and server-side. Extensions configured in `RestrictedFileExtensions` additionally require the `UploadRestrictedMedia` permission. The Media Gallery receives the effective list for the current user, while the server remains authoritative for regular, API, and TUS uploads.
+
+Field-level extension settings intersect with the effective global list and can only further restrict uploads. They cannot make a globally disallowed or permission-gated extension uploadable.
 
 ### Concurrent Uploads
 
@@ -95,24 +125,30 @@ When TUS is enabled:
 The TUS endpoint is available at `/api/media/tus`.
 
 !!! warning
-    TUS stores partial upload data on local disk by default. In multi-instance deployments, you must ensure that all upload chunks for a given file reach the same server instance. This can be achieved by configuring `TusTempPath` to a **shared filesystem** path accessible from all instances, or by enabling **sticky sessions** (session affinity) on your load balancer. Without this, a chunked upload that spans multiple instances will fail because the second instance cannot find the partial file created by the first.
+    TUS stores partial upload data on local disk by default. In multi-instance deployments, you must ensure that all upload chunks for a given file reach the same server instance. This can be achieved by configuring the temporary file location (`OrchardCore:TempDirectory:Path`) to a **shared filesystem** path accessible from all instances, or by enabling **sticky sessions** (session affinity) on your load balancer. Without this, a chunked upload that spans multiple instances will fail because the second instance cannot find the partial file created by the first.
 
-To configure a shared path for TUS uploads:
+When Azure Media Storage or Amazon Media Storage is enabled and configured, TUS stores partial upload data in its container or bucket instead. Without a valid configuration, TUS keeps using the local disk.
+
+To configure a shared temporary file location (used by TUS and all other temporary files):
 
 ```json
 {
-  "OrchardCore_Media": {
-    "TusTempPath": "/mnt/shared/TusUploads"
+  "OrchardCore": {
+    "TempDirectory": {
+      "Path": "/mnt/shared/temp"
+    }
   }
 }
 ```
 
-For Docker deployments, set `TusTempPath` to a path inside a shared volume:
+For Docker deployments, set `Path` to a path inside a shared volume:
 
 ```json
 {
-  "OrchardCore_Media": {
-    "TusTempPath": "/app/data/TusUploads"
+  "OrchardCore": {
+    "TempDirectory": {
+      "Path": "/app/data/temp"
+    }
   }
 }
 ```
@@ -152,12 +188,14 @@ For multi-instance deployments, a backplane is required. The backplane is provid
 
 ### Backplane Configuration
 
-The Redis backplane reuses the same connection string as the `OrchardCore.Redis` module (`OrchardCore_Redis:Configuration`), so a single Redis instance can serve the backplane and the other Redis-backed features (cache, lock, Data Protection):
+The Redis backplane reuses the same connection string as the `OrchardCore.Redis` module (`OrchardCore:Redis:Configuration`), so a single Redis instance can serve the backplane and the other Redis-backed features (cache, lock, Data Protection):
 
 ```json
 {
-  "OrchardCore_Redis": {
-    "Configuration": "your-redis-host:6379,password=...,ssl=true"
+  "OrchardCore": {
+    "Redis": {
+      "Configuration": "your-redis-host:6379,password=...,ssl=true"
+    }
   }
 }
 ```
@@ -166,10 +204,12 @@ The Azure SignalR Service backplane is configured with its own connection string
 
 ```json
 {
-  "SignalR": {
-    "Azure": {
-      "ConnectionString": "Endpoint=https://<your-service>.service.signalr.net;AccessKey=...;Version=1.0;",
-      "ApplicationName": "OrchardCore"
+  "OrchardCore": {
+    "SignalR": {
+      "Azure": {
+        "ConnectionString": "Endpoint=https://<your-service>.service.signalr.net;AccessKey=...;Version=1.0;",
+        "ApplicationName": "OrchardCore"
+      }
     }
   }
 }
@@ -186,7 +226,7 @@ To fully scale the Media Library across multiple application instances, the foll
 | Component | Purpose | Configuration |
 |---|---|---|
 | **SignalR backplane** | Broadcast real-time updates across instances | Enable `OrchardCore.SignalR.Azure` or `OrchardCore.SignalR.Redis` |
-| **Sticky sessions** or **shared TUS path** | Ensure TUS upload chunks are accessible across instances | Configure session affinity on your load balancer, or set `TusTempPath` to a shared filesystem |
+| **Sticky sessions** or **shared TUS path** | Ensure TUS upload chunks are accessible across instances | Configure session affinity on your load balancer, or set `OrchardCore:TempDirectory:Path` to a shared filesystem |
 | **Shared media storage** | Store media files accessible from all instances | Configure Azure Blob Storage, Amazon S3, or a shared filesystem |
 | **Shared Data Protection keys** | Let cookies, antiforgery tokens, and bearer tokens issued by one instance be validated by another | Enable `OrchardCore.Redis.DataProtection`, or configure Azure Blob key storage via `OrchardCore.DataProtection.Azure` |
 
@@ -202,11 +242,13 @@ A single Redis instance can carry the whole cross-instance coordination load. En
 
 ```json
 {
-  "OrchardCore_Redis": {
-    "Configuration": "your-redis-host:6379,password=...,ssl=true"
-  },
-  "OrchardCore_Media": {
-    "TusTempPath": "/mnt/shared/TusUploads"
+  "OrchardCore": {
+    "Redis": {
+      "Configuration": "your-redis-host:6379,password=...,ssl=true"
+    },
+    "TempDirectory": {
+      "Path": "/mnt/shared/temp"
+    }
   }
 }
 ```
@@ -228,3 +270,40 @@ Users upload files directly from the field via a file input or drag-and-drop. Up
 ### Gallery
 
 A gallery-oriented editor with card and list views. Users select media from the Media Library via a picker modal. Supports reordering items via drag-and-drop.
+
+## Videos
+
+This video gives an overview of how Orchard Core manages the files of your site.
+
+<!-- video:media-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/rZ8-gT1Rcxg" title="Media: Manage the Files of Your Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video uploads, organizes and reuses files in the media library.
+
+<!-- video:media-library-basics -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/96HKBh1upho" title="Media Library: Upload, Organize and Reuse Files" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video attaches images and files to content items with the Media field.
+
+<!-- video:media-field -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/5wbolSzAOpg" title="Media Field: Attach Images and Files to Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video resizes and crops images the same way everywhere with media profiles.
+
+<!-- video:media-profiles -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/kobmZSw_z_w" title="Media Profiles: Resize and Crop Images Consistently" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video goes through the media options, the allowed file types and the media API.
+
+<!-- video:media-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8UT6FKmFhSo" title="Media Settings: Options, Allowed Files and the Media API" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video covers web-friendly file names, resumable uploads and live updates of the media library.
+
+<!-- video:media-uploads -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/GPew_nIP47o" title="Media Uploads: Slugified Names, Resumable Uploads and Live Updates" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video resizes images, builds asset URLs and uses the media tag helpers in templates.
+
+<!-- video:media-in-templates -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/aGWXBEQEa-0" title="Media in Templates: Image Resizing, Asset URLs and Tag Helpers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
