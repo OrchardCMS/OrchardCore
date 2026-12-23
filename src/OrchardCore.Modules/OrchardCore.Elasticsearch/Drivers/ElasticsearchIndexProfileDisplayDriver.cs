@@ -1,11 +1,13 @@
 using System.Text;
 using Elastic.Clients.Elasticsearch;
+using Elastic.Clients.Elasticsearch.Mapping;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Contents.Indexing;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Elasticsearch.Core;
 using OrchardCore.Entities;
 using OrchardCore.Indexing.Models;
 using OrchardCore.Mvc.ModelBinding;
@@ -39,7 +41,8 @@ internal sealed class ElasticsearchIndexProfileDisplayDriver : DisplayDriver<Ind
         }
 
         return View("ElasticsearchIndexProfile_ActionsMenuItems_SummaryAdmin", index)
-            .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "ActionsMenu:4");
+            .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "ActionsMenu:4")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "ActionsMenu:4");
     }
 
     public override IDisplayResult Edit(IndexProfile indexProfile, BuildEditorContext context)
@@ -56,7 +59,7 @@ internal sealed class ElasticsearchIndexProfileDisplayDriver : DisplayDriver<Ind
             model.StoreSourceData = metadata.StoreSourceData;
             model.AnalyzerName = metadata.AnalyzerName ?? ElasticsearchConstants.DefaultAnalyzer;
             model.Analyzers = _elasticsearchOptions.Analyzers.Select(x => new SelectListItem(x.Key, x.Key));
-        }).Location("Content:5");
+        }).Location(l => l.Zone("Content", "5").Card(ElasticsearchLocalizationSources.IndexSettings, "30"));
 
         var queryData = Initialize<ElasticsearchDefaultQueryViewModel>("ElasticsearchQuerySettings_Edit", model =>
         {
@@ -68,14 +71,16 @@ internal sealed class ElasticsearchIndexProfileDisplayDriver : DisplayDriver<Ind
             model.Analyzers = _elasticsearchOptions.Analyzers.Select(x => new SelectListItem(x.Key, x.Key));
             model.SearchTypes =
             [
-                new(S["Multi-Match Query (Default)"], string.Empty),
-                new(S["Query String Query"], ElasticsearchConstants.QueryStringSearchType),
-                new(S["Custom Query"], ElasticsearchConstants.CustomSearchType),
+                new(S["Multi-match query (default)"], string.Empty),
+                new(S["Query string query"], ElasticsearchConstants.QueryStringSearchType),
+                new(S["Custom query"], ElasticsearchConstants.CustomSearchType),
             ];
 
             var metadata = indexProfile.GetOrCreate<ElasticsearchIndexMetadata>();
 
-            if (metadata.IndexMappings?.Mapping?.Properties is null || !metadata.IndexMappings.Mapping.Properties.Any())
+            IDictionary<PropertyName, IProperty> properties = metadata.IndexMappings?.Mapping?.Properties;
+
+            if (properties is null || properties.Count == 0)
             {
                 model.DefaultSearchFields = [];
             }
@@ -91,7 +96,7 @@ internal sealed class ElasticsearchIndexProfileDisplayDriver : DisplayDriver<Ind
                     }).OrderBy(x => x.Text)
                     .ToArray();
             }
-        }).Location("Content:10");
+        }).Location(l => l.Zone("Content", "10").Card(ElasticsearchLocalizationSources.DefaultQuery, "40"));
 
         return Combine(data, queryData);
     }

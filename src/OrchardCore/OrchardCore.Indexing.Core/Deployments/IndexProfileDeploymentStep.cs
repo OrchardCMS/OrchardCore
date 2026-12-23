@@ -1,21 +1,16 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
 using OrchardCore.Indexing.Core.Recipes;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Indexing.Core.Deployments;
 
-public sealed class IndexProfileDeploymentStep : DeploymentStep
+public sealed class IndexProfileDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public IndexProfileDeploymentStep()
-    {
-        Name = CreateOrUpdateIndexProfileStep.StepKey;
-    }
+    public static string Name => CreateOrUpdateIndexProfileStep.StepKey;
 
-    public IndexProfileDeploymentStep(IStringLocalizer<IndexProfileDeploymentStep> S)
-        : this()
-    {
-        Category = S["Indexing"];
-    }
+    public static LocalizationSource Category => IndexingLocalizationSources.Indexing;
+
+    public static LocalizationSource Title => IndexingLocalizationSources.IndexProfiles;
 
     public bool IncludeAll { get; set; }
 

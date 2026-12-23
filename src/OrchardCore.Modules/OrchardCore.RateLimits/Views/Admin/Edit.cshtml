@@ -1,65 +1,28 @@
 @model OrchardCore.RateLimits.ViewModels.RateLimitPolicyEditViewModel
 
-<zone Name="Title"><h1>@RenderTitleSegments(T["Edit Rate Limit Policy"])</h1></zone>
-
-@{
-    var limiterActionsDisabled = !Model.AreLimiterChangesAllowed;
-}
+<zone Name="Title">
+    <breadcrumb name="RateLimitsEdit" title="@T["Edit rate limit policy"]">
+        <breadcrumb-item id="RateLimits" action="Index" controller="Admin" area="OrchardCore.RateLimits" permission="@RateLimitsPermissions.ManageRateLimits.Name">@T["Rate limit policies"]</breadcrumb-item>
+    </breadcrumb>
+</zone>
 
 <form asp-action="Edit" asp-route-policyId="@Model.PolicyId" method="post" class="no-multisubmit">
     @Html.ValidationSummary()
 
-    @await Html.PartialAsync("RateLimitPolicy.Fields", Model)
+    @await DisplayAsync(Model.Editor)
 
-    @if (limiterActionsDisabled)
+    @if (!Model.IsEnabled)
     {
-        <div class="ocat-wrapper">
+        <div class="ocat-wrapper mt-4">
             <div class="ocat-end-offset">
-                <div class="alert alert-warning mb-0" role="alert">
-                    @Model.PublishedPolicyLimiterMessage
-                </div>
+                <p class="mb-3">@T["This policy is disabled. You can save changes without restarting the website. Enable it from the policies list when it is ready to publish."]</p>
             </div>
         </div>
     }
 
-    <div class="card mt-4">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">@T["Limiters"]</h5>
-            <button type="button"
-                    class="btn btn-secondary btn-sm"
-                    data-bs-toggle="modal"
-                    data-bs-target="#modalAddLimiter"
-                    disabled="@limiterActionsDisabled"
-                    title="@(limiterActionsDisabled ? Model.PublishedPolicyLimiterMessage : null)">@T["Add Limiter"]</button>
-        </div>
-        <div class="card-body">
-            @if (Model.Limiters.Count == 0)
-            {
-                <div class="alert alert-info mb-0" role="alert">@T["Add one or more limiters before enabling this policy."]</div>
-            }
-            else
-            {
-                <ul class="list-group">
-                    @foreach (var limiter in Model.Limiters)
-                    {
-                        <li class="list-group-item">@await DisplayAsync(limiter.Shape)</li>
-                    }
-                </ul>
-            }
-        </div>
-    </div>
-
-    <div class="ocat-wrapper mt-4">
-        <div class="ocat-end-offset">
-            @if (!Model.IsEnabled)
-            {
-                <p class="mb-3">@T["This policy is disabled. You can save changes without restarting the website. Enable it from the policies list when it is ready to publish."]</p>
-            }
-            <div class="d-flex gap-1 flex-wrap">
-                <button class="btn btn-primary" type="submit">@T["Save"]</button>
-                <a asp-action="Index" class="btn btn-secondary">@T["Cancel"]</a>
-            </div>
-        </div>
+    <div class="action-bar-bottom">
+        <a asp-action="Index" class="btn btn-secondary">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button class="btn btn-primary" type="submit">@Localize(CommonLocalizationSources.Save)</button>
     </div>
 </form>
 
@@ -67,7 +30,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="available-limiter-types-title">@T["Available Limiter Types"]</h5>
+                <h5 class="modal-title" id="available-limiter-types-title">@T["Available limiter types"]</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
@@ -81,7 +44,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@T["Cancel"]</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localize(CommonLocalizationSources.Cancel)</button>
             </div>
         </div>
     </div>

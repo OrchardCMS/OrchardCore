@@ -1,0 +1,67 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OrchardCore.Forms.DataTranslations\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+msgctxt "data:Content Types"
+msgid "Button"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Form"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "FormElement"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "FormElementLabel"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "FormElementValidation"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "FormInputElement"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "FormInputElementVisibility"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Input"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Label"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Select"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Text Area"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "TextArea"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Validation"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Validation Summary"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "ValidationSummary"
+msgstr ""

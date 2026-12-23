@@ -1,21 +1,16 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget;
 
 /// <summary>
 /// Adds content selected with export content to deployment plan target feature to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class ExportContentToDeploymentTargetDeploymentStep : DeploymentStep
+public class ExportContentToDeploymentTargetDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public ExportContentToDeploymentTargetDeploymentStep()
-    {
-        Name = nameof(ExportContentToDeploymentTargetDeploymentStep);
-    }
+    public static string Name => nameof(ExportContentToDeploymentTargetDeploymentStep);
 
-    public ExportContentToDeploymentTargetDeploymentStep(IStringLocalizer<ExportContentToDeploymentTargetDeploymentStep> S)
-        : this()
-    {
-        Category = S["Content Management"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
+
+    public static LocalizationSource Title => ContentsLocalizationSources.ExportContentToDeploymentTarget;
 }

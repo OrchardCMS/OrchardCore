@@ -1,20 +1,15 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.AzureAI.Deployment;
 
-public class AzureAISearchIndexRebuildDeploymentStep : DeploymentStep
+public class AzureAISearchIndexRebuildDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public AzureAISearchIndexRebuildDeploymentStep()
-    {
-        Name = "AzureAISearchIndexRebuild";
-    }
+    public static string Name => "AzureAISearchIndexRebuild";
 
-    public AzureAISearchIndexRebuildDeploymentStep(IStringLocalizer<AzureAISearchIndexRebuildDeploymentStep> S)
-        : this()
-    {
-        Category = S["Search"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Search;
+
+    public static LocalizationSource Title => AzureAILocalizationSources.RebuildAzureAISearchIndices;
 
     public bool IncludeAll { get; set; }
 

@@ -135,38 +135,6 @@ public sealed class ResourceManagementOptionsConfiguration
             .SetVersion("3.5.1");
 
         manifest
-            .DefineScript("jQuery")
-            .SetUrl(
-                "~/OrchardCore.Resources/Vendor/jquery-3.4.1/jquery.min.js",
-                "~/OrchardCore.Resources/Vendor/jquery-3.4.1/jquery.js"
-            )
-            .SetCdn(
-                "https://code.jquery.com/jquery-3.4.1.min.js",
-                "https://code.jquery.com/jquery-3.4.1.js"
-            )
-            .SetCdnIntegrity(
-                "sha384-vk5WoKIaW/vJyUAd9n/wmopsmNhiy+L2Z+SBxGYnUkunIxVxAv/UtMOhba/xskxh",
-                "sha384-mlceH9HlqLp7GMKHrj5Ara1+LvdTZVMx4S1U43/NxCvAkzIo8WJ0FE7duLel3wVo"
-            )
-            .SetVersion("3.4.1");
-
-        manifest
-            .DefineScript("jQuery.slim")
-            .SetUrl(
-                "~/OrchardCore.Resources/Vendor/jquery-3.4.1/jquery.slim.min.js",
-                "~/OrchardCore.Resources/Vendor/jquery-3.4.1/jquery.slim.js"
-            )
-            .SetCdn(
-                "https://code.jquery.com/jquery-3.4.1.slim.min.js",
-                "https://code.jquery.com/jquery-3.4.1.slim.js"
-            )
-            .SetCdnIntegrity(
-                "sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n",
-                "sha384-teRaFq/YbXOM/9FZ1qTavgUgTagWUPsk6xapwcjkrkBHoWvKdZZuAeV8hhaykl+G"
-            )
-            .SetVersion("3.4.1");
-
-        manifest
             .DefineScript("jQuery.easing")
             .SetDependencies("jQuery")
             .SetUrl(
@@ -468,14 +436,14 @@ public sealed class ResourceManagementOptionsConfiguration
                 "~/OrchardCore.Resources/Vendor/CrestApps/bootstrap-select/bootstrap-select.css"
             )
             .SetCdn(
-                "https://cdn.jsdelivr.net/npm/@crestapps/bootstrap-select@1.2.4/dist/css/bootstrap-select.min.css",
-                "https://cdn.jsdelivr.net/npm/@crestapps/bootstrap-select@1.2.4/dist/css/bootstrap-select.css"
+                "https://cdn.jsdelivr.net/npm/@crestapps/bootstrap-select@1.2.6/dist/css/bootstrap-select.min.css",
+                "https://cdn.jsdelivr.net/npm/@crestapps/bootstrap-select@1.2.6/dist/css/bootstrap-select.css"
             )
             .SetCdnIntegrity(
-                "sha384-sQr5Em/mpvLjnu2huY8PDGrpItq+8qR2NHsVB4Kq4Zqb+LrBExUL7pid7pCJf10K",
-                "sha384-mG0OUnrbVYDYdq8PTDcpU2GSTM4bxIPJrOke74gIoPsH3T9qfC+rZe5DzkIuaMQc"
+                "sha384-6LsIeuccw37t/G+JYmUJCqtoGEuvsa1bnGWX/VG/hvzhtqqOHBl8KYD1ZOVnpuBL",
+                "sha384-qnwvlWZ3n+kXXdnt7N/G13DZvEYRsyOeYKaRIH4Nb1Y2GPPQ2PUQW4DEsSt1vswx"
             )
-            .SetVersion("1.2.4");
+            .SetVersion("1.2.6");
 
         manifest
             .DefineScript("bootstrap-select")
@@ -485,14 +453,14 @@ public sealed class ResourceManagementOptionsConfiguration
                 "~/OrchardCore.Resources/Vendor/CrestApps/bootstrap-select/bootstrap-select.js"
             )
             .SetCdn(
-                "https://cdn.jsdelivr.net/npm/@crestapps/bootstrap-select@1.2.4/dist/js/bootstrap-select.min.js",
-                "https://cdn.jsdelivr.net/npm/@crestapps/bootstrap-select@1.2.4/dist/js/bootstrap-select.js"
+                "https://cdn.jsdelivr.net/npm/@crestapps/bootstrap-select@1.2.6/dist/js/bootstrap-select.min.js",
+                "https://cdn.jsdelivr.net/npm/@crestapps/bootstrap-select@1.2.6/dist/js/bootstrap-select.js"
             )
             .SetCdnIntegrity(
-                "sha384-Bw1T257yCrZ7XkIute3Z7uYC0tE5602dCse3aVwTmy0Pnl7wRPorXO+dHH2m8n3p",
-                "sha384-uxbBuZEWDbdH0t6Lxy2N98Ix+6IzIp0lorXXkc1J4mjbINsZ0ALaNAMiaj+wojmJ"
+                "sha384-8gpw3BTbrKXox8xuy0UgEdkqodMPV6T6ioWoKy22GLG0G6Vl4o/w3hnGmfgJsDAa",
+                "sha384-0Uj49Z/VAMAiWVEeyuN0z3zFOhagfh2Bl5Ho/f90Q74WtNxR93jRGvOLalVWtxYt"
             )
-            .SetVersion("1.2.4");
+            .SetVersion("1.2.6");
 
         manifest
             .DefineStyle("nouislider")
@@ -1140,6 +1108,8 @@ public sealed class ResourceManagementOptionsConfiguration
             )
             .SetVersion("3.5.13");
 
+        // The 'vue-multiselect' script is obsolete and will be removed in the next major version: nothing in Orchard Core
+        // uses it, use the 'bootstrap-select' resources instead.
         manifest
             .DefineScript("vue-multiselect")
             .SetDependencies("vuejs")
@@ -1157,6 +1127,8 @@ public sealed class ResourceManagementOptionsConfiguration
             )
             .SetVersion("3.2.0");
 
+        // The 'vue-multiselect' style is obsolete and will be removed in the next major version: nothing in Orchard Core
+        // uses it, use the 'bootstrap-select' resources instead.
         manifest
             .DefineStyle("vue-multiselect")
             .SetUrl(

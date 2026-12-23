@@ -1,23 +1,16 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Contents.Deployment.AddToDeploymentPlan;
 
 /// <summary>
 /// Adds a content item to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class ContentItemDeploymentStep : DeploymentStep
+public class ContentItemDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public ContentItemDeploymentStep()
-    {
-        Name = nameof(ContentItemDeploymentStep);
-    }
+    public static string Name => nameof(ContentItemDeploymentStep);
 
-    public ContentItemDeploymentStep(IStringLocalizer<ContentItemDeploymentStep> S)
-        : this()
-    {
-        Category = S["Content Management"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 
     public string ContentItemId { get; set; }
 }

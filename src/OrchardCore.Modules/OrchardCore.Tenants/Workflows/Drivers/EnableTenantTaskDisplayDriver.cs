@@ -1,3 +1,5 @@
+using OrchardCore.DisplayManagement.Handlers;
+using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Tenants.Workflows.Activities;
 using OrchardCore.Tenants.Workflows.ViewModels;
 using OrchardCore.Workflows.Models;
@@ -6,6 +8,12 @@ namespace OrchardCore.Tenants.Workflows.Drivers;
 
 public sealed class EnableTenantTaskDisplayDriver : TenantTaskDisplayDriver<EnableTenantTask, EnableTenantTaskViewModel>
 {
+    public override IDisplayResult Edit(EnableTenantTask activity, BuildEditorContext context)
+    {
+        return Initialize<EnableTenantTaskViewModel>("EnableTenantTask_Fields_Edit", model => EditActivityAsync(activity, model))
+            .Location(l => l.Zone("Content", "1").Card(TenantsLocalizationSources.Tenant, "10"));
+    }
+
     protected override void EditActivity(EnableTenantTask activity, EnableTenantTaskViewModel model)
     {
         model.TenantNameExpression = activity.TenantName.Expression;

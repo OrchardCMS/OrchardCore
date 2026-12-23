@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Localization.Data;
+using OrchardCore.Localization;
 using OrchardCore.Navigation;
 
 namespace OrchardCore.DataLocalization;
@@ -10,6 +11,8 @@ namespace OrchardCore.DataLocalization;
 /// </summary>
 public sealed class AdminMenu : AdminNavigationProvider
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private static readonly RouteValueDictionary s_routeValues = new()
     {
         { "area", "OrchardCore.DataLocalization" },
@@ -19,37 +22,18 @@ public sealed class AdminMenu : AdminNavigationProvider
 
     internal readonly IStringLocalizer S;
 
-    public AdminMenu(IStringLocalizer<AdminMenu> stringLocalizer)
+    public AdminMenu(IStringLocalizer<AdminMenu> stringLocalizer, IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         S = stringLocalizer;
     }
 
     protected override ValueTask BuildAsync(NavigationBuilder builder)
     {
-        if (NavigationHelper.UseLegacyFormat())
-        {
-            builder
-                .Add(S["Configuration"], configuration => configuration
-                    .Add(S["Settings"], settings => settings
-                        .Add(S["Localization"], localization => localization
-                            .Add(S["Translations"], S["Translations"].PrefixPosition(), translations => translations
-                                .AddClass("translations")
-                                .Id("translations")
-                                .Permission(DataLocalizationPermissions.ViewDynamicTranslations)
-                                .Action(s_routeValues["action"].ToString(), s_routeValues["controller"].ToString(), s_routeValues)
-                                .LocalNav()
-                            )
-                        )
-                    )
-                );
-
-            return ValueTask.CompletedTask;
-        }
-
         builder
-            .Add(S["Settings"], settings => settings
+            .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["Localization"], S["Localization"].PrefixPosition(), localization => localization
-                    .Add(S["Dynamic Translations"], S["Dynamic Translations"].PrefixPosition(), translations => translations
+                    .Add(S["Dynamic translations"], S["Dynamic translations"].PrefixPosition(), translations => translations
                         .AddClass("dynamic-translations")
                         .Id("dynamicTranslations")
                         .Permission(DataLocalizationPermissions.ViewDynamicTranslations)

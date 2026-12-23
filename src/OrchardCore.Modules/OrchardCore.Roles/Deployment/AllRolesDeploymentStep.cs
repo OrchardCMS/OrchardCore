@@ -1,21 +1,14 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Roles.Deployment;
 
 /// <summary>
 /// Adds roles to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllRolesDeploymentStep : DeploymentStep
+public class AllRolesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public AllRolesDeploymentStep()
-    {
-        Name = "AllRoles";
-    }
+    public static string Name => "AllRoles";
 
-    public AllRolesDeploymentStep(IStringLocalizer<AllRolesDeploymentStep> S)
-        : this()
-    {
-        Category = S["Security"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Security;
 }

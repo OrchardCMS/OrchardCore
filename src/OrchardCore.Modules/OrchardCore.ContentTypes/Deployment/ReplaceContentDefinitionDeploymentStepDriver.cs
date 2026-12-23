@@ -23,7 +23,7 @@ public sealed class ReplaceContentDefinitionDeploymentStepDriver : DisplayDriver
             model.ContentParts = step.ContentParts;
             model.ContentTypes = step.ContentTypes;
             model.IncludeAll = step.IncludeAll;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(ContentTypesLocalizationSources.ContentDefinitions, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ReplaceContentDefinitionDeploymentStep step, UpdateEditorContext context)

@@ -24,7 +24,7 @@ public sealed class ThemeEntryDisplayDriver : DisplayDriver<ThemeEntry>
         {
             results.AddRange([
                 View("ThemeEntry_SummaryAdmin__ButtonsMakeCurrent", model).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "FooterStart:5"),
-                View("ThemeEntry_SummaryAdmin__ButtonsToggleState", model).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "FooterEnd:5")
+                View("ThemeEntry_SummaryAdmin__ButtonsToggleState", model).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "FooterEnd:5"),
             ]);
         }
 

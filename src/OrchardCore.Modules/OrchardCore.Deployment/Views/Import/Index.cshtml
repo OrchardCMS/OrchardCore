@@ -1,16 +1,12 @@
-<zone Name="Title"><h1>@RenderTitleSegments(T["Import Deployment Package"])</h1></zone>
-<div class="card text-bg-theme mb-3">
-    <div class="card-body">
-        <form asp-action="Import" enctype="multipart/form-data" class="no-multisubmit">
-            <div class="mb-3">
-                <label for="file" class="form-label">@T["Select a file"]</label>
-                <input id="file" type="file" name="importedPackage" class="form-control" accept=".zip,.json" />
-            </div>
+@model ImportPackageViewModel
 
-            <div class="mb-3">
-                <button class="btn btn-primary import" type="submit">@T["Import"]</button>
-            </div>
+<zone Name="Title">
+    <breadcrumb name="DeploymentImport" title="@T["Import deployment package"]" />
+</zone>
+<form asp-action="Import" enctype="multipart/form-data" class="no-multisubmit">
+    @await DisplayAsync(Model.Editor)
 
-        </form>
+    <div class="action-bar-bottom">
+        <button class="btn btn-primary import" type="submit">@T["Import"]</button>
     </div>
-</div>
+</form>

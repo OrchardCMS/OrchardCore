@@ -13,7 +13,8 @@ public sealed class GraphQLContentTypeSettingsDisplayDriver : ContentTypeDefinit
 {
     private readonly GraphQLContentOptions _contentOptions;
 
-    public GraphQLContentTypeSettingsDisplayDriver(IOptions<GraphQLContentOptions> optionsAccessor)
+    public GraphQLContentTypeSettingsDisplayDriver(
+        IOptions<GraphQLContentOptions> optionsAccessor)
     {
         _contentOptions = optionsAccessor.Value;
     }
@@ -25,7 +26,7 @@ public sealed class GraphQLContentTypeSettingsDisplayDriver : ContentTypeDefinit
             model.Definition = contentTypeDefinition;
             model.Settings = contentTypeDefinition.GetSettings<GraphQLContentTypeSettings>();
             model.Options = _contentOptions;
-        }).Location("Content:5");
+        }).Location(l => l.Zone("Content", "5").Card(ContentTypesLocalizationSources.GraphQL, "50"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypeDefinition contentTypeDefinition, UpdateTypeEditorContext context)

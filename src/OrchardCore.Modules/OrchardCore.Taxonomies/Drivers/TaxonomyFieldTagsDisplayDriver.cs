@@ -67,14 +67,15 @@ public sealed class TaxonomyFieldTagsDisplayDriver : ContentFieldDisplayDriver<T
                     .ToArray();
 
                 TaxonomyFieldDriverHelper.PopulateTermEntries(termEntries, field, sortedTerms, 0);
-                var tagTermEntries = termEntries.Select(entry => new TagTermEntry
+                var tagTermEntries = termEntries.Select(te => new TagTermEntry
                 {
-                    ContentItemId = entry.ContentItemId,
-                    Selected = entry.Selected,
-                    DisplayText = entry.Term.DisplayText,
-                    IsLeaf = entry.IsLeaf,
-                });
+                    ContentItemId = te.ContentItemId,
+                    Selected = te.Selected,
+                    DisplayText = te.Term.DisplayText,
+                    IsLeaf = te.IsLeaf,
+                }).ToArray();
 
+                model.TagTerms = tagTermEntries;
                 model.TagTermEntries = JNode.FromObject(tagTermEntries, JOptions.CamelCase).ToJsonString(JOptions.Default);
             }
 

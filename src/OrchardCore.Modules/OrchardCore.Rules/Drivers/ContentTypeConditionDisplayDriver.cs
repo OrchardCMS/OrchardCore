@@ -34,7 +34,7 @@ public sealed class ContentTypeConditionDisplayDriver : DisplayDriver<Condition,
             }
             m.Value = condition.Value;
             m.Condition = condition;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(RulesLocalizationSources.ContentType, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypeCondition condition, UpdateEditorContext context)

@@ -10,7 +10,14 @@ public sealed class PositionWrapper : IHtmlContent, IPositioned, IShape
     private readonly IHtmlContent _value;
     public string Position { get; set; }
 
-    public ShapeMetadata Metadata { get; set; } = new ShapeMetadata();
+    private ShapeMetadata _metadata;
+
+    // Allocated on first use, as the metadata of a wrapped content is rarely used.
+    public ShapeMetadata Metadata
+    {
+        get => _metadata ??= new ShapeMetadata();
+        set => _metadata = value;
+    }
 
     public string Id { get; set; }
 
@@ -43,9 +50,15 @@ public sealed class PositionWrapper : IHtmlContent, IPositioned, IShape
         _value.WriteTo(writer, encoder);
     }
 
+    /// <summary>
+    /// Rejects additions because this wrapper holds already rendered content.
+    /// </summary>
+    /// <param name="item">The item to add.</param>
+    /// <param name="position">The requested position.</param>
+    /// <exception cref="NotSupportedException">Adding items to rendered content is not supported.</exception>
     public ValueTask<IShape> AddAsync(object item, string position)
     {
-        throw new System.NotImplementedException();
+        throw new NotSupportedException("Adding items to a PositionWrapper is not supported.");
     }
 
     public static IPositioned TryWrap(object value, string position)

@@ -1,18 +1,11 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Shortcodes.Deployment;
 
-public class AllShortcodeTemplatesDeploymentStep : DeploymentStep
+public class AllShortcodeTemplatesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public AllShortcodeTemplatesDeploymentStep()
-    {
-        Name = "AllShortcodeTemplates";
-    }
+    public static string Name => "AllShortcodeTemplates";
 
-    public AllShortcodeTemplatesDeploymentStep(IStringLocalizer<AllShortcodeTemplatesDeploymentStep> S)
-        : this()
-    {
-        Category = S["Content"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Content;
 }

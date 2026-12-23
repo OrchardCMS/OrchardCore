@@ -1,18 +1,11 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Microsoft.Authentication.Deployment;
 
-public sealed class MicrosoftAccountDeploymentStep : DeploymentStep
+public sealed class MicrosoftAccountDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public MicrosoftAccountDeploymentStep()
-    {
-        Name = "MicrosoftAccount";
-    }
+    public static string Name => "MicrosoftAccount";
 
-    public MicrosoftAccountDeploymentStep(IStringLocalizer<MicrosoftAccountDeploymentStep> S)
-        : this()
-    {
-        Category = S["Microsoft Authentication"];
-    }
+    public static LocalizationSource Category => MicrosoftAuthenticationLocalizationSources.MicrosoftAuthentication;
 }

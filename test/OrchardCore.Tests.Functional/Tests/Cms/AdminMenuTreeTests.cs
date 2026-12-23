@@ -29,8 +29,33 @@ public sealed class AdminMenuTreeTests : CmsTestBase<BlogFixture>, IClassFixture
     {
         await page.GotoAndAssertOkAsync("/Admin/AdminMenu/List");
         await page.Locator("li.list-group-item").Filter(new LocatorFilterOptions { HasText = "Admin menus" })
-            .Locator("a").Filter(new LocatorFilterOptions { HasText = "Edit Nodes" }).ClickAsync();
+            .Locator("a").Filter(new LocatorFilterOptions { HasText = "Edit nodes" }).ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await page.Locator("#menu").WaitForAsync();
+    }
+
+    // A move POSTs to MoveNode and then calls location.reload() from the fetch
+    // continuation (see admin-menu-node-list.ts), so a drag is only settled once
+    // that reloaded document has replaced the current one.
+    //
+    // Waiting on "#menu" cannot see that: SortableJS has already moved the node
+    // in the DOM optimistically, so #menu is present, already showing the node in
+    // its new place, while the POST is still in flight. Asserting there passes
+    // against the pre-reload DOM without the server having stored anything, and
+    // if the navigation instead lands mid-assertion the tree is momentarily being
+    // replaced and the same assertion sees no nodes at all - which is the flake.
+    //
+    // So tag the current document and wait for the tag to be gone. Only the
+    // reloaded document lacks it, which both pins the assertions to what the
+    // server actually persisted and makes a drag that never registered fail here,
+    // naming the drag, rather than further down as a puzzling count of 0.
+    private static async Task DragAndWaitForReloadAsync(IPage page, ILocator source, ILocator target)
+    {
+        await page.EvaluateAsync("() => document.documentElement.setAttribute('data-oc-pre-reload', '')");
+
+        await page.DragAsync(source, target);
+
+        await page.Locator("html:not([data-oc-pre-reload])").WaitForAsync();
         await page.Locator("#menu").WaitForAsync();
     }
 
@@ -45,14 +70,19 @@ public sealed class AdminMenuTreeTests : CmsTestBase<BlogFixture>, IClassFixture
         // than onto "Content"'s own (empty-looking, ambiguously-sized) child
         // list container reliably lands the drop inside that same nested
         // list, right next to it.
-        await page.DragAsync(TreeNode(page, BlogNodeId).Locator(".menu-item-title"), TreeNode(page, ContentItemsNodeId).Locator(".menu-item-title"));
+        await DragAndWaitForReloadAsync(
+            page,
+            TreeNode(page, BlogNodeId).Locator(".menu-item-title"),
+            TreeNode(page, ContentItemsNodeId).Locator(".menu-item-title"));
 
-        // A successful move triggers location.reload() - wait for the tree to
-        // re-render, then confirm "Blog" now lives inside "Content"'s own
-        // nested list rather than at the root.
-        await page.Locator("#menu").WaitForAsync();
-        Assert.Equal(1, await TreeNode(page, ContentNodeId).Locator("> ol.menu-item-links li.menu-item[data-treenode-id='" + BlogNodeId + "']").CountAsync());
-        Assert.Equal(0, await page.Locator("#menu > li.menu-item[data-treenode-id='" + BlogNodeId + "']").CountAsync());
+        // "Blog" now lives inside "Content"'s own nested list rather than at the
+        // root. The counts are asserted through Expect so that they are retried:
+        // the reloaded tree is rendered by the server, not by the drag, so it can
+        // still be arriving when the first assertion runs.
+        await Assertions.Expect(TreeNode(page, ContentNodeId).Locator("> ol.menu-item-links li.menu-item[data-treenode-id='" + BlogNodeId + "']"))
+            .ToHaveCountAsync(1);
+        await Assertions.Expect(page.Locator("#menu > li.menu-item[data-treenode-id='" + BlogNodeId + "']"))
+            .ToHaveCountAsync(0);
 
         // Move it back out to the root, right where it started, so re-running
         // this test isn't affected by a leftover reparent from a prior run.
@@ -60,10 +90,13 @@ public sealed class AdminMenuTreeTests : CmsTestBase<BlogFixture>, IClassFixture
         // bounding box also visually contains nested child lists - targeting
         // a root-level sibling ("Main Menu") instead reliably lands the drop
         // in the root list.
-        await page.DragAsync(TreeNode(page, BlogNodeId).Locator(".menu-item-title"), TreeNode(page, MainMenuNodeId).Locator(".menu-item-title"));
-        await page.Locator("#menu").WaitForAsync();
+        await DragAndWaitForReloadAsync(
+            page,
+            TreeNode(page, BlogNodeId).Locator(".menu-item-title"),
+            TreeNode(page, MainMenuNodeId).Locator(".menu-item-title"));
 
-        Assert.Equal(1, await page.Locator("#menu > li.menu-item[data-treenode-id='" + BlogNodeId + "']").CountAsync());
+        await Assertions.Expect(page.Locator("#menu > li.menu-item[data-treenode-id='" + BlogNodeId + "']"))
+            .ToHaveCountAsync(1);
 
         await page.CloseAsync();
     }
@@ -104,12 +137,9 @@ public sealed class AdminMenuTreeTests : CmsTestBase<BlogFixture>, IClassFixture
         await page.CloseAsync();
     }
 
-    // Covers the shared Vue 3 permission-picker.ts component (initPermissionPicker,
-    // src/.scripts/bloom/components/permission-picker.ts) mounted on LinkAdminNode's
-    // #PermissionPicker element - vue-multiselect-backed search/select, an "arrayOfItems"
-    // list with per-item remove buttons, and a hidden SelectedPermissionNames input kept in
-    // sync via a computed property. Same component (byte-identical Vue instance) is reused
-    // by OrchardCore.Menu's MenuItemPermissionPart.Edit.cshtml.
+    // Covers the permission picker of LinkAdminNode (#PermissionPicker): a bootstrap-select of the permissions that lists
+    // the selected ones, each removed by clicking it, and keeps the hidden SelectedPermissionNames input in sync. The same
+    // markup is used by OrchardCore.Menu's MenuItemPermissionPart.Edit.cshtml.
     [Fact]
     public async Task AdminMenuPermissionPicker_SelectAndRemove_UpdatesHiddenInput()
     {
@@ -120,38 +150,37 @@ public sealed class AdminMenuTreeTests : CmsTestBase<BlogFixture>, IClassFixture
         await TreeNode(page, BlogNodeId).Locator("a.btn-primary").Filter(new LocatorFilterOptions { HasText = "Edit" }).ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
-        var picker = page.Locator("#PermissionPicker");
+        var select = page.Locator("select#PermissionPicker");
+        await select.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Attached });
+        var picker = page.Locator(".bootstrap-select").Filter(new LocatorFilterOptions { Has = select });
         await picker.WaitForAsync();
 
         // The Blog node ships with an empty PermissionNames array (see blog.recipe.json),
-        // so the picker starts with no selected-permission list items.
-        var itemList = picker.Locator("ul.permission-picker-default__list");
-        await Assertions.Expect(itemList).ToBeHiddenAsync();
+        // so the picker starts with no selected permission.
+        var selectedItems = picker.Locator(".bs-selected-item");
+        await Assertions.Expect(selectedItems).ToHaveCountAsync(0);
 
-        var hiddenInputId = await picker.GetAttributeAsync("data-selected-names-input-id");
+        var hiddenInputId = await select.GetAttributeAsync("data-values-input");
         Assert.False(string.IsNullOrEmpty(hiddenInputId));
         var hiddenInput = page.Locator($"#{hiddenInputId}");
-        Assert.Equal(string.Empty, await hiddenInput.InputValueAsync());
+        await Assertions.Expect(hiddenInput).ToHaveValueAsync(string.Empty);
 
-        // Open the vue-multiselect dropdown and select its first available option.
-        await picker.Locator(".multiselect").ClickAsync();
-        var firstOption = picker.Locator(".multiselect__option").First;
+        // Open the list and select its first permission.
+        await picker.Locator(".dropdown-toggle").ClickAsync();
+        var firstOption = picker.Locator(".dropdown-menu.show [role=option]").First;
         await firstOption.WaitForAsync();
         var selectedDisplayText = (await firstOption.TextContentAsync())!.Trim();
         await firstOption.ClickAsync();
+        await page.Keyboard.PressAsync("Escape");
 
-        await Assertions.Expect(itemList).ToBeVisibleAsync();
-        var listItems = itemList.Locator("li.list-group-item");
-        await Assertions.Expect(listItems).ToHaveCountAsync(1);
-        Assert.Contains(selectedDisplayText, (await listItems.First.TextContentAsync())!);
+        await Assertions.Expect(selectedItems).ToHaveCountAsync(1);
+        Assert.Contains(selectedDisplayText, (await selectedItems.First.TextContentAsync())!);
+        await Assertions.Expect(hiddenInput).Not.ToHaveValueAsync(string.Empty);
 
-        var selectedName = await hiddenInput.InputValueAsync();
-        Assert.False(string.IsNullOrEmpty(selectedName));
-
-        // Removing it via the list item's own delete button clears the hidden input again.
-        await listItems.First.Locator("button.permission-picker-default__list-item__delete").ClickAsync();
-        await Assertions.Expect(itemList).ToBeHiddenAsync();
-        Assert.Equal(string.Empty, await hiddenInput.InputValueAsync());
+        // Clicking the selected permission removes it and clears the hidden input again.
+        await selectedItems.First.ClickAsync();
+        await Assertions.Expect(selectedItems).ToHaveCountAsync(0);
+        await Assertions.Expect(hiddenInput).ToHaveValueAsync(string.Empty);
 
         await page.CloseAsync();
     }

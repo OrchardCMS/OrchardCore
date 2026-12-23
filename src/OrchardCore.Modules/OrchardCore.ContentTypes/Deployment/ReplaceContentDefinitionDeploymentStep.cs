@@ -1,20 +1,15 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.ContentTypes.Deployment;
 
-public class ReplaceContentDefinitionDeploymentStep : DeploymentStep
+public class ReplaceContentDefinitionDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public ReplaceContentDefinitionDeploymentStep()
-    {
-        Name = "ReplaceContentDefinition";
-    }
+    public static string Name => "ReplaceContentDefinition";
 
-    public ReplaceContentDefinitionDeploymentStep(IStringLocalizer<ReplaceContentDefinitionDeploymentStep> S)
-        : this()
-    {
-        Category = S["Content Management"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
+
+    public static LocalizationSource Title => ContentTypesLocalizationSources.ReplaceContentDefinitions;
 
     public bool IncludeAll { get; set; }
 

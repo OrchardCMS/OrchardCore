@@ -1,21 +1,14 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Themes.Deployment;
 
 /// <summary>
 /// Adds the currently selected admin theme and site theme to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class ThemesDeploymentStep : DeploymentStep
+public class ThemesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public ThemesDeploymentStep()
-    {
-        Name = "Themes";
-    }
+    public static string Name => "Themes";
 
-    public ThemesDeploymentStep(IStringLocalizer<ThemesDeploymentStep> S)
-        : this()
-    {
-        Category = S["Theming"];
-    }
+    public static LocalizationSource Category => ThemesLocalizationSources.Theming;
 }

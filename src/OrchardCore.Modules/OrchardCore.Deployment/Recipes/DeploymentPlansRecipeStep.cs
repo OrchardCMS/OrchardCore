@@ -53,7 +53,7 @@ public sealed class DeploymentPlansRecipeStep : NamedRecipeStepHandler
             {
                 if (deploymentStepFactories.TryGetValue(step.Type, out var deploymentStepFactory))
                 {
-                    var deploymentStep = (DeploymentStep)step.Step.ToObject(deploymentStepFactory.Create().GetType(), _jsonSerializerOptions);
+                    var deploymentStep = (DeploymentStep)step.Step.ToObject(deploymentStepFactory.StepType, _jsonSerializerOptions);
 
                     deploymentPlan.DeploymentSteps.Add(deploymentStep);
                 }
