@@ -18,6 +18,17 @@
   </PropertyGroup>
 
   <!--
+    Transitive pinning would add the Six Labors packages to the dependencies of this bundle package,
+    without excluding their build assets because of PrivateAssets="none", and ImageSharp would then
+    require a license from the applications referencing the bundle. Without their central versions they
+    aren't pinned here, and only come through the OrchardCore.Media.ImageSharp package.
+  -->
+
+  <ItemGroup>
+    <PackageVersion Remove="SixLabors.*" />
+  </ItemGroup>
+
+  <!--
     When a package is not directly referenced, e.g only through the reference of this bundle package,
     the files in its build folder are not evaluated on building if this folder is marked as private.
     This can be defined by using the 'PrivateAssets' attribute.

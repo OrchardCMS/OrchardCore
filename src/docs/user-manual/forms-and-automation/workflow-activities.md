@@ -5,6 +5,7 @@ technical_manual:
   - reference/modules/Workflows/README.md
   - topics/workflows/README.md
   - reference/modules/Scripting/README.md
+  - reference/modules/DataLocalization/README.md
 ---
 
 # Workflow activities
@@ -24,7 +25,9 @@ This page lists every activity of the workflow designer. The **Activities** list
 | Activity | What it does |
 | --- | --- |
 | **Catch Workflow Fault Event** | Starts when another workflow faults, to notify someone or log it. |
-| **Timer Event** | Starts (or resumes) on a schedule written as a **CRON expression**, such as `0 7 * * 1` for every Monday at 7:00. The schedule is in UTC unless you check **Use site time zone**. The timer is checked once a minute. Needs **Timer Workflows Activities**. |
+| **Job Run Completed Event** | Starts (or resumes) when a run of a [job](../settings/jobs.md) ends. **Job** limits it to a job, and **Runs** to the ones that succeeded or that failed. A workflow isn't started by the runs it queues itself. |
+| **Run Job Task** | Queues a run of a [job](../settings/jobs.md) that can be run from the admin, with a **Title** and **Parameters**. While **Wait for the run to end** is checked, the workflow waits, then follows **Succeeded** or **Failed**; otherwise it follows **Queued** at once. The list only shows the jobs you can run: picking the **Run workflow** job, for example, needs the permission to execute workflows. |
+| **Timer Event** | Starts (or resumes) on a schedule written as a **Cron expression**, such as `0 7 * * 1` for every Monday at 7:00. The schedule is in UTC unless you check **Use site time zone**. The timer is checked once a minute. Needs **Timer Workflows Activities**. |
 
 ## Content
 
@@ -32,7 +35,7 @@ This page lists every activity of the workflow designer. The **Activities** list
 | --- | --- |
 | **Content Created Event**, **Content Updated Event**, **Content Save Draft Event**, **Content Published Event**, **Content Unpublished Event**, **Content Versioned Event**, **Content Deleted Event** | Start when a content item is created, updated, saved as a draft, published, unpublished, versioned or deleted. **Content types** limits them to some types; empty means every type. |
 | **Create Content Task**, **Retrieve Content Task**, **Update Content Task**, **Publish Content Task**, **Unpublish Content Task**, **Delete Content Task** | Create, load, change, publish, unpublish or delete a content item. |
-| **User Task Event** | Pauses the workflow until someone clicks a button on the content item's editor. You list the **Actions** (such as `Approve, Reject`), and optionally the **Roles** allowed to use them; each action becomes an outcome and a button such as **Approve and Save**. |
+| **User Task Event** | Pauses the workflow until someone clicks a button on the content item's editor. You list the **Actions** (such as `Approve, Reject`), and optionally the **Roles** allowed to use them; each action becomes an outcome and a button such as **Approve and save**. With the **Data Localization** feature enabled, translate the actions in **Settings → Localization → Dynamic translations**, under the **User Task Actions** category. |
 
 ## Control Flow
 

@@ -58,6 +58,7 @@ public class ContentTypesAdminNodeNavigationBuilder : IAdminNodeNavigationBuilde
                     contentTypeId = ctd.Name,
                 }));
 
+                itemBuilder.Id($"{node.UniqueId}_{ctd.Name}");
                 itemBuilder.MenuName(node.MenuName);
                 itemBuilder.Priority(node.Priority);
                 itemBuilder.Position(node.Position);
@@ -91,7 +92,7 @@ public class ContentTypesAdminNodeNavigationBuilder : IAdminNodeNavigationBuilde
 
         foreach (var contentTypeDefinition in contentTypeDefinitions)
         {
-            if (!node.ShowAll && !node.ContentTypes.Any(entry => string.Equals(contentTypeDefinition.Name, entry.ContentTypeName, StringComparison.OrdinalIgnoreCase)))
+            if (!node.IncludesContentType(contentTypeDefinition))
             {
                 continue;
             }

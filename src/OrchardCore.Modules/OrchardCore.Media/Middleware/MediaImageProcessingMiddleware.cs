@@ -1,5 +1,6 @@
 #nullable enable
 
+using System.Drawing;
 using System.Globalization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
@@ -235,7 +236,7 @@ internal sealed class MediaImageProcessingMiddleware : IMiddleware
         var engineCommands = new ImageProcessingCommands
         {
             Format = format,
-            BackgroundColor = string.IsNullOrEmpty(commands.BackgroundColor) ? null : commands.BackgroundColor,
+            BackgroundColor = ParseBackgroundColor(commands.BackgroundColor),
             AutoOrient = !string.Equals(commands.AutoOrient, "false", StringComparison.OrdinalIgnoreCase),
         };
 
@@ -264,6 +265,41 @@ internal sealed class MediaImageProcessingMiddleware : IMiddleware
         engineCommands.FocalPointY = focalY;
 
         return engineCommands;
+    }
+
+    // Converts a color name, a list of decimal components or a hexadecimal color to the hexadecimal
+    // RGB or RGBA value that engines expect. An invalid color is ignored.
+    private static string? ParseBackgroundColor(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return null;
+        }
+
+        var components = value.Split(',');
+        if (components.Length is 3 or 4)
+        {
+            var bytes = new byte[components.Length];
+            for (var i = 0; i < components.Length; i++)
+            {
+                if (!byte.TryParse(components[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out bytes[i]))
+                {
+                    return null;
+                }
+            }
+
+            return Convert.ToHexStringLower(bytes);
+        }
+
+        var color = Color.FromName(value);
+        if (color.IsKnownColor && !color.IsSystemColor)
+        {
+            return Convert.ToHexStringLower([color.R, color.G, color.B, color.A]);
+        }
+
+        var hex = value.TrimStart('#');
+
+        return hex.Length is 3 or 4 or 6 or 8 && hex.All(char.IsAsciiHexDigit) ? hex : null;
     }
 
     private static (float? X, float? Y) ParseFocalPoint(string? focalPoint)

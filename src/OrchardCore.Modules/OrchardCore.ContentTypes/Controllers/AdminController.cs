@@ -1066,6 +1066,11 @@ public sealed class AdminController : Controller
         }
 
         viewModel.TypePartDefinition = part;
+
+        // The display name of a part that isn't reusable can't be edited here. Keep the one stored on the content type,
+        // if any, rather than a copy of the name of the part, which would hide a later change of that name.
+        var displayName = part.GetSettings<ContentTypePartSettings>().DisplayName;
+
         if (part.PartDefinition.IsReusable())
         {
             if (part.DisplayName() != viewModel.DisplayName)
@@ -1089,6 +1094,8 @@ public sealed class AdminController : Controller
                     await _documentStore.CancelAsync();
                     return View(viewModel);
                 }
+
+                displayName = viewModel.DisplayName;
             }
         }
         else
@@ -1101,7 +1108,7 @@ public sealed class AdminController : Controller
             TypeName = viewModel.TypePartDefinition.ContentTypeDefinition.Name,
             PartDefinition = viewModel.TypePartDefinition.PartDefinition,
             PartName = viewModel.Name,
-            DisplayName = viewModel.DisplayName,
+            DisplayName = displayName,
             Description = viewModel.Description,
             Editor = viewModel.Editor,
             DisplayMode = viewModel.DisplayMode,

@@ -23,9 +23,9 @@ public class ElasticContentPickerShapeProvider : IShapeAttributeProvider
         var selected = shape.Editor == "Elasticsearch";
         if (selected)
         {
-            return new HtmlString($"<option value=\"Elasticsearch\" selected=\"selected\">{S["Elasticsearch"]}</option>");
+            return new HtmlFormattableString("<option value=\"Elasticsearch\" selected=\"selected\">{0}</option>", S["Elasticsearch"]);
         }
 
-        return new HtmlString($"<option value=\"Elasticsearch\">{S["Elasticsearch"]}</option>");
+        return new HtmlFormattableString("<option value=\"Elasticsearch\">{0}</option>", S["Elasticsearch"]);
     }
 }

@@ -22,7 +22,9 @@ public sealed class OpenIdServerSettingsStep : NamedRecipeStepHandler
 
     protected override async Task HandleAsync(RecipeExecutionContext context)
     {
-        var model = context.Step.ToObject<OpenIdServerSettingsStepModel>();
+        // Deployment plans export the settings in a nested object, while other recipes set them on the step itself.
+        var step = context.Step[nameof(OpenIdServerSettings)] as JsonObject ?? context.Step;
+        var model = step.ToObject<OpenIdServerSettingsStepModel>();
         var settings = await _serverService.LoadSettingsAsync();
 
         settings.AccessTokenFormat = model.AccessTokenFormat;

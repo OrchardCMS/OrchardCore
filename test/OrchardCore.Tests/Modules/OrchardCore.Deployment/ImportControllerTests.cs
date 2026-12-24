@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using OrchardCore.Deployment.Controllers;
 using OrchardCore.Deployment.Services;
 using OrchardCore.Deployment.ViewModels;
@@ -16,6 +17,7 @@ using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.FileStorage;
 using OrchardCore.Infrastructure;
+using OrchardCore.Jobs;
 using OrchardCore.Recipes.Models;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Deployment;
@@ -333,6 +335,8 @@ public sealed class ImportControllerTests : IDisposable
             Mock.Of<IUpdateModelAccessor>(),
             _notifier.Object,
             NullLogger<ImportController>.Instance,
+            jobManagers: [],
+            Options.Create(new JobOptions()),
             htmlLocalizer.Object,
             stringLocalizer.Object)
         {

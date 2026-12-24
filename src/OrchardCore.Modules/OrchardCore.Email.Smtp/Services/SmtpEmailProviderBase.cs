@@ -35,8 +35,6 @@ public abstract class SmtpEmailProviderBase<TOptions> : IEmailProvider
         S = stringLocalizer;
     }
 
-    public abstract LocalizedString DisplayName { get; }
-
     /// <summary>
     /// Sends the specified email message by using the configured SMTP delivery method.
     /// </summary>
@@ -58,7 +56,7 @@ public abstract class SmtpEmailProviderBase<TOptions> : IEmailProvider
 
         if (_logger.IsEnabled(LogLevel.Debug))
         {
-            _logger.LogDebug("Attempting to send email to {Email}.", message.To);
+            _logger.LogDebug("Attempting to send an email using SMTP.");
         }
 
         // Set the MailMessage.From, to avoid the confusion between DefaultSender (Author) and submitter (Sender).

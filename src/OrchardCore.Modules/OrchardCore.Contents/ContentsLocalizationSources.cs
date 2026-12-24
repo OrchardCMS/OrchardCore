@@ -13,7 +13,11 @@ internal static class ContentsLocalizationSources
     /// <summary>Gets the "All content" text.</summary>
     public static readonly LocalizationSource AllContent = LocalizationSource.Create("All content", typeof(ContentsLocalizationSources));
 
+    /// <summary>Gets the title of the content version pruning job.</summary>
+    public static readonly LocalizationSource ContentVersionPruningJobTitle = LocalizationSource.Create("Content version pruning", typeof(ContentsLocalizationSources));
 
+    /// <summary>Gets the description of the content version pruning job.</summary>
+    public static readonly LocalizationSource ContentVersionPruningJobDescription = LocalizationSource.Create("Deletes the old versions of content items that are neither the latest nor the published one.", typeof(ContentsLocalizationSources));
 
     /// <summary>Gets the "Export content to deployment target" text.</summary>
     public static readonly LocalizationSource ExportContentToDeploymentTarget = LocalizationSource.Create("Export content to deployment target", typeof(ContentsLocalizationSources));

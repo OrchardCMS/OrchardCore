@@ -1,0 +1,36 @@
+using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.Environment.Shell;
+using OrchardCore.Tests.Apis.Context;
+
+namespace OrchardCore.Tests.Modules.OrchardCore.Media.SecureMedia;
+
+public class SecureMediaFeatureEventHandlerTests
+{
+    [Fact]
+    public async Task EnableFeature_SecureMediaInPrefixedTenant_NotifiesWithLinkToRolesOfTenant()
+    {
+        using var context = new SiteContext();
+        await context.InitializeAsync();
+
+        // The first request builds the pipeline of the tenant, and the link to the roles needs its routes.
+        using var response = await context.Client.GetAsync("Login", TestContext.Current.CancellationToken);
+        response.EnsureSuccessStatusCode();
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var featuresManager = scope.ServiceProvider.GetRequiredService<IShellFeaturesManager>();
+            var features = (await featuresManager.GetAvailableFeaturesAsync())
+                .Where(feature => feature.Id == "OrchardCore.Media.Security");
+
+            await featuresManager.EnableFeaturesAsync(features, force: true);
+
+            var notification = Assert.Single(scope.ServiceProvider.GetRequiredService<INotifier>().List());
+
+            using var writer = new StringWriter();
+            notification.Message.WriteTo(writer, HtmlEncoder.Default);
+
+            Assert.Equal(NotifyType.Warning, notification.Type);
+            Assert.Contains($"href=\"/{context.TenantName}/Admin/Roles/Index\"", writer.ToString());
+        });
+    }
+}

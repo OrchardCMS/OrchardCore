@@ -7,13 +7,17 @@ using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
+using OrchardCore.Deployment.Jobs;
 using OrchardCore.Deployment.Services;
 using OrchardCore.Deployment.ViewModels;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.FileStorage;
+using OrchardCore.Jobs;
+using OrchardCore.Jobs.Models;
 using OrchardCore.Mvc.Utilities;
 using OrchardCore.Recipes.Models;
 
@@ -28,6 +32,8 @@ public sealed class ImportController : Controller
     private readonly ILogger _logger;
     private readonly FileCreationService _fileCreationService;
     private readonly ITempDirectoryProvider _tempDirectoryProvider;
+    private readonly IEnumerable<IJobManager> _jobManagers;
+    private readonly JobOptions _jobOptions;
     private readonly IDisplayManager<ImportPackageViewModel> _packageDisplayManager;
     private readonly IDisplayManager<ImportJsonViewModel> _jsonDisplayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
@@ -45,6 +51,8 @@ public sealed class ImportController : Controller
         IUpdateModelAccessor updateModelAccessor,
         INotifier notifier,
         ILogger<ImportController> logger,
+        IEnumerable<IJobManager> jobManagers,
+        IOptions<JobOptions> jobOptions,
         IHtmlLocalizer<ImportController> htmlLocalizer,
         IStringLocalizer<ImportController> stringLocalizer
     )
@@ -58,6 +66,10 @@ public sealed class ImportController : Controller
         _updateModelAccessor = updateModelAccessor;
         _notifier = notifier;
         _logger = logger;
+
+        // The Jobs feature is optional: without it, no job manager is registered.
+        _jobManagers = jobManagers;
+        _jobOptions = jobOptions.Value;
         H = htmlLocalizer;
         S = stringLocalizer;
     }
@@ -90,9 +102,17 @@ public sealed class ImportController : Controller
 
         if (ModelState.IsValid && await ExecuteImportAsync(
             folder => PrepareFilePackageAsync(model.ImportedPackage, folder),
-            nameof(model.ImportedPackage)))
+            nameof(model.ImportedPackage),
+            Path.GetFileName(model.ImportedPackage.FileName)) is { Succeeded: true } result)
         {
-            await _notifier.SuccessAsync(H["Deployment package imported."]);
+            if (result.Run is { } run)
+            {
+                await _notifier.SuccessAsync(H["The deployment package is imported in the background. <a href=\"{0}\">View its run</a>.", Url.Action("Details", "JobRun", new { area = "OrchardCore.Jobs", runId = run.RunId })]);
+            }
+            else
+            {
+                await _notifier.SuccessAsync(H["Deployment package imported."]);
+            }
 
             return RedirectToAction(nameof(Index));
         }
@@ -136,9 +156,17 @@ public sealed class ImportController : Controller
 
                 return true;
             },
-            nameof(model.Json)))
+            nameof(model.Json),
+            jobTitle: null) is { Succeeded: true } result)
         {
-            await _notifier.SuccessAsync(H["Recipe imported successfully!"]);
+            if (result.Run is { } run)
+            {
+                await _notifier.SuccessAsync(H["The recipe is imported in the background. <a href=\"{0}\">View its run</a>.", Url.Action("Details", "JobRun", new { area = "OrchardCore.Jobs", runId = run.RunId })]);
+            }
+            else
+            {
+                await _notifier.SuccessAsync(H["Recipe imported successfully!"]);
+            }
 
             return RedirectToAction(nameof(Json));
         }
@@ -216,21 +244,32 @@ public sealed class ImportController : Controller
         }
     }
 
-    private async Task<bool> ExecuteImportAsync(Func<string, Task<bool>> prepareFolderAsync, string errorKey)
+    private async Task<(bool Succeeded, JobRun Run)> ExecuteImportAsync(Func<string, Task<bool>> prepareFolderAsync, string errorKey, string jobTitle)
     {
         var tempArchiveFolder = _tempDirectoryProvider.CreateTempSubdirectory();
+        var queued = false;
 
         try
         {
             if (!await prepareFolderAsync(tempArchiveFolder))
             {
-                return false;
+                return (false, null);
+            }
+
+            // With the Jobs feature, the package is imported in the background: a large package doesn't make the
+            // request wait, and its run tells how it went.
+            if (await QueueImportAsync(tempArchiveFolder, jobTitle) is { } run)
+            {
+                // The run deletes the files of the package when it ends.
+                queued = true;
+
+                return (true, run);
             }
 
             using var fileProvider = new PhysicalFileProvider(tempArchiveFolder);
             await _deploymentManager.ImportDeploymentPackageAsync(fileProvider);
 
-            return true;
+            return (true, null);
         }
         catch (RecipeExecutionException e)
         {
@@ -246,12 +285,32 @@ public sealed class ImportController : Controller
         }
         finally
         {
-            if (Directory.Exists(tempArchiveFolder))
+            if (!queued && Directory.Exists(tempArchiveFolder))
             {
                 Directory.Delete(tempArchiveFolder, true);
             }
         }
 
-        return false;
+        return (false, null);
+    }
+
+    // Queues the import of a package as a job when the Jobs feature is enabled, executed by this server, which holds
+    // its files, as the user who imports it. Returns the run, or null without the Jobs feature.
+    private async Task<JobRun> QueueImportAsync(string folder, string title)
+    {
+        if (_jobManagers.LastOrDefault() is not { } jobManager || _jobOptions.Find(DeploymentImportJob.Name) is null)
+        {
+            return null;
+        }
+
+        return await jobManager.EnqueueAsync<DeploymentImportJob>(new DeploymentImportJobParameters { Folder = folder }, request =>
+        {
+            request.Title = title;
+            request.Trigger = JobTriggers.Manual;
+            request.RequireCurrentNode = true;
+
+            // As in the request, the package is imported by the user who uploaded it.
+            request.RunAsUser = true;
+        });
     }
 }
