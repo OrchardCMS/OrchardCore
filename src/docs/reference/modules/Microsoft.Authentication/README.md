@@ -83,8 +83,8 @@ The Microsoft Entra ID can be set during recipes using the settings step. Here i
 ```json
 {
 "name": "azureADSettings",
-"appId": "86eb5541-ba2b-4255-9344-54eb73cec375",
-"tenantId": "4cc363b6-5254-4b8c-bc1b-e951a5fc85ac",
+"appId": "your-app-id",
+"tenantId": "your-tenant-id",
 "displayName": "Orchard Core AD App",
 "callbackPath": "/signin-oidc",
 "saveTokens": false
@@ -97,8 +97,8 @@ The step also reads the values from a nested `AzureADSettings` object, which is 
 {
   "name": "AzureADSettings",
   "AzureADSettings": {
-    "AppId": "86eb5541-ba2b-4255-9344-54eb73cec375",
-    "TenantId": "4cc363b6-5254-4b8c-bc1b-e951a5fc85ac",
+    "AppId": "your-app-id",
+    "TenantId": "your-tenant-id",
     "DisplayName": "Orchard Core AD App",
     "CallbackPath": "/signin-oidc",
     "SaveTokens": false
