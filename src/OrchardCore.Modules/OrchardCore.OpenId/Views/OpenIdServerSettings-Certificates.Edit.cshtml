@@ -1,14 +1,20 @@
 @using Microsoft.Extensions.Localization
 @using OrchardCore.OpenId.ViewModels
 @using OrchardCore.OpenId.Settings
+@using System.Globalization
 @using System.Security.Cryptography.X509Certificates
 @model OpenIdServerSettingsViewModel
 @inject IStringLocalizer<OpenIdServerSettingsViewModel> S
+@inject OrchardCore.Modules.ILocalClock LocalClock
 
 @{
     // Use the short date format, but still allow users to define localized versions.
-    // The DateTime shape will use the current culture's pattern by default.
+    // The current culture's pattern is used by default.
     var localizedDateFormat = S.Note(".NET standard date format of the dates shown on this page (short date). Keep it unless the culture needs another .NET date format.")["d"];
+
+    // The dates are rendered in options, which only contain text.
+    async Task<string> FormatDateAsync(DateTime date)
+        => (await LocalClock.ConvertToLocalAsync(date)).ToString(localizedDateFormat, CultureInfo.CurrentUICulture);
 }
 
 <div class="ocat-wrapper" asp-validation-class-for="EncryptionCertificateStoreLocation">
@@ -67,7 +73,7 @@
                         friendlyName = T.GetString("No friendly name");
                     }
                     <option value="@certificate.ThumbPrint" data-StoreLocation="@certificate.StoreLocation" data-StoreName="@certificate.StoreName" selected="@(selectedCertificate)">
-                        @friendlyName [<datetime utc="certificate.NotBefore" format="@localizedDateFormat" /> - <datetime utc="certificate.NotAfter" format="@localizedDateFormat" />] @certificate.Subject
+                        @friendlyName [@(await FormatDateAsync(certificate.NotBefore)) - @(await FormatDateAsync(certificate.NotAfter))] @certificate.Subject
                     </option>
                 }
             </select>
@@ -139,7 +145,7 @@
                         friendlyName = T.GetString("No friendly name");
                     }
                     <option value="@certificate.ThumbPrint" data-StoreLocation="@certificate.StoreLocation" data-StoreName="@certificate.StoreName" selected="@(selectedCertificate)">
-                        @friendlyName [<datetime utc="certificate.NotBefore" format="@localizedDateFormat" /> - <datetime utc="certificate.NotAfter" format="@localizedDateFormat" />] @certificate.Subject
+                        @friendlyName [@(await FormatDateAsync(certificate.NotBefore)) - @(await FormatDateAsync(certificate.NotAfter))] @certificate.Subject
                     </option>
                 }
             </select>
