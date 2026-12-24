@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using OrchardCore.BackgroundJobs;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Scope;
@@ -35,6 +36,7 @@ public sealed class ContentIndexInitializerService : ModularTenantEvents
         ShellScope.AddDeferredTask(async scope =>
         {
             var indexStore = scope.ServiceProvider.GetRequiredService<IIndexProfileStore>();
+            var indexingOptions = scope.ServiceProvider.GetRequiredService<IOptions<IndexingOptions>>().Value;
 
             var indexes = await indexStore.GetAllAsync();
 
@@ -60,14 +62,19 @@ public sealed class ContentIndexInitializerService : ModularTenantEvents
                     await indexManager.CreateAsync(index);
                 }
 
-                createdIndexIds.Add(index.Id);
+                // Each server updates the indexes it keeps for itself. The indexes all the servers share are updated
+                // by a single server, as a run of the content indexing job that the indexing background task queues.
+                if (indexingOptions.IsLocalProvider(index.ProviderName))
+                {
+                    createdIndexIds.Add(index.Id);
+                }
             }
 
             if (createdIndexIds.Count > 0)
             {
                 await HttpBackgroundJob.ExecuteAfterEndOfRequestAsync("ContentIndexInitializerService", createdIndexIds, async (s, ids) =>
                 {
-                    var indexingService = scope.ServiceProvider.GetRequiredService<ContentIndexingService>();
+                    var indexingService = s.ServiceProvider.GetRequiredService<ContentIndexingService>();
 
                     await indexingService.ProcessRecordsAsync(ids);
                 });

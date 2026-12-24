@@ -1,0 +1,19 @@
+@model JobRunNowViewModel
+
+<zone Name="Title">
+    <breadcrumb name="JobsRunWith" title="@T["Run with parameters"]">
+        <breadcrumb-item id="Jobs" action="Index" controller="Job" area="OrchardCore.Jobs" permission="@JobsPermissions.ViewJobs.Name">@T["Jobs"]</breadcrumb-item>
+    </breadcrumb>
+</zone>
+
+<div asp-validation-summary="ModelOnly"></div>
+<form asp-action="RunWith" asp-route-name="@Model.Name" method="post" class="no-multisubmit">
+    <input asp-for="Name" type="hidden" />
+
+    @await DisplayAsync(Model.Editor)
+
+    <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel" role="button" asp-action="Index">@T["Cancel"]</a>
+        <button class="btn btn-primary save" type="submit">@T["Run"]</button>
+    </div>
+</form>

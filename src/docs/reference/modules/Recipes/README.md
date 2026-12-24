@@ -86,6 +86,10 @@ Environment variables are only available through `configuration` when they are p
 
 ---
 
+## Running a Recipe from the Admin
+
+The recipes of the enabled features are listed under **Tools** > **Recipes**, where they can be run. When the [Jobs](../Jobs/README.md) feature is enabled, a recipe runs in the background, as a run of the **Recipe** job: a long recipe doesn't make the request wait, a recipe that is already running is not started again, and the page links to the run, which tells how the recipe went. Otherwise the recipe runs in the request.
+
 ## Unknown steps
 
 Each step is offered to every recipe step handler. A handler processes the steps it targets and ignores the others. When no handler processes a step, the step is skipped and the recipe continues. The recipe still succeeds, and a warning is written to the log naming the step and the recipe. This reports a step name with a typo, and a step whose feature is not enabled.

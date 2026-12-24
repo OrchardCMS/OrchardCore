@@ -10,7 +10,7 @@
           "properties": {
             "Trimming": {
               "type": "object",
-              "description": "Configures the 'Workflow Trimming' feature that deletes old workflow instances. The retention period and the trimmed statuses are configured in the site settings, and the frequency through the background task settings.",
+              "description": "Configures the 'Workflow Trimming' feature that deletes old workflow instances. The retention period and the trimmed statuses are configured in the site settings, and the frequency through the schedule of the 'Workflow trimming' job, under 'Tools > Jobs > Schedules'.",
               "properties": {
                 "BatchSize": {
                   "type": "integer",

@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Text.Json.Nodes;
 using OrchardCore.BackgroundTasks;
-using OrchardCore.DataPipelines.BackgroundTasks;
+using OrchardCore.DataPipelines.Jobs;
 using OrchardCore.DataPipelines.Models;
 using OrchardCore.DataPipelines.Services;
 using OrchardCore.DataPipelines.Steps;
@@ -9,6 +9,9 @@ using OrchardCore.DataPipelines.Workflows;
 using OrchardCore.Entities;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Scope;
+using OrchardCore.Jobs;
+using OrchardCore.Jobs.BackgroundTasks;
+using OrchardCore.Jobs.Models;
 using OrchardCore.Tests.Apis.Context;
 using OrchardCore.Users;
 using OrchardCore.Workflows.Models;
@@ -88,21 +91,72 @@ public sealed class DataPipelineWorkflowTests
         var pipelineId = await CreatePublishedPipelineAsync(context);
         var workflowTypeId = await CreateWorkflowTypeAsync(context, RunActivity(pipelineId));
 
-        // The run looks like it was running when the site stopped.
+        // The run, and the job run that executes it, look like they were running on a server that stopped.
         var workflowId = await StartWorkflowAsync(context, workflowTypeId, async (scope, runId) =>
         {
+            var session = scope.ServiceProvider.GetRequiredService<YesSql.ISession>();
             var run = await scope.ServiceProvider.GetRequiredService<DataPipelineRunManager>().GetAsync(runId);
             run.Status = DataPipelineRunStatus.Running;
             run.HeartbeatUtc = DateTime.UtcNow.AddHours(-1);
-            await scope.ServiceProvider.GetRequiredService<YesSql.ISession>().SaveAsync(run);
+            await session.SaveAsync(run);
+
+            var jobRun = await scope.ServiceProvider.GetRequiredService<IJobManager>().GetAsync(run.JobRunId);
+            jobRun.Status = JobRunStatus.Running;
+            jobRun.NodeId = "another-server";
+            jobRun.Attempt = 1;
+            jobRun.StartedUtc = DateTime.UtcNow.AddHours(-2);
+            jobRun.HeartbeatUtc = DateTime.UtcNow.AddHours(-1);
+            await session.SaveAsync(jobRun, collection: JobRun.Collection);
         });
 
-        // Act
-        await context.UsingTenantScopeAsync(scope => new DataPipelineRunsBackgroundTask().DoWorkAsync(scope.ServiceProvider, TestContext.Current.CancellationToken));
+        // Act: the background task of the jobs fails the job run of the stopped server, which fails the run.
+        await context.UsingTenantScopeAsync(scope => new JobsBackgroundTask().DoWorkAsync(scope.ServiceProvider, TestContext.Current.CancellationToken));
 
         // Assert
         var run = await WaitForResumedRunAsync(context, workflowTypeId, workflowId);
         Assert.Equal("Failed", run["Status"]?.GetValue<string>());
+    }
+
+    [Theory]
+    [InlineData(JobRunStatus.Failed, 60, DataPipelineRunStatus.Failed)]
+    [InlineData(JobRunStatus.Canceled, 60, DataPipelineRunStatus.Cancelled)]
+    [InlineData(JobRunStatus.Failed, 1, DataPipelineRunStatus.Queued)]
+    public async Task RunsCleanup_QueuedRunWhoseJobRunEnded_RecordsItsEnd(JobRunStatus jobRunStatus, int endedMinutesAgo, DataPipelineRunStatus expectedStatus)
+    {
+        // Arrange: the job run ended while the feature was disabled, so nothing recorded the end of the run.
+        using var context = await CreateContextAsync();
+        var pipelineId = await CreatePublishedPipelineAsync(context);
+        string runId = null;
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var session = scope.ServiceProvider.GetRequiredService<YesSql.ISession>();
+            var pipeline = await scope.ServiceProvider.GetRequiredService<DataPipelineManager>().GetAsync(pipelineId);
+            var run = await scope.ServiceProvider.GetRequiredService<DataPipelineRunManager>().QueueAsync(pipeline, new DataPipelineRunRequest());
+            run.QueuedUtc = DateTime.UtcNow.AddHours(-2);
+            await session.SaveAsync(run);
+            runId = run.RunId;
+
+            var jobRun = await scope.ServiceProvider.GetRequiredService<IJobManager>().GetAsync(run.JobRunId);
+            jobRun.Status = jobRunStatus;
+            jobRun.CompletedUtc = DateTime.UtcNow.AddMinutes(-endedMinutesAgo);
+            jobRun.Error = "The job is not available anymore.";
+            await session.SaveAsync(jobRun, collection: JobRun.Collection);
+        });
+
+        // Act
+        string cleanupId = null;
+        await context.UsingTenantScopeAsync(async scope => cleanupId = (await scope.ServiceProvider.GetRequiredService<IJobManager>().EnqueueAsync(DataPipelineRunsCleanupJob.Name)).RunId);
+        await WaitForCleanupAsync(context, cleanupId);
+
+        // Assert
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var run = await scope.ServiceProvider.GetRequiredService<DataPipelineRunManager>().GetAsync(runId);
+
+            Assert.Equal(expectedStatus, run.Status);
+            Assert.Equal(expectedStatus == DataPipelineRunStatus.Queued, run.CompletedUtc is null);
+        });
     }
 
     [Fact]
@@ -141,6 +195,26 @@ public sealed class DataPipelineWorkflowTests
         }
 
         Assert.Equal(1, started);
+    }
+
+    /// <summary>
+    /// Waits for a run of the cleanup to succeed, which deletes it, as only its failures are kept.
+    /// </summary>
+    private static async Task WaitForCleanupAsync(SiteContext context, string jobRunId)
+    {
+        var stopwatch = Stopwatch.StartNew();
+        JobRun jobRun;
+
+        do
+        {
+            Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(60), "The cleanup didn't end.");
+            await Task.Delay(100, TestContext.Current.CancellationToken);
+
+            jobRun = null;
+            await context.UsingTenantScopeAsync(async scope => jobRun = await scope.ServiceProvider.GetRequiredService<IJobManager>().GetAsync(jobRunId));
+            Assert.False(jobRun?.Status is JobRunStatus.Failed or JobRunStatus.Canceled, jobRun?.Error);
+        }
+        while (jobRun is not null);
     }
 
     private static ActivityRecord RunActivity(string pipelineId)

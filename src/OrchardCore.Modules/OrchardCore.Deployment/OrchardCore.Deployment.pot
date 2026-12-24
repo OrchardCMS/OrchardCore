@@ -91,11 +91,25 @@ msgctxt "OrchardCore.Deployment.Controllers.ImportController"
 msgid "Recipe imported successfully!"
 msgstr ""
 
+#. Format arguments: {0}: Url.Action("Details", "JobRun", new { area = "OrchardCore.Jobs", runId = run.RunId })
+#: Controllers/ImportController.cs
+#, csharp-format
+msgctxt "OrchardCore.Deployment.Controllers.ImportController"
+msgid "The deployment package is imported in the background. <a href=\"{0}\">View its run</a>."
+msgstr ""
+
 #. Format arguments: {0}: string.Join(' ', e.StepResult.Errors)
 #: Controllers/ImportController.cs
 #, csharp-format
 msgctxt "OrchardCore.Deployment.Controllers.ImportController"
 msgid "The import failed with the following errors: {0}"
+msgstr ""
+
+#. Format arguments: {0}: Url.Action("Details", "JobRun", new { area = "OrchardCore.Jobs", runId = run.RunId })
+#: Controllers/ImportController.cs
+#, csharp-format
+msgctxt "OrchardCore.Deployment.Controllers.ImportController"
+msgid "The recipe is imported in the background. <a href=\"{0}\">View its run</a>."
 msgstr ""
 
 #: Controllers/ImportController.cs
@@ -135,6 +149,11 @@ msgstr ""
 
 #: DeploymentLocalizationSources.cs
 msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
+msgid "Deployment package import"
+msgstr ""
+
+#: DeploymentLocalizationSources.cs
+msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
 msgid "Deployment plans"
 msgstr ""
 
@@ -142,6 +161,11 @@ msgstr ""
 #: DeploymentLocalizationSources.cs
 msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
 msgid "File"
+msgstr ""
+
+#: DeploymentLocalizationSources.cs
+msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
+msgid "Imports a deployment package uploaded from the admin."
 msgstr ""
 
 #: DeploymentLocalizationSources.cs
