@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Text;
+using OrchardCore.Localization;
 
 namespace OrchardCore.BackgroundTasks;
 
@@ -7,9 +8,13 @@ public static class BackgroundTaskExtensions
 {
     private static readonly string[] _typeNameSuffixes = ["BackgroundTask", "Task"];
 
+    private static readonly MethodInfo _getDeclaredTitleMethod = typeof(BackgroundTaskExtensions)
+        .GetMethod(nameof(GetDeclaredTitle), BindingFlags.NonPublic | BindingFlags.Static);
+
     public static BackgroundTaskSettings GetDefaultSettings(this IBackgroundTask task)
     {
         var technicalName = task.GetTaskName();
+        var title = task.GetTitle()?.Value;
 
         var attribute = task.GetType().GetCustomAttribute<BackgroundTaskAttribute>();
         if (attribute != null)
@@ -17,7 +22,7 @@ public static class BackgroundTaskExtensions
             return new BackgroundTaskSettings
             {
                 Name = technicalName,
-                Title = !string.IsNullOrWhiteSpace(attribute.Title) ? attribute.Title : GetTitleFromTypeName(task.GetType().Name),
+                Title = title ?? (!string.IsNullOrWhiteSpace(attribute.Title) ? attribute.Title : GetTitleFromTypeName(task.GetType().Name)),
                 Enable = attribute.Enable,
                 Schedule = attribute.Schedule,
                 Description = attribute.Description,
@@ -30,14 +35,42 @@ public static class BackgroundTaskExtensions
         return new BackgroundTaskSettings()
         {
             Name = technicalName,
-            Title = GetTitleFromTypeName(task.GetType().Name),
+            Title = title ?? GetTitleFromTypeName(task.GetType().Name),
         };
+    }
+
+    /// <summary>
+    /// Tells whether a task is required by its feature, so its settings can't be changed, see
+    /// <see cref="BackgroundTaskAttribute.IsRequired"/>.
+    /// </summary>
+    public static bool IsRequired(this IBackgroundTask task)
+    {
+        return task.GetType().GetCustomAttribute<BackgroundTaskAttribute>()?.IsRequired == true;
     }
 
     public static IBackgroundTask GetTaskByName(this IEnumerable<IBackgroundTask> tasks, string name)
         => tasks.LastOrDefault(task => task.GetTaskName() == name);
 
     public static string GetTaskName(this IBackgroundTask task) => task.GetType().FullName;
+
+    /// <summary>
+    /// Gets the untranslated <see cref="IBackgroundTask.Title"/> declared by the type of a task.
+    /// </summary>
+    /// <param name="task">The background task.</param>
+    /// <returns>The title to translate, or <see langword="null"/> when the type of the task doesn't declare one.</returns>
+    public static LocalizationSource GetTitle(this IBackgroundTask task)
+    {
+        ArgumentNullException.ThrowIfNull(task);
+
+        // A static member can only be read from a type parameter, and the type of the task is only known at runtime.
+        return _getDeclaredTitleMethod
+            .MakeGenericMethod(task.GetType())
+            .CreateDelegate<Func<LocalizationSource>>()
+            .Invoke();
+    }
+
+    private static LocalizationSource GetDeclaredTitle<TTask>() where TTask : IBackgroundTask
+        => TTask.Title;
 
     /// <summary>
     /// Builds a readable title from the name of a task type that doesn't define one, for instance

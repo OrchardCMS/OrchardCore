@@ -41,8 +41,8 @@ public sealed class ImageProcessingCommands
 
     /// <summary>
     /// Gets or sets the background color used to fill padding for the <see cref="ResizeMode.Pad"/>
-    /// and <see cref="ResizeMode.BoxPad"/> modes, as a hexadecimal RGB string (for example
-    /// <c>ffffff</c>). <see langword="null"/> lets the engine use its default (white).
+    /// and <see cref="ResizeMode.BoxPad"/> modes, as a hexadecimal RGB or RGBA string (for example
+    /// <c>ffffff</c> or <c>ffffff80</c>). <see langword="null"/> lets the engine use its default (white).
     /// </summary>
     public string BackgroundColor { get; set; }
 

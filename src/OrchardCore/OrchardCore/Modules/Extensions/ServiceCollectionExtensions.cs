@@ -145,7 +145,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IHtmlLocalizerFactory, NullHtmlLocalizerFactory>();
 
         // Register no-op data localization services as defaults.
-        // These can be replaced when the OrchardCore.DataLocalization module is enabled.
+        // The OrchardCore.Localization feature replaces them.
         services.TryAddSingleton<IDataLocalizerFactory, NullDataLocalizerFactory>();
         services.TryAddTransient<IDataLocalizer>(sp =>
         {
@@ -171,6 +171,17 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IOrchardHelper, DefaultOrchardHelper>();
         services.AddSingleton<IClientIPAddressAccessor, DefaultClientIPAddressAccessor>();
         services.AddSingleton<ISlugService, SlugService>();
+
+        // Identifies this instance among the servers running the application, e.g. to tell which one runs a job.
+        services.AddOptions<NodeOptions>()
+            .Configure<IConfiguration>((options, configuration) =>
+            {
+                var id = configuration["OrchardCore:Node:Id"];
+                if (!string.IsNullOrWhiteSpace(id))
+                {
+                    options.Id = id.Trim();
+                }
+            });
 
         builder.ConfigureServices((services, serviceProvider) =>
         {

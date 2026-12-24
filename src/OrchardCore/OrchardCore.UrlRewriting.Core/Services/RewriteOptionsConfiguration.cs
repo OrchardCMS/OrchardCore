@@ -36,7 +36,7 @@ public sealed class RewriteOptionsConfiguration : IConfigureOptions<RewriteOptio
 
         foreach (var rule in rules.OrderBy(r => r.Order).ThenBy(r => r.CreatedUtc))
         {
-            var source = _serviceProvider.GetKeyedService<IUrlRewriteRuleSource>(rule.Source);
+            var source = _serviceProvider.GetKeyedRewriteRuleSource(rule.Source);
 
             if (source == null)
             {

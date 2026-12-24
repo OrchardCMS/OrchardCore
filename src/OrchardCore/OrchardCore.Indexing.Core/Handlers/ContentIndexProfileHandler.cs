@@ -59,7 +59,7 @@ public sealed class ContentIndexProfileHandler : IndexProfileHandlerBase
             return Task.CompletedTask;
         }
 
-        return _indexingService.ProcessRecordsAsync([context.IndexProfile.Id]);
+        return _indexingService.ProcessRecordsAsync([context.IndexProfile.Id], context.CancellationToken);
     }
 
     public override Task ExportingAsync(IndexProfileExportingContext context)

@@ -1,7 +1,6 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc.Routing;
 using OrchardCore.BackgroundTasks;
-using OrchardCore.Localization;
 using OrchardCore.BackgroundTasks.Controllers;
 using OrchardCore.BackgroundTasks.Models;
 using OrchardCore.BackgroundTasks.Services;
@@ -10,6 +9,7 @@ using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.Localization;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Documents;
 using OrchardCore.Environment.Cache;
@@ -92,6 +92,25 @@ public class BackgroundTaskControllerTests
 
         Assert.IsType<NotFoundResult>(result);
         monitor.Verify(x => x.RequestRunAsync(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Disable_RequiredTask_LeavesItEnabledAndNotifies()
+    {
+        var notifier = new TestNotifier();
+        var controller = CreateController(monitor: null, notifier, additionalTasks: [new RequiredTestBackgroundTask()]);
+        var name = typeof(RequiredTestBackgroundTask).FullName;
+
+        await controller.Disable(name, null);
+        await controller.IndexBulkActionPOST(new AdminIndexOptions { BulkAction = BackgroundTaskBulkAction.Disable }, [name]);
+        var edit = await controller.Edit(name);
+
+        Assert.IsType<RedirectToActionResult>(edit);
+        Assert.Equal(3, notifier.Entries.Count(entry => entry.Type == NotifyType.Warning));
+
+        var details = Assert.IsType<BackgroundTaskDetailsViewModel>(Assert.IsType<ViewResult>(await controller.Details(name)).Model);
+        Assert.True(details.IsRequired);
+        Assert.True(details.Enable);
     }
 
     [Fact]
@@ -337,6 +356,101 @@ public class BackgroundTaskControllerTests
         Assert.Equal("0 0 * * *", model.Schedule);
     }
 
+    [Fact]
+    public async Task Index_LocalizedTaskTitle_UsesLocalizedTitleForDisplaySearchAndSort()
+    {
+        var localizerFactory = CreateLocalizedFactory<FirstTestBackgroundTask>("First test task", "Zeta localisée");
+        var controller = CreateController(
+            CreateMonitor().Object,
+            new TestNotifier(),
+            localizerFactory: localizerFactory);
+
+        var allResult = await controller.Index(new AdminIndexOptions(), new PagerParameters());
+        var allModel = Assert.IsType<BackgroundTaskIndexViewModel>(Assert.IsType<ViewResult>(allResult).Model);
+        Assert.Equal(["Second test task", "Zeta localisée"], allModel.Tasks.Select(task => task.Title));
+
+        var filteredResult = await controller.Index(new AdminIndexOptions { Search = "localisée" }, new PagerParameters());
+        var filteredModel = Assert.IsType<BackgroundTaskIndexViewModel>(Assert.IsType<ViewResult>(filteredResult).Model);
+        var entry = Assert.Single(filteredModel.Tasks);
+        Assert.Equal("Zeta localisée", entry.Title);
+    }
+
+    [Fact]
+    public async Task Details_LocalizedTaskTitle_UsesLocalizedTitle()
+    {
+        var localizerFactory = CreateLocalizedFactory<FirstTestBackgroundTask>("First test task", "Première tâche");
+        var controller = CreateController(
+            CreateMonitor().Object,
+            new TestNotifier(),
+            localizerFactory: localizerFactory);
+
+        var result = await controller.Details(_firstTaskName);
+
+        var model = Assert.IsType<BackgroundTaskDetailsViewModel>(Assert.IsType<ViewResult>(result).Model);
+        Assert.Equal("Première tâche", model.Title);
+    }
+
+    [Fact]
+    public async Task Edit_LocalizedTaskTitle_UsesLocalizedTitleInViewModelAndKeepsUntranslatedTitleInSettings()
+    {
+        var document = new BackgroundTaskDocument();
+        var localizerFactory = CreateLocalizedFactory<FirstTestBackgroundTask>("First test task", "Première tâche");
+        var controller = CreateController(
+            CreateMonitor().Object,
+            new TestNotifier(),
+            localizerFactory: localizerFactory,
+            document: document);
+
+        var getResult = await controller.Edit(_firstTaskName);
+        var getModel = Assert.IsType<BackgroundTaskViewModel>(Assert.IsType<ViewResult>(getResult).Model);
+        Assert.Equal("Première tâche", getModel.Title);
+
+        var invalidResult = await controller.Edit(new BackgroundTaskViewModel { Name = _firstTaskName, Schedule = "invalid" });
+        var invalidModel = Assert.IsType<BackgroundTaskViewModel>(Assert.IsType<ViewResult>(invalidResult).Model);
+        Assert.Equal("Première tâche", invalidModel.Title);
+
+        controller.ModelState.Clear();
+        var validResult = await controller.Edit(new BackgroundTaskViewModel { Name = _firstTaskName, Schedule = "0 0 * * *" });
+        Assert.IsType<RedirectToActionResult>(validResult);
+        Assert.Equal("First test task", document.Settings[_firstTaskName].Title);
+    }
+
+    [Fact]
+    public async Task Run_LocalizedTaskTitle_UsesLocalizedTitleInNotification()
+    {
+        var monitor = new Mock<IBackgroundTaskMonitor>();
+        monitor
+            .Setup(x => x.RequestRunAsync(Tenant, _firstTaskName))
+            .ReturnsAsync(BackgroundTaskRunRequestResult.Queued);
+
+        var notifier = new TestNotifier();
+        var localizerFactory = CreateLocalizedFactory<FirstTestBackgroundTask>("First test task", "Première tâche");
+        var controller = CreateController(
+            monitor.Object,
+            notifier,
+            localizerFactory: localizerFactory);
+
+        await controller.Run(_firstTaskName, null);
+
+        var entry = Assert.Single(notifier.Entries);
+        Assert.Contains("Première tâche", entry.Message.Value);
+    }
+
+    private static IStringLocalizerFactory CreateLocalizedFactory<TTask>(string sourceValue, string translatedValue)
+    {
+        var localizer = new Mock<IStringLocalizer>();
+        localizer
+            .Setup(x => x[sourceValue])
+            .Returns(new LocalizedString(sourceValue, translatedValue));
+
+        var factory = new Mock<IStringLocalizerFactory>();
+        factory
+            .Setup(x => x.Create(It.IsAny<Type>()))
+            .Returns((Type type) => type == typeof(TTask) ? localizer.Object : new NullStringLocalizerFactory().Create(type));
+
+        return factory.Object;
+    }
+
     private static Mock<IBackgroundTaskMonitor> CreateMonitor(params BackgroundTaskState[] states)
     {
         var monitor = new Mock<IBackgroundTaskMonitor>();
@@ -347,15 +461,24 @@ public class BackgroundTaskControllerTests
         return monitor;
     }
 
-    private static BackgroundTaskController CreateController(IBackgroundTaskMonitor monitor, INotifier notifier, bool authorized = true)
+    private static BackgroundTaskController CreateController(
+        IBackgroundTaskMonitor monitor,
+        INotifier notifier,
+        bool authorized = true,
+        IStringLocalizerFactory localizerFactory = null,
+        BackgroundTaskDocument document = null,
+        IEnumerable<IBackgroundTask> additionalTasks = null)
     {
-        var document = new BackgroundTaskDocument();
-        document.Settings[_firstTaskName] = new BackgroundTaskSettings
+        if (document is null)
         {
-            Name = _firstTaskName,
-            Title = "First test task",
-            Schedule = "*/10 * * * *",
-        };
+            document = new BackgroundTaskDocument();
+            document.Settings[_firstTaskName] = new BackgroundTaskSettings
+            {
+                Name = _firstTaskName,
+                Title = "First test task",
+                Schedule = "*/10 * * * *",
+            };
+        }
 
         var documentManager = new Mock<IDocumentManager<BackgroundTaskDocument>>();
         documentManager
@@ -400,7 +523,7 @@ public class BackgroundTaskControllerTests
 
         return new BackgroundTaskController(
             authorizationService.Object,
-            [new FirstTestBackgroundTask(), new SecondTestBackgroundTask()],
+            [new FirstTestBackgroundTask(), new SecondTestBackgroundTask(), .. additionalTasks ?? []],
             new BackgroundTaskManager(documentManager.Object, Mock.Of<ISignal>()),
             monitor is null ? [] : [monitor],
             new ShellSettings { Name = Tenant },
@@ -411,7 +534,7 @@ public class BackgroundTaskControllerTests
             htmlLocalizer.Object,
             stringLocalizer.Object,
             notifier,
-            new NullStringLocalizerFactory())
+            localizerFactory ?? new NullStringLocalizerFactory())
         {
             ControllerContext = new ControllerContext
             {
@@ -424,14 +547,24 @@ public class BackgroundTaskControllerTests
         };
     }
 
-    [BackgroundTask(Title = "First test task", Schedule = "* * * * *")]
+    [BackgroundTask(Schedule = "* * * * *")]
     private sealed class FirstTestBackgroundTask : IBackgroundTask
     {
+        public static LocalizationSource Title { get; } = LocalizationSource.Create<FirstTestBackgroundTask>("First test task");
+
         public Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken) => Task.CompletedTask;
     }
 
-    [BackgroundTask(Title = "Second test task", Schedule = "0 0 * * *")]
+    [BackgroundTask(Schedule = "0 0 * * *")]
     private sealed class SecondTestBackgroundTask : IBackgroundTask
+    {
+        public static LocalizationSource Title { get; } = LocalizationSource.Create<SecondTestBackgroundTask>("Second test task");
+
+        public Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken) => Task.CompletedTask;
+    }
+
+    [BackgroundTask(Title = "Required test task", Schedule = "* * * * *", IsRequired = true)]
+    private sealed class RequiredTestBackgroundTask : IBackgroundTask
     {
         public Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken) => Task.CompletedTask;
     }

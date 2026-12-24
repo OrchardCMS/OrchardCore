@@ -1,0 +1,17 @@
+@model JobScheduleEditViewModel
+
+<zone Name="Title">
+    <breadcrumb name="JobSchedulesEdit" title="@(Model.IsNew ? T["Add schedule"] : T["Edit schedule"])">
+        <breadcrumb-item id="JobSchedules" action="Index" controller="JobSchedule" area="OrchardCore.Jobs" permission="@JobsPermissions.ViewJobs.Name">@T["Schedules"]</breadcrumb-item>
+    </breadcrumb>
+</zone>
+
+<div asp-validation-summary="ModelOnly"></div>
+<form asp-action="@(Model.IsNew ? "Create" : "Edit")" asp-route-scheduleId="@Model.ScheduleId" method="post" class="no-multisubmit">
+    @await DisplayAsync(Model.Editor)
+
+    <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel" role="button" asp-action="Index">@T["Cancel"]</a>
+        <button class="btn btn-primary save" type="submit">@T["Save"]</button>
+    </div>
+</form>
