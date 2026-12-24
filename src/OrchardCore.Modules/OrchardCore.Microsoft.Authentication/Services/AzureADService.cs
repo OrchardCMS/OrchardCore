@@ -39,6 +39,7 @@ public class AzureADService : IAzureADService
             aspect.CallbackPath = settings.CallbackPath;
             aspect.DisplayName = settings.DisplayName;
             aspect.TenantId = settings.TenantId;
+            aspect.SaveTokens = settings.SaveTokens;
         });
 
         await _siteService.UpdateSiteSettingsAsync(container);
