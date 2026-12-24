@@ -46,7 +46,7 @@ public class ContentFieldsProvider : IContentFieldProvider
             nameof(DateTimeField),
             new FieldTypeDescriptor
             {
-                Description = S => S["Date & time field"],
+                Description = S => S["Date and time field"],
                 FieldType = typeof(DateTimeGraphType),
                 ResolvedType = new DateTimeGraphType(),
                 UnderlyingType = typeof(DateTimeField),

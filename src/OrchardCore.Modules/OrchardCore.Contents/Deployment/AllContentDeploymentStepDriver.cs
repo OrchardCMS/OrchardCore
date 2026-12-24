@@ -21,7 +21,7 @@ public sealed class AllContentDeploymentStepDriver : DisplayDriver<DeploymentSte
         return Initialize<AllContentDeploymentStepViewModel>("AllContentDeploymentStep_Fields_Edit", model =>
         {
             model.ExportAsSetupRecipe = step.ExportAsSetupRecipe;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(ContentsLocalizationSources.Export, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(AllContentDeploymentStep step, UpdateEditorContext context)

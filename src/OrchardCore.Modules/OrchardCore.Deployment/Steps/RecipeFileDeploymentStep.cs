@@ -5,17 +5,13 @@ namespace OrchardCore.Deployment.Steps;
 /// <summary>
 /// Adds a Recipe file to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class RecipeFileDeploymentStep : DeploymentStep
+public class RecipeFileDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<RecipeFileDeploymentStep>("Deployment");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<RecipeFileDeploymentStep>("Recipe File");
+    public static string Name => nameof(RecipeFileDeploymentStep);
 
-    public RecipeFileDeploymentStep()
-    {
-        Name = nameof(RecipeFileDeploymentStep);
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => DeploymentLocalizationSources.Deployment;
+
+    public static LocalizationSource Title => DeploymentLocalizationSources.RecipeFile;
 
     public string RecipeName { get; set; }
 

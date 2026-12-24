@@ -6,13 +6,9 @@ namespace OrchardCore.Facebook.Deployment;
 /// <summary>
 /// Adds Facebook Login settings to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class FacebookLoginDeploymentStep : DeploymentStep
+public class FacebookLoginDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<FacebookLoginDeploymentStep>("Meta");
+    public static string Name => "Facebook Login";
 
-    public FacebookLoginDeploymentStep()
-    {
-        Name = "Facebook Login";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => FacebookLocalizationSources.Meta;
 }

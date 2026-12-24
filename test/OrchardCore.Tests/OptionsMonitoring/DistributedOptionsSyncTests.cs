@@ -1,98 +1,104 @@
 using Microsoft.Extensions.Caching.Distributed;
-using OrchardCore.Environment.Cache;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Builders;
 using OrchardCore.Environment.Shell.Builders.Models;
-using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Environment.Shell.Descriptor.Models;
 using OrchardCore.Environment.Shell.Distributed;
 using OrchardCore.Environment.Shell.Events;
 using OrchardCore.Environment.Shell.Removing;
-using OrchardCore.Environment.Shell.Scope;
 
 namespace OrchardCore.Tests.OptionsMonitoring;
 
+/// <summary>
+/// After the options of a tenant are updated, <see cref="IShellEvents.ReleasingAsync"/> is invoked without releasing the tenant.
+/// </summary>
 public class DistributedOptionsSyncTests
 {
     private const string TenantName = "Tenant1";
 
+    // Enough for the hosted service to check the distributed cache, which it does every second.
+    private static readonly TimeSpan s_syncingPeriod = TimeSpan.FromSeconds(2.5);
+
     [Fact]
-    public async Task OptionsUpdated_OnAnotherInstance_RefreshesOptionsAfterSynchronizationLatency()
+    public async Task ReleasingAsync_WithoutLocalRelease_ReleasesTenantOnlyOnOtherInstances()
     {
         var distributedCache = new SharedDistributedCache();
 
-        var origin = new Instance(distributedCache, TimeSpan.FromSeconds(3));
-        var other = new Instance(distributedCache, TimeSpan.FromSeconds(3));
+        var origin = new Instance(distributedCache);
+        var other = new Instance(distributedCache);
 
-        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        await origin.ShellHost.Object.ReleasingAsync(TenantName);
+        await RunUntilAsync(() => !other.ReleasedTenants.IsEmpty, origin, other);
 
-        await other.HostedService.StartAsync(cts.Token);
-
-        try
-        {
-            var originVersion = origin.Monitor.CurrentValue.Version;
-            var otherVersion = other.Monitor.CurrentValue.Version;
-
-            await origin.ShellOptionsEvents.InvokeUpdatedAsync(TenantName);
-
-            // The document identifiers cached by the other instance may not be expired yet.
-            await Task.Delay(TimeSpan.FromSeconds(2), cts.Token);
-
-            Assert.Equal(otherVersion, other.Monitor.CurrentValue.Version);
-
-            while (other.Monitor.CurrentValue.Version == otherVersion)
-            {
-                await Task.Delay(100, cts.Token);
-            }
-
-            Assert.False(other.TenantContext.Released);
-
-            // The instance that updated the options is not refreshed again.
-            Assert.Equal(originVersion, origin.Monitor.CurrentValue.Version);
-        }
-        finally
-        {
-            await other.HostedService.StopAsync(CancellationToken.None);
-        }
+        Assert.Equal([TenantName], other.ReleasedTenants);
+        Assert.Empty(origin.ReleasedTenants);
     }
 
     [Fact]
-    public async Task OptionsUpdated_OnAnotherInstanceBeforeLocalUpdate_RefreshesOptionsOfBothInstances()
+    public async Task ReleasingAsync_OnBothInstancesBeforeSyncing_ReleasesTenantOnBothInstances()
     {
         var distributedCache = new SharedDistributedCache();
 
-        var origin = new Instance(distributedCache, TimeSpan.Zero);
-        var other = new Instance(distributedCache, TimeSpan.Zero);
+        var origin = new Instance(distributedCache);
+        var other = new Instance(distributedCache);
 
-        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        // The other instance updates the options before it could sync the update of the first instance.
+        await origin.ShellHost.Object.ReleasingAsync(TenantName);
+        await other.ShellHost.Object.ReleasingAsync(TenantName);
+        await RunUntilAsync(() => !origin.ReleasedTenants.IsEmpty && !other.ReleasedTenants.IsEmpty, origin, other);
 
-        var originVersion = origin.Monitor.CurrentValue.Version;
-        var otherVersion = other.Monitor.CurrentValue.Version;
+        Assert.Equal([TenantName], origin.ReleasedTenants);
+        Assert.Equal([TenantName], other.ReleasedTenants);
+    }
 
-        // The other instance updates its own options before it could sync the update of the first instance.
-        await origin.ShellOptionsEvents.InvokeUpdatedAsync(TenantName);
-        await other.ShellOptionsEvents.InvokeUpdatedAsync(TenantName);
+    [Fact]
+    public async Task ReleasingAsync_DistributedCacheCleared_DoesNotReleaseTenantLocally()
+    {
+        var distributedCache = new SharedDistributedCache();
 
-        await origin.HostedService.StartAsync(cts.Token);
-        await other.HostedService.StartAsync(cts.Token);
+        var origin = new Instance(distributedCache);
+        var other = new Instance(distributedCache);
+
+        await origin.ShellHost.Object.ReleasingAsync(TenantName);
+        distributedCache.Clear();
+        await origin.ShellHost.Object.ReleasingAsync(TenantName);
+        await RunUntilAsync(() => !other.ReleasedTenants.IsEmpty, origin, other);
+
+        Assert.Empty(origin.ReleasedTenants);
+    }
+
+    private static async Task RunUntilAsync(Func<bool> condition, params Instance[] instances)
+    {
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
+        cts.CancelAfter(TimeSpan.FromSeconds(30));
+
+        foreach (var instance in instances)
+        {
+            await instance.HostedService.StartAsync(cts.Token);
+        }
 
         try
         {
-            while (origin.Monitor.CurrentValue.Version == originVersion || other.Monitor.CurrentValue.Version == otherVersion)
+            while (!condition())
             {
                 await Task.Delay(100, cts.Token);
             }
+
+            // Let all the instances sync again, to check that a tenant is not released more than expected.
+            await Task.Delay(s_syncingPeriod, cts.Token);
         }
         finally
         {
-            await origin.HostedService.StopAsync(CancellationToken.None);
-            await other.HostedService.StopAsync(CancellationToken.None);
+            foreach (var instance in instances)
+            {
+                await instance.HostedService.StopAsync(CancellationToken.None);
+            }
         }
     }
 
     private sealed class Instance
     {
-        public Instance(IDistributedCache distributedCache, TimeSpan synchronizationLatency)
+        public Instance(IDistributedCache distributedCache)
         {
             var defaultContext = new ShellContext
             {
@@ -107,31 +113,7 @@ public class DistributedOptionsSyncTests
                 ServiceProvider = new ServiceCollection().BuildServiceProvider(),
             };
 
-            var version = 0;
-            var tenantServices = new ServiceCollection()
-                .AddLogging()
-                .AddSingleton<ISignal, Signal>()
-                .AddOptions()
-                .ConfigureAll<TestOptions>(options => options.Version = Interlocked.Increment(ref version))
-                .AddSignalOptionsChangeTokenSource<TestOptions>();
-
-            var tenantConfiguration = new ConfigurationBuilder()
-                .AddInMemoryCollection(new Dictionary<string, string>
-                {
-                    ["Documents:SynchronizationLatency"] = synchronizationLatency.ToString(),
-                })
-                .Build();
-
-            var tenantSettings = new ShellSettings(new ShellConfiguration(), new ShellConfiguration(tenantConfiguration))
-            {
-                Name = TenantName,
-            }.AsRunning();
-
-            TenantContext = new ShellContext
-            {
-                Settings = tenantSettings,
-                ServiceProvider = tenantServices.BuildServiceProvider(),
-            };
+            var tenantSettings = new ShellSettings { Name = TenantName }.AsRunning();
 
             var distributedServices = new ServiceCollection()
                 .AddSingleton<DistributedShellMarkerService>()
@@ -147,31 +129,27 @@ public class DistributedOptionsSyncTests
                     ServiceProvider = distributedServices.BuildServiceProvider(),
                 });
 
-            ShellOptionsEvents = new ShellOptionsEvents();
+            ShellHost.SetupAllProperties();
+            ShellHost.Setup(host => host.TryGetShellContext(ShellSettings.DefaultShellName, out defaultContext)).Returns(true);
+            ShellHost.Setup(host => host.GetAllSettings()).Returns([defaultContext.Settings, tenantSettings]);
+            ShellHost
+                .Setup(host => host.ReleaseShellContextAsync(It.IsAny<ShellSettings>(), false))
+                .Callback<ShellSettings, bool>((settings, _) => ReleasedTenants.Enqueue(settings.Name))
+                .Returns(Task.CompletedTask);
 
             HostedService = new DistributedShellHostedService(
-                new FakeShellHost(defaultContext, TenantContext),
+                ShellHost.Object,
                 shellContextFactory.Object,
                 Mock.Of<IShellSettingsManager>(),
                 Mock.Of<IShellRemovalManager>(),
-                ShellOptionsEvents,
                 NullLogger<DistributedShellHostedService>.Instance);
-
-            Monitor = TenantContext.ServiceProvider.GetRequiredService<IOptionsMonitor<TestOptions>>();
         }
 
-        public ShellContext TenantContext { get; }
-
-        public ShellOptionsEvents ShellOptionsEvents { get; }
+        public Mock<IShellHost> ShellHost { get; } = new();
 
         public DistributedShellHostedService HostedService { get; }
 
-        public IOptionsMonitor<TestOptions> Monitor { get; }
-    }
-
-    private sealed class TestOptions
-    {
-        public int Version { get; set; }
+        public ConcurrentQueue<string> ReleasedTenants { get; } = [];
     }
 
     /// <summary>
@@ -179,7 +157,9 @@ public class DistributedOptionsSyncTests
     /// </summary>
     private sealed class SharedDistributedCache : IDistributedCache
     {
-        private readonly MemoryDistributedCache _cache = new(Options.Create(new MemoryDistributedCacheOptions()));
+        private MemoryDistributedCache _cache = CreateCache();
+
+        public void Clear() => _cache = CreateCache();
 
         public byte[] Get(string key) => _cache.Get(key);
 
@@ -197,53 +177,7 @@ public class DistributedOptionsSyncTests
 
         public Task SetAsync(string key, byte[] value, DistributedCacheEntryOptions options, CancellationToken token = default)
             => _cache.SetAsync(key, value, options, token);
-    }
 
-    private sealed class FakeShellHost : IShellHost
-    {
-        private readonly Dictionary<string, ShellContext> _contexts;
-
-        public FakeShellHost(params ShellContext[] contexts)
-        {
-            _contexts = contexts.ToDictionary(context => context.Settings.Name);
-        }
-
-        public ShellsEvent LoadingAsync { get; set; }
-
-        public ShellEvent ReleasingAsync { get; set; }
-
-        public ShellEvent ReloadingAsync { get; set; }
-
-        public ShellEvent RemovingAsync { get; set; }
-
-        public bool TryGetShellContext(string name, out ShellContext shellContext) => _contexts.TryGetValue(name, out shellContext);
-
-        public bool TryGetSettings(string name, out ShellSettings settings)
-        {
-            settings = _contexts.TryGetValue(name, out var context) ? context.Settings : null;
-            return settings is not null;
-        }
-
-        public IEnumerable<ShellSettings> GetAllSettings() => _contexts.Values.Select(context => context.Settings);
-
-        public IEnumerable<ShellContext> ListShellContexts() => _contexts.Values;
-
-        public Task ReleaseShellContextAsync(ShellSettings settings, bool eventSource = true) => throw new NotSupportedException();
-
-        public Task ReloadShellContextAsync(ShellSettings settings, bool eventSource = true) => throw new NotSupportedException();
-
-        public Task InitializeAsync() => throw new NotSupportedException();
-
-        public Task<ShellContext> GetOrCreateShellContextAsync(ShellSettings settings) => throw new NotSupportedException();
-
-        public Task<ShellScope> GetScopeAsync(ShellSettings settings) => throw new NotSupportedException();
-
-        public Task UpdateShellSettingsAsync(ShellSettings settings) => throw new NotSupportedException();
-
-        public Task RemoveShellSettingsAsync(ShellSettings settings) => throw new NotSupportedException();
-
-        public Task RemoveShellContextAsync(ShellSettings settings, bool eventSource = true) => throw new NotSupportedException();
-
-        public Task ChangedAsync(ShellDescriptor descriptor, ShellSettings settings) => throw new NotSupportedException();
+        private static MemoryDistributedCache CreateCache() => new(Options.Create(new MemoryDistributedCacheOptions()));
     }
 }

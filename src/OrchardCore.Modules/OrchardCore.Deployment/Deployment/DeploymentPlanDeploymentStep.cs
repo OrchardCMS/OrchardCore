@@ -5,17 +5,13 @@ namespace OrchardCore.Deployment.Deployment;
 /// <summary>
 /// Adds deployment plans to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class DeploymentPlanDeploymentStep : DeploymentStep
+public class DeploymentPlanDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<DeploymentPlanDeploymentStep>("Deployment");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<DeploymentPlanDeploymentStep>("Deployment Plans");
+    public static string Name => "DeploymentPlan";
 
-    public DeploymentPlanDeploymentStep()
-    {
-        Name = "DeploymentPlan";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => DeploymentLocalizationSources.Deployment;
+
+    public static LocalizationSource Title => DeploymentLocalizationSources.DeploymentPlans;
 
     public bool IncludeAll { get; set; } = true;
 

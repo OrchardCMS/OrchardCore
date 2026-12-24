@@ -1,5 +1,6 @@
 using OrchardCore.AdminMenu;
 using OrchardCore.AdminMenu.Services;
+using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.Lists.AdminNodes;
 using OrchardCore.Localization.Data;
 
@@ -7,20 +8,37 @@ namespace OrchardCore.Lists.Services;
 
 public class ListsAdminNodeDataLocalizationProvider : AdminNodeDataLocalizationProvider
 {
-    public ListsAdminNodeDataLocalizationProvider(IAdminMenuAccessor adminMenuAccessor) : base(adminMenuAccessor)
+    private readonly IContentDefinitionManager _contentDefinitionManager;
+
+    public ListsAdminNodeDataLocalizationProvider(
+        IAdminMenuAccessor adminMenuAccessor,
+        IContentDefinitionManager contentDefinitionManager)
+        : base(adminMenuAccessor)
     {
+        _contentDefinitionManager = contentDefinitionManager;
     }
 
     public override async Task<IEnumerable<DataLocalizedString>> GetDescriptorsAsync()
     {
-        var adminMenuList = await GetAdminMenusAsync();
+        var descriptors = new List<DataLocalizedString>();
 
-        return adminMenuList.SelectMany(m =>
+        foreach (var adminMenu in await GetAdminMenusAsync())
         {
-            var context = DataLocalizationContext.AdminMenu(m.Name);
+            var context = DataLocalizationContext.AdminMenu(adminMenu.Name);
 
-            return m.MenuItems.OfType<ListsAdminNode>()
-                .Select(n => new DataLocalizedString(context, n.ContentType, string.Empty));
-        });
+            // The menu only shows the name of the content type as the parent of the content items. The content items are
+            // not listed, as their titles are content.
+            foreach (var node in GetNodes<ListsAdminNode>(adminMenu).Where(n => n.AddContentTypeAsParent && !string.IsNullOrEmpty(n.ContentType)))
+            {
+                var contentTypeDefinition = await _contentDefinitionManager.GetTypeDefinitionAsync(node.ContentType);
+
+                if (contentTypeDefinition is not null)
+                {
+                    descriptors.Add(new DataLocalizedString(context, contentTypeDefinition.DisplayName, string.Empty));
+                }
+            }
+        }
+
+        return descriptors;
     }
 }

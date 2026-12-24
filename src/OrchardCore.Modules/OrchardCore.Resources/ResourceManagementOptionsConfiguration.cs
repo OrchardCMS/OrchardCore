@@ -141,38 +141,6 @@ public sealed class ResourceManagementOptionsConfiguration
             .SetVersion("3.5.1");
 
         manifest
-            .DefineScript("jQuery")
-            .SetUrl(
-                "~/OrchardCore.Resources/Vendor/jquery-3.4.1/jquery.min.js",
-                "~/OrchardCore.Resources/Vendor/jquery-3.4.1/jquery.js"
-            )
-            .SetCdn(
-                "https://code.jquery.com/jquery-3.4.1.min.js",
-                "https://code.jquery.com/jquery-3.4.1.js"
-            )
-            .SetCdnIntegrity(
-                "sha384-vk5WoKIaW/vJyUAd9n/wmopsmNhiy+L2Z+SBxGYnUkunIxVxAv/UtMOhba/xskxh",
-                "sha384-mlceH9HlqLp7GMKHrj5Ara1+LvdTZVMx4S1U43/NxCvAkzIo8WJ0FE7duLel3wVo"
-            )
-            .SetVersion("3.4.1");
-
-        manifest
-            .DefineScript("jQuery.slim")
-            .SetUrl(
-                "~/OrchardCore.Resources/Vendor/jquery-3.4.1/jquery.slim.min.js",
-                "~/OrchardCore.Resources/Vendor/jquery-3.4.1/jquery.slim.js"
-            )
-            .SetCdn(
-                "https://code.jquery.com/jquery-3.4.1.slim.min.js",
-                "https://code.jquery.com/jquery-3.4.1.slim.js"
-            )
-            .SetCdnIntegrity(
-                "sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n",
-                "sha384-teRaFq/YbXOM/9FZ1qTavgUgTagWUPsk6xapwcjkrkBHoWvKdZZuAeV8hhaykl+G"
-            )
-            .SetVersion("3.4.1");
-
-        manifest
             .DefineScript("jQuery.easing")
             .SetDependencies("jQuery")
             .SetUrl(
@@ -1146,6 +1114,8 @@ public sealed class ResourceManagementOptionsConfiguration
             )
             .SetVersion("3.5.13");
 
+        // The 'vue-multiselect' script is obsolete and will be removed in the next major version: nothing in Orchard Core
+        // uses it, use the 'bootstrap-select' resources instead.
         manifest
             .DefineScript("vue-multiselect")
             .SetDependencies("vuejs")
@@ -1163,6 +1133,8 @@ public sealed class ResourceManagementOptionsConfiguration
             )
             .SetVersion("3.2.0");
 
+        // The 'vue-multiselect' style is obsolete and will be removed in the next major version: nothing in Orchard Core
+        // uses it, use the 'bootstrap-select' resources instead.
         manifest
             .DefineStyle("vue-multiselect")
             .SetUrl(

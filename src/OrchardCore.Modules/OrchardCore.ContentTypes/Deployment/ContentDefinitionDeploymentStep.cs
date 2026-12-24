@@ -6,17 +6,13 @@ namespace OrchardCore.ContentTypes.Deployment;
 /// <summary>
 /// Adds selected content definitions to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class ContentDefinitionDeploymentStep : DeploymentStep
+public class ContentDefinitionDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<ContentDefinitionDeploymentStep>("Content Management");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<ContentDefinitionDeploymentStep>("Update Content Definitions");
+    public static string Name => "ContentDefinition";
 
-    public ContentDefinitionDeploymentStep()
-    {
-        Name = "ContentDefinition";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
+
+    public static LocalizationSource Title => ContentTypesLocalizationSources.UpdateContentDefinitions;
 
     public bool IncludeAll { get; set; }
 

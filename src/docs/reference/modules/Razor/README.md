@@ -27,7 +27,7 @@ Many extensions methods are available in Razor with `@Orchard`.
 | `SanitizeHtml(string html)`                                                                                                                   | [OrchardCore.Infrastructure](../Sanitizer/README.md#razor-helper)                 | Sanitizes an HTML string.                                                                                               |
 | `QueryListItemsCountAsync(string listContentItemId, Expression<Func<ContentItemIndex, bool>> itemPredicate = null)`                           | OrchardCore.Lists                                                                 | Returns list count.                                                                                                     |
 | `QueryListItemsAsync(string listContentItemId, Expression<Func<ContentItemIndex, bool>> itemPredicate = null)`                                | [OrchardCore.List](../../modules/Lists/README.md#orchard-helpers)                 | Returns list items.                                                                                                     |
-| `MarkdownToHtmlAsync(string markdown, bool sanitize = true, bool renderLiquid = false)`                                                       | [OrchardCore.Markdown](../../modules/Markdown/README.md#razor-helper)             | Converts Markdown string to HTML.                                                                                       |
+| `MarkdownToHtmlAsync(string markdown, bool sanitize = true)`                                                                                  | [OrchardCore.Markdown](../../modules/Markdown/README.md#razor-helper)             | Converts Markdown to HTML, processes shortcodes, and optionally sanitizes the result.                                   |
 | `AssetUrl(string assetPath, int? width = null, int? height = null, ResizeMode resizeMode = ResizeMode.Undefined, bool appendVersion = false)` | [OrchardCore.Media](../../modules/Media/README.md#razor-helpers)                  | Returns the relative URL of the specifier asset path with optional resizing parameters.                                 |
 | `ImageResizeUrl(string imagePath, int? width = null, int? height = null, ResizeMode resizeMode = ResizeMode.Undefined)`                       | [OrchardCore.Media](../../modules/Media/README.md#razor-helpers)                  | Returns a URL with custom resizing parameters for an existing image path.                                               |
 | `ContentQueryAsync(string queryName)`                                                                                                         | [OrchardCore.Queries](../../modules/Queries/README.md#razor-helpers)              | Returns a List of Content items                                                                                         |
@@ -62,3 +62,10 @@ public MyClass(IOrchardHelper orchard)
 
 !!! note
     If the extension method you want to use cannot be found (in a Theme for example), do not forget to reference the corresponding module.
+
+## Video
+
+This video uses the Orchard Core Razor helpers and tag helpers in a theme.
+
+<!-- video:razor-helpers -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lN1GW9Wna_U" title="Razor Helpers and Tag Helpers for Orchard Core Themes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

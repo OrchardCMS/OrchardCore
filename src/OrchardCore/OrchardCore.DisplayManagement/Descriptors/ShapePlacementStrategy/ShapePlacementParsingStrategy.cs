@@ -43,7 +43,7 @@ public class ShapePlacementParsingStrategy : ShapeTableProvider, IShapeTableHarv
         if (!_placementFileCache.TryGetValue(featureDescriptor.Extension.Id, out var placementFile))
         {
             // TODO : (ngm) Replace with configuration Provider and read from that.
-            // Dont use JSON Deserializer directly.
+            // Don't use JSON Deserializer directly.
             var virtualFileInfo = _hostingEnvironment
                 .GetExtensionFileInfo(featureDescriptor.Extension, "placement.json");
 
@@ -86,13 +86,15 @@ public class ShapePlacementParsingStrategy : ShapeTableProvider, IShapeTableHarv
                     _predicateCache[filter] = predicate;
                 }
 
+                // The tab and card names of a placement file are data, translated with data localization.
                 var placement = new PlacementInfo(
                     filter.Location,
                     null,
                     filter.ShapeType,
                     null,
                     filter.Alternates,
-                    filter.Wrappers
+                    filter.Wrappers,
+                    isDataOwned: true
                 );
 
                 builder.Describe(shapeType)

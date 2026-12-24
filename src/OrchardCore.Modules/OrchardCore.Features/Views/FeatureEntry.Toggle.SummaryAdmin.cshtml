@@ -1,0 +1,64 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@using OrchardCore.DisplayManagement.Views
+@using OrchardCore.Features.Models
+
+@model ShapeViewModel<FeatureEntry>
+
+@{
+    var entry = Model.Value;
+    var feature = entry.Feature;
+    var descriptor = feature.Descriptor;
+    var toggleId = "feature-toggle-" + Html.GenerateIdFromName(descriptor.Id);
+
+    // A switch that can't be turned says why, as its tooltip and to screen readers.
+    LocalizedHtmlString reason = null;
+
+    if (!entry.CanToggle)
+    {
+        if (descriptor.EnabledByDependencyOnly)
+        {
+            reason = feature.IsEnabled
+                ? T["This feature is enabled because another feature depends on it."]
+                : T["This feature is enabled when a feature depending on it is enabled."];
+        }
+        else if (feature.IsEnabled && entry.IsAlwaysEnabled)
+        {
+            reason = T["This feature is always enabled."];
+        }
+        else if (feature.IsEnabled)
+        {
+            reason = T["This feature can't be disabled."];
+        }
+        else if (entry.MissingDependencies.Count > 0)
+        {
+            reason = T["This feature can't be enabled, as some of its dependencies are not available."];
+        }
+        else
+        {
+            reason = T["This feature can't be enabled from here."];
+        }
+    }
+}
+
+<div class="feature-toggle d-flex align-items-center justify-content-end gap-2">
+    @* Filled by the script while the switch, or one it depends on, has a change to save. *@
+    <span class="feature-pending badge rounded-pill text-bg-warning fw-normal d-none" aria-live="polite"></span>
+    <span class="d-inline-flex" data-bs-toggle="@(reason != null ? "tooltip" : null)" data-bs-placement="@(reason != null ? "left" : null)" data-bs-title="@reason?.Value">
+        <span class="form-check form-switch m-0">
+            <input type="checkbox"
+                   class="form-check-input feature-switch"
+                   role="switch"
+                   id="@toggleId"
+                   data-feature-id="@descriptor.Id"
+                   data-feature-name="@descriptor.Name"
+                   checked="@feature.IsEnabled"
+                   disabled="@(!entry.CanToggle)"
+                   aria-describedby="@(reason != null ? toggleId + "-reason" : null)" />
+            <label class="form-check-label visually-hidden" for="@toggleId">@T["Enable {0}", descriptor.Name]</label>
+        </span>
+    </span>
+    @if (reason != null)
+    {
+        <span id="@(toggleId)-reason" class="visually-hidden">@reason</span>
+    }
+</div>

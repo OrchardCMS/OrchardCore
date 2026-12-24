@@ -6,15 +6,11 @@ namespace OrchardCore.ContentTypes.Deployment;
 /// <summary>
 /// Deletes selected content definitions to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class DeleteContentDefinitionDeploymentStep : DeploymentStep
+public class DeleteContentDefinitionDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<DeleteContentDefinitionDeploymentStep>("Content Management");
+    public static string Name => "DeleteContentDefinition";
 
-    public DeleteContentDefinitionDeploymentStep()
-    {
-        Name = "DeleteContentDefinition";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 
     public string[] ContentTypes { get; set; } = [];
 

@@ -6,15 +6,11 @@ namespace OrchardCore.DataLocalization.Deployment;
 /// <summary>
 /// Adds translations to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class TranslationsDeploymentStep : DeploymentStep
+public class TranslationsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<TranslationsDeploymentStep>("Internationalization");
+    public static string Name => "Translations";
 
-    public TranslationsDeploymentStep()
-    {
-        Name = "Translations";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => DataLocalizationLocalizationSources.Internationalization;
 
     /// <summary>
     /// Gets or sets whether to include all cultures or selected cultures.

@@ -17,6 +17,6 @@ public sealed class AllWorkflowTypeDeploymentStepDriver : DisplayDriver<Deployme
 
     public override IDisplayResult Edit(AllWorkflowTypeDeploymentStep step, BuildEditorContext context)
     {
-        return View("AllWorkflowTypeDeploymentStep_Fields_Edit", step).Location("Content");
+        return View("AllWorkflowTypeDeploymentStep_Fields_Edit", step).Location(l => l.Zone("Content").Card(WorkflowsLocalizationSources.Workflows, "10"));
     }
 }

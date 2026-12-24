@@ -6,13 +6,9 @@ namespace OrchardCore.Layers.Deployment;
 /// <summary>
 /// Adds layers to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllLayersDeploymentStep : DeploymentStep
+public class AllLayersDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<AllLayersDeploymentStep>("Content");
+    public static string Name => "AllLayers";
 
-    public AllLayersDeploymentStep()
-    {
-        Name = "AllLayers";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Content;
 }

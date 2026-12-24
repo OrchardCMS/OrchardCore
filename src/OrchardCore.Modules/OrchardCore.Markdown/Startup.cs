@@ -17,7 +17,6 @@ using OrchardCore.Markdown.Indexing;
 using OrchardCore.Markdown.Models;
 using OrchardCore.Markdown.Services;
 using OrchardCore.Markdown.Settings;
-using OrchardCore.Markdown.ViewModels;
 using OrchardCore.Modules;
 
 namespace OrchardCore.Markdown;
@@ -35,10 +34,8 @@ public sealed class Startup : StartupBase
 
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.Configure<TemplateOptions>(o =>
+        services.Configure<TemplateOptionsBuilder>(o =>
         {
-            o.MemberAccessStrategy.Register<MarkdownBodyPartViewModel>();
-            o.MemberAccessStrategy.Register<MarkdownFieldViewModel>();
         })
         .AddLiquidFilter<Markdownify>("markdownify");
 
@@ -69,7 +66,10 @@ public sealed class Startup : StartupBase
             pipeline.Configure(extensions);
         });
 
-        services.AddScoped<IMarkdownService, DefaultMarkdownService>();
+        // The Markdig pipeline is thread-safe, building it once per tenant prevents rebuilding it on each request.
+        services.AddSingleton<IMarkdownService, DefaultMarkdownService>();
+        services.AddScoped<IMarkdownDisplayService, MarkdownDisplayService>();
+
         services.AddResourceConfiguration<ResourceManagementOptionsConfiguration>();
     }
 }

@@ -27,6 +27,11 @@ window.notificationManager = function () {
         if (unreadBadgeSelector) {
             unreadElement = document.querySelector(unreadBadgeSelector);
 
+            // A capped count, such as '100+', is only a lower bound: it can't be decremented.
+            if (unreadElement?.dataset.capped === 'true') {
+                unreadElement = null;
+            }
+
             if (unreadElement) {
                 totalUnread = parseInt(unreadElement.innerText)
             }
@@ -62,7 +67,13 @@ window.notificationManager = function () {
                             'Content-Type': 'application/json'
                         },
                         body: JSON.stringify({ messageId: messageId })
-                    }).then(response => response.json())
+                    }).then(response => {
+                        if (!response.ok) {
+                            throw new Error('Failed to mark the notification as read (HTTP ' + response.status + ').');
+                        }
+
+                        return response.json();
+                    })
                         .then(result => {
                             if (result.updated) {
 
@@ -93,8 +104,18 @@ window.notificationManager = function () {
                             var targetUrl = e.target.getAttribute('data-target-url');
 
                             if (targetUrl) {
-                                window.location.href = targetUrl;
+                                var url = new URL(targetUrl, document.baseURI);
+
+                                // Other schemes, such as 'javascript:', would run a script in the page.
+                                if (url.protocol === 'http:' || url.protocol === 'https:') {
+                                    window.location.assign(url.href);
+                                }
                             }
+                        })
+                        .catch(error => {
+                            // Allow the message to be marked as read again on the next click.
+                            removeItem(reading, messageId);
+                            console.error(error);
                         });
                 });
             });
