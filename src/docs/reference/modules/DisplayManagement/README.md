@@ -57,6 +57,32 @@ Note: you need to add `@addTagHelper *, OrchardCore.Contents.TagHelpers` to your
     {% contentitem alias: "alias:main-menu", display_type: "Detail" %}
     ```
 
+#### Linking to a content item
+
+Use the `display-for` attribute on an anchor to link to the display page of a content item. If the content item has a preview URL, for example from `PreviewPart`, the link uses that URL instead.
+
+In Razor, add the tag helpers to your `_ViewImports.cshtml` file:
+
+```razor
+@addTagHelper *, OrchardCore.Contents.TagHelpers
+```
+
+The project file must also have a direct reference to `OrchardCore.Contents.TagHelpers`.
+
+=== "Razor"
+
+    ``` html
+    <a display-for="@Model.ContentItem">View content</a>
+    ```
+
+=== "Liquid"
+
+    ``` liquid
+    {% a display_for: Model.ContentItem %}View content{% enda %}
+    ```
+
+The `edit-for`, `admin-for`, `remove-for` and `create-for` attributes (`edit_for`, `admin_for`, `remove_for` and `create_for` in Liquid) link to the matching admin pages of the content item.
+
 #### Manipulating shape metadata
 
 It's possible to manipulate a shape's metadata by using the `metadata` tag helper as a child of the shape's tag helper. The metadata tag helper allows you to:
@@ -151,7 +177,7 @@ dotnet-counters monitor --name OrchardCore.Cms.Web --counters OrchardCore.Displa
 
 #### `DateTime`
 
-Renders a `Date` and `Time` value using the TimeZone of the request.
+Renders a `Date` and `Time` value using the TimeZone of the request, in a `<time>` element whose `datetime` attribute is the UTC date and time.
 
 | Parameter | Type        | Description                                                                                                                                                                                                   |
 |-----------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -161,12 +187,24 @@ Renders a `Date` and `Time` value using the TimeZone of the request.
 Tag helper example:
 
 ```html
-<datetime utc="@contentItem.CreatedUtc" />
+<datetime utc="@contentItem.CreatedUtc" format="MMMM d, yyyy" />
+```
+
+Liquid example:
+
+```liquid
+{{ "DateTime" | shape_new: utc: Model.ContentItem.CreatedUtc, format: "MMMM d, yyyy" | shape_render }}
+```
+
+Result:
+
+```html
+<time datetime="2019-04-30 12:30:00Z">April 30, 2019</time>
 ```
 
 #### `TimeSpan`
 
-Renders a relative textual representation of a `Date` and `Time` interval.
+Renders a relative textual representation of a `Date` and `Time` interval, in a `<time>` element whose `datetime` attribute is the `Utc` date and time.
 
 | Parameter | Type        | Description                                                                 |
 |-----------|-------------|-----------------------------------------------------------------------------|
@@ -181,8 +219,27 @@ Tag helper example:
 
 Result:
 
-```text
-3 days ago
+```html
+<time datetime="2019-04-27 12:30:00Z">3 days ago</time>
+```
+
+#### Rendering a date as text
+
+The `DateTime` and `TimeSpan` shapes render an HTML element, so don't use them where only text is allowed, such as in an attribute, a `<title>` or an `<option>`. Convert the date to the time zone of the request and format it instead.
+
+Razor example:
+
+```html
+@using System.Globalization
+@inject OrchardCore.Modules.ILocalClock LocalClock
+
+<span title="@((await LocalClock.ConvertToLocalAsync(createdUtc)).ToString("g", CultureInfo.CurrentUICulture))">...</span>
+```
+
+Liquid example:
+
+```liquid
+<span title="{{ Model.ContentItem.CreatedUtc | local | date: "%c" }}">...</span>
 ```
 
 #### `Duration`

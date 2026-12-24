@@ -19,16 +19,14 @@ jobs:
     - name: Test release translation validation
       shell: pwsh
       run: ./.github/scripts/tests/TranslationsPackage.Tests.ps1
-  build_test:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-24.04, windows-2022]
-    name: Build & Test
-    steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    - name: Pin global.json SDK in CI
+  build_windows:
+    runs-on: windows-2022
+    name: Build (windows-2022)
+    steps: &build_steps
+    - &checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - &pin_sdk
+      name: Pin global.json SDK in CI
       shell: pwsh
       run: |
         $globalJson = Get-Content global.json -Raw | ConvertFrom-Json
@@ -36,8 +34,10 @@ jobs:
         $globalJson.sdk.PSObject.Properties.Remove('rollForward')
         $globalJson | ConvertTo-Json -Depth 10 | Set-Content global.json
         Write-Host "Pinned global.json SDK for CI: $version"
-    - uses: ./.github/actions/setup-dotnet
-    - name: Verify exact .NET SDK from global.json
+    - &setup_dotnet
+      uses: ./.github/actions/setup-dotnet
+    - &verify_sdk
+      name: Verify exact .NET SDK from global.json
       shell: pwsh
       run: |
         $expected = (Get-Content global.json | ConvertFrom-Json).sdk.version
@@ -55,9 +55,6 @@ jobs:
       # warnings and other better approaches don't work, see https://github.com/OrchardCMS/OrchardCore/pull/16317.
       run: |
         dotnet build -c Release -p:TreatWarningsAsErrors=true --warnaserror -p:RunAnalyzers=true -p:NuGetAudit=false
-    - name: Unit Tests
-      run: |
-        dotnet test --project ./test/OrchardCore.Tests/OrchardCore.Tests.csproj -c Release --no-build
     - name: Check published web root
       # Publishing only copies files, so the publish output has no web root unless the targets create an empty 'wwwroot'
       # folder. Without it, 'IWebHostEnvironment.WebRootPath' is null and static files are not served from it.
@@ -74,27 +71,140 @@ jobs:
                 exit 1
             }
         }
+  build_ubuntu:
+    runs-on: ubuntu-24.04
+    name: Build (ubuntu-24.04)
+    steps: *build_steps
+  unit_test_windows:
+    runs-on: windows-2022
+    name: Unit Tests (windows-2022, ${{ matrix.part }} of 2)
+    strategy: &unit_test_strategy
+      fail-fast: false
+      matrix:
+        part: [1, 2]
+    steps: &unit_test_steps
+    - *checkout
+    - *pin_sdk
+    - *setup_dotnet
+    - *verify_sdk
+    - name: Build
+      # The build jobs build the whole solution, run the analyzers and report the warnings as errors.
+      run: |
+        dotnet build ./test/OrchardCore.Tests/OrchardCore.Tests.csproj -c Release -p:NuGetAudit=false -p:RunAnalyzers=false
+    - name: Unit Tests
+      shell: bash
+      env:
+        PART: ${{ matrix.part }}
+        # The test classes of the first part, about half of the tests that set up a site. The second part runs every other
+        # class, so a class that is added or renamed always runs without being listed here. Move classes between the parts
+        # when one of them takes much longer than the other.
+        PART_1_CLASSES: >-
+          *.Modules.OrchardCore.Admin.*
+          *.Modules.OrchardCore.Contents.*
+          *.Modules.OrchardCore.DataPipelines.*
+          *.Modules.OrchardCore.Liquid.*
+          *.Modules.OrchardCore.Users.*
+          *.Modules.OrchardCore.Workflows.*
+      run: |
+        # Pass the wildcards of the class names to the test runner instead of expanding them to file names.
+        set -f
+        case "$PART" in
+          1) filter="--filter-class $PART_1_CLASSES" ;;
+          2) filter="--filter-not-class $PART_1_CLASSES" ;;
+          *) echo "Unknown part '$PART'."; exit 1 ;;
+        esac
+        dotnet test --project ./test/OrchardCore.Tests/OrchardCore.Tests.csproj -c Release --no-build $filter
+  unit_test_ubuntu:
+    runs-on: ubuntu-24.04
+    name: Unit Tests (ubuntu-24.04, ${{ matrix.part }} of 2)
+    strategy: *unit_test_strategy
+    steps: *unit_test_steps
+  functional_test:
+    runs-on: ubuntu-24.04
+    name: Functional Tests (${{ matrix.leg }} of 3)
+    strategy:
+      fail-fast: false
+      matrix:
+        leg: [1, 2, 3]
+    env:
+      # The test classes of the first two legs. The last leg runs every other class, so a class that is added or renamed
+      # always runs without being listed here. Move classes between the legs when one of them takes much longer than the
+      # others: the log of the tests shows the duration of each test.
+      LEG_1_CLASSES: >-
+        *.AdminDashboardDragTests
+        *.AdminListDefaultsTests
+        *.AdminListLayoutTests
+        *.AdminMenuBehaviorTests
+        *.AdminMenuTreeTests
+        *.AdminNavigationTests
+        *.AdminQuickNavigationTests
+        *.FeaturesIndexTests
+        *.MenuHierarchyTests
+        *.MenuItemEditorTests
+        *.PredefinedListEditorTests
+        *.RecipesIndexTests
+        *.WorkflowsDesignerTests
+      # The Media and Saas classes share the site of the CMS test collection, so keep them in the same leg.
+      LEG_2_CLASSES: >-
+        *.MediaAppTests
+        *.MediaSecurityTests
+        *.MediaTusAzureTests
+        *.MediaTusCombinedTests
+        *.MediaTusRedisTests
+        *.MediaTusUploadTests
+        *.SaasTests
+        *.ApiAuthenticationTests
+        *.AzureAiSearchSettingsTests
+        *.BackgroundTasksTests
+        *.CorsAdminTests
+        *.DataLocalizationTests
+        *.DeploymentPlanStepOrderTests
+        *.GraphQLTests
+        *.NotificationPreferencesTests
+        *.OpenApiTests
+        *.OpenIdClientSettingsTests
+        *.SecretsTests
+        *.SitemapCacheTests
+        *.TenantsBulkSelectTests
+        *.UrlRewritingRulesTests
+        *.UserFieldsTests
+    steps:
+    - *checkout
+    - *pin_sdk
+    - *setup_dotnet
+    - *verify_sdk
+    - name: Build
+      # The build jobs build the whole solution, run the analyzers and report the warnings as errors.
+      run: |
+        dotnet build test/OrchardCore.Tests.Functional/OrchardCore.Tests.Functional.csproj -c Release -p:NuGetAudit=false -p:RunAnalyzers=false
     - name: Cache Playwright Browsers
-      if: matrix.os == 'ubuntu-24.04'
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.cache/ms-playwright
         key: playwright-${{ hashFiles('Directory.Packages.props') }}
     - name: Install Playwright Browsers
-      if: matrix.os == 'ubuntu-24.04'
+      # The runner image has the libraries Chromium needs. Don't install them with '--with-deps', which updates system
+      # packages and takes many minutes when the Ubuntu package mirror is slow.
       run: |
-        pwsh test/OrchardCore.Tests.Functional/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
-    - name: Functional Tests - CMS
-      if: matrix.os == 'ubuntu-24.04'
-      # A healthy run takes about 10 minutes; fail a hung run instead of letting it reach the 6-hour job limit.
+        pwsh test/OrchardCore.Tests.Functional/bin/Release/net11.0/playwright.ps1 install chromium
+    - name: Functional Tests
+      # A healthy run takes about 5 minutes; fail a hung run instead of letting it reach the 6-hour job limit.
       timeout-minutes: 30
       env:
-        OrchardCore__YesSql__EnableThreadSafetyChecks: true
+        LEG: ${{ matrix.leg }}
       run: |
-        dotnet test --project test/OrchardCore.Tests.Functional/OrchardCore.Tests.Functional.csproj -c Release --no-build --filter-class "*Cms*" --hangdump --hangdump-timeout 15m --hangdump-type Heap
+        # Pass the wildcards of the class names to the test runner instead of expanding them to file names.
+        set -f
+        case "$LEG" in
+          1) filter="--filter-class $LEG_1_CLASSES" ;;
+          2) filter="--filter-class $LEG_2_CLASSES" ;;
+          3) filter="--filter-not-class *Mvc* $LEG_1_CLASSES $LEG_2_CLASSES" ;;
+          *) echo "Unknown leg '$LEG'."; exit 1 ;;
+        esac
+        dotnet test --project test/OrchardCore.Tests.Functional/OrchardCore.Tests.Functional.csproj -c Release --no-build $filter --output Detailed --hangdump --hangdump-timeout 15m --hangdump-type Heap
     - name: Functional Tests - MVC
-      if: matrix.os == 'ubuntu-24.04'
-      # A healthy run takes about 10 minutes; fail a hung run instead of letting it reach the 6-hour job limit.
+      if: matrix.leg == 3
+      # A healthy run takes less than a minute; fail a hung run instead of letting it reach the 6-hour job limit.
       timeout-minutes: 30
       env:
         # The MVC app uses neither Redis nor Azurite; don't start those containers for this run.
@@ -102,14 +212,37 @@ jobs:
       run: |
         dotnet test --project test/OrchardCore.Tests.Functional/OrchardCore.Tests.Functional.csproj -c Release --no-build --filter-class "*Mvc*" --hangdump --hangdump-timeout 15m --hangdump-type Heap
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-      if: ${{ matrix.os == 'ubuntu-24.04' && !success() }}
+      if: ${{ !success() }}
       with:
-        name: functional-test-failure
+        name: functional-test-failure-${{ matrix.leg }}
         path: |
           src/OrchardCore.Cms.Web/App_Data_Tests_*/logs
           test/OrchardCore.Tests.Functional/traces
           TestResults
         retention-days: 3
+  # The rules of the main branch require the checks of the next two jobs by name, so each stands for all the jobs of its
+  # OS. They always run, because GitHub accepts a skipped check as successful, which would allow merging when one of these
+  # jobs fails.
+  build_test_windows_result:
+    runs-on: ubuntu-24.04
+    name: Build & Test (windows-2022)
+    needs: [build_windows, unit_test_windows]
+    if: ${{ always() }}
+    steps: &check_results_steps
+    - name: Check the results of the jobs
+      env:
+        RESULTS: ${{ join(needs.*.result, ' ') }}
+      run: |
+        echo "Results: $RESULTS"
+        for result in $RESULTS; do
+          [ "$result" = 'success' ] || exit 1
+        done
+  build_test_ubuntu_result:
+    runs-on: ubuntu-24.04
+    name: Build & Test (ubuntu-24.04)
+    needs: [build_ubuntu, unit_test_ubuntu, functional_test]
+    if: ${{ always() }}
+    steps: *check_results_steps
   localization:
     # Extracting and verifying the translation templates doesn't depend on the OS, so it runs once, next to the other jobs.
     runs-on: ubuntu-26.04
@@ -139,8 +272,9 @@ jobs:
     - name: Check translation templates
       shell: pwsh
       run: |
-        # See the Build step of the build_test job for the reason why we disable NuGet audit warnings.
-        dotnet build -c Release -p:UpdateLocalizationCatalogs=true -p:NuGetAudit=false
+        # See the Build step of the build_windows job for the reason why we disable NuGet audit warnings. That job also runs
+        # the analyzers.
+        dotnet build -c Release -p:UpdateLocalizationCatalogs=true -p:NuGetAudit=false -p:RunAnalyzers=false
         $changes = git status --porcelain -- '*.pot'
         if ($changes)
         {

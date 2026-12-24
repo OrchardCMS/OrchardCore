@@ -1,7 +1,17 @@
 @using OrchardCore.ContentManagement
+@using OrchardCore.ContentManagement.Metadata
+@using OrchardCore.ContentTypes
+@using OrchardCore.Localization.Data
+
 @model OrchardCore.ContentManagement.Display.ViewModels.ContentItemViewModel
+
+@inject IContentDefinitionManager ContentDefinitionManager
+@inject IDataLocalizer D
+
 @{
     var contentItem = Model.ContentItem;
+    var contentTypeDefinition = await ContentDefinitionManager.GetTypeDefinitionAsync(contentItem.ContentType);
+    var contentTypeDisplayName = contentTypeDefinition?.DisplayName ?? contentItem.ContentType;
 }
 
-<span class="badge ta-badge fw-normal"><i class="fa-regular fa-file-alt text-secondary" aria-hidden="true"></i> <span data-bs-toggle="tooltip" title="@T["Content type"]">@contentItem.ContentType</span></span>
+<span class="badge ta-badge fw-normal"><i class="fa-regular fa-file-alt text-secondary" aria-hidden="true"></i> <span data-bs-toggle="tooltip" title="@T["Content type"]">@D[contentTypeDisplayName, DataLocalizationContext.ContentType]</span></span>

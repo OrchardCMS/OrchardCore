@@ -13,12 +13,12 @@ on:
 env:
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
-  PLAYWRIGHT_TRACING: true
 
 permissions:
   contents: read
 
 jobs:
+  # The functional tests run in functional_all_db.yml, which is triggered by the same pushes.
   test:
     runs-on: ${{ matrix.os }}
     name: Build & Test
@@ -55,42 +55,6 @@ jobs:
     - name: Unit Tests
       run: |
         dotnet test --project ./test/OrchardCore.Tests/OrchardCore.Tests.csproj -c Release --no-build
-    - name: Cache Playwright Browsers
-      if: matrix.os == 'ubuntu-24.04'
-      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      with:
-        path: ~/.cache/ms-playwright
-        key: playwright-${{ hashFiles('Directory.Packages.props') }}
-    - name: Install Playwright Browsers
-      if: matrix.os == 'ubuntu-24.04'
-      run: |
-        pwsh test/OrchardCore.Tests.Functional/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
-    - name: Functional Tests - CMS
-      if: matrix.os == 'ubuntu-24.04'
-      # A healthy run takes about 10 minutes; fail a hung run instead of letting it reach the 6-hour job limit.
-      timeout-minutes: 30
-      env:
-        OrchardCore__YesSql__EnableThreadSafetyChecks: true
-      run: |
-        dotnet test --project test/OrchardCore.Tests.Functional/OrchardCore.Tests.Functional.csproj -c Release --no-build --filter-class "*Cms*" --hangdump --hangdump-timeout 15m --hangdump-type Heap
-    - name: Functional Tests - MVC
-      if: matrix.os == 'ubuntu-24.04'
-      # A healthy run takes about 10 minutes; fail a hung run instead of letting it reach the 6-hour job limit.
-      timeout-minutes: 30
-      env:
-        # The MVC app uses neither Redis nor Azurite; don't start those containers for this run.
-        ORCHARD_TEST_DOCKER_SERVICES: "false"
-      run: |
-        dotnet test --project test/OrchardCore.Tests.Functional/OrchardCore.Tests.Functional.csproj -c Release --no-build --filter-class "*Mvc*" --hangdump --hangdump-timeout 15m --hangdump-type Heap
-    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-      if: ${{ matrix.os == 'ubuntu-24.04' && !success() }}
-      with:
-        name: Functional Test failure
-        path: |
-          src/OrchardCore.Cms.Web/App_Data_Tests_*/logs
-          test/OrchardCore.Tests.Functional/traces
-          TestResults
-        retention-days: 3
   localization:
     # Extracting and verifying the translation templates doesn't depend on the OS, so it runs once, next to the other jobs.
     runs-on: ubuntu-26.04
