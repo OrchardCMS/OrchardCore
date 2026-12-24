@@ -50,7 +50,7 @@ public sealed class CronExpressionDescriberTests
     [InlineData("Asia/Tokyo", 1, "JST")]
 
     // A time zone without an abbreviation is told by its offset.
-    [InlineData("Asia/Kolkata", 1, "IST")]
+    [InlineData("Asia/Kolkata", 1, "IST")] // codespell:ignore ist
     [InlineData("America/Sao_Paulo", 1, "UTC-03:00")]
     [InlineData(null, 1, "UTC")]
     public void GetAbbreviation_TimeZone_ReturnsItsAbbreviationAtTheDate(string timeZoneId, int month, string expected)
