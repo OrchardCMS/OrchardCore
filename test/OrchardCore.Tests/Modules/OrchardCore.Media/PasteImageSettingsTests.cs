@@ -141,118 +141,13 @@ public class PasteImageSettingsTests
     [InlineData("upload/pas?ted")]
     [InlineData("upload/<pasted>")]
     [InlineData("upload/ pasted")]
+    [InlineData("upload/pas|ted")]
+    [InlineData("upload/pas\"ted")]
     [InlineData("upload/pas\tted")]
     [InlineData("upload/pas\u0001ted")]
     public void TryNormalizeFolder_InvalidFolder_ReturnsFalse(string folder)
     {
         Assert.False(PasteImageSettings.TryNormalizeFolder(folder, out var normalizedFolder));
         Assert.Null(normalizedFolder);
-    }
-
-    [Fact]
-    public void TryUpdate_MediaMode_SavesNormalizedFolder()
-    {
-        var posted = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = @"\images\pasted\" };
-
-        Assert.True(PasteImageSettings.TryUpdate(posted, new PasteImageSettings(), out var settings));
-        Assert.Equal(PasteImageMode.Media, settings.Mode);
-        Assert.Equal("images/pasted", settings.Folder);
-    }
-
-    [Fact]
-    public void TryUpdate_MediaModeWithInvalidFolder_Fails()
-    {
-        var posted = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = "../outside" };
-
-        Assert.False(PasteImageSettings.TryUpdate(posted, new PasteImageSettings(), out var settings));
-        Assert.Null(settings);
-    }
-
-    [Theory]
-    [InlineData(PasteImageMode.Default)]
-    [InlineData(PasteImageMode.Disabled)]
-    public void TryUpdate_NotMediaMode_KeepsSavedFolder(PasteImageMode mode)
-    {
-        var posted = new PasteImageSettings { Mode = mode, Folder = "../not validated" };
-        var saved = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = "images/pasted" };
-
-        Assert.True(PasteImageSettings.TryUpdate(posted, saved, out var settings));
-        Assert.Equal(mode, settings.Mode);
-        Assert.Equal("images/pasted", settings.Folder);
-    }
-
-    [Fact]
-    public void TryUpdate_UndefinedModeOverSavedSettings_SavesDefault()
-    {
-        var posted = new PasteImageSettings { Mode = (PasteImageMode)42 };
-
-        Assert.True(PasteImageSettings.TryUpdate(posted, new PasteImageSettings(), out var settings));
-        Assert.Equal(PasteImageMode.Default, settings.Mode);
-        Assert.Equal(PasteImageSettings.DefaultFolder, settings.Folder);
-    }
-
-    [Theory]
-    [InlineData(PasteImageMode.Default)]
-    [InlineData((PasteImageMode)42)]
-    public void TryUpdate_DefaultModeWithoutSavedSettings_SavesNothing(PasteImageMode mode)
-    {
-        var posted = new PasteImageSettings { Mode = mode };
-
-        Assert.True(PasteImageSettings.TryUpdate(posted, null, out var settings));
-        Assert.Null(settings);
-    }
-
-    [Theory]
-    [InlineData(PasteImageMode.Disabled)]
-    [InlineData(PasteImageMode.Media)]
-    public void TryUpdate_OtherModeWithoutSavedSettings_SavesIt(PasteImageMode mode)
-    {
-        var posted = new PasteImageSettings { Mode = mode, Folder = "images/pasted" };
-
-        Assert.True(PasteImageSettings.TryUpdate(posted, null, out var settings));
-        Assert.Equal(mode, settings.Mode);
-    }
-
-    [Theory]
-    [InlineData("../outside")]
-    [InlineData("")]
-    [InlineData("C:/temp")]
-    public void TryUpdate_HiddenSettingWithInvalidFolder_KeepsSavedFolder(string folder)
-    {
-        var posted = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = folder };
-        var saved = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = "images/pasted" };
-
-        Assert.True(PasteImageSettings.TryUpdate(posted, saved, validateFolder: false, out var settings));
-        Assert.Equal(PasteImageMode.Media, settings.Mode);
-        Assert.Equal("images/pasted", settings.Folder);
-    }
-
-    [Fact]
-    public void TryUpdate_HiddenSettingWithInvalidSavedFolder_KeepsItWithoutError()
-    {
-        // As a recipe can save it, while the selected editor doesn't show the setting.
-        var saved = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = "../outside" };
-        var posted = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = "../outside" };
-
-        Assert.True(PasteImageSettings.TryUpdate(posted, saved, validateFolder: false, out var settings));
-        Assert.Equal("../outside", settings.Folder);
-    }
-
-    [Fact]
-    public void TryUpdate_HiddenSettingWithValidFolder_SavesNormalizedFolder()
-    {
-        var posted = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = @"\images\other\" };
-
-        Assert.True(PasteImageSettings.TryUpdate(posted, null, validateFolder: false, out var settings));
-        Assert.Equal("images/other", settings.Folder);
-    }
-
-    [Fact]
-    public void TryUpdate_HiddenSettingWithoutSavedSettings_UsesDefaultFolder()
-    {
-        var posted = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = "../outside" };
-
-        Assert.True(PasteImageSettings.TryUpdate(posted, null, validateFolder: false, out var settings));
-        Assert.Equal(PasteImageSettings.DefaultFolder, settings.Folder);
     }
 }

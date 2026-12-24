@@ -21,8 +21,9 @@ import type { IMediaFieldConfig, IMediaFieldPath } from "./interfaces/MediaField
 import type { IAttachedFieldConfig } from "./components/MediaFieldAttached.vue";
 import type { IMediaFieldItem } from "./interfaces/MediaFieldTypes";
 import { sanitizeFieldPaths } from "./services/MediaPath";
+import { uploadFile } from "./services/FieldUploadService";
 import { trackUpload } from "./services/PasteUploadToast";
-import { configureMediaAuth, getAccessToken, isAuthConfigured } from "@media-gallery-auth";
+import { configureMediaAuth } from "@media-gallery-auth";
 
 import "vue-final-modal/style.css";
 import "./assets/css/field.css";
@@ -246,141 +247,6 @@ export function openMediaPicker(
   });
 }
 
-/** A file uploaded by {@link uploadMediaFile}. */
-export interface IUploadedMediaFile {
-  /** The path of the file in the media library, e.g. "upload/pasted/image.png". */
-  filePath: string;
-  /** The public URL of the file. */
-  url: string;
-  /** The name of the file. */
-  name: string;
-}
-
-/** The options of {@link uploadMediaFile}. */
-export interface IUploadMediaFileOptions {
-  /** Called as the file is sent, with the bytes sent and the bytes to send. */
-  onProgress?: (bytesUploaded: number, bytesTotal: number) => void;
-}
-
-function getAntiForgeryToken(): string {
-  return document.querySelector<HTMLInputElement>('input[name="__RequestVerificationToken"]')?.value || "";
-}
-
-function readUploadError(status: number, responseText: string): string {
-  try {
-    const problem = JSON.parse(responseText) as { detail?: string; title?: string };
-    if (problem?.detail || problem?.title) {
-      return (problem.detail || problem.title) as string;
-    }
-  } catch {
-    // Not a problem details response.
-  }
-
-  return `Upload failed: ${status}`;
-}
-
-// Sends the form with XMLHttpRequest, which reports the progress of the upload, unlike fetch.
-function postForm(
-  url: string,
-  formData: FormData,
-  headers: Record<string, string>,
-  onProgress?: IUploadMediaFileOptions["onProgress"],
-): Promise<{ status: number; responseText: string }> {
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-
-    if (onProgress) {
-      xhr.upload.addEventListener("progress", (e) => {
-        if (e.lengthComputable) {
-          onProgress(e.loaded, e.total);
-        }
-      });
-    }
-
-    xhr.addEventListener("load", () => resolve({ status: xhr.status, responseText: xhr.responseText }));
-    xhr.addEventListener("error", () => reject(new Error("Network error")));
-    xhr.addEventListener("abort", () => reject(new Error("Upload aborted")));
-
-    xhr.open("POST", url);
-    Object.entries(headers).forEach(([name, value]) => xhr.setRequestHeader(name, value));
-    xhr.send(formData);
-  });
-}
-
-/**
- * Uploads one file to a folder of the media library, with the plain upload endpoint, and resolves with the
- * uploaded file. Used by the editors that upload the images pasted from the clipboard.
- *
- * Rejects when the request fails, when the server reports an error for the file (e.g. a duplicate name or an
- * extension that isn't allowed), or when the Media API is in bearer mode and no token can be acquired.
- */
-export async function uploadMediaFile(
-  file: File,
-  folder: string,
-  uploadFilesUrl = document.querySelector<HTMLElement>("[data-media-picker-config]")?.dataset.uploadFilesUrl || "",
-  options: IUploadMediaFileOptions = {},
-): Promise<IUploadedMediaFile> {
-  if (!uploadFilesUrl) {
-    throw new Error("The upload URL is missing.");
-  }
-
-  const formData = new FormData();
-  formData.append("files", file, file.name);
-  formData.append("__RequestVerificationToken", getAntiForgeryToken());
-
-  const headers: Record<string, string> = {};
-
-  if (isAuthConfigured()) {
-    const token = await getAccessToken();
-    if (!token) {
-      throw new Error("The access token to the Media API could not be acquired.");
-    }
-
-    headers.Authorization = `Bearer ${token}`;
-  }
-
-  const separator = uploadFilesUrl.includes("?") ? "&" : "?";
-  const response = await postForm(
-    `${uploadFilesUrl}${separator}path=${encodeURIComponent(folder)}`,
-    formData,
-    headers,
-    options.onProgress,
-  );
-
-  if (response.status < 200 || response.status >= 300) {
-    throw new Error(readUploadError(response.status, response.responseText));
-  }
-
-  let result: { files?: { name?: string; filePath?: string; mediaPath?: string; url?: string; error?: string }[] };
-  try {
-    result = JSON.parse(response.responseText);
-  } catch {
-    throw new Error("Invalid response");
-  }
-
-  const uploaded = result?.files?.[0];
-
-  if (!uploaded) {
-    throw new Error("No files in response");
-  }
-
-  if (uploaded.error) {
-    throw new Error(uploaded.error);
-  }
-
-  const filePath = uploaded.filePath || uploaded.mediaPath;
-
-  if (!filePath || !uploaded.url) {
-    throw new Error("Invalid response");
-  }
-
-  return {
-    filePath,
-    url: uploaded.url,
-    name: uploaded.name || file.name,
-  };
-}
-
 /**
  * Auto-discover and mount all media field elements on the page.
  * Uses data-media-field-type attribute: "basic", "attached", or "gallery".
@@ -426,30 +292,35 @@ observeAndInit("[data-media-field-type]", autoMountField);
 // into Parcel/Webpack builds for trumbowyg/MDE) can call it directly without
 // needing to dynamically import this module by URL. Config elements can also be
 // added later along with the editors fetched by the Flow and Bag part editors.
-// uploadMediaFile is registered the same way, bound to the upload URL of its config element, and shows the progress
-// of the uploads in the upload toast. The config element configures the bearer authentication of the Media API like
-// the media fields do.
+// __uploadMediaFile is registered the same way, for the images pasted in the editors, and shows the progress of the
+// uploads in the upload toast. The config element configures the bearer authentication of the Media API like the media
+// fields do.
 type MediaPickerConfigElement = HTMLElement & {
   __openMediaPicker?: typeof openMediaPicker;
-  __uploadMediaFile?: (file: File, folder: string, options?: IUploadMediaFileOptions) => Promise<IUploadedMediaFile>;
+  __uploadMediaFile?: (
+    file: File,
+    folder: string,
+    options?: { onProgress?: (bytesUploaded: number, bytesTotal: number) => void },
+  ) => Promise<{ filePath: string; url: string; name: string }>;
 };
 
 observeAndInit("[data-media-picker-config]", (el) => {
   const configEl = el as MediaPickerConfigElement;
   configureFieldAuth(configEl);
   configEl.__openMediaPicker = openMediaPicker;
-  configEl.__uploadMediaFile = (file, folder, options) =>
-    trackUpload(
+  configEl.__uploadMediaFile = async (file, folder, options) => {
+    const { mediaPath, url, name } = await trackUpload(
       file,
       (onProgress) =>
-        uploadMediaFile(file, folder, configEl.dataset.uploadFilesUrl || "", {
-          onProgress: (bytesUploaded, bytesTotal) => {
-            onProgress(bytesUploaded, bytesTotal);
-            options?.onProgress?.(bytesUploaded, bytesTotal);
-          },
+        uploadFile(file, file.name, folder, configEl.dataset.uploadFilesUrl || "", (bytesUploaded, bytesTotal) => {
+          onProgress(bytesUploaded, bytesTotal);
+          options?.onProgress?.(bytesUploaded, bytesTotal);
         }),
       configEl.dataset.translations,
     );
+
+    return { filePath: mediaPath, url, name };
+  };
 });
 
 // Also export for manual mounting and dev mode

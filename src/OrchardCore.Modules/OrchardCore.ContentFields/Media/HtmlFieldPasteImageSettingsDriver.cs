@@ -31,29 +31,20 @@ internal sealed class HtmlFieldPasteImageSettingsDriver : ContentPartFieldDefini
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)
     {
-        // The card is posted for every editor, hidden for the ones without the setting, and the definition passed here
-        // still has the editor saved before this post: the settings are saved whatever the editor, when they are posted.
-        var model = new PasteImageSettings();
-
-        await context.Updater.TryUpdateModelAsync(model, Prefix);
-
-        if (context.Updater.ModelState.ContainsKey($"{Prefix}.{nameof(model.Mode)}"))
+        if (partFieldDefinition.Editor() is "Wysiwyg" or "Trumbowyg")
         {
-            var saved = partFieldDefinition.Settings.ContainsKey(nameof(PasteImageSettings))
-                ? partFieldDefinition.GetSettings<PasteImageSettings>()
-                : null;
+            var model = new PasteImageSettings();
 
-            // The folder of an editor without the setting is hidden: it is validated only for the editors showing it.
-            var editor = await context.GetPostedEditorAsync(partFieldDefinition);
-            var validateFolder = editor is "Wysiwyg" or "Trumbowyg";
+            await context.Updater.TryUpdateModelAsync(model, Prefix);
 
-            if (PasteImageSettings.TryUpdate(model, saved, validateFolder, out var settings))
+            // The folder is only required to upload the images.
+            if (PasteImageSettings.TryNormalizeFolder(model.Folder, out var folder) || model.Mode != PasteImageMode.Media)
             {
-                // Nothing is saved for an editor left in the Default mode.
-                if (settings is not null)
+                context.Builder.WithSettings(new PasteImageSettings
                 {
-                    context.Builder.WithSettings(settings);
-                }
+                    Mode = model.Mode,
+                    Folder = folder ?? PasteImageSettings.DefaultFolder,
+                });
             }
             else
             {

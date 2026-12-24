@@ -233,10 +233,10 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
         await page.CloseAsync();
     }
 
-    // Switching to an editor without the setting hides an invalid folder typed before: the save succeeds, with the mode
-    // posted and the folder saved before.
+    // Switching to an editor without the setting hides an invalid folder typed before: the save succeeds, and keeps the
+    // settings saved before.
     [Fact]
-    public async Task SaveSettings_SwitchToHiddenEditorWithInvalidFolder_KeepsSavedFolder()
+    public async Task SaveSettings_SwitchToHiddenEditorWithInvalidFolder_KeepsSavedSettings()
     {
         var page = await Fixture.CreatePageAsync();
         await page.LoginAsync();
@@ -260,7 +260,8 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
         await page.CloseAsync();
     }
 
-    // Switching back to an editor with the setting shows the invalid folder again, which is then validated next to it.
+    // The settings are saved with the editor selected on the page: switching to an editor with the setting shows the invalid
+    // folder again, which is then validated, and its settings are saved along with the editor.
     [Fact]
     public async Task SaveSettings_SwitchToVisibleEditorWithInvalidFolder_ShowsError()
     {

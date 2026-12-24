@@ -143,9 +143,6 @@ Only a paste holding image files and no text is handled; a paste that also holds
 are left to the editor. The placeholders of the images uploading are never written to the textarea of the editor, which
 the form posts and the content preview reads: it has the text the paste replaced in their place, if any.
 
-Saving the settings of an editor that has none and is left in `Default` mode doesn't add `PasteImageSettings` to the
-definition.
-
 ```json
 {
   "PartName": "MarkdownBodyPart",

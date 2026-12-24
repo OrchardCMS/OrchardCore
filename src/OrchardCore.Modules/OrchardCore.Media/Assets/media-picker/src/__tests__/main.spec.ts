@@ -482,9 +482,9 @@ describe("main.ts", () => {
     });
   });
 
-  // ── uploadMediaFile ─────────────────────────────────────────────────────
+  // ── __uploadMediaFile ─────────────────────────────────────────────────────
 
-  describe("uploadMediaFile", () => {
+  describe("__uploadMediaFile", () => {
     type UploadConfigElement = HTMLElement & {
       __uploadMediaFile?: (
         file: File,
@@ -543,10 +543,6 @@ describe("main.ts", () => {
         this.responseText = typeof body === "string" ? body : JSON.stringify(body);
         this.listeners.load?.forEach((l) => l({}));
       }
-
-      fail() {
-        this.listeners.error?.forEach((l) => l({}));
-      }
     }
 
     function replyWith(status: number, body: unknown) {
@@ -576,17 +572,17 @@ describe("main.ts", () => {
     }
 
     // Imports a fresh main.ts with a mocked authentication module.
-    async function importWithAuth(auth: { configured: boolean; token: string | null }) {
+    async function importWithAuth(token: string | null = null) {
       const configureMediaAuth = vi.fn();
       vi.doMock("@media-gallery-auth", () => ({
         configureMediaAuth,
-        isAuthConfigured: () => auth.configured,
-        getAccessToken: async () => auth.token,
+        isAuthConfigured: () => token !== null,
+        getAccessToken: async () => token,
       }));
       vi.resetModules();
       resetObserveAndInit();
-      const fresh = await import("../main");
-      return { fresh, configureMediaAuth };
+      await import("../main");
+      return configureMediaAuth;
     }
 
     const pngFile = () => new File(["png"], "pasted-1.png", { type: "image/png" });
@@ -621,20 +617,6 @@ describe("main.ts", () => {
       expect(xhr.headers).toEqual({});
       expect((xhr.body!.get("files") as File).name).toBe("pasted-1.png");
       expect(xhr.body!.get("__RequestVerificationToken")).toBe("token-123");
-    });
-
-    it("reports the progress of the upload", async () => {
-      const onProgress = vi.fn();
-      FakeXhr.respond = (xhr) => {
-        xhr.progress(50, 200);
-        xhr.progress(0, 0, false);
-        xhr.progress(200, 200);
-        xhr.reply(200, uploadedBody);
-      };
-
-      await main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload", { onProgress });
-
-      expect(onProgress.mock.calls).toEqual([[50, 200], [200, 200]]);
     });
 
     it("shows the uploads of the registered function in the upload toast, with their progress", async () => {
@@ -676,79 +658,21 @@ describe("main.ts", () => {
       expect(document.querySelector(".mf-upload-toast-error")?.textContent).toContain("A file with this name already exists.");
     });
 
-    it("maps a mediaPath to the file path", async () => {
-      replyWith(200, { files: [{ mediaPath: "upload/pasted/pasted-1.png", url: "/media/upload/pasted/pasted-1.png" }] });
-
-      const result = await main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload");
-
-      expect(result.filePath).toBe("upload/pasted/pasted-1.png");
-      expect(result.name).toBe("pasted-1.png");
-    });
-
-    it("rejects with the error the server reports for the file", async () => {
-      replyWith(200, { files: [{ name: "pasted-1.png", filePath: null, error: "A file with this name already exists in the current folder." }] });
-
-      await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload"))
-        .rejects.toThrow("A file with this name already exists in the current folder.");
-    });
-
-    it("rejects with the detail of a problem response", async () => {
-      replyWith(400, { title: "Bad Request", detail: "The antiforgery token is invalid." });
-
-      await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload"))
-        .rejects.toThrow("The antiforgery token is invalid.");
-    });
-
-    it("rejects with the status of a response without details", async () => {
-      replyWith(403, "<html>Forbidden</html>");
-
-      await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload"))
-        .rejects.toThrow("Upload failed: 403");
-    });
-
-    it("rejects when the request fails", async () => {
-      FakeXhr.respond = (xhr) => xhr.fail();
-
-      await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload")).rejects.toThrow("Network error");
-    });
-
-    it.each([
-      [{ files: [] }, "No files in response"],
-      [{}, "No files in response"],
-      [{ files: [{ name: "pasted-1.png" }] }, "Invalid response"],
-      ["<html></html>", "Invalid response"],
-    ])("rejects the incomplete response %j", async (body, message) => {
-      replyWith(200, body);
-
-      await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload")).rejects.toThrow(message);
-    });
-
-    it("rejects without an upload URL and sends no request", async () => {
-      await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "")).rejects.toThrow("The upload URL is missing.");
-      expect(FakeXhr.instances).toHaveLength(0);
-    });
-
     it("sends the bearer token in bearer mode", async () => {
-      const { fresh } = await importWithAuth({ configured: true, token: "access-token" });
+      document.body.innerHTML = "";
+      const config = createConfigEl({ apiAuthScheme: "Bearer" });
+      await importWithAuth("access-token");
 
-      await fresh.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload");
+      await config.__uploadMediaFile!(pngFile(), "upload/pasted");
 
       expect(FakeXhr.instances[0].headers).toEqual({ Authorization: "Bearer access-token" });
-    });
-
-    it("rejects in bearer mode when no token can be acquired, and sends no request", async () => {
-      const { fresh } = await importWithAuth({ configured: true, token: null });
-
-      await expect(fresh.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload"))
-        .rejects.toThrow("The access token to the Media API could not be acquired.");
-      expect(FakeXhr.instances).toHaveLength(0);
     });
 
     it("configures the bearer authentication from a config element in bearer mode", async () => {
       document.body.innerHTML = "";
       createConfigEl({ apiAuthScheme: "Bearer", basePath: "/tenant/" });
 
-      const { configureMediaAuth } = await importWithAuth({ configured: false, token: null });
+      const configureMediaAuth = await importWithAuth();
 
       expect(configureMediaAuth).toHaveBeenCalledWith({ basePath: "/tenant/" });
     });
@@ -757,7 +681,7 @@ describe("main.ts", () => {
       document.body.innerHTML = "";
       createConfigEl();
 
-      const { configureMediaAuth } = await importWithAuth({ configured: false, token: null });
+      const configureMediaAuth = await importWithAuth();
 
       expect(configureMediaAuth).not.toHaveBeenCalled();
 

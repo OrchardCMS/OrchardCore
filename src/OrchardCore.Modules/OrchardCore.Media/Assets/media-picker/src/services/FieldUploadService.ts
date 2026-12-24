@@ -25,6 +25,104 @@ export interface IFieldUploadConfig {
   tusFileInfoUrl?: string;
 }
 
+function normalizeUploadedFileResult(serverFile: UploadedFileResult): UploadedFileResult {
+  const mediaPath = normalizeMediaPath(serverFile.mediaPath) ?? normalizeMediaPath(serverFile.filePath);
+
+  return {
+    ...serverFile,
+    mediaPath: mediaPath ?? "",
+  };
+}
+
+function getAntiForgeryToken(): string {
+  const input = document.querySelector<HTMLInputElement>(
+    'input[name="__RequestVerificationToken"]'
+  );
+  return input?.value || "";
+}
+
+// The detail of a problem response, e.g. when the user isn't allowed to upload to the folder, or the status.
+function readUploadError(xhr: XMLHttpRequest): string {
+  try {
+    const problem = JSON.parse(xhr.responseText);
+    if (problem?.detail || problem?.title) {
+      return problem.detail || problem.title;
+    }
+  } catch {
+    // Not a problem response.
+  }
+
+  return `Upload failed: ${xhr.status}`;
+}
+
+/**
+ * Uploads one file to a folder with the upload endpoint. Rejects when the request fails, or with the error the server
+ * reports for the file.
+ *
+ * @param file The file to upload.
+ * @param fileName The name given to the uploaded file.
+ * @param folder The destination folder.
+ * @param uploadAction The URL of the upload endpoint.
+ * @param onProgress Called as the file is sent, with the bytes sent and the bytes to send.
+ */
+export async function uploadFile(
+  file: File,
+  fileName: string,
+  folder: string,
+  uploadAction: string,
+  onProgress: (bytesUploaded: number, bytesTotal: number) => void
+): Promise<UploadedFileResult> {
+  const formData = new FormData();
+  formData.append("files", file, fileName);
+  formData.append("__RequestVerificationToken", getAntiForgeryToken());
+
+  // Acquire the bearer token up front (the Promise executor below is synchronous). Null in
+  // cookie mode, where the ambient cookie + the antiforgery token above authenticate instead.
+  const bearerToken = isAuthConfigured() ? await getAccessToken() : null;
+
+  const xhr = new XMLHttpRequest();
+  return new Promise<UploadedFileResult>((resolve, reject) => {
+    xhr.upload.addEventListener("progress", (e) => {
+      if (e.lengthComputable) {
+        onProgress(e.loaded, e.total);
+      }
+    });
+
+    xhr.addEventListener("load", () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          const resp = JSON.parse(xhr.responseText);
+          if (resp.files && resp.files.length > 0) {
+            const serverFile = normalizeUploadedFileResult(resp.files[0]);
+            if (serverFile.error) {
+              reject(new Error(serverFile.error));
+            } else {
+              resolve(serverFile);
+            }
+          } else {
+            reject(new Error("No files in response"));
+          }
+        } catch {
+          reject(new Error("Invalid response"));
+        }
+      } else {
+        reject(new Error(readUploadError(xhr)));
+      }
+    });
+
+    xhr.addEventListener("error", () => {
+      reject(new Error("Network error"));
+    });
+
+    // The upload endpoint reads the destination folder from the query string, as the media library uploader sends it.
+    const separator = uploadAction.includes("?") ? "&" : "?";
+    xhr.open("POST", `${uploadAction}${separator}path=${encodeURIComponent(folder)}`);
+    if (bearerToken) {
+      xhr.setRequestHeader("Authorization", `Bearer ${bearerToken}`);
+    }
+    xhr.send(formData);
+  });
+}
 
 /**
  * Per-instance upload state and logic for attached media fields.
@@ -33,22 +131,6 @@ export interface IFieldUploadConfig {
 export function useFieldUpload(config: IFieldUploadConfig) {
   const files: Ref<IUploadFileEntry[]> = ref([]);
   const isTus = !!config.tusEnabled && !!config.tusEndpointUrl;
-
-  function normalizeUploadedFileResult(serverFile: UploadedFileResult): UploadedFileResult {
-    const mediaPath = normalizeMediaPath(serverFile.mediaPath) ?? normalizeMediaPath(serverFile.filePath);
-
-    return {
-      ...serverFile,
-      mediaPath: mediaPath ?? "",
-    };
-  }
-
-  function getAntiForgeryToken(): string {
-    const input = document.querySelector<HTMLInputElement>(
-      'input[name="__RequestVerificationToken"]'
-    );
-    return input?.value || "";
-  }
 
   function generateUUID(): string {
     return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
@@ -152,61 +234,21 @@ export function useFieldUpload(config: IFieldUploadConfig) {
     file: File,
     entry: IUploadFileEntry
   ): Promise<UploadedFileResult | null> {
-    const uniqueName = generateUUID() + file.name;
-    const formData = new FormData();
-    formData.append("files", file, uniqueName);
-    formData.append("__RequestVerificationToken", getAntiForgeryToken());
-
-    // Acquire the bearer token up front (the Promise executor below is synchronous). Null in
-    // cookie mode, where the ambient cookie + the antiforgery token above authenticate instead.
-    const bearerToken = isAuthConfigured() ? await getAccessToken() : null;
-
-    const xhr = new XMLHttpRequest();
-    return new Promise<UploadedFileResult | null>((resolve, reject) => {
-      xhr.upload.addEventListener("progress", (e) => {
-        if (e.lengthComputable) {
-          entry.percentage = Math.round((e.loaded / e.total) * 100);
-        }
-      });
-
-      xhr.addEventListener("load", () => {
-        if (xhr.status >= 200 && xhr.status < 300) {
-          try {
-            const resp = JSON.parse(xhr.responseText);
-            if (resp.files && resp.files.length > 0) {
-              const serverFile = normalizeUploadedFileResult(resp.files[0]);
-              if (serverFile.error) {
-                reject(new Error(serverFile.error));
-              } else {
-                resolve({
-                  ...serverFile,
-                  isNew: true,
-                  attachedFileName: file.name,
-                });
-              }
-            } else {
-              reject(new Error("No files in response"));
-            }
-          } catch {
-            reject(new Error("Invalid response"));
-          }
-        } else {
-          reject(new Error(`Upload failed: ${xhr.status}`));
-        }
-      });
-
-      xhr.addEventListener("error", () => {
-        reject(new Error("Network error"));
-      });
-
-      // The upload endpoint reads the destination folder from the query string, as the media library uploader sends it.
-      const separator = config.uploadAction.includes("?") ? "&" : "?";
-      xhr.open("POST", `${config.uploadAction}${separator}path=${encodeURIComponent(config.tempUploadFolder)}`);
-      if (bearerToken) {
-        xhr.setRequestHeader("Authorization", `Bearer ${bearerToken}`);
+    const serverFile = await uploadFile(
+      file,
+      generateUUID() + file.name,
+      config.tempUploadFolder,
+      config.uploadAction,
+      (bytesUploaded, bytesTotal) => {
+        entry.percentage = Math.round((bytesUploaded / bytesTotal) * 100);
       }
-      xhr.send(formData);
-    });
+    );
+
+    return {
+      ...serverFile,
+      isNew: true,
+      attachedFileName: file.name,
+    };
   }
 
   /**

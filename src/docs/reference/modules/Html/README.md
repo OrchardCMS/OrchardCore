@@ -115,8 +115,7 @@ the `HtmlField` settings (see [Content Fields](../ContentFields/README.md#htmlfi
 
 `Folder` is a folder of the media library, relative to its root, `upload/pasted` by default. It is required in `Media`
 mode, and can't contain `.` or `..` segments, a drive or invalid characters. Its slashes are normalized when it is
-saved, and it is kept when the mode is changed. Saving the settings of an editor that has none and is left in
-`Default` mode doesn't add `PasteImageSettings` to the definition.
+saved, and it is kept when the mode is changed.
 
 In `Media` and `Disabled` modes:
 

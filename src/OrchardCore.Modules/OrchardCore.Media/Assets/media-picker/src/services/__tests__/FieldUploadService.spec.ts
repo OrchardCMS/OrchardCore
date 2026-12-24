@@ -309,6 +309,24 @@ describe("useFieldUpload", () => {
       expect(result.uploaded).toHaveLength(0);
     });
 
+    it("reports the detail of a problem response", async () => {
+      const { uploadFiles } = useFieldUpload(defaultConfig);
+
+      const promise = uploadFiles([makeFile("forbidden.jpg")]);
+
+      await vi.waitFor(() => expect(xhrInstances).toHaveLength(1));
+      const xhr = xhrInstances[0];
+
+      xhr.status = 400;
+      xhr.responseText = JSON.stringify({ title: "Bad Request", detail: "The antiforgery token was missing or invalid." });
+      xhr.triggerLoad();
+
+      const result = await promise;
+
+      expect(result.errors).toEqual(["forbidden.jpg: The antiforgery token was missing or invalid."]);
+      expect(result.uploaded).toHaveLength(0);
+    });
+
     it("handles network error", async () => {
       const { uploadFiles } = useFieldUpload(defaultConfig);
 
