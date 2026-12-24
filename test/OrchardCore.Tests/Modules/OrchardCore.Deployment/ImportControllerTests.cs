@@ -5,11 +5,13 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
+using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using OrchardCore.Deployment.Controllers;
+using OrchardCore.Deployment.Jobs;
 using OrchardCore.Deployment.Services;
 using OrchardCore.Deployment.ViewModels;
 using OrchardCore.DisplayManagement;
@@ -18,6 +20,7 @@ using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.FileStorage;
 using OrchardCore.Infrastructure;
 using OrchardCore.Jobs;
+using OrchardCore.Jobs.Models;
 using OrchardCore.Recipes.Models;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Deployment;
@@ -29,8 +32,11 @@ public sealed class ImportControllerTests : IDisposable
     private readonly Mock<IDisplayManager<ImportPackageViewModel>> _packageDisplayManager = new();
     private readonly Mock<IDisplayManager<ImportJsonViewModel>> _jsonDisplayManager = new();
     private readonly Mock<INotifier> _notifier = new();
+    private readonly Mock<IJobManager> _jobManager = new();
+    private readonly JobRequest _jobRequest = new();
     private readonly TestTempDirectoryProvider _tempDirectoryProvider = new();
     private readonly ImportController _controller;
+    private string _jobFolder;
 
     public ImportControllerTests()
     {
@@ -53,6 +59,15 @@ public sealed class ImportControllerTests : IDisposable
         _jsonDisplayManager
             .Setup(d => d.UpdateEditorAsync(It.IsAny<ImportJsonViewModel>(), It.IsAny<IUpdateModel>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>()))
             .ReturnsAsync(Mock.Of<IShape>());
+
+        _jobManager
+            .Setup(m => m.EnqueueAsync<DeploymentImportJob>(It.IsAny<object>(), It.IsAny<Action<JobRequest>>()))
+            .Callback((object parameters, Action<JobRequest> configure) =>
+            {
+                _jobFolder = ((DeploymentImportJobParameters)parameters).Folder;
+                configure(_jobRequest);
+            })
+            .ReturnsAsync(new JobRun { RunId = "run-1" });
 
         _controller = CreateController();
     }
@@ -261,6 +276,7 @@ public sealed class ImportControllerTests : IDisposable
         var redirectResult = Assert.IsType<RedirectToActionResult>(result);
         Assert.Equal(nameof(ImportController.Index), redirectResult.ActionName);
         Assert.True(recipeExistsDuringImport);
+        Assert.Empty(Directory.EnumerateFileSystemEntries(_tempDirectoryProvider.GetRootDirectory()));
         _deploymentManager.Verify(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()), Times.Once);
     }
 
@@ -309,6 +325,73 @@ public sealed class ImportControllerTests : IDisposable
         Assert.DoesNotContain(nameof(ImportJsonViewModel.Json), _controller.ModelState.Keys);
     }
 
+    [Fact]
+    public async Task Index_Post_JobsEnabled_QueuesImportAndKeepsItsFiles()
+    {
+        var controller = CreateController(jobsEnabled: true);
+
+        await using var stream = new MemoryStream(Encoding.UTF8.GetBytes("""{"steps":[]}"""));
+        var model = new ImportPackageViewModel
+        {
+            ImportedPackage = CreateFormFile(stream, "custom.json", "application/json"),
+        };
+
+        var result = await controller.Index(model);
+
+        var redirectResult = Assert.IsType<RedirectToActionResult>(result);
+        Assert.Equal(nameof(ImportController.Index), redirectResult.ActionName);
+        Assert.Equal("custom.json", _jobRequest.Title);
+        AssertImportIsQueued();
+    }
+
+    [Fact]
+    public async Task Json_Post_JobsEnabled_QueuesImportAndKeepsItsFiles()
+    {
+        var controller = CreateController(jobsEnabled: true);
+        var model = new ImportJsonViewModel
+        {
+            Json = """{"steps":[]}""",
+        };
+
+        var result = await controller.Json(model);
+
+        var redirectResult = Assert.IsType<RedirectToActionResult>(result);
+        Assert.Equal(nameof(ImportController.Json), redirectResult.ActionName);
+        Assert.Null(_jobRequest.Title);
+        AssertImportIsQueued();
+    }
+
+    [Fact]
+    public async Task Json_Post_QueueingFails_DeletesFilesAndReturnsViewWithSummaryError()
+    {
+        _jobManager
+            .Setup(m => m.EnqueueAsync<DeploymentImportJob>(It.IsAny<object>(), It.IsAny<Action<JobRequest>>()))
+            .ThrowsAsync(new InvalidOperationException("Unexpected failure."));
+
+        var controller = CreateController(jobsEnabled: true);
+        var model = new ImportJsonViewModel
+        {
+            Json = """{"steps":[]}""",
+        };
+
+        var result = await controller.Json(model);
+
+        Assert.IsType<ViewResult>(result);
+        Assert.Contains(string.Empty, controller.ModelState.Keys);
+        Assert.Empty(Directory.EnumerateFileSystemEntries(_tempDirectoryProvider.GetRootDirectory()));
+        _deploymentManager.Verify(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()), Times.Never);
+    }
+
+    // The run is executed by this server, which holds the files, as the current user, and it deletes the files.
+    private void AssertImportIsQueued()
+    {
+        Assert.True(_jobRequest.RequireCurrentNode);
+        Assert.True(_jobRequest.RunAsUser);
+        Assert.True(File.Exists(Path.Combine(_jobFolder, "Recipe.json")));
+        _deploymentManager.Verify(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()), Times.Never);
+        _notifier.Verify(n => n.AddAsync(NotifyType.Success, It.Is<LocalizedHtmlString>(message => message.Value.Contains("/runs/run-1"))), Times.Once);
+    }
+
     private static FormFile CreateFormFile(MemoryStream stream, string fileName, string contentType)
         => new(stream, 0, stream.Length, nameof(ImportPackageViewModel.ImportedPackage), fileName)
         {
@@ -316,7 +399,7 @@ public sealed class ImportControllerTests : IDisposable
             ContentType = contentType,
         };
 
-    private ImportController CreateController(FileCreationService fileCreationService = null)
+    private ImportController CreateController(FileCreationService fileCreationService = null, bool jobsEnabled = false)
     {
         var stringLocalizer = new Mock<IStringLocalizer<ImportController>>();
         stringLocalizer.Setup(s => s[It.IsAny<string>()]).Returns((string key) => new LocalizedString(key, key));
@@ -324,6 +407,16 @@ public sealed class ImportControllerTests : IDisposable
 
         var htmlLocalizer = new Mock<IHtmlLocalizer<ImportController>>();
         htmlLocalizer.Setup(h => h[It.IsAny<string>()]).Returns((string key) => new LocalizedHtmlString(key, key));
+        htmlLocalizer.Setup(h => h[It.IsAny<string>(), It.IsAny<object[]>()]).Returns((string key, object[] args) => new LocalizedHtmlString(key, string.Format(key, args)));
+
+        var urlHelper = new Mock<IUrlHelper>();
+        urlHelper.Setup(u => u.Action(It.IsAny<UrlActionContext>())).Returns((UrlActionContext context) => $"/runs/{new RouteValueDictionary(context.Values)["runId"]}");
+
+        var jobOptions = new JobOptions();
+        if (jobsEnabled)
+        {
+            jobOptions.AddJob<DeploymentImportJob>(DeploymentImportJob.Name);
+        }
 
         return new ImportController(
             _deploymentManager.Object,
@@ -335,12 +428,13 @@ public sealed class ImportControllerTests : IDisposable
             Mock.Of<IUpdateModelAccessor>(),
             _notifier.Object,
             NullLogger<ImportController>.Instance,
-            jobManagers: [],
-            Options.Create(new JobOptions()),
+            jobManagers: jobsEnabled ? [_jobManager.Object] : [],
+            Options.Create(jobOptions),
             htmlLocalizer.Object,
             stringLocalizer.Object)
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },
+            Url = urlHelper.Object,
         };
     }
 
