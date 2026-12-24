@@ -19,7 +19,7 @@ public class WorkflowTypeStore : IWorkflowTypeStore
     private readonly Dictionary<string, WorkflowType> _byWorkflowTypeId = new(StringComparer.Ordinal);
     private readonly Dictionary<string, IList<WorkflowType>> _byStartActivity = new(StringComparer.Ordinal);
     private IList<WorkflowType> _all;
-    private HashSet<string> _startActivities;
+    private HashSet<string> _startActivityNames;
 
     public WorkflowTypeStore(
         ISession session,
@@ -73,59 +73,28 @@ public class WorkflowTypeStore : IWorkflowTypeStore
 
     public async Task<IEnumerable<WorkflowType>> GetByStartActivityAsync(string activityName)
     {
-        if (activityName is null)
+        // Most events start no workflow, e.g. the ones of each imported content item, and don't query the workflow types.
+        _startActivityNames ??= (await _session
+            .QueryIndex<WorkflowTypeStartActivitiesIndex>(index => index.IsEnabled)
+            .ListAsync())
+            .Select(index => index.StartActivityName)
+            .ToHashSet();
+
+        if (!_startActivityNames.Contains(activityName))
         {
             return [];
         }
 
-        if (_byStartActivity.TryGetValue(activityName, out var cached))
+        if (!_byStartActivity.TryGetValue(activityName, out var workflowTypes))
         {
-            return cached;
-        }
-
-        IList<WorkflowType> workflowTypes;
-        if (_all is not null)
-        {
-            workflowTypes = _all
-                .Where(workflowType =>
-                    workflowType.IsEnabled &&
-                    workflowType.Activities.Any(activity => activity.IsStart && activity.Name == activityName))
-                .ToList();
-        }
-        else
-        {
-            if (_startActivities is null)
-            {
-                var indexes = await _session
-                    .QueryIndex<WorkflowTypeStartActivitiesIndex>(index => index.IsEnabled)
-                    .ListAsync();
-
-                var startActivities = new HashSet<string>(StringComparer.Ordinal);
-                foreach (var index in indexes)
-                {
-                    if (index.StartActivityName is not null)
-                    {
-                        startActivities.Add(index.StartActivityName);
-                    }
-                }
-
-                _startActivities = startActivities;
-            }
-
-            if (!_startActivities.Contains(activityName))
-            {
-                _byStartActivity[activityName] = [];
-                return [];
-            }
-
             workflowTypes = (await _session
                 .Query<WorkflowType, WorkflowTypeStartActivitiesIndex>(index =>
                     index.StartActivityName == activityName &&
                     index.IsEnabled)
                 .ListAsync()).ToList();
-        }
 
-        _byStartActivity[activityName] = workflowTypes;
+            _byStartActivity[activityName] = workflowTypes;
+        }
 
         return workflowTypes;
     }
@@ -168,7 +137,6 @@ public class WorkflowTypeStore : IWorkflowTypeStore
         // Then delete the workflow type and its versions.
         await _versionStore.DeleteAsync(workflowType.WorkflowTypeId);
         _session.Delete(workflowType);
-
         var context = new WorkflowTypeDeletedContext(workflowType);
         await _handlers.InvokeAsync((handler, context) => handler.DeletedAsync(context), context, _logger);
     }
@@ -178,6 +146,6 @@ public class WorkflowTypeStore : IWorkflowTypeStore
         _byWorkflowTypeId.Clear();
         _byStartActivity.Clear();
         _all = null;
-        _startActivities = null;
+        _startActivityNames = null;
     }
 }

@@ -13,12 +13,13 @@ public class WorkflowStore : IWorkflowStore
     private readonly ISession _session;
     private readonly IEnumerable<IWorkflowHandler> _handlers;
     private readonly ILogger _logger;
-    private HashSet<string> _blockingActivities;
 
-    public WorkflowStore(
-        ISession session,
-        IEnumerable<IWorkflowHandler> handlers,
-        ILogger<WorkflowStore> logger)
+    // The names of the activities that workflows are halted on, loaded once per scope, as most events have no workflow to
+    // resume, e.g. the ones of each imported content item. A save adds the names of the workflow. A name that no workflow is
+    // halted on anymore only costs a query.
+    private HashSet<string> _blockingActivityNames;
+
+    public WorkflowStore(ISession session, IEnumerable<IWorkflowHandler> handlers, ILogger<WorkflowStore> logger)
     {
         _handlers = handlers;
         _session = session;
@@ -119,39 +120,9 @@ public class WorkflowStore : IWorkflowStore
 
     public async Task<IEnumerable<Workflow>> ListByActivityNameAsync(string activityName, string correlationId = null, bool isAlwaysCorrelated = false)
     {
-        if (activityName is null)
-        {
-            return [];
-        }
+        _blockingActivityNames ??= await GetBlockingActivityNamesAsync();
 
-        if (_blockingActivities is null)
-        {
-            await _session.FlushAsync();
-
-            var configuration = _session.Store.Configuration;
-            var sqlBuilder = configuration.SqlDialect.CreateBuilder(configuration.TablePrefix);
-            sqlBuilder.Select();
-            sqlBuilder.Distinct();
-            sqlBuilder.Selector(nameof(WorkflowBlockingActivitiesIndex), nameof(WorkflowBlockingActivitiesIndex.ActivityName), configuration.Schema);
-            sqlBuilder.Table(nameof(WorkflowBlockingActivitiesIndex), alias: null, configuration.Schema);
-
-            // Use existing session connection. Do not use 'using' or dispose the connection.
-            var connection = await _session.CreateConnectionAsync();
-            var names = await connection.QueryAsync<string>(sqlBuilder.ToSqlString(), param: null, _session.CurrentTransaction);
-
-            var blockingActivities = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var name in names)
-            {
-                if (name is not null)
-                {
-                    blockingActivities.Add(name);
-                }
-            }
-
-            _blockingActivities = blockingActivities;
-        }
-
-        if (!_blockingActivities.Contains(activityName))
+        if (!_blockingActivityNames.Contains(activityName))
         {
             return [];
         }
@@ -174,17 +145,7 @@ public class WorkflowStore : IWorkflowStore
     {
         var isNew = workflow.Id == 0;
         await _session.SaveAsync(workflow);
-
-        if (_blockingActivities is not null)
-        {
-            foreach (var blockingActivity in workflow.BlockingActivities)
-            {
-                if (blockingActivity.Name is not null)
-                {
-                    _blockingActivities.Add(blockingActivity.Name);
-                }
-            }
-        }
+        _blockingActivityNames?.UnionWith(workflow.BlockingActivities.Select(activity => activity.Name));
 
         if (isNew)
         {
@@ -201,12 +162,32 @@ public class WorkflowStore : IWorkflowStore
         await _session.FlushAsync();
     }
 
-    public async Task DeleteAsync(Workflow workflow)
+    public Task DeleteAsync(Workflow workflow)
     {
         _session.Delete(workflow);
 
         var context = new WorkflowDeletedContext(workflow);
-        await _handlers.InvokeAsync((handler, context) => handler.DeletedAsync(context), context, _logger);
+        return _handlers.InvokeAsync((handler, context) => handler.DeletedAsync(context), context, _logger);
+    }
+
+    // The halted workflows can be many: their distinct activity names are queried, rather than all their index records.
+    private async Task<HashSet<string>> GetBlockingActivityNamesAsync()
+    {
+        // Unlike a YesSql query, a raw query doesn't flush the session first.
+        await _session.FlushAsync();
+
+        var configuration = _session.Store.Configuration;
+        var sqlBuilder = configuration.SqlDialect.CreateBuilder(configuration.TablePrefix);
+        sqlBuilder.Select();
+        sqlBuilder.Distinct();
+        sqlBuilder.Selector(nameof(WorkflowBlockingActivitiesIndex), nameof(WorkflowBlockingActivitiesIndex.ActivityName), configuration.Schema);
+        sqlBuilder.Table(nameof(WorkflowBlockingActivitiesIndex), alias: null, configuration.Schema);
+
+        // Use the session's connection. Do not dispose it.
+        var connection = await _session.CreateConnectionAsync();
+        var activityNames = await connection.QueryAsync<string>(sqlBuilder.ToSqlString(), param: null, _session.CurrentTransaction);
+
+        return activityNames.ToHashSet();
     }
 
     private static IQuery<Workflow, WorkflowIndex> FilterByWorkflowTypeId(IQuery<Workflow, WorkflowIndex> query, string workflowTypeId)
