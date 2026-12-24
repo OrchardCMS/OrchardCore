@@ -15,6 +15,8 @@
         Search        Optional search bar of the list, e.g. the AdminListSearch shape. Rendered in the action bar above the list.
         Actions       Optional buttons of the page, e.g. "Add", rendered beside the search in the action bar.
         LayoutSelector Optional selector offering the other layouts of the list, built for the list when the site lets a user choose, unless the page turns it off with ShowLayoutSelector.
+        GroupingSelector Optional menu offering the groupings of the list, built for the list when it has grouping providers. The rows of a group carry its
+                       key in their AdminListGroupKey property, and the first one its heading in AdminListGroupHeader.
         ItemCssClass  Optional CSS classes of each item, defaults to "list-group-item list-group-item-action".
         ListOptions   Optional layout-specific row and container classes, overriding the common item classes.
         EmptyMessage  Optional message displayed when there are no items.

@@ -24,7 +24,7 @@ internal sealed class AdminListBuilder
         IOptionsMonitor<AdminListOptions> options,
         ILogger<AdminListBuilder> logger,
         AdminListRowBuilder rowBuilder,
-        IAdminListGroupingService groupingService = null)
+        IAdminListGroupingService groupingService)
     {
         _layoutResolver = layoutResolver;
         _columnsBuilder = columnsBuilder;
@@ -110,9 +110,9 @@ internal sealed class AdminListBuilder
             ? OrchardCoreConstants.DisplayType.SummaryAdmin
             : OrchardCoreConstants.DisplayType.SummaryAdminGrid;
         var source = shape.GetProperty<IEnumerable>("Source");
-        var selection = _groupingService?.GetSelection(name);
+        var selection = _groupingService.GetSelection(name);
         IReadOnlyList<AdminListGroup> groups = null;
-        if (selection?.Provider != null && source != null)
+        if (selection.Provider != null && source != null)
         {
             groups = await selection.Provider.GroupAsync(source, cancellationToken);
         }
@@ -152,7 +152,7 @@ internal sealed class AdminListBuilder
         properties["DisplayType"] = displayType;
         properties["Rows"] = rows;
         properties["ShowLayoutSelector"] = showLayoutSelector && hasColumns;
-        if (selection?.Providers.Count > 0)
+        if (selection.Providers.Count > 0)
         {
             properties["GroupingSelector"] = await _shapeFactory.CreateAsync(AdminListConstants.GroupingSelectorShapeType, Arguments.From(new
             {

@@ -278,7 +278,8 @@ public class AdminListBuilderTests
             .ReturnsAsync((string name, IEnumerable<AdminListColumn> _, IReadOnlyDictionary<string, object> data, CancellationToken _) =>
                 new AdminListColumnsContext(name, columns, data));
         return (new AdminListBuilder(resolver, columnsBuilder.Object, new AdminListTestShapeFactory(), options,
-            NullLogger<AdminListBuilder>.Instance, new AdminListRowBuilder(services), groupingService), http, columnsBuilder);
+            NullLogger<AdminListBuilder>.Instance, new AdminListRowBuilder(services),
+            groupingService ?? Mock.Of<IAdminListGroupingService>(value => value.GetSelection(It.IsAny<string>()) == new AdminListGroupingSelection())), http, columnsBuilder);
     }
 
     private static async Task<IShape> CreateListAsync(AdminListContext data, string name = "Contents")

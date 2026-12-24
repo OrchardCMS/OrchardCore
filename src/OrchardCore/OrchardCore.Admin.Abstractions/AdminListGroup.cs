@@ -5,7 +5,7 @@ namespace OrchardCore.Admin;
 /// <summary>
 /// A contiguous group of the items of a page.
 /// </summary>
-public class AdminListGroup
+public sealed class AdminListGroup
 {
     /// <summary>
     /// The stable, culture-independent identity of the group.
