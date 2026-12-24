@@ -44,6 +44,18 @@ public class SelectSecretViewComponent : ViewComponent
             })
             .ToList();
 
+        // A selected secret that no longer exists stays selected and is marked as not found, instead of being replaced
+        // by the first option.
+        if (!string.IsNullOrWhiteSpace(selectedSecret) && !secrets.Any(secret => secret.Selected))
+        {
+            secrets.Insert(0, new SelectListItem
+            {
+                Text = S["{0} (not found)", selectedSecret],
+                Value = selectedSecret,
+                Selected = true,
+            });
+        }
+
         if (!required)
         {
             secrets.Insert(0, new SelectListItem { Text = S["None"], Value = string.Empty });

@@ -28,6 +28,16 @@ public sealed class Startup : StartupBase
         services.AddScoped<IScopedIndexProvider>(sp => sp.GetRequiredService<PublishLaterPartIndexProvider>());
         services.AddScoped<IContentHandler>(sp => sp.GetRequiredService<PublishLaterPartIndexProvider>());
 
+        // The background task finds the content items that are due on every server; the job handles each of them once.
         services.AddSingleton<IBackgroundTask, ScheduledPublishingBackgroundTask>();
+        services.AddJob<PublishLaterJob>(PublishLaterJob.Name, job =>
+        {
+            job.Title = PublishLaterLocalizationSources.JobTitle;
+            job.Description = PublishLaterLocalizationSources.JobDescription;
+
+            // A restart or a database that is not available for a moment doesn't hold up the content item. The job checks
+            // again that it is due each time.
+            job.MaxAttempts = 3;
+        });
     }
 }

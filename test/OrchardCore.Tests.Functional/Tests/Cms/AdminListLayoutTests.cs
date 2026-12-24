@@ -25,6 +25,9 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         "/Admin/Deployment/RemoteInstance/Index",
         "/Admin/Deployment/RemoteClient/Index",
         "/Admin/indexing",
+        "/Admin/Jobs",
+        "/Admin/Jobs/Runs",
+        "/Admin/Jobs/Schedules",
         "/Admin/Layers",
         "/Admin/MediaProfiles",
         "/Admin/Placements",
@@ -347,7 +350,7 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems?layout=List");
         await Assertions.Expect(page.Locator("ul.admin-list-list li.list-group-item", new() { HasText = titleText }).First).ToBeVisibleAsync();
 
-        await page.GetByRole(AriaRole.Link, new() { Name = "List BlogPost items", Exact = true }).First.ClickAsync();
+        await page.GetByRole(AriaRole.Link, new() { Name = "List Blog Post items", Exact = true }).First.ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         await Assertions.Expect(page.Locator("#ci-sortable .admin-list")).ToHaveCountAsync(1);
         await Assertions.Expect(page.Locator("#ci-sortable input[type='checkbox']")).ToHaveCountAsync(0);
@@ -533,7 +536,7 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
         await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems");
-        await page.GetByRole(AriaRole.Link, new() { Name = "List BlogPost items", Exact = true }).First.ClickAsync();
+        await page.GetByRole(AriaRole.Link, new() { Name = "List Blog Post items", Exact = true }).First.ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         var listUrl = QueryHelpers.AddQueryString(page.Url, "layout", "Grid");
 

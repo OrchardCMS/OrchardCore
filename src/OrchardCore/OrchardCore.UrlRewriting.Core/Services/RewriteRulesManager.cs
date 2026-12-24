@@ -63,7 +63,7 @@ public sealed class RewriteRulesManager : IRewriteRulesManager
     {
         ArgumentException.ThrowIfNullOrEmpty(source);
 
-        var ruleSource = _serviceProvider.GetKeyedService<IUrlRewriteRuleSource>(source);
+        var ruleSource = _serviceProvider.GetKeyedRewriteRuleSource(source);
 
         if (ruleSource == null)
         {

@@ -10,6 +10,11 @@ public class BackgroundTaskDetailsViewModel
 
     public bool Enable { get; set; }
 
+    /// <summary>
+    /// Whether the feature of the task requires it, so its settings can't be changed.
+    /// </summary>
+    public bool IsRequired { get; set; }
+
     public string Schedule { get; set; }
 
     public string DefaultSchedule { get; set; }

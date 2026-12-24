@@ -15,6 +15,7 @@ using OrchardCore.Modules.Manifest;
     Dependencies =
     [
         "OrchardCore.ContentTypes",
+        "OrchardCore.Media.ImageSharp",
     ],
     Category = "Content Management"
 )]

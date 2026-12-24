@@ -71,7 +71,7 @@ public sealed class ExportFileController : Controller
             archiveFileName = fileBuilder.Folder + ".zip";
 
             var recipeDescriptor = new RecipeDescriptor();
-            var recipeFileDeploymentStep = deploymentPlan.DeploymentSteps.FirstOrDefault(ds => ds.Name == nameof(RecipeFileDeploymentStep)) as RecipeFileDeploymentStep;
+            var recipeFileDeploymentStep = deploymentPlan.DeploymentSteps.OfType<RecipeFileDeploymentStep>().FirstOrDefault();
 
             if (recipeFileDeploymentStep != null)
             {

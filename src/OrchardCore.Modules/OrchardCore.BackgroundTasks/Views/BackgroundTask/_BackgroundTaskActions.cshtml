@@ -22,20 +22,23 @@
                 }
             </li>
         }
-        <li><hr class="dropdown-divider"></li>
-        <li>
-            @if (Model.Enable)
-            {
-                <a asp-action="Disable" asp-route-name="@Model.Name" asp-route-returnUrl="@FullRequestPath" class="dropdown-item text-danger" data-url-af="UnsafeUrl">
-                    <i class="fa-solid fa-ban fa-fw" aria-hidden="true"></i> @T["Disable"]
-                </a>
-            }
-            else
-            {
-                <a asp-action="Enable" asp-route-name="@Model.Name" asp-route-returnUrl="@FullRequestPath" class="dropdown-item" data-url-af="UnsafeUrl">
-                    <i class="fa-solid fa-check fa-fw text-success" aria-hidden="true"></i> @T["Enable"]
-                </a>
-            }
-        </li>
+        @if (!Model.IsRequired)
+        {
+            <li><hr class="dropdown-divider"></li>
+            <li>
+                @if (Model.Enable)
+                {
+                    <a asp-action="Disable" asp-route-name="@Model.Name" asp-route-returnUrl="@FullRequestPath" class="dropdown-item text-danger" data-url-af="UnsafeUrl">
+                        <i class="fa-solid fa-ban fa-fw" aria-hidden="true"></i> @T["Disable"]
+                    </a>
+                }
+                else
+                {
+                    <a asp-action="Enable" asp-route-name="@Model.Name" asp-route-returnUrl="@FullRequestPath" class="dropdown-item" data-url-af="UnsafeUrl">
+                        <i class="fa-solid fa-check fa-fw text-success" aria-hidden="true"></i> @T["Enable"]
+                    </a>
+                }
+            </li>
+        }
     </ul>
 </div>
