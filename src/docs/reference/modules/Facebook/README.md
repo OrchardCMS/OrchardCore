@@ -170,6 +170,24 @@ The step reads the properties of the [core settings](#core-settings), and `AppSe
 
 The step keeps the current value of `AppSecretSecretName` when it's omitted. To stop using a secret of the Secrets module and use `AppSecret` instead, set `AppSecretSecretName` to an empty string.
 
+### FacebookLoginSettings Recipe Step
+
+The login settings can also be set with the `FacebookLoginSettings` recipe step, when the **Meta Login** feature is enabled:
+
+```json
+{
+  "steps": [
+    {
+      "name": "FacebookLoginSettings",
+      "CallbackPath": "/signin-facebook",
+      "SaveTokens": false
+    }
+  ]
+}
+```
+
+The step reads the properties of the [login settings](#login-settings). It keeps the current value of `SaveTokens` when it's omitted. When `CallbackPath` is omitted, it's reset and the default path is used.
+
 ## Meta Settings Configuration
 
 The `OrchardCore.Facebook` module allows the user to use configuration values to override the settings configured from the admin area by calling the `ConfigureFacebookSettings()` extension method on `OrchardCoreBuilder` when initializing the app.

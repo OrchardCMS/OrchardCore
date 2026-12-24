@@ -26,6 +26,9 @@ public sealed class FacebookLoginSettingsStep : NamedRecipeStepHandler
 
         settings.CallbackPath = model.CallbackPath;
 
+        // Keep the current value when the recipe doesn't provide one.
+        settings.SaveTokens = model.SaveTokens ?? settings.SaveTokens;
+
         await _loginService.UpdateSettingsAsync(settings);
     }
 }
@@ -33,4 +36,6 @@ public sealed class FacebookLoginSettingsStep : NamedRecipeStepHandler
 public sealed class FacebookLoginSettingsStepModel
 {
     public string CallbackPath { get; set; }
+
+    public bool? SaveTokens { get; set; }
 }
