@@ -52,6 +52,7 @@ internal sealed class LocalizationSetIndexFeatureEventHandler : FeatureEventHand
             return;
         }
 
-        await LocalizationSetIndexBackfill.RunAsync(_serviceProvider.GetRequiredService<ISession>());
+        var session = _serviceProvider.GetRequiredService<ISession>();
+        await LocalizationSetIndexBackfill.RunAsync(await session.BeginTransactionAsync(), session.Store.Configuration);
     }
 }

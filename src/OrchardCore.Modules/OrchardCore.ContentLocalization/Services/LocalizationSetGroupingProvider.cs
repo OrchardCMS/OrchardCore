@@ -13,10 +13,12 @@ internal sealed class LocalizationSetGroupingProvider : IContentsAdminListGroupi
 {
     private const string NotLocalizedKey = "none";
 
+    private readonly IStore _store;
     private readonly IStringLocalizer S;
 
-    public LocalizationSetGroupingProvider(IStringLocalizer<LocalizationSetGroupingProvider> localizer)
+    public LocalizationSetGroupingProvider(IStore store, IStringLocalizer<LocalizationSetGroupingProvider> localizer)
     {
+        _store = store;
         S = localizer;
     }
 
@@ -25,7 +27,17 @@ internal sealed class LocalizationSetGroupingProvider : IContentsAdminListGroupi
 
     // Every content item has a record, with no localization set when it isn't localized, so the join keeps all of them.
     public IQuery<ContentItem> OrderByGroup(IQuery<ContentItem> query)
-        => query.With<LocalizationSetIndex>().OrderBy(x => x.LocalizationSet);
+    {
+        var index = query.With<LocalizationSetIndex>();
+        var dialect = _store.Configuration.SqlDialect;
+        var alias = dialect.QuoteForAliasName(query.GetTypeAlias(typeof(LocalizationSetIndex)));
+        var column = dialect.QuoteForColumnName(nameof(LocalizationSetIndex.LocalizationSet));
+
+        // Databases don't agree on where null values are sorted, and the translations come before the items that aren't localized.
+        return index
+            .OrderBy($"CASE WHEN {alias}.{column} IS NULL THEN 1 ELSE 0 END")
+            .ThenBy(x => x.LocalizationSet);
+    }
 
     public Task<IReadOnlyList<AdminListGroup>> GroupAsync(IEnumerable source, CancellationToken cancellationToken = default)
         => Task.FromResult<IReadOnlyList<AdminListGroup>>(source.Cast<ContentItem>()

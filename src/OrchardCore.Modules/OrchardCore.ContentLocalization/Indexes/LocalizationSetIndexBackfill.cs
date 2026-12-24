@@ -1,7 +1,8 @@
-using OrchardCore.ContentManagement;
+using System.Data.Common;
+using Dapper;
+using OrchardCore.ContentLocalization.Records;
 using OrchardCore.ContentManagement.Records;
 using YesSql;
-using YesSql.Services;
 
 namespace OrchardCore.ContentLocalization.Indexes;
 
@@ -11,45 +12,35 @@ namespace OrchardCore.ContentLocalization.Indexes;
 /// </summary>
 internal static class LocalizationSetIndexBackfill
 {
-    private const int BatchSize = 500;
-
-    public static async Task RunAsync(ISession session)
+    /// <summary>
+    /// Adds the records with a single statement, as loading and saving every content item version takes too long on a large site.
+    /// </summary>
+    public static Task RunAsync(DbTransaction transaction, IConfiguration configuration)
     {
-        var lastId = 0L;
-        while (true)
-        {
-            var ids = (await session.QueryIndex<ContentItemIndex>(index => index.DocumentId > lastId)
-                .OrderBy(index => index.DocumentId)
-                .Take(BatchSize)
-                .ListAsync())
-                .Select(index => index.DocumentId)
-                .ToArray();
+        var dialect = configuration.SqlDialect;
+        var setIndex = GetTable<LocalizationSetIndex>();
+        var documentId = dialect.QuoteForColumnName(nameof(LocalizationSetIndex.DocumentId));
+        var localizationSet = dialect.QuoteForColumnName(nameof(LocalizationSetIndex.LocalizationSet));
+        var contentItemId = dialect.QuoteForColumnName(nameof(ContentItemIndex.ContentItemId));
 
-            if (ids.Length == 0)
-            {
-                break;
-            }
+        // The localized index only has the active versions of the items, which share their localization set with the other versions.
+        var sql =
+            $"""
+            INSERT INTO {setIndex} ({documentId}, {localizationSet})
+            SELECT item.{documentId}, localized.{localizationSet}
+            FROM {GetTable<ContentItemIndex>()} item
+            LEFT JOIN (
+                SELECT {contentItemId}, MAX({localizationSet}) AS {localizationSet}
+                FROM {GetTable<LocalizedContentItemIndex>()}
+                GROUP BY {contentItemId}
+            ) localized ON localized.{contentItemId} = item.{contentItemId}
+            WHERE NOT EXISTS (SELECT 1 FROM {setIndex} existing WHERE existing.{documentId} = item.{documentId})
+            """;
 
-            lastId = ids[^1];
+        // No timeout, as the time it takes depends on the number of content items.
+        return transaction.Connection.ExecuteAsync(sql, transaction: transaction, commandTimeout: 0);
 
-            var indexed = (await session.QueryIndex<LocalizationSetIndex>(index => index.DocumentId.IsIn(ids)).ListAsync())
-                .Select(index => index.DocumentId)
-                .ToHashSet();
-
-            var missing = ids.Where(id => !indexed.Contains(id)).ToArray();
-            if (missing.Length == 0)
-            {
-                continue;
-            }
-
-            var items = await session.GetAsync<ContentItem>(missing);
-            foreach (var item in items)
-            {
-                await session.SaveAsync(item);
-            }
-
-            await session.FlushAsync();
-            session.Detach(items);
-        }
+        string GetTable<TIndex>()
+            => dialect.QuoteForTableName(configuration.TablePrefix + configuration.TableNameConvention.GetIndexTable(typeof(TIndex)), configuration.Schema);
     }
 }

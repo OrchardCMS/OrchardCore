@@ -14,10 +14,12 @@ namespace OrchardCore.ContentLocalization.Records;
 public sealed class Migrations : DataMigration
 {
     private readonly IContentDefinitionManager _contentDefinitionManager;
+    private readonly IStore _store;
 
-    public Migrations(IContentDefinitionManager contentDefinitionManager)
+    public Migrations(IContentDefinitionManager contentDefinitionManager, IStore store)
     {
         _contentDefinitionManager = contentDefinitionManager;
+        _store = store;
     }
 
     public async Task<int> CreateAsync()
@@ -45,9 +47,6 @@ public sealed class Migrations : DataMigration
         );
 
         await CreateLocalizationSetIndexAsync();
-
-        // Index the content items of a site where the feature is enabled for the first time.
-        ShellScope.AddDeferredTask(scope => LocalizationSetIndexBackfill.RunAsync(scope.ServiceProvider.GetRequiredService<ISession>()));
 
         // Shortcut other migration steps on new content definition schemas.
         return 5;
@@ -108,9 +107,6 @@ public sealed class Migrations : DataMigration
     {
         await CreateLocalizationSetIndexAsync();
 
-        // Defer this until the index provider is registered, so that saving an item adds its record.
-        ShellScope.AddDeferredTask(scope => LocalizationSetIndexBackfill.RunAsync(scope.ServiceProvider.GetRequiredService<ISession>()));
-
         return 5;
     }
 
@@ -120,5 +116,8 @@ public sealed class Migrations : DataMigration
             .Column<string>(nameof(LocalizationSetIndex.LocalizationSet), column => column.WithLength(26)));
         await SchemaBuilder.AlterIndexTableAsync<LocalizationSetIndex>(table => table
             .CreateIndex("IDX_LocalizationSetIndex_DocumentId", "DocumentId", nameof(LocalizationSetIndex.LocalizationSet)));
+
+        // Index the content items that the site already has.
+        await LocalizationSetIndexBackfill.RunAsync(SchemaBuilder.Transaction, _store.Configuration);
     }
 }
