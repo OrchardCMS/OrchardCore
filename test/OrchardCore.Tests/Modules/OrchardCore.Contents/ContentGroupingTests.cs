@@ -115,20 +115,20 @@ public sealed class ContentGroupingTests : IAsyncLifetime
     [Fact]
     public async Task OrderByGroup_TextSearch_ListsItemsThatAreNotLocalizedLast()
     {
-        await SaveAsync(("plain", null, null), ("english", "shared", "en"), ("french", "shared", "fr"));
+        await SaveAsync(("plain item", null, null), ("english item", "shared", "en"), ("french item", "shared", "fr"));
 
         await using var reader = _store.CreateSession();
         using var services = CreateServices(reader);
 
-        // A condition with alternatives makes YesSql group the rows by document, and aggregate the order columns.
-        var query = reader.Query<ContentItem>().Any(
-            item => item.With<ContentItemIndex>(index => index.DisplayText.Contains("l")),
-            item => item.With<ContentItemIndex>(index => index.ContentType == "Article"));
+        // A text search keeps YesSql grouping the rows by document, which aggregates the order columns.
+        var query = reader.Query<ContentItem>()
+            .With<ContentItemIndex>(index => index.DisplayText.Contains("item"))
+            .NoIndexOptimizations();
         var items = await GetProvider(services).OrderByGroup(query)
             .ThenByContentsOrder(ContentsOrder.Title)
             .ListAsync(TestContext.Current.CancellationToken);
 
-        Assert.Equal(["english", "french", "plain"], items.Select(item => item.DisplayText));
+        Assert.Equal(["english item", "french item", "plain item"], items.Select(item => item.DisplayText));
     }
 
     [Fact]
