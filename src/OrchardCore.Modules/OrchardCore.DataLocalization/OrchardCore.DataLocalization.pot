@@ -97,6 +97,23 @@ msgctxt "OrchardCore.DataLocalization.UILocalizationAdminMenu"
 msgid "UI translations"
 msgstr ""
 
+#: UILocalizationPermissions.cs
+msgctxt "OrchardCore.DataLocalization.UILocalizationPermissions"
+msgid "Manage all UI translations"
+msgstr ""
+
+#. Format arguments: {0}
+#: UILocalizationPermissions.cs
+#, csharp-format
+msgctxt "OrchardCore.DataLocalization.UILocalizationPermissions"
+msgid "Manage {0} UI translations"
+msgstr ""
+
+#: UILocalizationPermissions.cs
+msgctxt "OrchardCore.DataLocalization.UILocalizationPermissions"
+msgid "View UI translations"
+msgstr ""
+
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
 msgid "1 unsaved change"

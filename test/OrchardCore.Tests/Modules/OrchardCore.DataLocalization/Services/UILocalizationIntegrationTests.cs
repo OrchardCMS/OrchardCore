@@ -90,7 +90,7 @@ public sealed class UILocalizationIntegrationTests
         using var context = new SiteContext().WithPermissionsContext(new PermissionsContext
         {
             UsePermissionsContext = true,
-            AuthorizedPermissions = [AdminPermissions.AccessAdminPanel, DataLocalizationPermissions.ManageTranslations, DataLocalizationPermissions.ViewDynamicTranslations],
+            AuthorizedPermissions = [AdminPermissions.AccessAdminPanel, UILocalizationPermissions.ManageUITranslations, UILocalizationPermissions.ViewUITranslations],
         });
         await context.InitializeAsync();
         await TenantLocalizationTestHelper.EnableLocalizationAsync(context, ["en", "fr"], "OrchardCore.DataLocalization.UI");
@@ -152,7 +152,7 @@ public sealed class UILocalizationIntegrationTests
         using var context = new SiteContext().WithPermissionsContext(new PermissionsContext
         {
             UsePermissionsContext = true,
-            AuthorizedPermissions = [AdminPermissions.AccessAdminPanel, DataLocalizationPermissions.ViewDynamicTranslations],
+            AuthorizedPermissions = [AdminPermissions.AccessAdminPanel, UILocalizationPermissions.ViewUITranslations],
         });
         await context.InitializeAsync();
         await TenantLocalizationTestHelper.EnableLocalizationAsync(context, ["en", "fr"], "OrchardCore.DataLocalization.UI");
@@ -180,7 +180,7 @@ public sealed class UILocalizationIntegrationTests
         using var context = new SiteContext().WithPermissionsContext(new PermissionsContext
         {
             UsePermissionsContext = true,
-            AuthorizedPermissions = [AdminPermissions.AccessAdminPanel, DataLocalizationPermissions.CreateCulturePermission("fr", "French")],
+            AuthorizedPermissions = [AdminPermissions.AccessAdminPanel, UILocalizationPermissions.CreateCulturePermission("fr")],
         });
         await context.InitializeAsync();
         await TenantLocalizationTestHelper.EnableLocalizationAsync(context, ["en", "fr", "ru"], "OrchardCore.DataLocalization.UI");
@@ -205,6 +205,38 @@ public sealed class UILocalizationIntegrationTests
         Assert.Equal(HttpStatusCode.OK, saved.StatusCode);
         var export = await context.Client.GetStringAsync("Admin/Localization/UI/Export?translationCulture=fr", TestContext.Current.CancellationToken);
         Assert.Contains("Authorized French override", export, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Admin_DynamicTranslationsPermissions_DenyUITranslations()
+    {
+        using var context = new SiteContext().WithPermissionsContext(new PermissionsContext
+        {
+            UsePermissionsContext = true,
+            AuthorizedPermissions =
+            [
+                AdminPermissions.AccessAdminPanel,
+                DataLocalizationPermissions.ManageTranslations,
+                DataLocalizationPermissions.ViewDynamicTranslations,
+                DataLocalizationPermissions.CreateCulturePermission("fr", "French"),
+            ],
+        });
+        await context.InitializeAsync();
+        await TenantLocalizationTestHelper.EnableLocalizationAsync(context, ["en", "fr"], "OrchardCore.DataLocalization.UI");
+
+        var page = await GetPageAsync(context, "Admin/DataLocalization/Index", "fr");
+        Assert.DoesNotContain(page.Links, link => link.GetAttribute("href")?.Contains("/Localization/UI/", StringComparison.Ordinal) == true);
+
+        foreach (var url in new[] { "Index", "GetStrings?translationCulture=fr", "Export?translationCulture=fr" })
+        {
+            using var response = await context.Client.GetAsync("Admin/Localization/UI/" + url, TestContext.Current.CancellationToken);
+            AssertAccessDenied(response);
+        }
+
+        using var saved = await SaveAsync(context, "fr", [
+            new UITranslation { Context = "OrchardCore.DataLocalization.UILocalizationAdminMenu", Key = "UI translations", Values = ["Unauthorized"] },
+        ], page.QuerySelector("input[name=__RequestVerificationToken]").GetAttribute("value"));
+        AssertAccessDenied(saved);
     }
 
     [Fact]

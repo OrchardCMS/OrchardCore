@@ -39,6 +39,20 @@ public sealed class UILocalizationTests
     }
 
     [Fact]
+    public async Task GetPermissionsAsync_SupportedCultures_ReturnsSecurityCriticalPermissionsImpliedByManageAll()
+    {
+        var localization = new Mock<ILocalizationService>();
+        localization.Setup(value => value.GetSupportedCulturesAsync()).ReturnsAsync(["en", "fr"]);
+
+        var permissions = (await new UILocalizationPermissions(localization.Object).GetPermissionsAsync()).ToDictionary(permission => permission.Name);
+
+        Assert.Equal(["ViewUITranslations", "ManageUITranslations", "ManageUITranslations_en", "ManageUITranslations_fr"], permissions.Keys);
+        Assert.All(permissions.Values, permission => Assert.Equal(permission.Name != "ViewUITranslations", permission.IsSecurityCritical));
+        Assert.All(permissions.Values.Where(permission => permission != UILocalizationPermissions.ManageUITranslations),
+            permission => Assert.Contains(UILocalizationPermissions.ManageUITranslations, permission.ImpliedBy));
+    }
+
+    [Fact]
     public void ApplyTranslations_OutsideOfAShellScope_ReturnsFallback()
     {
         var fallback = new CultureDictionary("fr", count => count == 1 ? 0 : 1);

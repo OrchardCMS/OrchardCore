@@ -1,9 +1,7 @@
-using System.Globalization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Localization;
-using OrchardCore.Localization.Data;
 using OrchardCore.Navigation;
 
 namespace OrchardCore.DataLocalization;
@@ -41,13 +39,12 @@ internal sealed class UILocalizationAdminMenu : AdminNavigationProvider
             return;
         }
 
-        var authorized = await _authorization.AuthorizeAsync(user, DataLocalizationPermissions.ViewDynamicTranslations);
+        var authorized = await _authorization.AuthorizeAsync(user, UILocalizationPermissions.ViewUITranslations);
         if (!authorized)
         {
             foreach (var culture in await _localization.GetSupportedCulturesAsync())
             {
-                if (await _authorization.AuthorizeAsync(user,
-                    DataLocalizationPermissions.CreateCulturePermission(culture, CultureInfo.GetCultureInfo(culture).DisplayName)))
+                if (await _authorization.AuthorizeAsync(user, UILocalizationPermissions.CreateCulturePermission(culture)))
                 {
                     authorized = true;
                     break;

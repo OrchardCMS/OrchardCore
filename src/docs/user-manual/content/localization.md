@@ -17,7 +17,7 @@ This page covers every localization screen. For a step-by-step walkthrough, see 
 | | |
 | --- | --- |
 | **Menu** | **Settings → Localization → Cultures**, **Settings → Localization → Content culture**, **Settings → Localization → Content culture picker**, **Settings → Localization → Dynamic translations**, **Settings → Localization → UI translations** |
-| **Permission** | *Manage supported culture*; *Localize content for others*, *Localize own content*; *Manage ContentCulturePicker settings*; *View dynamic translations and statistics*, *Manage all dynamic translations*, *Manage ... translations* (one per culture) |
+| **Permission** | *Manage supported culture*; *Localize content for others*, *Localize own content*; *Manage ContentCulturePicker settings*; *View dynamic translations and statistics*, *Manage all dynamic translations*, *Manage ... translations* (one per culture); *View UI translations*, *Manage all UI translations*, *Manage ... UI translations* (one per culture) |
 | **Feature** | **Localization** (`OrchardCore.Localization`), **Content Localization** (`OrchardCore.ContentLocalization`), **Content Culture Picker** (`OrchardCore.ContentLocalization.ContentCulturePicker`), **Admin Culture Picker** (`OrchardCore.Localization.AdminCulturePicker`), **Content Language Header** (`OrchardCore.Localization.ContentLanguageHeader`), **Data Localization** (`OrchardCore.DataLocalization`), **UI Localization Overrides** (`OrchardCore.DataLocalization.UI`), **Localized Content Item Sitemaps** (`OrchardCore.ContentLocalization.Sitemaps`) |
 
 ## Choose the site's cultures
@@ -159,16 +159,29 @@ To go back to the translation of Orchard Core, click **Restore fallback** at the
 
 The import adds the translations of the file to the overrides of the site, and replaces the ones of the same texts. A text without a translation in the file loses its override. When one entry of the file isn't valid, such as a text that the site doesn't have, nothing is imported.
 
-## Data Localization permissions
+## Translation permissions
 
-These permissions apply to both **Dynamic translations** and **UI translations**.
+**Dynamic translations** and **UI translations** have separate permissions.
+
+These ones are for **Dynamic translations**:
 
 | Permission | What it allows |
 | --- | --- |
-| *View dynamic translations and statistics* | See the translations and statistics, and export the UI translations, without changing them. Given to **Editor** by default. The page then says you have read-only access. |
+| *View dynamic translations and statistics* | See the translations and statistics without changing them. Given to **Editor** by default. The page then says you have read-only access. |
 | *Manage all dynamic translations* | Translate into every culture. Given to **Administrator** by default. |
 | *Manage ... translations* | One permission per supported culture, for example *Manage French (France) translations*: translate into that culture only. |
 | *Manage dynamic localizations* | An older permission kept for existing roles. |
+
+These ones are for **UI translations**:
+
+| Permission | What it allows |
+| --- | --- |
+| *View UI translations* | See and export the translations of every culture, without changing them. The page then says you have read-only access. |
+| *Manage all UI translations* | Translate into every culture. Given to **Administrator** by default. |
+| *Manage ... UI translations* | One permission per supported culture, for example *Manage French (France) UI translations*: translate into that culture only. |
+
+!!! warning
+    The two permissions to manage UI translations are marked **Security critical**, as they allow changing the texts of the whole admin. Give them only to people you trust.
 
 !!! example "See it in practice"
     [Run a multilingual site](../use-cases/multilingual-site.md) walks through this step by step.

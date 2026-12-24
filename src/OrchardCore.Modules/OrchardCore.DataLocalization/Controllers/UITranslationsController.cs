@@ -8,7 +8,6 @@ using OrchardCore.Admin;
 using OrchardCore.DataLocalization.Services;
 using OrchardCore.DataLocalization.ViewModels;
 using OrchardCore.Localization;
-using OrchardCore.Localization.Data;
 using OrchardCore.Modules;
 
 namespace OrchardCore.DataLocalization.Controllers;
@@ -213,7 +212,7 @@ public sealed class UITranslationsController : Controller
     private async Task<string[]> GetAllowedCulturesAsync()
     {
         var cultures = await _localization.GetSupportedCulturesAsync();
-        if (await _authorization.AuthorizeAsync(User, DataLocalizationPermissions.ViewDynamicTranslations))
+        if (await _authorization.AuthorizeAsync(User, UILocalizationPermissions.ViewUITranslations))
         {
             return cultures;
         }
@@ -235,7 +234,7 @@ public sealed class UITranslationsController : Controller
         culture = (await _localization.GetSupportedCulturesAsync())
             .FirstOrDefault(value => string.Equals(value, culture, StringComparison.OrdinalIgnoreCase));
         return culture != null &&
-            (await _authorization.AuthorizeAsync(User, DataLocalizationPermissions.ManageTranslations) ||
-             await _authorization.AuthorizeAsync(User, DataLocalizationPermissions.CreateCulturePermission(culture, CultureInfo.GetCultureInfo(culture).DisplayName)));
+            (await _authorization.AuthorizeAsync(User, UILocalizationPermissions.ManageUITranslations) ||
+             await _authorization.AuthorizeAsync(User, UILocalizationPermissions.CreateCulturePermission(culture)));
     }
 }

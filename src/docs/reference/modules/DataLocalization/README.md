@@ -76,11 +76,23 @@ cleared for removal. A manual save reports incomplete forms without losing the e
 
 ### Permissions and transfer
 
-The feature reuses Data Localization permissions. `ViewDynamicTranslations` grants catalog
-and export access; `ManageTranslations` grants edits/imports for all cultures, and
-`ManageTranslations_{culture}` grants edits/imports for that configured culture.
-Culture-specific translators without the view permission can browse and export only their
-authorized cultures.
+The feature has its own permissions, so the ones of the dynamic translations don't give access
+to UI translations:
+
+| Permission                       | Description                                                                   |
+|----------------------------------|-------------------------------------------------------------------------------|
+| `ViewUITranslations`             | View and export the UI translations of all cultures                           |
+| `ManageUITranslations`           | Edit and import the UI translations of all cultures (security critical)       |
+| `ManageUITranslations_{culture}` | View, edit, import and export the ones of a single culture (security critical) |
+
+`ManageUITranslations` implies the other permissions, and is the only one granted by default, to
+the **Administrator** role. Users who only have the permission of a culture can't see the others.
+
+!!! warning
+    Grant the permissions to manage UI translations only to users you trust. Overrides replace the texts
+    of the whole admin and site. HTML localizers encode them, but code that builds HTML from a localized
+    string without encoding it renders the HTML of an override.
+
 All mutation endpoints require anti-forgery tokens.
 
 **Actions → Export overrides** downloads a UTF-8 PO file containing only the selected culture's
@@ -204,6 +216,9 @@ Progress bars are color-coded:
 - 🔴 Red (<25%): Needs attention
 
 ## Permissions
+
+These are the permissions of the dynamic translations. UI translations have their own, see
+[Permissions and transfer](#permissions-and-transfer).
 
 | Permission                     | Description                                                                 |
 |--------------------------------|-----------------------------------------------------------------------------|

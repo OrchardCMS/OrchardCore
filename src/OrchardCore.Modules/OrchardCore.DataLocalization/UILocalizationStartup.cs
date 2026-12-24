@@ -3,6 +3,7 @@ using OrchardCore.DataLocalization.Services;
 using OrchardCore.Localization;
 using OrchardCore.Modules;
 using OrchardCore.Navigation;
+using OrchardCore.Security.Permissions;
 
 namespace OrchardCore.DataLocalization;
 
@@ -18,5 +19,6 @@ public sealed class UILocalizationStartup : StartupBase
         services.AddSingleton<UITranslationProvider>();
         services.AddSingleton<ITranslationOverrideProvider>(sp => sp.GetRequiredService<UITranslationProvider>());
         services.AddScoped<INavigationProvider, UILocalizationAdminMenu>();
+        services.AddPermissionProvider<UILocalizationPermissions>();
     }
 }
