@@ -535,7 +535,7 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         await page.ClickSaveAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
-        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems");
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems/Blog");
         await page.GetByRole(AriaRole.Link, new() { Name = "List Blog Post items", Exact = true }).First.ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         var listUrl = QueryHelpers.AddQueryString(page.Url, "layout", "Grid");
