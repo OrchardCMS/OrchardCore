@@ -3,7 +3,7 @@ name: Functional Tests - Bulk Select List UI Regression
 # Covers the shared bulk-select-list.ts admin-list component (select-all + per-row
 # checkboxes + #actions/#items/#selected-items toggling) across every real consumer
 # view (BulkSelectListTests.cs, plus TenantsBulkSelectTests.cs which already runs in
-# pr_ci.yml's fast "*Cms*" filter). This is UI-regression coverage for the
+# pr_ci.yml's functional tests). This is UI-regression coverage for the
 # onDocumentReady -> ES module conversion (see PR #19522) and any future changes to
 # the shared component or the 11+ views built on it - it is not something that needs
 # checking on every single commit, so unlike pr_ci.yml this workflow deliberately does
@@ -79,7 +79,7 @@ jobs:
         key: playwright-${{ hashFiles('Directory.Packages.props') }}
     - name: Install Playwright Browsers
       run: |
-        pwsh test/OrchardCore.Tests.Functional/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
+        pwsh test/OrchardCore.Tests.Functional/bin/Release/net11.0/playwright.ps1 install chromium
     - name: Functional Tests
       run: |
         dotnet test --project test/OrchardCore.Tests.Functional/OrchardCore.Tests.Functional.csproj -c Release --no-build --filter-class "*BulkSelectListTests*" --filter-class "*TenantsBulkSelectTests*"
