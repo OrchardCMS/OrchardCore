@@ -127,6 +127,7 @@ jobs:
       matrix:
         leg: [1, 2, 3]
     env:
+      OrchardCore__YesSql__EnableThreadSafetyChecks: true
       # The test classes of the first two legs. The last leg runs every other class, so a class that is added or renamed
       # always runs without being listed here. Move classes between the legs when one of them takes much longer than the
       # others: the log of the tests shows the duration of each test.

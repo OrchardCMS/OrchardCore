@@ -159,6 +159,7 @@ When `PLAYWRIGHT_TRACING` is set, traces are saved to `test/OrchardCore.Tests.Fu
 
 ## CI
 
-The `pr_ci.yml` and `main_ci.yml` workflows run the baseline MVC and CMS/SQLite tests. The CMS runs enable YesSql thread-safety checks and include `BulkSelectListTests` and `TenantsBulkSelectTests`, so these need no separate workflow.
+- `pr_ci.yml` runs every test against SQLite on each push to a pull request, split into three parallel legs. The last leg runs the classes that the others don't list, so a new class always runs.
+- `functional_all_db.yml` runs the CMS tests against PostgreSQL, MySQL, SQL Server, and SQLite with Redis and Azurite when a review approves a pull request or requests changes, after each push to `main` or a release branch, and on manual dispatch. It also runs the MVC tests and the tests against SQLite, except for a review, because `pr_ci.yml` already ran them.
 
-The `functional_all_db.yml` workflow adds PostgreSQL, MySQL, SQL Server, and Redis/Azurite coverage on review submission, main/release pushes, and manual dispatch without repeating the baseline MVC and CMS/SQLite jobs. Tracing is enabled by default in CI, and trace files are uploaded as artifacts on failure.
+YesSql thread-safety checks are enabled in both workflows, except in the Redis and Azurite job. Tracing is enabled too, and trace files are uploaded as artifacts on failure.
