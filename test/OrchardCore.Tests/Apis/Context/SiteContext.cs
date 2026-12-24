@@ -105,11 +105,18 @@ public class SiteContext : IDisposable
         HttpContextAccessor.HttpContext = null;
     }
 
+    // Activates the tenant, if it isn't yet, in a scope of its own. A tenant that starts can run HTTP background jobs,
+    // which wait for the 'HttpContext' of the scope that activated it to be released, so this scope can't wait for them.
+    private Task ActivateTenantAsync()
+        => UsingTenantScopeAsync(_ => Task.CompletedTask);
+
     // Waits up to 60 seconds for all outstanding deferred tasks to complete by making sure no shell scope is
     // currently executing.
-    public Task WaitForDeferredTasksAsync(CancellationToken cancellationToken)
+    public async Task WaitForDeferredTasksAsync(CancellationToken cancellationToken)
     {
-        return UsingTenantScopeAsync(async scope =>
+        await ActivateTenantAsync();
+
+        await UsingTenantScopeAsync(async scope =>
         {
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(DeferredTasksTimeoutSeconds));
 
@@ -129,9 +136,11 @@ public class SiteContext : IDisposable
 
     // Waits up to 90 seconds for all outstanding HTTP background jobs.
     // This also handles nested jobs where completing one job may spawn another.
-    public Task WaitForHttpBackgroundJobsAsync(CancellationToken cancellationToken)
+    public async Task WaitForHttpBackgroundJobsAsync(CancellationToken cancellationToken)
     {
-        return UsingTenantScopeAsync(async scope =>
+        await ActivateTenantAsync();
+
+        await UsingTenantScopeAsync(async scope =>
         {
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(HttpBackgroundJobsTimeoutSeconds));
 

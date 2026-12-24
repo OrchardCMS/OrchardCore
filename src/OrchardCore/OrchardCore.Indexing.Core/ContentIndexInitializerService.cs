@@ -24,56 +24,51 @@ public sealed class ContentIndexInitializerService : ModularTenantEvents
             return Task.CompletedTask;
         }
 
-        // If the shell is activated there is no migration in progress.
-        if (!ShellScope.Context.IsActivated)
-        {
-            return Task.CompletedTask;
-        }
-
         _initialized = true;
 
-        ShellScope.AddDeferredTask(async scope =>
-        {
-            var indexStore = scope.ServiceProvider.GetRequiredService<IIndexProfileStore>();
-
-            var indexes = await indexStore.GetAllAsync();
-
-            var createdIndexIds = new List<string>();
-
-            var indexManagers = new Dictionary<string, IIndexManager>();
-
-            foreach (var index in indexes)
-            {
-                if (!indexManagers.TryGetValue(index.ProviderName, out var indexManager))
-                {
-                    indexManager = scope.ServiceProvider.GetKeyedService<IIndexManager>(index.ProviderName);
-                    indexManagers[index.ProviderName] = indexManager;
-                }
-
-                if (indexManager is null)
-                {
-                    continue;
-                }
-
-                if (!await indexManager.ExistsAsync(index.IndexFullName))
-                {
-                    await indexManager.CreateAsync(index);
-                }
-
-                createdIndexIds.Add(index.Id);
-            }
-
-            if (createdIndexIds.Count > 0)
-            {
-                await HttpBackgroundJob.ExecuteAfterEndOfRequestAsync("ContentIndexInitializerService", createdIndexIds, async (s, ids) =>
-                {
-                    var indexingService = scope.ServiceProvider.GetRequiredService<ContentIndexingService>();
-
-                    await indexingService.ProcessRecordsAsync(ids);
-                });
-            }
-        });
+        // The migrations of the tenant can create index profiles in their own deferred tasks, which run before this one.
+        // The indexes can be on a remote server, so a background job initializes them without delaying the first request.
+        ShellScope.AddDeferredTask(_ => HttpBackgroundJob.ExecuteAfterEndOfRequestAsync("ContentIndexInitializerService", InitializeIndexesAsync));
 
         return Task.CompletedTask;
+    }
+
+    private static async Task InitializeIndexesAsync(ShellScope scope)
+    {
+        var indexStore = scope.ServiceProvider.GetRequiredService<IIndexProfileStore>();
+
+        var indexes = await indexStore.GetAllAsync();
+
+        var createdIndexIds = new List<string>();
+
+        var indexManagers = new Dictionary<string, IIndexManager>();
+
+        foreach (var index in indexes)
+        {
+            if (!indexManagers.TryGetValue(index.ProviderName, out var indexManager))
+            {
+                indexManager = scope.ServiceProvider.GetKeyedService<IIndexManager>(index.ProviderName);
+                indexManagers[index.ProviderName] = indexManager;
+            }
+
+            if (indexManager is null)
+            {
+                continue;
+            }
+
+            if (!await indexManager.ExistsAsync(index.IndexFullName))
+            {
+                await indexManager.CreateAsync(index);
+            }
+
+            createdIndexIds.Add(index.Id);
+        }
+
+        if (createdIndexIds.Count > 0)
+        {
+            var indexingService = scope.ServiceProvider.GetRequiredService<ContentIndexingService>();
+
+            await indexingService.ProcessRecordsAsync(createdIndexIds);
+        }
     }
 }
