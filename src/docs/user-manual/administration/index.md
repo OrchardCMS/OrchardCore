@@ -1,13 +1,13 @@
 ---
 title: Administration
-description: Run the site behind the scenes - turn features on, set up sites and tenants, run recipes, move content between sites, read the audit trail, and look after background tasks, redirects, secrets and developer tools.
+description: Run the site behind the scenes - turn features on, set up sites and tenants, run recipes, move content between sites, read the audit trail, and look after background tasks, jobs, redirects, secrets and developer tools.
 ---
 
 # Administration
 
 This section is for the people who run the site behind the scenes: they decide which features are on, set up new sites, copy content and settings from one site to another, and keep an eye on what happens. It is mostly for **administrators**. Some pages, such as developer tools and secrets, are best handled together with your developer or IT team.
 
-Most of these screens are under **Tools** in the admin menu: **Tools → Features**, **Tools → Recipes**, **Tools → Deployments**, **Tools → Audit trail**, **Tools → Background tasks**, **Tools → URL rewriting**, **Tools → Admin menus** and **Tools → Security** (secrets). The dashboard is the first page of the admin. Tenants are under **Multi-Tenancy**. A new site or tenant shows its own setup screen.
+Most of these screens are under **Tools** in the admin menu: **Tools → Features**, **Tools → Recipes**, **Tools → Deployments**, **Tools → Audit trail**, **Tools → Background tasks**, **Tools → Jobs**, **Tools → URL rewriting**, **Tools → Admin menus** and **Tools → Security** (secrets). The dashboard is the first page of the admin. Tenants are under **Multi-Tenancy**. A new site or tenant shows its own setup screen.
 
 ## I want to…
 
@@ -23,6 +23,7 @@ Most of these screens are under **Tools** in the admin menu: **Tools → Feature
 | Send content straight from a staging site to the live site | [Remote deployment](remote-deployment.md#send-a-plan-to-another-site) |
 | See who changed a page, and restore an earlier version | [Audit trail](../content/audit-trail.md#restore-an-earlier-version) |
 | Run a scheduled job now, or change its schedule | [Background tasks](../settings/background-tasks.md#run-a-task-now) |
+| Follow the work the site does in the background, cancel or rerun a run, and schedule jobs | [Jobs](../settings/jobs.md) |
 | Send visitors from an old address to a new one | [URL rewriting](../settings/url-rewriting.md#add-a-redirect-rule) |
 | Keep a password or API key in one safe place | [Secrets](../settings/secrets.md#add-a-secret) |
 | Add a shortcut to a content list in the admin menu | [Admin menus](../design/admin-menu.md#create-an-admin-menu) |
@@ -39,6 +40,7 @@ Most of these screens are under **Tools** in the admin menu: **Tools → Feature
 - [Remote deployment](remote-deployment.md): send deployment plans straight from one site to another.
 - [Audit trail](../content/audit-trail.md): the history of changes, comparing versions and restoring items.
 - [Background tasks](../settings/background-tasks.md): the jobs the site runs on a schedule.
+- [Jobs](../settings/jobs.md): the work the site does in the background once, with the history of its runs.
 - [URL rewriting](../settings/url-rewriting.md): redirect and rewrite rules.
 - [Secrets](../settings/secrets.md): passwords, keys and certificates kept in one place.
 - [Admin menus](../design/admin-menu.md): your own entries in the admin menu, and who sees them.

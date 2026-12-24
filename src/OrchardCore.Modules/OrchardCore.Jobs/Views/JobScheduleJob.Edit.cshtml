@@ -1,0 +1,44 @@
+@model JobScheduleEditViewModel
+
+<div class="ocat-wrapper" asp-validation-class-for="JobName">
+    @if (Model.IsNew)
+    {
+        <label asp-for="JobName" class="ocat-label ocat-label-required">@T["Job"]</label>
+    }
+    else
+    {
+        <span class="ocat-label">@T["Job"]</span>
+    }
+    <div class="ocat-end">
+        @if (Model.IsNew)
+        {
+            <select asp-for="JobName" asp-items="Model.Jobs" class="form-select">
+                <option value="">@T["Select a job"]</option>
+            </select>
+            <span asp-validation-for="JobName"></span>
+            <span class="hint">@T["The job the schedule runs. Only the jobs that can be run from the admin are listed."]</span>
+        }
+        else
+        {
+            <span class="form-control-plaintext">@Model.Jobs.FirstOrDefault()?.Text</span>
+        }
+    </div>
+</div>
+
+<div class="ocat-wrapper" asp-validation-class-for="Name">
+    <label asp-for="Name" class="ocat-label">@T["Name"]</label>
+    <div class="ocat-end">
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name"></span>
+        <span class="hint">@T["The name of the schedule, also shown next to the title of the job on its runs. It is optional."]</span>
+    </div>
+</div>
+
+<div class="ocat-wrapper" asp-validation-class-for="Parameters">
+    <label asp-for="Parameters" class="ocat-label">@T["Parameters"]</label>
+    <div class="ocat-end">
+        <textarea asp-for="Parameters" class="form-control font-monospace" rows="6" spellcheck="false"></textarea>
+        <span asp-validation-for="Parameters"></span>
+        <span class="hint">@T["The parameters of the runs, as a JSON object. Leave empty for a job that takes none."]</span>
+    </div>
+</div>

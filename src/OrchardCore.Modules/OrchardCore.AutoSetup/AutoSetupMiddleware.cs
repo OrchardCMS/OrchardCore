@@ -105,12 +105,6 @@ public class AutoSetupMiddleware
 
             if (_shellSettings.IsUninitialized())
             {
-                var pathBase = httpContext.Request.PathBase;
-                if (!pathBase.HasValue)
-                {
-                    pathBase = "/";
-                }
-
                 // Check if the tenant was installed by another instance.
                 using var settings = await _shellSettingsManager.LoadSettingsAsync(_shellSettings.Name);
 
@@ -142,7 +136,7 @@ public class AutoSetupMiddleware
                         }
                     }
 
-                    httpContext.Response.Redirect(pathBase);
+                    await TypedResults.LocalRedirect("~/").ExecuteAsync(httpContext);
                     return;
                 }
                 else

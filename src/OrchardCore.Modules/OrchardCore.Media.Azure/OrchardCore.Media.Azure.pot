@@ -38,9 +38,11 @@ msgctxt "OrchardCore.Media.Azure.Services.MediaBlobContainerTenantEvents"
 msgid "Failed to remove the Azure Media Storage Container '{0}'."
 msgstr ""
 
+#. Format arguments: {0}: blobItem.Name
 #: Services/MediaBlobContainerTenantEvents.cs
+#, csharp-format
 msgctxt "OrchardCore.Media.Azure.Services.MediaBlobContainerTenantEvents"
-msgid "File removal process failed on file {ItemName}."
+msgid "File removal process failed on file {0}."
 msgstr ""
 
 #. Format arguments: {0}: _options.ContainerName

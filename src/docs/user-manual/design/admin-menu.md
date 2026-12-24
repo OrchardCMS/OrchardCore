@@ -31,6 +31,8 @@ The **Blog** recipe creates an admin menu that adds shortcuts such as **Blog** a
 
 The new admin menu is empty. Click **Edit nodes** to add entries. To rename it later, click **Edit**, change the **Name** and click **Save**.
 
+Renaming an admin menu keeps the translations of its entries that you typed in **Dynamic translations**, see [Translate names shown in the admin](../content/localization.md#translate-names-shown-in-the-admin). The new name itself has to be translated again. The translations that come with Orchard Core for the entries of the **Blog** recipe's admin menu apply only while that menu keeps its name.
+
 ## Add a node
 
 1. On the admin menu's row, click **Edit nodes**. The page is titled **Edit Nodes for '*name*'**.

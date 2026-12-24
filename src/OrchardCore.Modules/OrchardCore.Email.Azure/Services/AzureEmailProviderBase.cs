@@ -100,8 +100,6 @@ public abstract class AzureEmailProviderBase<TOptions> : IEmailProvider
         S = stringLocalizer;
     }
 
-    public abstract LocalizedString DisplayName { get; }
-
     /// <summary>
     /// Sends the specified email message by using the configured Azure Communication Services email provider.
     /// </summary>
@@ -125,7 +123,7 @@ public abstract class AzureEmailProviderBase<TOptions> : IEmailProvider
 
         if (_logger.IsEnabled(LogLevel.Debug))
         {
-            _logger.LogDebug("Attempting to send email to {Email}.", message.To);
+            _logger.LogDebug("Attempting to send an email using Azure Communication Service.");
         }
 
         if (!string.IsNullOrWhiteSpace(senderAddress))

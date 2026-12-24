@@ -17,7 +17,7 @@ public class PoParserTests
     }
 
     [Fact]
-    public async Task ParseAsync_Default_IgnoressEntryWithoutTranslation()
+    public async Task ParseAsync_Default_IgnoresEntryWithoutTranslation()
     {
         // "msgid "Unknown system error"
         // "msgstr ""
@@ -27,7 +27,7 @@ public class PoParserTests
     }
 
     [Fact]
-    public async Task ParseAsync_Default_IgnoressPoeditHeader()
+    public async Task ParseAsync_Default_IgnoresPoeditHeader()
     {
         // # Translation of kstars.po into Spanish.
         // # This file is distributed under the same license as the kdeedu package.
@@ -66,7 +66,7 @@ public class PoParserTests
     }
 
     [Fact]
-    public async Task ParseAsync_Default_IgnoressComments()
+    public async Task ParseAsync_Default_IgnoresComments()
     {
         // # translator-comments
         // #. extracted-comments
@@ -229,7 +229,7 @@ public class PoParserTests
     }
 
     [Fact]
-    public void Parse_Default_IgnoressEntryWithoutTranslation()
+    public void Parse_Default_IgnoresEntryWithoutTranslation()
     {
         // "msgid "Unknown system error"
         // "msgstr ""
@@ -239,7 +239,7 @@ public class PoParserTests
     }
 
     [Fact]
-    public void Parse_Default_IgnoressPoeditHeader()
+    public void Parse_Default_IgnoresPoeditHeader()
     {
         // # Translation of kstars.po into Spanish.
         // # This file is distributed under the same license as the kdeedu package.
@@ -278,7 +278,7 @@ public class PoParserTests
     }
 
     [Fact]
-    public void Parse_Default_IgnoressComments()
+    public void Parse_Default_IgnoresComments()
     {
         // # translator-comments
         // #. extracted-comments
