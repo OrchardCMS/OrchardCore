@@ -405,28 +405,11 @@ public sealed class MyService
 
 Queue update requests only after validation succeeds and only for the options types affected by the change. The notifier is intentionally one-way: Orchard Core coalesces requests per shell scope and dispatches them after commit, so there is no `RemoveUpdateRequest()` API to cancel earlier requests.
 
-The options are invalidated in the order they were first requested. `IOptionsMonitor<TOptions>` rebuilds an options instance as soon as it is invalidated, so when an options type is built from another one, request the update of the source options first.
+For named options, register `IOptionsChangeTokenSource<TOptions>` manually with `SignalOptionsChangeTokenSource<TOptions>` for the matching name and call `RequestUpdate<TOptions>(name)` with the same value.
 
-```csharp
-_optionsUpdateNotifier
-    .RequestUpdate<MySettings>()
-    .RequestUpdate<MyOptions>();
-```
+In multi-node environments, enable the Distributed Tenants feature (`OrchardCore.Tenants.Distributed`), which keeps the tenants in sync when they are released or reloaded. The node that updates the options refreshes them without restarting the tenant, and the other nodes release the tenant, so that its options are rebuilt from the committed tenant state.
 
-For named options, such as the options of an authentication handler that are named after its scheme, register the change token source for that name and call `RequestUpdate<TOptions>(name)` with the same value.
-
-```csharp
-services.AddSignalOptionsChangeTokenSource<GoogleOptions>(GoogleDefaults.AuthenticationScheme);
-
-_optionsUpdateNotifier.RequestUpdate<GoogleOptions>(GoogleDefaults.AuthenticationScheme);
-```
-
-`OptionsUpdateSignal.SignalAllAsync(signal)` invalidates every signal-backed options instance of the tenant, whatever its type and name, including the options built from other signal-backed options.
-
-In multi-node environments, the other nodes refresh the options of the tenant as follows:
-
-- With the Distributed Tenants feature (`OrchardCore.Tenants.Distributed`), the same feature that keeps the tenants in sync when they are released or reloaded, each node invalidates all the signal-backed options of the tenant once the document identifiers it may have cached have expired, i.e. after the `Documents:SynchronizationLatency` (1 second by default). This ensures that the options are rebuilt from the committed tenant state.
-- With a distributed `ISignal` implementation, such as the Redis Bus feature from [`OrchardCore.Redis`](../Redis/README.md), each node also invalidates the options as soon as it receives the signal. Use it in addition to the Distributed Tenants feature, not instead of it: a node that receives the signal before its cached document identifiers have expired rebuilds the options from the previous values, and only refreshes them again with the Distributed Tenants feature.
+A distributed `ISignal` implementation, such as the Redis Bus feature from [`OrchardCore.Redis`](../Redis/README.md), also makes the other nodes refresh the options as soon as they receive the signal, but it doesn't replace the Distributed Tenants feature: a node that receives the signal while it still caches the identifiers of the previous documents rebuilds the options from the previous values.
 
 ### `ORCHARD_APP_DATA` Environment Variable
 
