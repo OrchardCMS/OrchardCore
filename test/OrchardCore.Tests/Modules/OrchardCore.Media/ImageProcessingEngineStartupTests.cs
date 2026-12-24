@@ -1,39 +1,47 @@
-#nullable enable
-
-using Microsoft.Extensions.DependencyInjection;
+using OrchardCore.Environment.Extensions.Features;
+using OrchardCore.Environment.Shell;
 using OrchardCore.Media.ImageSharp.Services;
 using OrchardCore.Media.NetVips.Services;
 using OrchardCore.Media.Processing;
+using OrchardCore.Tests.Apis.Context;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Media;
 
 public sealed class ImageProcessingEngineStartupTests
 {
     [Fact]
-    public void ConfigureServices_ImageSharpFeature_RegistersDefaultEngine()
+    public async Task UpdateFeatures_NetVips_ReplacesDefaultEngine()
     {
-        var services = new ServiceCollection();
+        using var context = new SiteContext();
+        await context.InitializeAsync();
 
-        new global::OrchardCore.Media.ImageSharp.Startup().ConfigureServices(services);
+        await AssertEngineAsync<ImageSharpImageProcessingEngine>(context);
 
-        using var provider = services.BuildServiceProvider();
+        await UpdateNetVipsFeatureAsync(context, (manager, feature) => manager.EnableFeaturesAsync([feature], force: true));
+        await AssertEngineAsync<VipsImageProcessingEngine>(context);
 
-        Assert.IsType<ImageSharpImageProcessingEngine>(provider.GetRequiredService<IImageProcessingEngine>());
+        await UpdateNetVipsFeatureAsync(context, (manager, feature) => manager.DisableFeaturesAsync([feature], force: true));
+        await AssertEngineAsync<ImageSharpImageProcessingEngine>(context);
     }
 
-    [Fact]
-    public void ConfigureServices_NetVipsFeature_ReplacesDefaultEngine()
+    private static Task AssertEngineAsync<TEngine>(SiteContext context)
+        => context.UsingTenantScopeAsync(scope =>
+        {
+            Assert.IsType<TEngine>(Assert.Single(scope.ServiceProvider.GetServices<IImageProcessingEngine>()));
+
+            return Task.CompletedTask;
+        });
+
+    private static async Task UpdateNetVipsFeatureAsync(SiteContext context, Func<IShellFeaturesManager, IFeatureInfo, Task> updateAsync)
     {
-        var services = new ServiceCollection();
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var featuresManager = scope.ServiceProvider.GetRequiredService<IShellFeaturesManager>();
+            var feature = Assert.Single(await featuresManager.GetAvailableFeaturesAsync(), feature => feature.Id == "OrchardCore.Media.NetVips");
 
-        // The OrchardCore.Media feature depends on the ImageSharp feature, and the NetVips feature
-        // depends on OrchardCore.Media, so their startups run in this order.
-        new global::OrchardCore.Media.ImageSharp.Startup().ConfigureServices(services);
-        new global::OrchardCore.Media.NetVips.Startup().ConfigureServices(services);
+            await updateAsync(featuresManager, feature);
+        });
 
-        using var provider = services.BuildServiceProvider();
-
-        Assert.IsType<VipsImageProcessingEngine>(provider.GetRequiredService<IImageProcessingEngine>());
-        Assert.Single(services, d => d.ServiceType == typeof(IImageProcessingEngine));
+        await context.WaitForDeferredTasksAsync(TestContext.Current.CancellationToken);
     }
 }

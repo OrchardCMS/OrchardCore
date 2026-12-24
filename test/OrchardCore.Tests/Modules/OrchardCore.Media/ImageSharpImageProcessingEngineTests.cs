@@ -4,6 +4,8 @@ using OrchardCore.Media.Core.Processing;
 using OrchardCore.Media.ImageSharp.Services;
 using OrchardCore.Media.Processing;
 using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Formats.Jpeg;
+using SixLabors.ImageSharp.Formats.Webp;
 using SixLabors.ImageSharp.PixelFormats;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Media;
@@ -130,6 +132,18 @@ public sealed class ImageSharpImageProcessingEngineTests
         Assert.Equal("image/webp", result.ContentType);
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData(40)]
+    public async Task Process_LosslessSourceToWebp_IsLossy(int? quality)
+    {
+        using var input = CreateTestPng(100, 50);
+        var commands = new ImageProcessingCommands { Width = 50, Format = Format.WebP, Quality = quality };
+        using var result = await _engine.ProcessAsync(input, commands, TestContext.Current.CancellationToken);
+        var output = Image.Identify(result.Output);
+        Assert.Equal(WebpFileFormatType.Lossy, output.Metadata.GetWebpMetadata().FileFormat);
+    }
+
     [Fact]
     public async Task Process_GifFormat_ReturnsCorrectContentType()
     {
@@ -146,6 +160,16 @@ public sealed class ImageSharpImageProcessingEngineTests
         var commands = new ImageProcessingCommands { Width = 50 };
         using var result = await _engine.ProcessAsync(input, commands, TestContext.Current.CancellationToken);
         Assert.Equal("image/jpeg", result.ContentType);
+    }
+
+    [Fact]
+    public async Task Process_PngToJpeg_UsesChromaSubsampling()
+    {
+        using var input = CreateTestPng(100, 50);
+        var commands = new ImageProcessingCommands { Width = 50, Format = Format.Jpg };
+        using var result = await _engine.ProcessAsync(input, commands, TestContext.Current.CancellationToken);
+        var output = Image.Identify(result.Output);
+        Assert.Equal(JpegColorType.YCbCrRatio420, output.Metadata.GetJpegMetadata().ColorType);
     }
 
     [Fact]

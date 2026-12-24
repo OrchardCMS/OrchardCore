@@ -43,6 +43,39 @@ public class MediaImageProcessingTests
     }
 
     [Fact]
+    public async Task PadsImage_BackgroundColor_FillsWithColor()
+    {
+        using var context = new SiteContext();
+        await context.InitializeAsync();
+
+        await UploadImageAsync(context, "pad.png", 200, 100, alpha: true);
+
+        // The formats listed in the documentation, a color name with six letters, and an invalid color.
+        (string Color, double[] Expected)[] cases =
+        [
+            ("red", [255, 0, 0, 255]),
+            ("orange", [255, 165, 0, 255]),
+            ("transparent", [255, 255, 255, 0]),
+            ("ffff00", [255, 255, 0, 255]),
+            ("ffff0080", [255, 255, 0, 128]),
+            ("128,64,32", [128, 64, 32, 255]),
+            ("128,64,32,16", [128, 64, 32, 16]),
+            ("invalid", [255, 255, 255, 255]),
+        ];
+
+        foreach (var (color, expected) in cases)
+        {
+            var query = await CreateTokenizedQueryAsync(context, $"/media/pad.png?width=100&height=100&rmode=pad&bgcolor={color}");
+
+            var bytes = await context.Client.GetByteArrayAsync($"media/pad.png?{query}", TestContext.Current.CancellationToken);
+
+            using var image = Image.NewFromBuffer(bytes);
+            Assert.Equal((100, 100), (image.Width, image.Height));
+            Assert.Equal(expected, image.Getpoint(0, 0));
+        }
+    }
+
+    [Fact]
     public async Task ServesOriginal_InvalidToken_Succeeds()
     {
         using var context = new SiteContext();
@@ -107,9 +140,9 @@ public class MediaImageProcessingTests
         }
     }
 
-    private static async Task UploadImageAsync(SiteContext context, string path, int width, int height)
+    private static async Task UploadImageAsync(SiteContext context, string path, int width, int height, bool alpha = false)
     {
-        using var image = Image.Black(width, height, bands: 3);
+        using var image = Image.Black(width, height, bands: alpha ? 4 : 3);
         var bytes = image.WriteToBuffer(".png");
 
         await context.UsingTenantScopeAsync(async scope =>

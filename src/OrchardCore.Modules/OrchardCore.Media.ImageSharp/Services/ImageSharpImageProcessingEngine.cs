@@ -1,5 +1,7 @@
 #nullable enable
 
+using OrchardCore.Media.Core.Processing;
+using OrchardCore.Media.Processing;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Formats;
 using SixLabors.ImageSharp.Formats.Gif;
@@ -7,8 +9,6 @@ using SixLabors.ImageSharp.Formats.Jpeg;
 using SixLabors.ImageSharp.Formats.Png;
 using SixLabors.ImageSharp.Formats.Webp;
 using SixLabors.ImageSharp.Processing;
-using OrchardCore.Media.Core.Processing;
-using OrchardCore.Media.Processing;
 using ISImage = SixLabors.ImageSharp.Image;
 using ISResizeMode = SixLabors.ImageSharp.Processing.ResizeMode;
 using OCResizeMode = OrchardCore.Media.Core.Processing.ResizeMode;
@@ -61,7 +61,7 @@ internal sealed class ImageSharpImageProcessingEngine : IImageProcessingEngine
             image.Mutate(x => x.Resize(resizeOptions));
         }
 
-        var (encoder, contentType) = ResolveEncoder(commands);
+        var (encoder, contentType) = ResolveEncoder(image, commands);
 
         var output = new MemoryStream();
         await image.SaveAsync(output, encoder, cancellationToken);
@@ -84,7 +84,7 @@ internal sealed class ImageSharpImageProcessingEngine : IImageProcessingEngine
         _ => ISResizeMode.Max,
     };
 
-    private static (IImageEncoder Encoder, string ContentType) ResolveEncoder(ImageProcessingCommands commands)
+    private static (IImageEncoder Encoder, string ContentType) ResolveEncoder(ISImage image, ImageProcessingCommands commands)
     {
         var quality = commands.Quality is > 0 and <= 100 ? commands.Quality.Value : DefaultQuality;
 
@@ -92,10 +92,15 @@ internal sealed class ImageSharpImageProcessingEngine : IImageProcessingEngine
         {
             Format.Png => (new PngEncoder(), MediaResizingConstants.PngContentType),
             Format.Gif => (new GifEncoder(), MediaResizingConstants.GifContentType),
-            Format.WebP => (new WebpEncoder { Quality = quality }, MediaResizingConstants.WebpContentType),
-            _ => (new JpegEncoder { Quality = quality }, MediaResizingConstants.JpegContentType),
+            // Without an explicit file format, a lossless source such as a PNG is encoded as lossless and the quality is ignored.
+            Format.WebP => (new WebpEncoder { FileFormat = WebpFileFormatType.Lossy, Quality = quality }, MediaResizingConstants.WebpContentType),
+            _ => (new JpegEncoder { Quality = quality, ColorType = ResolveJpegColorType(image) }, MediaResizingConstants.JpegContentType),
         };
     }
+
+    // Other formats, such as PNG, are encoded as RGB JPEG images by default, which are several times larger.
+    private static JpegColorType? ResolveJpegColorType(ISImage image)
+        => image.Metadata.GetJpegMetadata().ColorType is JpegColorType.Rgb ? JpegColorType.YCbCrRatio420 : null;
 
     private static Color ParseColor(string? hex)
     {

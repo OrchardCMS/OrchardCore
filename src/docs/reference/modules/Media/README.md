@@ -114,7 +114,7 @@ Resizes the image using the same functionality as `max` then removes any image a
 The quality used when compressing the image.
 
 !!! note
-    The quality argument is only supported for `JPG` images, but can be combined with the `format` argument to convert to `JPG`
+    The quality argument is only supported for `JPG` and `WebP` images, but can be combined with the `format` argument to convert to one of them
 
 #### `format` (or fifth argument)
 
@@ -149,7 +149,7 @@ The anchor of the new image.
 
 ### `bgcolor` (or seventh argument)
 
-The background color of the new image when `mode` is `pad` or `boxpad`. Examples of valid values: `white`, `ffff00`, `ffff0080`, `128,64,32` and `128,64,32,16`.
+The background color of the new image when `mode` is `pad` or `boxpad`. Examples of valid values: `white`, `transparent`, `ffff00`, `ffff0080`, `128,64,32` and `128,64,32,16`. The default is white.
 
 #### `bgcolor` Input
 
@@ -503,10 +503,19 @@ Two engines ship with Orchard Core:
 
 The `OrchardCore.Media` feature depends on the ImageSharp feature, which registers the default engine. To use NetVips instead, enable the **Media NetVips Image Processing** feature; it replaces the default engine registration. The native libvips binaries are provided by the `NetVips.Native` package for the common runtimes. If you publish for a runtime that is not covered by the default native package, add the matching `NetVips.Native.<rid>` package to your web project.
 
-In the `max` and `pad` modes, ImageSharp enlarges an image that is smaller than the requested size, while NetVips keeps it at its original size.
+The two engines give different results in these cases:
+
+| Case | ImageSharp | NetVips |
+| --- | --- | --- |
+| An image smaller than the requested size, in the `max` and `pad` modes, or in the `crop` mode without an anchor | Enlarged | Kept at its original size |
+| The `min` mode | The shortest side reaches the given dimension | Fits inside the given dimensions, like `max` |
+| Animated GIF and WebP | All frames are kept | Only the first frame is kept |
+| CMYK JPEG resized to JPEG | Stays CMYK | Converted to sRGB |
 
 !!! note
     ImageSharp checks for a [Six Labors license](https://sixlabors.com/pricing/) when building a project that references the `SixLabors.ImageSharp` package directly. The `OrchardCore.Media.ImageSharp` project includes an assembly-scoped community license, so neither building Orchard Core from source nor referencing the Orchard Core packages requires a license. A project of your own that references `SixLabors.ImageSharp` directly, for instance to implement a custom engine, needs its own license.
+
+    If you publish a module as a NuGet package and pin the version of `SixLabors.ImageSharp` with `CentralPackageTransitivePinningEnabled`, don't set `PrivateAssets="none"` on the reference to an Orchard Core package that depends on it, such as `OrchardCore.Media`. The applications that use your package would need a license.
 
 To provide your own engine, implement `IImageProcessingEngine` and replace the registration from the startup of a feature that depends on `OrchardCore.Media`, so it runs after the default engine is registered:
 
