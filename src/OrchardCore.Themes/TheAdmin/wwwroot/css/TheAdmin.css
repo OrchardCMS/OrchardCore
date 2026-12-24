@@ -1189,6 +1189,7 @@ html:has(.action-bar-bottom) {
     order: 3;
   }
 
+  .admin-list-toolbar-strip > .admin-list-grouping-selector,
   .admin-list-toolbar-strip > .admin-list-layout-selector {
     order: 2;
   }

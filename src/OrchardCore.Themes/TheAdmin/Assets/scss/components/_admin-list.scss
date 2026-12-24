@@ -138,9 +138,9 @@ $oc-admin-list-stack-width: 48rem;
         }
     }
 
-    // The strip of the toolbar holds the count and the filters (the content, a row of two columns), then the layout
-    // selector. The wrappers disappear so all of them are items of the strip, and the order puts the filters first,
-    // the layout selector next, and the count last: it reads as the summary of the list at the bottom of the toolbar.
+    // The strip of the toolbar holds the count and the filters (the content, a row of two columns), then the grouping and
+    // layout selectors. The wrappers disappear so all of them are items of the strip, and the order puts the filters first,
+    // the two selectors next, and the count last: it reads as the summary of the list at the bottom of the toolbar.
     .admin-list-toolbar-strip,
     .admin-list-toolbar-strip > .admin-list-toolbar-content,
     .admin-list-toolbar-strip > .admin-list-toolbar-content > .row {
@@ -162,6 +162,7 @@ $oc-admin-list-stack-width: 48rem;
         }
     }
 
+    .admin-list-toolbar-strip > .admin-list-grouping-selector,
     .admin-list-toolbar-strip > .admin-list-layout-selector {
         order: 2;
     }
