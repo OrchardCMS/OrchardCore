@@ -233,7 +233,7 @@ w.mdeToolbar = [
 
 // Called by the editors once created.
 w.initializeMdeShortcodeWrapper = function (mde: EasyMdeInstance): void {
-    // Uploads the images pasted in the editors whose paste mode is Media, see the paste settings of the editors.
+    // Uploads the images pasted in the editors to the media library.
     initEasyMdeMediaPaste(mde as unknown as EasyMdeEditor, { isAvailable: isMediaUploadAvailable, upload: uploadMediaFile });
 
     const toolbar = mde.gui.toolbar;

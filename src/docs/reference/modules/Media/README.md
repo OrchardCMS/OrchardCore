@@ -543,8 +543,8 @@ For documentation on the Media Gallery admin UI, including authentication (cooki
 ## Images pasted in the text editors
 
 The `Wysiwyg` and `Trumbowyg` editors of the `HtmlBodyPart` and the `HtmlField`, and the `Wysiwyg` editor of the
-`MarkdownBodyPart` and the `MarkdownField`, can upload the images pasted from the clipboard to a folder of the Media
-library, as configured for each editor, see [Pasted images](../Html/README.md#pasted-images) and
+`MarkdownBodyPart` and the `MarkdownField`, upload the images pasted from the clipboard to the `upload/pasted` folder of
+the media library, see [Pasted images](../Html/README.md#pasted-images) and
 [Markdown](../Markdown/README.md#pasted-images). The uploads use the `api/media/Upload` endpoint, like the uploads of
 the media picker:
 

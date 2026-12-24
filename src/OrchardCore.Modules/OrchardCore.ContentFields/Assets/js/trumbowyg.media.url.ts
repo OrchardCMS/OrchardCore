@@ -76,7 +76,7 @@ function triggerEditorChange(trumbowyg: TrumbowygInstance): void {
 const trumbowyg = (window as MediaPickerWindow).jQuery?.trumbowyg;
 
 if (trumbowyg) {
-    // Uploads the images pasted in the editors whose paste mode is Media, see the paste settings of the editors.
+    // Uploads the images pasted in the editors to the media library.
     registerTrumbowygMediaPaste({ isAvailable: isMediaUploadAvailable, upload: uploadMediaFile });
 
     trumbowyg.langs ??= {};

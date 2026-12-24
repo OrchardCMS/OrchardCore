@@ -120,22 +120,10 @@ Liquid syntax in `HtmlField` is not executed. Use `LiquidField` when templating 
 
 #### Pasted images
 
-The `Wysiwyg` and `Trumbowyg` editors of an `HtmlField` can upload the images pasted from the clipboard to the Media
-library, or ignore them, as the `HtmlBodyPart` editors do: see [Pasted images](../Html/README.md#pasted-images). The
-setting is stored in the `PasteImageSettings` of the field, and inserts URLs when `InsertMediaWithUrl` is set in the
+When the `OrchardCore.Media` feature is enabled, the `Wysiwyg` and `Trumbowyg` editors of an `HtmlField` upload the images
+pasted from the clipboard to the media library, as the `HtmlBodyPart` editors do: see
+[Pasted images](../Html/README.md#pasted-images). They insert URLs when `InsertMediaWithUrl` is set in the
 `HtmlFieldTrumbowygEditorSettings` of a `Trumbowyg` editor.
-
-```json
-{
-  "FieldName": "HtmlField",
-  "Name": "Summary",
-  "Settings": {
-    "ContentPartFieldSettings": { "DisplayName": "Summary", "Editor": "Trumbowyg" },
-    "HtmlFieldTrumbowygEditorSettings": { "InsertMediaWithUrl": true },
-    "PasteImageSettings": { "Mode": 1, "Folder": "upload/pasted" }
-  }
-}
-```
 
 ### `DateTimeField`
 

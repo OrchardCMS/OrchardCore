@@ -87,11 +87,7 @@ const createEditor = ($: Any, attributes: Record<string, string> = {}, html = "<
     return { form, host, textarea, editor, editable: editor.$ed[0] as HTMLElement };
 };
 
-const mediaAttributes = (insert = "shortcode") => ({
-    "data-paste-image-mode": "Media",
-    "data-paste-image-folder": "upload/pasted",
-    "data-paste-image-insert": insert,
-});
+const mediaAttributes = (insert = "shortcode") => ({ "data-paste-image-insert": insert });
 
 const imageFile = (type = "image/png", size = 3) => new File(["x".repeat(size)], "image.png", { type });
 
@@ -174,22 +170,19 @@ describe("getPastedImageFiles", () => {
 
 describe("registerTrumbowygMediaPaste", () => {
     it.each(["afterPasteImage", "beforePasteImage"] as const)(
-        "runs pasteImage only in the editors in Default mode when registered %s",
+        "runs pasteImage only in the editors that don't upload the images when registered %s",
         (register) => {
             const $ = loadTrumbowyg({ register });
 
             const media = createEditor($, mediaAttributes());
-            const disabled = createEditor($, { "data-paste-image-mode": "Disabled" });
             const defaultEditor = createEditor($);
 
             expect(loadedPluginNames($, media.editor)).toContain("mediaPasteImage");
             expect(loadedPluginNames($, media.editor)).not.toContain("pasteImage");
-            expect(loadedPluginNames($, disabled.editor)).toContain("mediaPasteImage");
-            expect(loadedPluginNames($, disabled.editor)).not.toContain("pasteImage");
             expect(loadedPluginNames($, defaultEditor.editor)).toContain("pasteImage");
             expect(loadedPluginNames($, defaultEditor.editor)).not.toContain("mediaPasteImage");
 
-            // The real pasteImage handler is added to the editor in Default mode, whatever the load order.
+            // The real pasteImage handler is added to the editor without Media, whatever the load order.
             expect(defaultEditor.editor.pasteHandlers).toHaveLength(1);
             expect(media.editor.pasteHandlers).toHaveLength(1);
         },
@@ -280,21 +273,7 @@ describe("pasting images", () => {
         expect(upload).not.toHaveBeenCalled();
     });
 
-    it("ignores the pasted images in Disabled mode", async () => {
-        const { uploader, upload } = createUploader();
-        const $ = loadTrumbowyg({ uploader });
-        const { editable, host } = createEditor($, { "data-paste-image-mode": "Disabled" });
-
-        const event = paste(editable, createClipboard({ files: [imageFile()] }));
-        await flush();
-
-        expect(event.defaultPrevented).toBe(true);
-        expect(upload).not.toHaveBeenCalled();
-        expect(editable.querySelector("img")).toBeNull();
-        expect(statusText(host)).toBe("Pasted images are ignored in this editor.");
-    });
-
-    it("only handles the pastes of the editors in Media mode", async () => {
+    it("only handles the pastes of the editors wrapped by Media", async () => {
         const { uploader, upload } = createUploader();
         const $ = loadTrumbowyg({ uploader });
         const media = createEditor($, mediaAttributes());
@@ -372,15 +351,15 @@ describe("pasting images", () => {
     it("uses the localized strings of the picker config element", async () => {
         const config = document.createElement("div");
         config.setAttribute("data-media-picker-config", "");
-        config.dataset.translations = JSON.stringify({ PasteIgnored: "Ignorées" });
+        config.dataset.translations = JSON.stringify({ PasteUploaded: "Envoyée" });
         document.body.appendChild(config);
         const $ = loadTrumbowyg();
-        const { editable, host } = createEditor($, { "data-paste-image-mode": "Disabled" });
+        const { editable, host } = createEditor($, mediaAttributes());
 
         paste(editable, createClipboard({ files: [imageFile()] }));
         await flush();
 
-        expect(statusText(host)).toBe("Ignorées");
+        expect(statusText(host)).toBe("Envoyée");
     });
 
     it("reports an unavailable media library and inserts nothing", async () => {
@@ -463,12 +442,12 @@ describe("pasting images", () => {
         const { uploader, upload } = createUploader();
         const $ = loadTrumbowyg({ uploader });
         const first = createEditor($, mediaAttributes());
-        const second = createEditor($, { ...mediaAttributes("url"), "data-paste-image-folder": "images" });
+        const second = createEditor($, mediaAttributes("url"));
 
         paste(second.editable, createClipboard({ files: [imageFile()] }));
         await flush();
 
-        expect(upload.mock.calls[0][1]).toBe("images");
+        expect(upload).toHaveBeenCalledTimes(1);
         expect(second.editable.querySelector("img")).not.toBeNull();
         expect(first.editable.innerHTML).toBe("<p>Hello</p>");
     });
@@ -550,20 +529,6 @@ describe("pasting HTML with images", () => {
         expect(editable.innerHTML).toContain("[image]");
     });
 
-    it("removes the data: images of a paste holding text in Disabled mode", async () => {
-        const { uploader, upload } = createUploader();
-        const $ = loadTrumbowyg({ uploader });
-        const { editable, host } = createEditor($, { "data-paste-image-mode": "Disabled" });
-
-        pasteHtml(editable, "Word text", `<p>Word text<img src="${PngDataUrl}"></p>`);
-        await waitForTimeouts();
-
-        expect(upload).not.toHaveBeenCalled();
-        expect(editable.querySelector("img")).toBeNull();
-        expect(editable.innerHTML).toContain("Word text");
-        expect(statusText(host)).toBe("Pasted images are ignored in this editor.");
-    });
-
     it("removes the data: images and reports an unavailable media library", async () => {
         const { uploader, upload } = createUploader({ available: false });
         const $ = loadTrumbowyg({ uploader });
@@ -589,7 +554,7 @@ describe("pasting HTML with images", () => {
         expect(editable.querySelector("img")?.getAttribute("src")).toBe("https://example.com/photo.jpg");
     });
 
-    it("leaves the pastes of the editors in Default mode to Trumbowyg", async () => {
+    it("leaves the pastes of the editors without Media to Trumbowyg", async () => {
         const { uploader, upload } = createUploader();
         const $ = loadTrumbowyg({ uploader });
         const { editable } = createEditor($);
@@ -789,7 +754,7 @@ describe("images added by a paste holding text", () => {
         const $ = loadTrumbowyg({ uploader });
         const { editable } = createEditor(
             $,
-            { "data-paste-image-mode": "Disabled" },
+            mediaAttributes(),
             `<p id="old">Old<img src="${PngDataUrl}"></p>`,
         );
 
@@ -806,12 +771,12 @@ describe("images added by a paste holding text", () => {
         const $ = loadTrumbowyg({ uploader });
         const { editable, textarea, editor } = createEditor(
             $,
-            { "data-paste-image-mode": "Disabled" },
+            mediaAttributes(),
             `<p id="old">Old<img src="${PngDataUrl}"></p>`,
         );
 
         paste(editable, createClipboard({ text: "New" }));
-        editable.insertAdjacentHTML("beforeend", `<p id="new">New<img src="https://example.com/a.png"></p>`);
+        editable.insertAdjacentHTML("beforeend", `<p id="new">New<img src="file:///C:/Temp/a.png"></p>`);
         // As the allowTagsFromPaste plugin does after a paste.
         const html = editable.innerHTML;
         editable.innerHTML = html;
@@ -823,23 +788,7 @@ describe("images added by a paste holding text", () => {
         expect(editable.querySelector("#new img")).toBeNull();
     });
 
-    it.each(["https://example.com/a.png", "/media/a.png", "file:///C:/Temp/image001.png", "blob:https://example.com/1"])(
-        "removes a pasted image from %s in Disabled mode",
-        async (src) => {
-            const { uploader } = createUploader();
-            const $ = loadTrumbowyg({ uploader });
-            const { editable, host } = createEditor($, { "data-paste-image-mode": "Disabled" });
-
-            pasteHtml(editable, "Text", `<p>Text<img src="${src}"></p>`);
-            await waitForTimeouts();
-
-            expect(editable.querySelector("img")).toBeNull();
-            expect(editable.textContent).toContain("Text");
-            expect(statusText(host)).toBe("Pasted images are ignored in this editor.");
-        },
-    );
-
-    it("keeps the pasted images with a web address in Media mode, and removes the local ones", async () => {
+    it("keeps the pasted images with a web address, and removes the local ones", async () => {
         const { uploader, upload } = createUploader();
         const $ = loadTrumbowyg({ uploader });
         const { editable, host } = createEditor($, mediaAttributes());
@@ -953,29 +902,10 @@ describe("overlapping pastes", () => {
         pasteHtml(editable, "Second", `<p>Second<img src="${PngDataUrl}"></p>`);
     };
 
-    it("leaves an existing image in Ignore mode", async () => {
-        const { uploader } = createUploader();
-        const $ = loadTrumbowyg({ uploader });
-        const { editable, textarea } = createEditor(
-            $,
-            { "data-paste-image-mode": "Disabled" },
-            `<p>Existing<img id="existing" src="${PngDataUrl}"></p>`,
-        );
-
-        pasteTwiceBeforeScans(editable);
-        await waitForTimeouts();
-        await flush();
-
-        expect(editable.querySelector("#existing")).not.toBeNull();
-        expect(editable.querySelectorAll("img")).toHaveLength(1);
-        expect(editable.querySelectorAll("[data-oc-paste-existing]")).toHaveLength(0);
-        expect(textarea.value).not.toContain("data-oc-paste-existing");
-    });
-
-    it("uploads only the pasted images in Media mode", async () => {
+    it("uploads only the pasted images", async () => {
         const { uploader, upload } = createUploader();
         const $ = loadTrumbowyg({ uploader });
-        const { editable } = createEditor($, mediaAttributes(), `<p>Existing<img id="existing" src="${PngDataUrl}"></p>`);
+        const { editable, textarea } = createEditor($, mediaAttributes(), `<p>Existing<img id="existing" src="${PngDataUrl}"></p>`);
 
         pasteTwiceBeforeScans(editable);
         await waitForTimeouts();
@@ -984,6 +914,7 @@ describe("overlapping pastes", () => {
         expect(upload).toHaveBeenCalledTimes(2);
         expect(editable.querySelector("#existing")?.getAttribute("src")).toBe(PngDataUrl);
         expect(editable.querySelectorAll("[data-oc-paste-existing]")).toHaveLength(0);
+        expect(textarea.value).not.toContain("data-oc-paste-existing");
     });
 
     it("keeps the images a first paste linked to another site when a second paste follows", async () => {

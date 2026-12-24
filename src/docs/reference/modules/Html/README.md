@@ -102,36 +102,18 @@ You can override the HTML editor for the `Default` editor by creating a shape fi
 
 ## Pasted images
 
-The `Wysiwyg` and `Trumbowyg` editors can upload the images pasted from the clipboard to the media library. The
-setting is part of each editor, in the **Pasted images** card of the `HtmlBodyPart` settings of a content type, and of
-the `HtmlField` settings (see [Content Fields](../ContentFields/README.md#htmlfield)). It is available when the
-`OrchardCore.Media` feature is enabled, and stored in the `PasteImageSettings` of the part or the field.
-
-| `Mode` | Label | Behavior |
-|---|---|---|
-| `0` (`Default`) | **Insert inline (default)** | The editor keeps Trumbowyg's own behavior: the `pasteImage` plugin inserts the images as Base64 `data:` URLs. They are saved with the HTML, and the [HTML Sanitizer](../Sanitizer/README.md) removes them from the rendered HTML. |
-| `1` (`Media`) | **Upload to the media library** | The images are uploaded to `Folder` and inserted from there. |
-| `2` (`Disabled`) | **Ignore** | The images are not inserted, and the editor shows a notice. |
-
-`Folder` is a folder of the media library, relative to its root, `upload/pasted` by default. It is required in `Media`
-mode, and can't contain `.` or `..` segments, a drive or invalid characters. Its slashes are normalized when it is
-saved, and it is kept when the mode is changed.
-
-In `Media` and `Disabled` modes:
+When the `OrchardCore.Media` feature is enabled, the `Wysiwyg` and `Trumbowyg` editors of the `HtmlBodyPart` and the
+`HtmlField` upload the images pasted from the clipboard to the `upload/pasted` folder of the media library:
 
 - A paste holding image files and no text, such as a screenshot, is handled instead of the editor.
-- A paste that also holds text, such as a selection copied from Word or a web page, is pasted by the editor as usual,
-  without the Base64 images of `pasteImage`. The images it added are then handled: in `Disabled` mode they are all
-  removed, whatever their source. In `Media` mode the images carried as `data:` URLs, as Word does, are uploaded, the
-  images with a web address (`http:`, `https:` or a relative URL) are left as they are, and the others, such as
-  `file:` or `blob:` images, which the site can't show, are removed with a notice. The images that were in the editor
-  before the paste are never changed.
+- A paste that also holds text, such as a selection copied from Word or a web page, is pasted by the editor as usual.
+  The images it added are then handled: the images carried as `data:` URLs, as Word does, are uploaded, the images with
+  a web address (`http:`, `https:` or a relative URL) are left as they are, and the others, such as `file:` or `blob:`
+  images, which the site can't show, are removed with a notice. The images that were in the editor before the paste are
+  never changed.
 - The PNG, JPEG, GIF, WebP and BMP images are accepted. The other types, and the images larger than the
   `MaxFileSize` of the [Media options](../Media/README.md#configuration), are reported and not uploaded.
-
-In `Media` mode:
-
-- Each image is uploaded to `api/media/Upload?path={Folder}` with the name `pasted-{guid}.{extension}`, one at a time,
+- Each image is uploaded to `api/media/Upload?path=upload/pasted` with the name `pasted-{guid}.{extension}`, one at a time,
   in the order of the paste. The upload requires the permissions of any upload to that folder, and the extension must
   be allowed by the Media options. The error of the server is shown under the editor.
 - The uploads are listed in the upload toast of the media fields, at the bottom of the page, with their progress and
@@ -144,23 +126,13 @@ In `Media` mode:
   inserts shortcodes, like its **Insert Media** button.
 - The uploaded files stay in the media library when the content item isn't saved.
 
-```json
-{
-  "PartName": "HtmlBodyPart",
-  "Name": "HtmlBodyPart",
-  "Settings": {
-    "ContentTypePartSettings": { "Editor": "Trumbowyg" },
-    "HtmlBodyPartTrumbowygEditorSettings": { "InsertMediaWithUrl": false },
-    "PasteImageSettings": { "Mode": 1, "Folder": "upload/pasted" }
-  }
-}
-```
+When the `OrchardCore.Media` feature is disabled, the editors keep Trumbowyg's own behavior: the `pasteImage` plugin
+inserts the images as Base64 `data:` URLs, which the [HTML Sanitizer](../Sanitizer/README.md) removes from the rendered
+HTML.
 
-The editors of the content types without `PasteImageSettings` are in `Default` mode, as are all the editors when the
-`OrchardCore.Media` feature is disabled. The behavior is implemented by the `mediaPasteImage` Trumbowyg plugin, which
-`trumbowyg.media.tag.js` and `trumbowyg.media.url.js` register: it reads the mode, folder and insert format from the
-`data-paste-image-*` attributes the Media wrapper of the editor renders, and enables `pasteImage` only in `Default`
-mode.
+The behavior is implemented by the `mediaPasteImage` Trumbowyg plugin, which `trumbowyg.media.tag.js` and
+`trumbowyg.media.url.js` register. It replaces `pasteImage` in the editors with a `data-paste-image-insert` ancestor,
+rendered by the Media wrapper of the editor, whose value is `shortcode` or `url`.
 
 ## Video
 

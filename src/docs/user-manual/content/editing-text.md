@@ -75,16 +75,7 @@ In the other editors, type the shortcode yourself, or insert it with the shortco
 
 ## Paste an image
 
-In the rich text editors (**WYSIWYG editor** and **Trumbowyg editor**) and the Markdown **WYSIWYG editor**, what happens to an image you paste depends on the **When an image is pasted** option the site builder chose for the box, in its **Pasted images** settings (see [Choose the editor of a content type](#choose-the-editor-of-a-content-type-site-builders)):
-
-| Option | What happens when you paste an image |
-| --- | --- |
-| **Insert inline (default)** | In the rich text editors, the image is put in the text itself. The site removes such images when the page is shown, so visitors don't see them: use **Insert Media** instead. |
-| **Not inserted (default)** | In the Markdown editor, nothing is inserted: use **Insert Image** instead. |
-| **Upload to the media library** | The image is uploaded to the media library and inserted like an image picked with **Insert Media** or **Insert Image**. |
-| **Ignore** | In the rich text editors, the image isn't inserted, and a message under the editor says so. |
-
-To paste an image that is uploaded to the media library:
+When the **Media** feature is on, the rich text editors (**WYSIWYG editor** and **Trumbowyg editor**) and the Markdown **WYSIWYG editor** upload an image you paste to the `upload/pasted` folder of the media library, and insert it like an image picked with **Insert Media** or **Insert Image**. You need the permission to manage the media of this folder.
 
 1. Copy the image, for example a screenshot, or an image in another program.
 2. Place the cursor where the image should go, and press **Ctrl+V** (**Cmd+V** on a Mac).
@@ -92,7 +83,9 @@ To paste an image that is uploaded to the media library:
 
 While the image uploads, a small placeholder shows where it will go, and the page can't be saved. The **Uploads** box at the bottom of the page shows how much of each image is sent, and lists the uploads that failed until you close them. If the upload fails, the message under the editor says why, for example when you aren't allowed to upload files to the media library. Each pasted image is uploaded as a new file, with a generated name, and stays in the media library even when you don't save the content item.
 
-When what you copied also holds text, for example a selection in Word or on a web page, the editor pastes it as usual. In the rich text editors, when the option is **Ignore**, all the pictures of the copy are then removed. When the option is **Upload to the media library**, the pictures Word puts in the copy itself are uploaded to the media library like a pasted image, and the pictures of a web page keep showing from that web site: to keep a copy, save the picture and upload it with **Insert Media**. Pictures that point to files on your computer can't be shown on the site: they are removed, and a message under the editor says so. In the Markdown editor, only the text is pasted.
+When what you copied also holds text, for example a selection in Word or on a web page, the editor pastes it as usual. In the rich text editors, the pictures Word puts in the copy itself are uploaded to the media library like a pasted image, and the pictures of a web page keep showing from that web site: to keep a copy, save the picture and upload it with **Insert Media**. Pictures that point to files on your computer can't be shown on the site: they are removed, and a message under the editor says so. In the Markdown editor, only the text is pasted.
+
+When the **Media** feature is off, the rich text editors put a pasted image in the text itself. The site removes such images when the page is shown, so visitors don't see them. The Markdown editor inserts nothing.
 
 ## Insert a shortcode
 
@@ -144,8 +137,6 @@ Which tags and attributes are allowed is set by your IT team, see the Technical 
 | **Sanitize HTML** | Every editor | Cleans the HTML before it is shown, see above. |
 | **Hint** | **HTML** and **Markdown** fields | A help text shown under the box. |
 | **Insert media with URL** | **Trumbowyg editor** | Inserts pictures as images with their address, instead of an `[image]` shortcode. |
-| **When an image is pasted** | **WYSIWYG editor**, **Trumbowyg editor**, Markdown **WYSIWYG editor**, when the **Media** feature is on | What the editor does with pasted images: **Insert inline (default)** (**Not inserted (default)** in the Markdown editor), **Upload to the media library** or, in the rich text editors, **Ignore**, see [Paste an image](#paste-an-image). |
-| **Media folder** | **WYSIWYG editor**, **Trumbowyg editor**, Markdown **WYSIWYG editor**, when the **Media** feature is on | The folder of the media library the pasted images are uploaded to, `upload/pasted` by default. Required when the images are uploaded. The people writing in the editor need the permission to upload files to this folder. |
 | **Enter the editor options** | **Trumbowyg editor**, Markdown **WYSIWYG editor** | The toolbar and behavior of the editor, written in the editor's own configuration format. Follow the **Documentation for options** link, or ask a developer. |
 | **Enter the editor options, language is always set to `html` when saved.** | **Monaco editor** | The behavior of the code editor, in its configuration format. |
 

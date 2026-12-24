@@ -127,36 +127,17 @@ You can override the HTML editor for the `Default` editor by creating a shape fi
 
 ## Pasted images
 
-The `Wysiwyg` editor of the `MarkdownBodyPart` and the `MarkdownField` can upload the images pasted from the clipboard
-to the media library, as the HTML editors do: see [Pasted images](../Html/README.md#pasted-images) for the folder, the
-accepted images and the uploads. The setting is part of each editor, in the **Pasted images** card of the part or field
-settings. It is available when the `OrchardCore.Media` feature is enabled, and stored in the `PasteImageSettings` of the
-part or the field.
-
-| `Mode` | Label | Behavior |
-|---|---|---|
-| `0` (`Default`) | **Not inserted (default)** | The editor keeps EasyMDE's own behavior, which doesn't insert the pasted images. |
-| `1` (`Media`) | **Upload to the media library** | The images are uploaded to `Folder` and inserted as `[image]` shortcodes, like the **Insert Image** button does. |
-| `2` (`Disabled`) | **Ignore** | The images are not inserted, and the editor shows a notice. The settings only offer this mode to an editor already in it, e.g. set by a recipe, since the editor doesn't insert pasted images in `Default` mode either. |
+When the `OrchardCore.Media` feature is enabled, the `Wysiwyg` editor of the `MarkdownBodyPart` and the `MarkdownField`
+uploads the images pasted from the clipboard to the media library, and inserts them as `[image]` shortcodes, like the
+**Insert Image** button does. See [Pasted images](../Html/README.md#pasted-images) for the folder, the accepted images and
+the uploads.
 
 Only a paste holding image files and no text is handled; a paste that also holds text is pasted as text. Dropped files
 are left to the editor. The placeholders of the images uploading are never written to the textarea of the editor, which
 the form posts and the content preview reads: it has the text the paste replaced in their place, if any.
 
-```json
-{
-  "PartName": "MarkdownBodyPart",
-  "Name": "MarkdownBodyPart",
-  "Settings": {
-    "ContentTypePartSettings": { "Editor": "Wysiwyg" },
-    "PasteImageSettings": { "Mode": 1, "Folder": "upload/pasted" }
-  }
-}
-```
-
-The editors without `PasteImageSettings` are in `Default` mode, as are all the editors when the `OrchardCore.Media`
-feature is disabled. The behavior is implemented by `mde.mediatoolbar.js`, which reads the mode and folder from the
-`data-paste-image-*` attributes the Media wrapper of the editor renders.
+When the `OrchardCore.Media` feature is disabled, the editor keeps EasyMDE's own behavior, which doesn't insert the pasted
+images. The behavior is implemented by `mde.mediatoolbar.js`.
 
 ## Razor Helper
 

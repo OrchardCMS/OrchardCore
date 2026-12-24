@@ -4,10 +4,9 @@ using OrchardCore.Tests.Functional.Helpers;
 
 namespace OrchardCore.Tests.Functional.Tests.Cms;
 
-// The images pasted in the Trumbowyg editors of the HtmlBodyPart and the HtmlField. In Media mode they are uploaded to
-// the folder of the editor and inserted as a shortcode, or as an img with their URL when the editor inserts media with
-// URLs. In Default mode Trumbowyg's pasteImage plugin still inserts them as Base64 data. The same applies to the
-// Wysiwyg (EasyMDE) editors of the MarkdownBodyPart and the MarkdownField, which insert nothing in Default mode.
+// The images pasted in the Trumbowyg editors of the HtmlBodyPart and the HtmlField, and in the Wysiwyg (EasyMDE) editors
+// of the MarkdownBodyPart and the MarkdownField, are uploaded to the media library and inserted as a shortcode, or as an
+// img with their URL when the editor inserts media with URLs.
 //
 // The pastes are synthetic ClipboardEvents holding a PNG drawn on a canvas: Playwright can't fill the clipboard of the
 // operating system with an image in headless Chromium. Real clipboards are checked manually.
@@ -54,7 +53,7 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
         => page.Locator($"textarea[name='{textareaName}']").Locator("xpath=../following-sibling::*[contains(@class, 'trumbowyg-paste-status')]");
 
     [Fact]
-    public async Task Paste_HtmlBodyPartInMediaMode_UploadsImageAndInsertsShortcode()
+    public async Task Paste_HtmlBodyPart_UploadsImageAndInsertsShortcode()
     {
         var page = await Fixture.CreatePageAsync();
         await page.LoginAsync();
@@ -99,7 +98,7 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
     }
 
     [Fact]
-    public async Task Paste_HtmlFieldInMediaModeWithUrls_UploadsImageAndInsertsImg()
+    public async Task Paste_HtmlFieldWithUrls_UploadsImageAndInsertsImg()
     {
         var page = await Fixture.CreatePageAsync();
         await page.LoginAsync();
@@ -110,32 +109,10 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
 
         var img = EditorOf(page, "PasteMediaPage.Summary.Html").Locator("img");
         await Assertions.Expect(img).ToHaveCountAsync(1);
-        await Assertions.Expect(img).ToHaveAttributeAsync("src", new Regex(@"^/media/upload/pasted-summaries/pasted-[0-9a-f-]+\.png\?v="));
+        await Assertions.Expect(img).ToHaveAttributeAsync("src", new Regex(@"^/media/upload/pasted/pasted-[0-9a-f-]+\.png\?v="));
 
-        // The other editor of the page, in Media mode too, isn't affected.
+        // The other editor of the page isn't affected.
         await Assertions.Expect(EditorOf(page, "HtmlBodyPart.Html")).Not.ToContainTextAsync("[image]");
-
-        await page.CloseAsync();
-    }
-
-    [Fact]
-    public async Task Paste_HtmlBodyPartInDefaultMode_KeepsBase64Image()
-    {
-        var page = await Fixture.CreatePageAsync();
-        await page.LoginAsync();
-
-        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentTypes/PasteDefaultPage/Create");
-
-        // The editor isn't wrapped with paste settings, and runs Trumbowyg's own pasteImage plugin.
-        await Assertions.Expect(page.Locator("[data-paste-image-mode]")).ToHaveCountAsync(0);
-
-        Assert.True(await PasteImageAsync(page, "HtmlBodyPart.Html"));
-
-        var img = EditorOf(page, "HtmlBodyPart.Html").Locator("img");
-        await Assertions.Expect(img).ToHaveCountAsync(1);
-        await Assertions.Expect(img).ToHaveAttributeAsync("src", new Regex("^data:image/png;base64,"));
-        await Assertions.Expect(page.Locator(".trumbowyg-paste-status")).ToHaveCountAsync(0);
-        await Assertions.Expect(page.Locator(".media-paste-upload-toast")).ToHaveCountAsync(0);
 
         await page.CloseAsync();
     }
@@ -167,7 +144,7 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
             textareaName);
 
     [Fact]
-    public async Task Paste_MarkdownEditors_UploadsImageInMediaModeOnly()
+    public async Task Paste_MarkdownEditors_UploadsImageAndInsertsShortcode()
     {
         var page = await Fixture.CreatePageAsync();
         await page.LoginAsync();
@@ -175,21 +152,19 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
         await page.GotoAndAssertOkAsync("/Admin/Contents/ContentTypes/PasteMarkdownPage/Create");
         await page.Locator("#TitlePart_Title").FillAsync("Pasted markdown");
 
-        // The MarkdownBodyPart is in Media mode: the image is uploaded and inserted as a shortcode.
         Assert.True(await PasteImageInMarkdownAsync(page, "MarkdownBodyPart.Markdown"));
 
         var textarea = page.Locator("textarea[name='MarkdownBodyPart.Markdown']");
-        await Assertions.Expect(textarea).ToHaveValueAsync(new Regex(@"^ \[image\]upload/pasted-markdown/pasted-[0-9a-f-]+\.png\[/image\]$"));
+        await Assertions.Expect(textarea).ToHaveValueAsync(new Regex(@"^ \[image\]upload/pasted/pasted-[0-9a-f-]+\.png\[/image\]$"));
         await Assertions.Expect(page.Locator(".easymde-paste-status")).ToHaveTextAsync("The pasted image was uploaded to the media library.");
 
         var filePath = Regex.Match(await textarea.InputValueAsync(), @"\[image\](?<path>[^\[]+)\[/image\]").Groups["path"].Value;
         var media = await page.APIRequest.GetAsync($"/media/{filePath}");
         Assert.Equal(200, media.Status);
 
-        // The MarkdownField is in Default mode: the editor isn't wrapped with paste settings, and is left as is.
-        await Assertions.Expect(page.Locator("[data-paste-image-mode] textarea[name='PasteMarkdownPage.Notes.Markdown']")).ToHaveCountAsync(0);
-        Assert.False(await PasteImageInMarkdownAsync(page, "PasteMarkdownPage.Notes.Markdown"));
-        await Assertions.Expect(page.Locator("textarea[name='PasteMarkdownPage.Notes.Markdown']")).ToHaveValueAsync(string.Empty);
+        Assert.True(await PasteImageInMarkdownAsync(page, "PasteMarkdownPage.Notes.Markdown"));
+        await Assertions.Expect(page.Locator("textarea[name='PasteMarkdownPage.Notes.Markdown']"))
+            .ToHaveValueAsync(new Regex(@"^ \[image\]upload/pasted/pasted-[0-9a-f-]+\.png\[/image\]$"));
 
         // The shortcode is saved and rendered as the uploaded image.
         await page.ClickPublishContinueAsync();
@@ -200,94 +175,6 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
 
         await page.GotoAndAssertOkAsync($"/Contents/ContentItems/{contentItemId}");
         await Assertions.Expect(page.Locator($"img[src^='/media/{filePath}']")).ToHaveCountAsync(1);
-
-        await page.CloseAsync();
-    }
-
-    private static ILocator PasteMode(IPage page) => page.Locator("[id$='PasteImageSettingsDriver_Mode']");
-
-    private static ILocator PasteFolder(IPage page) => page.Locator("[id$='PasteImageSettingsDriver_Folder']");
-
-    private static ILocator TypePartEditor(IPage page) => page.Locator("[data-type-part-editor-select]");
-
-    // The folder of an editor without the setting is hidden: an invalid one, e.g. saved by a recipe, must not block the
-    // save of the settings with an error about a field that can't be seen. Each settings driver is covered.
-    [Theory]
-    [InlineData("/Admin/ContentTypes/PasteHiddenPage/ContentParts/HtmlBodyPart/Edit", "PasteHiddenPage")]
-    [InlineData("/Admin/ContentParts/PasteHiddenPage/Fields/Summary/Edit", "PasteHiddenPage")]
-    [InlineData("/Admin/ContentParts/PasteHiddenPage/Fields/Notes/Edit", "PasteHiddenPage")]
-    [InlineData("/Admin/ContentTypes/PasteHiddenMarkdownPage/ContentParts/MarkdownBodyPart/Edit", "PasteHiddenMarkdownPage")]
-    public async Task SaveSettings_HiddenInvalidFolder_Succeeds(string settingsUrl, string contentType)
-    {
-        var page = await Fixture.CreatePageAsync();
-        await page.LoginAsync();
-
-        await page.GotoAndAssertOkAsync(settingsUrl);
-        await Assertions.Expect(PasteMode(page)).ToBeHiddenAsync();
-
-        await page.ClickSaveAsync();
-
-        await Assertions.Expect(page).ToHaveURLAsync(new Regex($"/Admin/ContentTypes/Edit/{contentType}$"));
-        await Assertions.Expect(page.Locator(".validation-summary-errors")).ToHaveCountAsync(0);
-
-        await page.CloseAsync();
-    }
-
-    // Switching to an editor without the setting hides an invalid folder typed before: the save succeeds, and keeps the
-    // settings saved before.
-    [Fact]
-    public async Task SaveSettings_SwitchToHiddenEditorWithInvalidFolder_KeepsSavedSettings()
-    {
-        var page = await Fixture.CreatePageAsync();
-        await page.LoginAsync();
-
-        const string SettingsUrl = "/Admin/ContentTypes/PasteSwitchPage/ContentParts/HtmlBodyPart/Edit";
-        await page.GotoAndAssertOkAsync(SettingsUrl);
-        await PasteMode(page).SelectOptionAsync("Media");
-        await PasteFolder(page).FillAsync("../outside");
-        await TypePartEditor(page).SelectOptionAsync(new SelectOptionValue { Value = string.Empty });
-        await Assertions.Expect(PasteMode(page)).ToBeHiddenAsync();
-
-        await page.ClickSaveAsync();
-
-        await Assertions.Expect(page).ToHaveURLAsync(new Regex("/Admin/ContentTypes/Edit/PasteSwitchPage$"));
-
-        await page.GotoAndAssertOkAsync(SettingsUrl);
-        await Assertions.Expect(TypePartEditor(page)).ToHaveValueAsync(string.Empty);
-        await Assertions.Expect(PasteMode(page)).ToHaveValueAsync("Media");
-        await Assertions.Expect(PasteFolder(page)).ToHaveValueAsync("upload/pasted");
-
-        await page.CloseAsync();
-    }
-
-    // The settings are saved with the editor selected on the page: switching to an editor with the setting shows the invalid
-    // folder again, which is then validated, and its settings are saved along with the editor.
-    [Fact]
-    public async Task SaveSettings_SwitchToVisibleEditorWithInvalidFolder_ShowsError()
-    {
-        var page = await Fixture.CreatePageAsync();
-        await page.LoginAsync();
-
-        const string SettingsUrl = "/Admin/ContentTypes/PasteSwitchBackPage/ContentParts/HtmlBodyPart/Edit";
-        await page.GotoAndAssertOkAsync(SettingsUrl);
-        await TypePartEditor(page).SelectOptionAsync("Trumbowyg");
-        await Assertions.Expect(PasteFolder(page)).ToBeVisibleAsync();
-        await Assertions.Expect(PasteFolder(page)).ToHaveValueAsync("../outside");
-
-        await page.ClickSaveAsync();
-
-        await Assertions.Expect(page).ToHaveURLAsync(new Regex(Regex.Escape(SettingsUrl) + "$"));
-        await Assertions.Expect(PasteFolder(page)).ToBeVisibleAsync();
-        await Assertions.Expect(page.Locator(".field-validation-error")).ToContainTextAsync("The folder is required");
-
-        await PasteFolder(page).FillAsync("upload/fixed");
-        await page.ClickSaveAsync();
-
-        await Assertions.Expect(page).ToHaveURLAsync(new Regex("/Admin/ContentTypes/Edit/PasteSwitchBackPage$"));
-
-        await page.GotoAndAssertOkAsync(SettingsUrl);
-        await Assertions.Expect(TypePartEditor(page)).ToHaveValueAsync("Trumbowyg");
-        await Assertions.Expect(PasteFolder(page)).ToHaveValueAsync("upload/fixed");
 
         await page.CloseAsync();
     }

@@ -113,7 +113,6 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S, IStringLocal
                 { "PasteUploaded", S["The pasted image was uploaded to the media library."].Value },
                 { "PasteUploadFailed", S["The pasted image could not be uploaded: {0}"].Value },
                 { "PasteNotInserted", S["The pasted image was uploaded to {0} but could not be inserted."].Value },
-                { "PasteIgnored", S["Pasted images are ignored in this editor."].Value },
                 { "PasteUnsupportedType", S["This type of image can't be pasted: {0}"].Value },
                 { "PasteTooLarge", S["The pasted image exceeds the maximum upload size of {0}."].Value },
                 { "PasteUnavailable", S["The media library is not available, so the pasted image can't be uploaded."].Value },

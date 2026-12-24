@@ -22,17 +22,6 @@ msgctxt "OrchardCore.Html.HtmlLocalizationSources"
 msgid "Editor"
 msgstr ""
 
-#. Card name.
-#: HtmlLocalizationSources.cs
-msgctxt "OrchardCore.Html.HtmlLocalizationSources"
-msgid "Pasted images"
-msgstr ""
-
-#: Media/HtmlBodyPartPasteImageSettingsDriver.cs
-msgctxt "OrchardCore.Html.Media.HtmlBodyPartPasteImageSettingsDriver"
-msgid "The folder is required, and can't contain '.' or '..' segments, a drive or invalid characters."
-msgstr ""
-
 #: Settings/HtmlBodyPartMonacoEditorSettingsDriver.cs
 msgctxt "OrchardCore.Html.Settings.HtmlBodyPartMonacoEditorSettingsDriver"
 msgid "The options are written in an incorrect format."
@@ -86,41 +75,6 @@ msgstr ""
 #: Views/HtmlBodyPartMonacoSettings.Edit.cshtml
 msgctxt "OrchardCore.Html.Views.HtmlBodyPartMonacoSettings.Edit"
 msgid "Enter the editor options. The language is always set to `html` when saved."
-msgstr ""
-
-#: Views/HtmlBodyPartPasteImageSettings.Edit.cshtml
-msgctxt "OrchardCore.Html.Views.HtmlBodyPartPasteImageSettings.Edit"
-msgid "Ignore"
-msgstr ""
-
-#: Views/HtmlBodyPartPasteImageSettings.Edit.cshtml
-msgctxt "OrchardCore.Html.Views.HtmlBodyPartPasteImageSettings.Edit"
-msgid "Insert inline (default)"
-msgstr ""
-
-#: Views/HtmlBodyPartPasteImageSettings.Edit.cshtml
-msgctxt "OrchardCore.Html.Views.HtmlBodyPartPasteImageSettings.Edit"
-msgid "Media folder"
-msgstr ""
-
-#: Views/HtmlBodyPartPasteImageSettings.Edit.cshtml
-msgctxt "OrchardCore.Html.Views.HtmlBodyPartPasteImageSettings.Edit"
-msgid "The folder of the media library the pasted images are uploaded to, when they are uploaded to the media library. The users need the permission to manage the media of this folder."
-msgstr ""
-
-#: Views/HtmlBodyPartPasteImageSettings.Edit.cshtml
-msgctxt "OrchardCore.Html.Views.HtmlBodyPartPasteImageSettings.Edit"
-msgid "Upload to the media library"
-msgstr ""
-
-#: Views/HtmlBodyPartPasteImageSettings.Edit.cshtml
-msgctxt "OrchardCore.Html.Views.HtmlBodyPartPasteImageSettings.Edit"
-msgid "What the WYSIWYG and Trumbowyg editors do with the images pasted from the clipboard. Inline images are saved as Base64 data, which the HTML sanitizer removes when the content is displayed. Uploaded images are kept in the media library, even when the content isn't saved."
-msgstr ""
-
-#: Views/HtmlBodyPartPasteImageSettings.Edit.cshtml
-msgctxt "OrchardCore.Html.Views.HtmlBodyPartPasteImageSettings.Edit"
-msgid "When an image is pasted"
 msgstr ""
 
 #: Views/HtmlBodyPartSettings.Edit.cshtml

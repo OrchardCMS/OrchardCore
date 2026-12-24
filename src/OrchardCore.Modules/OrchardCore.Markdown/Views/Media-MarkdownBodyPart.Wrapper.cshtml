@@ -1,24 +1,4 @@
-@using OrchardCore.ContentManagement.Metadata.Models
-@using OrchardCore.Media
-@{
-    // Wraps the Wysiwyg editors of both the Markdown part and the Markdown field.
-    PasteImageSettings pasteImageSettings = Model.Metadata.Type == "MarkdownField_Edit__Wysiwyg"
-        ? ((ContentPartFieldDefinition)Model.PartFieldDefinition)?.GetSettings<PasteImageSettings>()
-        : ((ContentTypePartDefinition)Model.TypePartDefinition)?.GetSettings<PasteImageSettings>();
-
-    pasteImageSettings ??= new PasteImageSettings();
-}
-
-@if (pasteImageSettings.Mode == PasteImageMode.Default)
-{
-    @Model.Metadata.ChildContent
-}
-else
-{
-    <div data-paste-image-mode="@pasteImageSettings.Mode" data-paste-image-folder="@pasteImageSettings.Folder">
-        @Model.Metadata.ChildContent
-    </div>
-}
+@Model.Metadata.ChildContent
 
 @if (!Context.Items.ContainsKey("Media_Assets__MarkdownBodyPart"))
 {

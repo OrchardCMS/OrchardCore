@@ -1,30 +1,23 @@
 // Uploads the images pasted in the Trumbowyg editors (the "Trumbowyg" and "Wysiwyg" editors of the HTML part and field)
-// to the media library, or ignores them, as configured for each editor.
+// to the media library.
 //
-// The mode of an editor comes from the nearest [data-paste-image-mode] ancestor of its textarea, rendered by the Media
-// wrapper of the editor. Without it the mode is "Default", and the editor keeps Trumbowyg's own behavior: the pasteImage
-// plugin inserts the images as Base64 data. Trumbowyg's plugins are registered globally, so the decision is taken for
-// each editor in the shouldInit hooks of the plugins.
+// The Media wrapper of the editors renders a [data-paste-image-insert] ancestor, with the format of the inserted images.
+// Without it, e.g. when the Media feature is disabled, an editor keeps Trumbowyg's own behavior: the pasteImage plugin
+// inserts the images as Base64 data. Trumbowyg's plugins are registered globally, so the decision is taken for each
+// editor in the shouldInit hooks of the plugins.
 //
-// In "Media" and "Disabled" modes, a paste holding image files and no text is handled here. A paste that also holds
-// text (e.g. a selection copied from Word) is left to the editor, without the Base64 images of pasteImage; the images
-// its HTML carries are then handled once the editor has inserted them: in "Disabled" mode they are all removed, in
-// "Media" mode the data: images are uploaded, the images with a web address are kept, and the others (file:, blob:),
-// which can't be shown on the site, are removed.
+// A paste holding image files and no text is handled here. A paste that also holds text (e.g. a selection copied from
+// Word) is left to the editor, without the Base64 images of pasteImage; the images its HTML carries are then handled
+// once the editor has inserted them: the data: images are uploaded, the images with a web address are kept, and the
+// others (file:, blob:), which can't be shown on the site, are removed.
 
 import { SeverityLevel } from "../services/notifications/interfaces";
 
-/** How an editor handles the images pasted from the clipboard, as PasteImageMode on the server. */
-export type PasteImageMode = "Default" | "Media" | "Disabled";
+/** The folder of the media library the pasted images are uploaded to. */
+export const PastedImagesFolder = "upload/pasted";
 
 /** How an uploaded image is inserted: as an [image] shortcode, or as an img element with its URL. */
 export type PasteImageInsert = "shortcode" | "url";
-
-export interface PasteImageConfig {
-    mode: PasteImageMode;
-    folder: string;
-    insert: PasteImageInsert;
-}
 
 /** A file uploaded to the media library. */
 export interface UploadedMediaFile {
@@ -100,7 +93,6 @@ const defaultStrings: Record<string, string> = {
     PasteUploaded: "The pasted image was uploaded to the media library.",
     PasteUploadFailed: "The pasted image could not be uploaded: {0}",
     PasteNotInserted: "The pasted image was uploaded to {0} but could not be inserted.",
-    PasteIgnored: "Pasted images are ignored in this editor.",
     PasteUnsupportedType: "This type of image can't be pasted: {0}",
     PasteTooLarge: "The pasted image exceeds the maximum upload size of {0}.",
     PasteUnavailable: "The media library is not available, so the pasted image can't be uploaded.",
@@ -108,7 +100,8 @@ const defaultStrings: Record<string, string> = {
     PasteLocalRemoved: "The pasted images linking to files of this device were removed, as the site can't show them.",
 };
 
-const getPickerConfigElement = () => document.querySelector<HTMLElement>("[data-media-picker-config]");
+/** The element holding the configuration of the media picker, rendered when the Media feature is enabled. */
+export const getPickerConfigElement = () => document.querySelector<HTMLElement>("[data-media-picker-config]");
 
 /** Localizes a message, with the "media-gallery" localizations rendered on the picker config element. */
 export const localize = (key: string, ...args: string[]): string => {
@@ -153,21 +146,15 @@ const newId = (): string =>
         ? crypto.randomUUID()
         : `${Date.now().toString(16)}-${Math.random().toString(16).slice(2)}`;
 
-/** Reads the paste configuration of an editor from the nearest [data-paste-image-mode] ancestor of its textarea. */
-export function getPasteImageConfig(editor: Pick<TrumbowygEditor, "$ta">): PasteImageConfig {
-    return getPasteImageConfigOf(editor.$ta?.[0]);
-}
+/** Returns how an editor inserts the uploaded images, or null when its pasted images aren't uploaded. */
+export function getPasteImageInsert(editor: Pick<TrumbowygEditor, "$ta">): PasteImageInsert | null {
+    const host = editor.$ta?.[0]?.closest<HTMLElement>("[data-paste-image-insert]");
 
-/** Reads the paste configuration of an editor from the nearest [data-paste-image-mode] ancestor of an element. */
-export function getPasteImageConfigOf(element: Element | null | undefined): PasteImageConfig {
-    const host = element?.closest<HTMLElement>("[data-paste-image-mode]");
-    const mode = host?.dataset.pasteImageMode?.toLowerCase();
+    if (!host) {
+        return null;
+    }
 
-    return {
-        mode: mode === "media" ? "Media" : mode === "disabled" ? "Disabled" : "Default",
-        folder: host?.dataset.pasteImageFolder || "",
-        insert: host?.dataset.pasteImageInsert?.toLowerCase() === "url" ? "url" : "shortcode",
-    };
+    return host.dataset.pasteImageInsert === "url" ? "url" : "shortcode";
 }
 
 /**
@@ -526,7 +513,7 @@ interface PastedImage {
 // back when its image can't be inserted, so that a failed paste doesn't lose the selected content.
 const uploadPastedImages = async (
     editor: TrumbowygEditor,
-    config: PasteImageConfig,
+    insert: PasteImageInsert,
     images: PastedImage[],
     uploader: MediaPasteUploader,
     notices: string[] = [],
@@ -563,7 +550,7 @@ const uploadPastedImages = async (
             const file = renamePastedFile(image.file);
 
             try {
-                const result = await uploader.upload(file, config.folder, {
+                const result = await uploader.upload(file, PastedImagesFolder, {
                     onProgress: (bytesUploaded, bytesTotal) => {
                         const marker = findMarker(editable, image.markerId);
                         if (marker) {
@@ -575,7 +562,7 @@ const uploadPastedImages = async (
 
                 if (marker && !isCodeView(editor)) {
                     takeReplacedContent(image.markerId);
-                    marker.replaceWith(createContent(editor, result, config.insert));
+                    marker.replaceWith(createContent(editor, result, insert));
                     uploaded++;
                 } else {
                     // The marker was removed while uploading (undo, deleted, editor destroyed), or the editor shows
@@ -606,26 +593,19 @@ const uploadPastedImages = async (
 };
 
 // A paste holding text is inserted by the editor and its paste plugins, in timeouts queued during the paste event.
-// The images it added are looked for once they all ran. In "Disabled" mode they are all removed. In "Media" mode the
-// data: images are uploaded in place, the images with a web address are kept, and the others are removed.
+// The images it added are looked for once they all ran: the data: images are uploaded in place, the images with a web
+// address are kept, and the others are removed.
 const handlePastedHtmlImages = (
     editor: TrumbowygEditor,
-    config: PasteImageConfig,
+    insert: PasteImageInsert,
     paste: number,
     uploader: MediaPasteUploader,
 ) => {
     const editable = editor.$ed[0] as HTMLElement;
-    const added = takeAddedImages(editable, paste).filter((img) => config.mode === "Disabled" || !hasWebAddress(img));
+    const added = takeAddedImages(editable, paste).filter((img) => !hasWebAddress(img));
     endScan(editable);
 
     if (added.length === 0) {
-        return;
-    }
-
-    if (config.mode === "Disabled") {
-        added.forEach((img) => img.remove());
-        triggerChange(editor);
-        showStatus(editor, [localize("PasteIgnored")], SeverityLevel.Warn);
         return;
     }
 
@@ -657,12 +637,12 @@ const handlePastedHtmlImages = (
         return { file, markerId: marker.getAttribute(MarkerAttribute) as string };
     });
 
-    void uploadPastedImages(editor, config, images, uploader, notices);
+    void uploadPastedImages(editor, insert, images, uploader, notices);
 };
 
 const handlePaste = (editor: TrumbowygEditor, uploader: MediaPasteUploader, event: Event | { originalEvent?: Event }) => {
-    const config = getPasteImageConfig(editor);
-    if (config.mode === "Default") {
+    const insert = getPasteImageInsert(editor);
+    if (!insert) {
         return;
     }
 
@@ -674,16 +654,11 @@ const handlePaste = (editor: TrumbowygEditor, uploader: MediaPasteUploader, even
         const editable = editor.$ed[0] as HTMLElement;
         const paste = tagExistingImages(editable);
         startScan(editable);
-        setTimeout(() => setTimeout(() => handlePastedHtmlImages(editor, config, paste, uploader), 0), 0);
+        setTimeout(() => setTimeout(() => handlePastedHtmlImages(editor, insert, paste, uploader), 0), 0);
         return;
     }
 
     pasteEvent.preventDefault();
-
-    if (config.mode === "Disabled") {
-        showStatus(editor, [localize("PasteIgnored")], SeverityLevel.Warn);
-        return;
-    }
 
     if (!uploader.isAvailable()) {
         showStatus(editor, [localize("PasteUnavailable")], SeverityLevel.Error);
@@ -693,7 +668,7 @@ const handlePaste = (editor: TrumbowygEditor, uploader: MediaPasteUploader, even
     const ids = insertMarkers(editor, files.length);
     const images = ids.map((markerId, i): PastedImage => ({ file: files[i], markerId }));
 
-    void uploadPastedImages(editor, config, images, uploader);
+    void uploadPastedImages(editor, insert, images, uploader);
 };
 
 /**
@@ -714,14 +689,14 @@ export default function registerTrumbowygMediaPaste(
     window.__orchardCoreTrumbowygMediaPaste = true;
 
     const plugins = (trumbowyg.plugins ??= {});
-    const isDefault = (editor: TrumbowygEditor) => getPasteImageConfig(editor).mode === "Default";
+    const uploadsImages = (editor: TrumbowygEditor) => getPasteImageInsert(editor) !== null;
 
-    // pasteImage inserts Base64 images: it only runs in the editors in "Default" mode. An existing shouldInit hook is
-    // kept. When pasteImage isn't registered yet, Trumbowyg's plugin file merges its init into this entry later.
+    // pasteImage inserts Base64 images: it only runs in the editors that don't upload them. An existing shouldInit hook
+    // is kept. When pasteImage isn't registered yet, Trumbowyg's plugin file merges its init into this entry later.
     const pasteImage = plugins.pasteImage;
     const previousShouldInit = pasteImage?.shouldInit;
     const shouldInitPasteImage = (editor: TrumbowygEditor) =>
-        isDefault(editor) && (previousShouldInit ? previousShouldInit(editor) : true);
+        !uploadsImages(editor) && (previousShouldInit ? previousShouldInit(editor) : true);
 
     if (pasteImage) {
         pasteImage.shouldInit = shouldInitPasteImage;
@@ -734,7 +709,7 @@ export default function registerTrumbowygMediaPaste(
     }
 
     plugins.mediaPasteImage = {
-        shouldInit: (editor) => !isDefault(editor),
+        shouldInit: uploadsImages,
         init: (editor) => {
             stripMarkersOnSync(editor);
             editor.pasteHandlers.push((event) => handlePaste(editor, uploader, event));

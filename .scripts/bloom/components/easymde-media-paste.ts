@@ -1,9 +1,9 @@
-// Uploads the images pasted in the EasyMDE editors (the "Wysiwyg" editors of the Markdown part and field) to the Media
-// library, or ignores them, as configured for each editor, as trumbowyg-media-paste does for the HTML editors.
+// Uploads the images pasted in the EasyMDE editors (the "Wysiwyg" editors of the Markdown part and field) to the media
+// library, as trumbowyg-media-paste does for the HTML editors.
 //
-// Without a [data-paste-image-mode] ancestor the mode is "Default", and the editor is left as is: EasyMDE doesn't insert
-// pasted images. In "Media" and "Disabled" modes, only a paste holding image files and no text is handled. A paste that
-// also holds text is left to the editor, which inserts the text.
+// Without the configuration of the media picker, e.g. when the Media feature is disabled, the editor is left as is:
+// EasyMDE doesn't insert pasted images. Only a paste holding image files and no text is handled. A paste that also holds
+// text is left to the editor, which inserts the text.
 //
 // EasyMDE's own uploadImage option isn't used: it also takes over every drop in the editor, which would prevent moving
 // text by drag and drop, and uploads the images of the pastes holding text.
@@ -13,14 +13,14 @@ import {
     acquireForm,
     formatUploadProgress,
     getPastedImageFiles,
-    getPasteImageConfigOf,
+    getPickerConfigElement,
     localize,
+    PastedImagesFolder,
     releaseForm,
     renamePastedFile,
     showStatusAfter,
     validateFile,
     type MediaPasteUploader,
-    type PasteImageConfig,
 } from "./trumbowyg-media-paste";
 
 export type { MediaPasteUploader } from "./trumbowyg-media-paste";
@@ -160,7 +160,6 @@ const replacePlaceholder = (
 
 const uploadPastedImages = async (
     editor: EasyMdeEditor,
-    config: PasteImageConfig,
     files: File[],
     uploader: MediaPasteUploader,
     pending: Set<PendingImage>,
@@ -196,7 +195,7 @@ const uploadPastedImages = async (
             }
 
             try {
-                const result = await uploader.upload(renamePastedFile(files[i]), config.folder, {
+                const result = await uploader.upload(renamePastedFile(files[i]), PastedImagesFolder, {
                     onProgress: (bytesUploaded, bytesTotal) =>
                         setPlaceholderTitle(cm, images[i], formatUploadProgress(bytesUploaded, bytesTotal)),
                 });
@@ -226,14 +225,12 @@ const uploadPastedImages = async (
 };
 
 /**
- * Handles the images pasted in an EasyMDE editor, as configured by its [data-paste-image-mode] ancestor.
+ * Uploads the images pasted in an EasyMDE editor to the media library.
  *
- * @returns false when the editor is in "Default" mode, and is left as is.
+ * @returns false when the page has no media library, and the editor is left as is.
  */
 export default function initEasyMdeMediaPaste(editor: EasyMdeEditor, uploader: MediaPasteUploader): boolean {
-    const config = getPasteImageConfigOf(editor.element);
-
-    if (config.mode === "Default") {
+    if (!getPickerConfigElement()) {
         return false;
     }
 
@@ -241,7 +238,7 @@ export default function initEasyMdeMediaPaste(editor: EasyMdeEditor, uploader: M
     keepPlaceholdersOutOfTextarea(editor, pending);
 
     // CodeMirror skips its own paste when a handler prevents it.
-    editor.codemirror.on("paste", (cm, event) => {
+    editor.codemirror.on("paste", (_cm, event) => {
         const files = getPastedImageFiles(event.clipboardData);
 
         if (!files) {
@@ -250,12 +247,7 @@ export default function initEasyMdeMediaPaste(editor: EasyMdeEditor, uploader: M
 
         event.preventDefault();
 
-        if (config.mode === "Disabled") {
-            showStatus(cm, [localize("PasteIgnored")], SeverityLevel.Warn);
-            return;
-        }
-
-        void uploadPastedImages(editor, config, files, uploader, pending);
+        void uploadPastedImages(editor, files, uploader, pending);
     });
 
     return true;
