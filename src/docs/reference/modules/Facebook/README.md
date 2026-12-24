@@ -186,7 +186,7 @@ The login settings can also be set with the `FacebookLoginSettings` recipe step,
 }
 ```
 
-The step reads the properties of the [login settings](#login-settings). It keeps the current value of `SaveTokens` when it's omitted. When `CallbackPath` is omitted, it's reset and the default path is used.
+The step reads the properties of the [login settings](#login-settings). It keeps the current value of `SaveTokens` when it's omitted. When `CallbackPath` is omitted, it's reset, and the default path is used.
 
 ## Meta Settings Configuration
 

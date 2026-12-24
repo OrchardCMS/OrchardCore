@@ -53,6 +53,28 @@ public class FacebookLoginSettingsStepTests
         Assert.Equal(saveTokens, settings.SaveTokens);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task ExecuteAsync_SaveTokensNull_KeepsCurrentValue(bool saveTokens)
+    {
+        // Arrange
+        var currentSettings = new FacebookLoginSettings { SaveTokens = saveTokens };
+        var step = new JsonObject
+        {
+            ["name"] = "FacebookLoginSettings",
+            ["CallbackPath"] = "/signin-custom",
+            ["SaveTokens"] = null,
+        };
+
+        // Act
+        var settings = await ExecuteStepAsync(step, currentSettings);
+
+        // Assert
+        Assert.Equal("/signin-custom", settings.CallbackPath);
+        Assert.Equal(saveTokens, settings.SaveTokens);
+    }
+
     private static async Task<FacebookLoginSettings> ExecuteStepAsync(JsonObject step, FacebookLoginSettings currentSettings)
     {
         var site = new SiteSettings();
