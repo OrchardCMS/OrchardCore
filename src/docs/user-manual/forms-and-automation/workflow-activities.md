@@ -5,6 +5,7 @@ technical_manual:
   - reference/modules/Workflows/README.md
   - topics/workflows/README.md
   - reference/modules/Scripting/README.md
+  - reference/modules/DataLocalization/README.md
 ---
 
 # Workflow activities
@@ -34,7 +35,7 @@ This page lists every activity of the workflow designer. The **Activities** list
 | --- | --- |
 | **Content Created Event**, **Content Updated Event**, **Content Save Draft Event**, **Content Published Event**, **Content Unpublished Event**, **Content Versioned Event**, **Content Deleted Event** | Start when a content item is created, updated, saved as a draft, published, unpublished, versioned or deleted. **Content types** limits them to some types; empty means every type. |
 | **Create Content Task**, **Retrieve Content Task**, **Update Content Task**, **Publish Content Task**, **Unpublish Content Task**, **Delete Content Task** | Create, load, change, publish, unpublish or delete a content item. |
-| **User Task Event** | Pauses the workflow until someone clicks a button on the content item's editor. You list the **Actions** (such as `Approve, Reject`), and optionally the **Roles** allowed to use them; each action becomes an outcome and a button such as **Approve and Save**. |
+| **User Task Event** | Pauses the workflow until someone clicks a button on the content item's editor. You list the **Actions** (such as `Approve, Reject`), and optionally the **Roles** allowed to use them; each action becomes an outcome and a button such as **Approve and save**. With the **Data Localization** feature enabled, translate the actions in **Settings → Localization → Dynamic translations**, under the **User Task Actions** category. |
 
 ## Control Flow
 

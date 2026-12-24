@@ -28,7 +28,8 @@ public class Notifier : INotifier
     {
         if (_logger.IsEnabled(LogLevel.Information))
         {
-            _logger.LogInformation("Notification '{NotificationType}' with message '{NotificationMessage}'", type, message);
+            // The name is the message before its arguments are applied, which can hold personal data such as an email address.
+            _logger.LogInformation("Notification '{NotificationType}' with message '{NotificationMessage}'", type, message?.Name);
         }
 
         var dismissalMilliseconds = context?.DismissalMilliseconds;

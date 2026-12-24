@@ -31,7 +31,7 @@ Keep the description short, a sentence or two saying what the recipe does: the a
 {
   "name": "MediaApiStandalone",
   "displayName": "Media API — Standalone external app",
-  // Re-declares the 'media_gallery' client with the callback addresses of the app added.
+  // Redeclares the 'media_gallery' client with the callback addresses of the app added.
   "description": "Lets the media gallery run as a standalone application on its own origin.",
   "issetuprecipe": false,
   "steps": []
