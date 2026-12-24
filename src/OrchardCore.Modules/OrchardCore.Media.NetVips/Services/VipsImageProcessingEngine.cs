@@ -2,11 +2,13 @@
 
 using NetVips;
 using OrchardCore.Media.Core.Processing;
+using OrchardCore.Media.Processing;
 
-namespace OrchardCore.Media.Processing;
+namespace OrchardCore.Media.NetVips.Services;
 
 /// <summary>
-/// The default <see cref="IImageProcessingEngine"/>, backed by libvips through NetVips.
+/// An <see cref="IImageProcessingEngine"/> backed by libvips through NetVips. Registered in place of
+/// the default ImageSharp engine when the <c>OrchardCore.Media.NetVips</c> feature is enabled.
 /// </summary>
 internal sealed class VipsImageProcessingEngine : IImageProcessingEngine
 {
@@ -199,38 +201,40 @@ internal sealed class VipsImageProcessingEngine : IImageProcessingEngine
     // grayscale (1), grayscale+alpha (2), RGB (3) or RGBA (4) images.
     private static double[] BuildBackground(string? hex, int bands)
     {
-        var (r, g, b) = ParseHexColor(hex);
+        var (r, g, b, a) = ParseHexColor(hex);
 
         return bands switch
         {
             1 => [(r + g + b) / 3.0],
-            2 => [(r + g + b) / 3.0, 255],
-            4 => [r, g, b, 255],
+            2 => [(r + g + b) / 3.0, a],
+            4 => [r, g, b, a],
             _ => [r, g, b],
         };
     }
 
-    private static (int R, int G, int B) ParseHexColor(string? hex)
+    private static (int R, int G, int B, int A) ParseHexColor(string? hex)
     {
         if (string.IsNullOrWhiteSpace(hex))
         {
-            return (255, 255, 255);
+            return (255, 255, 255, 255);
         }
 
         hex = hex.TrimStart('#');
-        if (hex.Length == 3)
+        if (hex.Length is 3 or 4)
         {
-            hex = $"{hex[0]}{hex[0]}{hex[1]}{hex[1]}{hex[2]}{hex[2]}";
+            hex = string.Concat(hex.Select(digit => new string(digit, 2)));
         }
-        if (hex.Length != 6)
+
+        if (hex.Length is not (6 or 8))
         {
-            return (255, 255, 255);
+            return (255, 255, 255, 255);
         }
 
         return (
             Convert.ToInt32(hex[0..2], 16),
             Convert.ToInt32(hex[2..4], 16),
-            Convert.ToInt32(hex[4..6], 16));
+            Convert.ToInt32(hex[4..6], 16),
+            hex.Length == 8 ? Convert.ToInt32(hex[6..8], 16) : 255);
     }
 
     // Reads the source dimensions from the encoded header without decoding the pixels, then
