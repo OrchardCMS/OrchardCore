@@ -2,7 +2,7 @@
 
 ## Admin list grouping
 
-The `ContentTypes` admin list registers **Category** (`groupBy=Category`) with the shared [admin list grouping service](../Admin/README.md#grouping-admin-list-rows). It groups `ContentTypeEntry` records by their existing `ContentTypeSettings.Category`, sorting categories alphabetically and using **Uncategorized** for an empty category. Client-side search hides headings whose rows have no matches. Grouping applies to both list layouts and does not change content type definitions.
+The `ContentTypes` admin list registers **Category** (`groupBy=Category`) with the shared [admin list grouping service](../Admin/README.md#grouping-admin-list-rows). It groups `ContentTypeEntry` records by their existing `ContentTypeSettings.Category`, sorting categories alphabetically, ignoring their letter case, with the types without a category under **Uncategorized** at the end. The headings show the categories translated with [Data Localization](../DataLocalization/README.md). Client-side search hides headings whose rows have no matches. Grouping applies to both list layouts and does not change content type definitions.
 
 ## Changing a content type's stereotype
 

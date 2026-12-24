@@ -40,7 +40,7 @@ Each row has these buttons:
 2. Click **Group** above the rows.
 3. Choose **Category**.
 
-Types appear under alphabetical category headings. Types without a category appear under **Uncategorized**. The **Search** box still narrows the rows and hides headings with no matches. Grouping works in both the **List** and **Grid** layouts.
+Types appear under alphabetical category headings. Types without a category appear under **Uncategorized**, at the end of the list. The **Search** box still narrows the rows and hides headings with no matches. Grouping works in both the **List** and **Grid** layouts.
 
 Choose **None** to remove grouping. The browser remembers the choice for this list. Set a type's **Category** in its editor to choose its group.
 
