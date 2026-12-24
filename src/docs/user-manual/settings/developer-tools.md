@@ -57,7 +57,7 @@ Type the page address after your site's address, for example `https://www.exampl
 1. Open **Settings → OpenApi**.
 2. Under **API Documentation UIs**, check which documentation pages are **Enabled** or **Disabled**. To turn one on or off, use **Tools → Features**.
 3. Under **API Schema Access**, check **Allow anonymous access to the API schema** only if outside tools must read the API description without signing in. It is off by default.
-4. Click **Save**. The site reloads.
+4. Click **Save**. The change applies right away.
 
 ## Measure page speed with the Mini Profiler
 

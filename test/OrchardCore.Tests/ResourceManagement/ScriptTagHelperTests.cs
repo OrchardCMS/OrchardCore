@@ -4,6 +4,7 @@ using AngleSharp.Html.Dom;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using OrchardCore.ResourceManagement;
 using OrchardCore.ResourceManagement.TagHelpers;
+using OrchardCore.Tests.Stubs;
 using ResourceLocation = OrchardCore.ResourceManagement.ResourceLocation;
 
 namespace OrchardCore.Tests.ResourceManagement;
@@ -397,7 +398,7 @@ public class ScriptTagHelperTests : IDisposable
         options ??= new ResourceManagementOptions();
 
         return new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
     }

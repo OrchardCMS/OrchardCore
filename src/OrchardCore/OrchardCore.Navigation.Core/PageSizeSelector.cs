@@ -32,7 +32,7 @@ public static class PageSizeSelector
     /// <param name="currentPageSize">The size the listing is using, which is the selected option.</param>
     public static List<SelectListItem> BuildOptions(IServiceProvider serviceProvider, int currentPageSize)
     {
-        var pagerOptions = serviceProvider.GetService<IOptions<PagerOptions>>()?.Value;
+        var pagerOptions = serviceProvider.GetService<IOptionsMonitor<PagerOptions>>()?.CurrentValue;
 
         if (pagerOptions is null || !pagerOptions.AllowPageSizeSelection || pagerOptions.PageSizeOptions is not { Length: > 0 })
         {

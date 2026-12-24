@@ -185,7 +185,7 @@ public class SettingsAuthorizationTests
         => new(
             CreateHttpContextAccessor(),
             CreateAuthorizationService(SettingsPermissions.ManageGeneralSettings, granted),
-            Mock.Of<IShellReleaseManager>(),
+            Mock.Of<IOptionsUpdateNotifier>(),
             new StringLocalizer<DefaultSiteSettingsDisplayDriver>(new NullStringLocalizerFactory()));
 
     private static DebugSettingsDisplayDriver CreateDebugDriver(bool granted)

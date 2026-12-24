@@ -22,6 +22,7 @@ using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Navigation;
 using YesSql;
 using YesSql.Filters.Query;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Contents;
 
@@ -38,7 +39,7 @@ public class AdminControllerTests
             .ThrowsAsync(new QueryReachedException());
 
         await Assert.ThrowsAsync<QueryReachedException>(() => controller.List(
-            Options.Create(new PagerOptions()),
+            Mock.Of<IOptionsMonitor<PagerOptions>>(options => options.CurrentValue == new PagerOptions()),
             Mock.Of<IShapeFactory>(),
             queryService.Object,
             filterResult,
@@ -63,7 +64,7 @@ public class AdminControllerTests
             .ThrowsAsync(new QueryReachedException());
 
         await Assert.ThrowsAsync<QueryReachedException>(() => controller.List(
-            Options.Create(new PagerOptions()),
+            Mock.Of<IOptionsMonitor<PagerOptions>>(options => options.CurrentValue == new PagerOptions()),
             Mock.Of<IShapeFactory>(),
             queryService.Object,
             filterResult,
@@ -88,7 +89,7 @@ public class AdminControllerTests
             .ThrowsAsync(new QueryReachedException());
 
         await Assert.ThrowsAsync<QueryReachedException>(() => controller.List(
-            Options.Create(new PagerOptions()),
+            Mock.Of<IOptionsMonitor<PagerOptions>>(options => options.CurrentValue == new PagerOptions()),
             Mock.Of<IShapeFactory>(),
             queryService.Object,
             filterResult,
@@ -146,7 +147,7 @@ public class AdminControllerTests
             .ReturnsAsync(query.Object);
 
         await Assert.ThrowsAsync<HeaderReachedException>(() => controller.List(
-            Options.Create(pagerOptions),
+            new StaticOptionsMonitor<PagerOptions>(pagerOptions),
             shapeFactory,
             queryService.Object,
             CreateFilterResult(),

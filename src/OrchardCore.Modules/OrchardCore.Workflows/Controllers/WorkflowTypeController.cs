@@ -60,7 +60,7 @@ public sealed class WorkflowTypeController : Controller
 
     public WorkflowTypeController
     (
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         ISession session,
         IWorkflowTypeStore workflowTypeStore,
         IWorkflowTypeVersionStore workflowTypeVersionStore,
@@ -78,7 +78,7 @@ public sealed class WorkflowTypeController : Controller
         IStringLocalizerFactory localizerFactory)
     {
         _localizerFactory = localizerFactory;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
         _session = session;
         _workflowTypeStore = workflowTypeStore;
         _workflowTypeVersionStore = workflowTypeVersionStore;

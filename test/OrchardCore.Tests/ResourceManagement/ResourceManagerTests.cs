@@ -3,6 +3,7 @@ using AngleSharp;
 using AngleSharp.Dom;
 using AngleSharp.Html.Dom;
 using OrchardCore.ResourceManagement;
+using OrchardCore.Tests.Stubs;
 using ResourceLocation = OrchardCore.ResourceManagement.ResourceLocation;
 
 namespace OrchardCore.Tests.ResourceManagement;
@@ -31,7 +32,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -64,7 +65,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -85,7 +86,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -103,7 +104,7 @@ public class ResourceManagerTests : IDisposable
     public void RegisterResourceUrl_Default_Succeeds()
     {
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(new ResourceManagementOptions()),
+            new StaticOptionsMonitor<ResourceManagementOptions>(new ResourceManagementOptions()),
             StubFileVersionProvider.Instance
         );
 
@@ -120,7 +121,7 @@ public class ResourceManagerTests : IDisposable
     public void RegisteredResouceUrlIsRequired_Default_Succeeds()
     {
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(new ResourceManagementOptions()),
+            new StaticOptionsMonitor<ResourceManagementOptions>(new ResourceManagementOptions()),
             StubFileVersionProvider.Instance
         );
 
@@ -146,7 +147,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -189,7 +190,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -238,7 +239,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -264,7 +265,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -289,7 +290,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -323,7 +324,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -360,7 +361,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -384,7 +385,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -417,7 +418,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -440,7 +441,7 @@ public class ResourceManagerTests : IDisposable
     public void RegisterHeadScript_Default_Succeeds()
     {
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(new ResourceManagementOptions()),
+            new StaticOptionsMonitor<ResourceManagementOptions>(new ResourceManagementOptions()),
             StubFileVersionProvider.Instance
         );
 
@@ -456,7 +457,7 @@ public class ResourceManagerTests : IDisposable
     public void RegisterFootScript_Default_Succeeds()
     {
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(new ResourceManagementOptions()),
+            new StaticOptionsMonitor<ResourceManagementOptions>(new ResourceManagementOptions()),
             StubFileVersionProvider.Instance
         );
 
@@ -472,7 +473,7 @@ public class ResourceManagerTests : IDisposable
     public void RegisterStyle_Default_Succeeds()
     {
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(new ResourceManagementOptions()),
+            new StaticOptionsMonitor<ResourceManagementOptions>(new ResourceManagementOptions()),
             StubFileVersionProvider.Instance
         );
 
@@ -488,7 +489,7 @@ public class ResourceManagerTests : IDisposable
     public void RegisterLink_Default_Succeeds()
     {
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(new ResourceManagementOptions()),
+            new StaticOptionsMonitor<ResourceManagementOptions>(new ResourceManagementOptions()),
             StubFileVersionProvider.Instance
         );
 
@@ -509,7 +510,7 @@ public class ResourceManagerTests : IDisposable
     public void RegisterMeta_Default_Succeeds()
     {
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(new ResourceManagementOptions()),
+            new StaticOptionsMonitor<ResourceManagementOptions>(new ResourceManagementOptions()),
             StubFileVersionProvider.Instance
         );
 
@@ -526,7 +527,7 @@ public class ResourceManagerTests : IDisposable
     public async Task AppendMeta_Default_Succeeds()
     {
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(new ResourceManagementOptions()),
+            new StaticOptionsMonitor<ResourceManagementOptions>(new ResourceManagementOptions()),
             StubFileVersionProvider.Instance
         );
 
@@ -554,7 +555,7 @@ public class ResourceManagerTests : IDisposable
     public async Task RenderMeta_Default_Succeeds()
     {
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(new ResourceManagementOptions()),
+            new StaticOptionsMonitor<ResourceManagementOptions>(new ResourceManagementOptions()),
             StubFileVersionProvider.Instance
         );
 
@@ -581,7 +582,7 @@ public class ResourceManagerTests : IDisposable
     public async Task RenderHeadLink_Default_Succeeds()
     {
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(new ResourceManagementOptions()),
+            new StaticOptionsMonitor<ResourceManagementOptions>(new ResourceManagementOptions()),
             StubFileVersionProvider.Instance
         );
 
@@ -617,7 +618,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -674,7 +675,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -726,7 +727,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -788,7 +789,7 @@ public class ResourceManagerTests : IDisposable
 
         var resourceManager = new ResourceManager
         (
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -846,7 +847,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 
@@ -886,7 +887,7 @@ public class ResourceManagerTests : IDisposable
         options.ResourceManifests.Add(manifest);
 
         var resourceManager = new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
 

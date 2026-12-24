@@ -44,7 +44,7 @@ public sealed class SitemapIndexController : Controller
         ISitemapIdGenerator sitemapIdGenerator,
         ISitemapManager sitemapManager,
         IDisplayManager<CreateSitemapIndexViewModel> displayManager,
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         IUpdateModelAccessor updateModelAccessor,
         IShapeFactory shapeFactory,
         IStringLocalizer<SitemapIndexController> stringLocalizer,
@@ -58,7 +58,7 @@ public sealed class SitemapIndexController : Controller
         _sitemapIdGenerator = sitemapIdGenerator;
         _sitemapManager = sitemapManager;
         _displayManager = displayManager;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
         _updateModelAccessor = updateModelAccessor;
         _notifier = notifier;
         _shapeFactory = shapeFactory;

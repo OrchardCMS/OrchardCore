@@ -15,6 +15,7 @@ using OrchardCore.Documents;
 using OrchardCore.Environment.Cache;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Navigation;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.BackgroundTasks;
 
@@ -507,7 +508,7 @@ public class BackgroundTaskControllerTests
             new BackgroundTaskManager(documentManager.Object, Mock.Of<ISignal>()),
             monitor is null ? [] : [monitor],
             new ShellSettings { Name = Tenant },
-            Options.Create(new PagerOptions()),
+            new StaticOptionsMonitor<PagerOptions>(new PagerOptions()),
             shapeFactory.Object,
             Mock.Of<IDisplayManager<BackgroundTaskViewModel>>(),
             Mock.Of<IUpdateModelAccessor>(),

@@ -71,7 +71,7 @@ public sealed class AdminController : Controller, IUpdateModel
 
     [Admin("Contents/ContentItems/{contentTypeId?}", "ListContentItems")]
     public async Task<IActionResult> List(
-        [FromServices] IOptions<PagerOptions> pagerOptions,
+        [FromServices] IOptionsMonitor<PagerOptions> pagerOptions,
         [FromServices] IShapeFactory shapeFactory,
         [FromServices] IContentsAdminListQueryService contentsAdminListQueryService,
         [ModelBinder(BinderType = typeof(ContentItemFilterEngineModelBinder), Name = "q")] QueryFilterResult<ContentItem> queryFilterResult,
@@ -234,9 +234,9 @@ public sealed class AdminController : Controller, IUpdateModel
         // Populate route values to maintain previous route data when generating page links.
         options.RouteValues.TryAdd("q", options.FilterResult.ToString());
 
-        var pager = new Pager(pagerParameters, pagerOptions.Value);
+        var pager = new Pager(pagerParameters, pagerOptions.CurrentValue);
 
-        var maxPagedCount = pagerOptions.Value.MaxPagedCount;
+        var maxPagedCount = pagerOptions.CurrentValue.MaxPagedCount;
 
         var totalItemCount = maxPagedCount > 0
             ? maxPagedCount

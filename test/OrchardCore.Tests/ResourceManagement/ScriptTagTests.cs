@@ -8,6 +8,7 @@ using OrchardCore.DisplayManagement.Liquid;
 using OrchardCore.Liquid;
 using OrchardCore.ResourceManagement;
 using OrchardCore.Resources.Liquid;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.ResourceManagement;
 
@@ -437,7 +438,7 @@ public class ScriptTagTests : IDisposable
         options ??= new ResourceManagementOptions();
 
         return new ResourceManager(
-            new OptionsWrapper<ResourceManagementOptions>(options),
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
             StubFileVersionProvider.Instance
         );
     }

@@ -36,7 +36,7 @@ public sealed class ScopeController : Controller
     public ScopeController(
         IOpenIdScopeManager scopeManager,
         IShapeFactory shapeFactory,
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         IStringLocalizer<ScopeController> stringLocalizer,
         IHtmlLocalizer<ScopeController> htmlLocalizer,
         IAuthorizationService authorizationService,
@@ -47,7 +47,7 @@ public sealed class ScopeController : Controller
     {
         _scopeManager = scopeManager;
         _shapeFactory = shapeFactory;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
         S = stringLocalizer;
         H = htmlLocalizer;
         _authorizationService = authorizationService;

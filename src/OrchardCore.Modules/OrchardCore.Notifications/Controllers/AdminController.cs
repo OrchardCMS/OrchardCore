@@ -51,7 +51,7 @@ public sealed class AdminController : Controller, IUpdateModel
         IDisplayManager<Notification> notificationDisplayManager,
         IStringLocalizerFactory localizerFactory,
         IOptions<NotificationTypeOptions> notificationTypeOptions,
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         INotificationsAdminListQueryService notificationsAdminListQueryService,
         IDisplayManager<ListNotificationOptions> notificationOptionsDisplayManager,
         INotifier notifier,
@@ -70,7 +70,7 @@ public sealed class AdminController : Controller, IUpdateModel
         _notificationOptionsDisplayManager = notificationOptionsDisplayManager;
         _notifier = notifier;
         _shapeFactory = shapeFactory;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
 
         S = stringLocalizer;
         H = htmlLocalizer;

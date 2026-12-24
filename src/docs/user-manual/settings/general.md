@@ -23,7 +23,7 @@ The **Settings → General** screen holds the basic facts about your site: its n
 
 Every settings screen has a **Save** button at the bottom. After a successful save you see *Site settings updated successfully.*
 
-Some screens show a yellow warning at the top: *The website might be restarted upon saving the settings, potentially leading to temporary unresponsiveness during the process.* On these screens, saving reloads the site so the new values take effect. The site may answer slowly for a few seconds; nothing is lost. **Settings → General** is one of these screens. Others are listed on their own pages, for example [Security](security.md) and [Analytics and social](analytics-and-social.md).
+Some screens show a yellow warning at the top: *The website might be restarted upon saving the settings, potentially leading to temporary unresponsiveness during the process.* On these screens, saving reloads the site so the new values take effect. The site may answer slowly for a few seconds; nothing is lost. These screens are listed on their own pages, for example [Security](security.md) and [Analytics and social](analytics-and-social.md). The other screens, such as **Settings → General**, apply your changes right away without reloading the site.
 
 !!! note
     Some settings can also be fixed by your developer or IT team in the site configuration. When that is the case, the screen may tell you that the current values come from configuration, and what you save there may not change what the site uses.
