@@ -63,11 +63,6 @@ msgstr ""
 
 #: Controllers/ImportController.cs
 msgctxt "OrchardCore.Deployment.Controllers.ImportController"
-msgid "An unexpected error occurred while importing the deployment package."
-msgstr ""
-
-#: Controllers/ImportController.cs
-msgctxt "OrchardCore.Deployment.Controllers.ImportController"
 msgid "An unexpected error occurred while importing the recipe."
 msgstr ""
 
@@ -98,7 +93,7 @@ msgctxt "OrchardCore.Deployment.Controllers.ImportController"
 msgid "The deployment package is imported in the background. <a href=\"{0}\">View its run</a>."
 msgstr ""
 
-#. Format arguments: {0}: string.Join(' ', e.StepResult.Errors)
+#. Format arguments: {0}: string.Join(' ', e.StepResult?.Errors ?? [])
 #: Controllers/ImportController.cs
 #, csharp-format
 msgctxt "OrchardCore.Deployment.Controllers.ImportController"
@@ -115,6 +110,13 @@ msgstr ""
 #: Controllers/ImportController.cs
 msgctxt "OrchardCore.Deployment.Controllers.ImportController"
 msgid "The recipe is written in an incorrect JSON format."
+msgstr ""
+
+#. Format arguments: {0}: importedPackage.FileName
+#: Controllers/ImportController.cs
+#, csharp-format
+msgctxt "OrchardCore.Deployment.Controllers.ImportController"
+msgid "The uploaded file '{0}' was rejected."
 msgstr ""
 
 #: Controllers/StepController.cs

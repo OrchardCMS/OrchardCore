@@ -134,7 +134,7 @@ With the [Jobs](../settings/jobs.md) feature on, the package is imported in the 
 
 Without the Jobs feature, you wait for the import. You see *Deployment package imported.* when it worked. If a step fails, you see *The import failed with the following errors: ...*.
 
-A step that needs a feature that isn't turned on in this site is skipped without a message, so turn on the same features as the source site first, or include the **All features** step.
+If a `.json` file isn't valid JSON, you see *The recipe is written in an incorrect JSON format.* and nothing is imported. A step that needs a feature that isn't turned on in this site is skipped without a message, so turn on the same features as the source site first, or include the **All features** step.
 
 ## Import JSON
 
@@ -146,7 +146,11 @@ To import a recipe without a file, for example steps a developer sent you:
 2. Paste the recipe into **JSON**. It is required.
 3. Click **Import**.
 
-With the Jobs feature on, you see *The recipe is imported in the background. View its run.*, as for a package. Without it, you see *Recipe imported successfully!*. If the text isn't valid JSON, you see *The recipe is written in an incorrect JSON format.* and nothing is imported.
+If the text isn't valid JSON, you see *The recipe is written in an incorrect JSON format.* and nothing is imported. The page keeps the text you pasted, so you can correct it and import again.
+
+With the Jobs feature on, you see *The recipe is imported in the background. View its run.*, as for a package. If a step fails, the errors are on the page of the run, and you have to paste the corrected text again.
+
+Without the Jobs feature, you see *Recipe imported successfully!* when it worked. If a step fails, you see *The import failed with the following errors: ...*, and the page keeps the text you pasted.
 
 ## Export content items from the content list
 
