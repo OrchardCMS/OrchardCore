@@ -188,55 +188,7 @@
             }
           ]
         }
-      ]         
-    },
-    {
-      "name": "custom-settings",
-      "SocialMetaSettings": {
-        "ContentItemId": "[js:uuid()]",
-        "ContentType": "SocialMetaSettings",
-        "SocialMetaSettings": {
-          "DefaultSocialImage": {
-            "Paths": [
-            ],
-            "MediaTexts": [
-            ]
-          },
-          "OpenGraphImage": {
-            "Paths": [
-            ],
-            "MediaTexts": [
-            ]
-          },
-          "TwitterImage": {
-            "Paths": [
-            ],
-            "MediaTexts": [
-            ]
-          },
-          "OpenGraphType": {
-            "Text": null
-          },
-          "TwitterCard": {
-            "Text": null
-          },
-          "TwitterCreator": {
-            "Text": null
-          },
-          "TwitterSite": {
-            "Text": null
-          },
-          "GoogleSchema": {
-            "Text": null
-          },
-          "OpenGraphSiteName": {
-            "Text": null
-          },
-          "OpenGraphAppId": {
-            "Text": null
-          }
-        }
-      }
+      ]
     }
   ]
 }

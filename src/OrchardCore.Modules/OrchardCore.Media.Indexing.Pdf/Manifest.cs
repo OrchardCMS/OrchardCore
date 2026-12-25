@@ -6,7 +6,7 @@ using OrchardCore.Modules.Manifest;
     DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/site-search/",
     Dependencies =
     [
-        "OrchardCore.Media.Indexing"
+        "OrchardCore.Media.Indexing",
     ],
     Category = "Search",
     Author = ManifestConstants.OrchardCoreTeam,

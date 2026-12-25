@@ -21,7 +21,7 @@ using OrchardCore.Modules.Manifest;
     Description = "Enables the Swagger UI interactive API explorer at ~/swagger.",
     Dependencies =
     [
-        "OrchardCore.OpenApi"
+        "OrchardCore.OpenApi",
     ],
     Category = "Api"
 )]
@@ -32,7 +32,7 @@ using OrchardCore.Modules.Manifest;
     Description = "Enables the ReDoc read-only API documentation at ~/redoc.",
     Dependencies =
     [
-        "OrchardCore.OpenApi"
+        "OrchardCore.OpenApi",
     ],
     Category = "Api"
 )]
@@ -43,7 +43,7 @@ using OrchardCore.Modules.Manifest;
     Description = "Enables the Scalar modern API reference at ~/scalar/v1.",
     Dependencies =
     [
-        "OrchardCore.OpenApi"
+        "OrchardCore.OpenApi",
     ],
     Category = "Api"
 )]

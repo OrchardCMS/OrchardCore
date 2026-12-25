@@ -74,6 +74,11 @@ msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
 msgid "The schedule must be a valid cron expression."
 msgstr ""
 
+#: Controllers/BackgroundTaskController.cs
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "The settings of the task can't be changed, as its feature requires it."
+msgstr ""
+
 #. Format arguments: {0}: titles[0]
 #: Controllers/BackgroundTaskController.cs
 #, csharp-format
@@ -125,6 +130,11 @@ msgstr ""
 #: Controllers/BackgroundTaskController.cs
 msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
 msgid "The tasks have been enabled."
+msgstr ""
+
+#: Controllers/BackgroundTaskController.cs
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "The tasks that their feature requires were left as they are."
 msgstr ""
 
 #. Format arguments: {0}: titles.Count
@@ -435,6 +445,11 @@ msgstr ""
 
 #: Views/BackgroundTaskEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.Buttons.SummaryAdmin"
+msgid "Details"
+msgstr ""
+
+#: Views/BackgroundTaskEntry.Buttons.SummaryAdmin.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.Buttons.SummaryAdmin"
 msgid "Disable"
 msgstr ""
 
@@ -514,17 +529,12 @@ msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
-msgid "Reset schedule"
-msgstr ""
-
-#: Views/BackgroundTaskGeneral.Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
 msgid "Schedule"
 msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
-msgid "The task schedule as a cron expression."
+msgid "The task schedule as a cron expression with five fields (minute, hour, day of the month, month, day of the week), in the time zone of the site."
 msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml

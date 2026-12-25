@@ -118,9 +118,21 @@
         {
             matchPackageNames: [
                 'Microsoft.CodeAnalysis.Analyzers',
+                'Microsoft.CodeAnalysis.Common',
                 'Microsoft.CodeAnalysis.CSharp',
                 'Microsoft.CodeAnalysis.CSharp.CodeStyle',
+                'Microsoft.CodeAnalysis.CSharp.Workspaces',
             ],
+            enabled: false,
+        },
+
+        // A new major version of ImageSharp can require a new license, see the comment in
+        // OrchardCore.Media.ImageSharp.csproj.
+        {
+            matchPackageNames: [
+                '/^SixLabors\\..*$/',
+            ],
+            matchUpdateTypes: ['major'],
             enabled: false,
         },
 

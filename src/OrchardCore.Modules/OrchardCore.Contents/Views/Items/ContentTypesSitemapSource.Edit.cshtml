@@ -56,8 +56,8 @@
     <ul class="list-group">
         @for (int i = 0; i < Model.ContentTypes.Length; i++)
         {
-            var checkd = Model.ContentTypes[i].IsChecked;
-            var notChecked = !checkd;
+            var isChecked = Model.ContentTypes[i].IsChecked;
+            var notChecked = !isChecked;
             <li class="list-group-item d-flex row px-0">
                 @* Select content types *@
                 <div class="col-12 col-md-4">
@@ -113,8 +113,8 @@
     <ul class="list-group">
         @for (int i = 0; i < Model.LimitedContentTypes.Length; i++)
         {
-            var checkd = string.Equals(Model.LimitedContentTypes[i].ContentTypeName, Model.LimitedContentType);
-            var notChecked = !checkd;
+            var isChecked = string.Equals(Model.LimitedContentTypes[i].ContentTypeName, Model.LimitedContentType);
+            var notChecked = !isChecked;
             <li class="list-group-item d-flex row px-0">
                 @* Select content types *@
                 <div class="col-12 col-md-3">

@@ -124,3 +124,8 @@ msgstr ""
 msgctxt "OrchardCore.Media.MediaPermissions"
 msgid "View own media content"
 msgstr ""
+
+#: Services/ChunkFileUploadBackgroundTask.cs
+msgctxt "OrchardCore.Media.Services.ChunkFileUploadBackgroundTask"
+msgid "Abandoned File Uploads Cleaner"
+msgstr ""

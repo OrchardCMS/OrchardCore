@@ -79,6 +79,11 @@ public sealed class DistributedMediaTusStore :
 
     public async Task<string> GetUploadMetadataAsync(string fileId, CancellationToken cancellationToken)
     {
+        if (!IsValidFileId(fileId))
+        {
+            return null;
+        }
+
         return await _cache.GetStringAsync(MetadataKey(fileId), cancellationToken);
     }
 
@@ -86,11 +91,22 @@ public sealed class DistributedMediaTusStore :
 
     public async Task<bool> FileExistAsync(string fileId, CancellationToken cancellationToken)
     {
+        // The file id comes from the request URL: any id that this store can't have created doesn't exist.
+        if (!IsValidFileId(fileId))
+        {
+            return false;
+        }
+
         return await _tempStore.FileExistAsync(fileId, cancellationToken);
     }
 
     public async Task<long?> GetUploadLengthAsync(string fileId, CancellationToken cancellationToken)
     {
+        if (!IsValidFileId(fileId))
+        {
+            return null;
+        }
+
         var text = await _cache.GetStringAsync(LengthKey(fileId), cancellationToken);
         if (text == null)
         {
@@ -102,6 +118,11 @@ public sealed class DistributedMediaTusStore :
 
     public async Task<long> GetUploadOffsetAsync(string fileId, CancellationToken cancellationToken)
     {
+        if (!IsValidFileId(fileId))
+        {
+            return 0L;
+        }
+
         var text = await _cache.GetStringAsync(OffsetKey(fileId), cancellationToken);
         if (text == null)
         {
@@ -113,6 +134,8 @@ public sealed class DistributedMediaTusStore :
 
     public async Task<long> AppendDataAsync(string fileId, Stream stream, CancellationToken cancellationToken)
     {
+        EnsureValidFileId(fileId);
+
         var offset = await GetUploadOffsetAsync(fileId, cancellationToken);
 
         var bytesWritten = await _tempStore.AppendDataAsync(fileId, stream, offset, cancellationToken);
@@ -126,6 +149,8 @@ public sealed class DistributedMediaTusStore :
 
     public async Task<long> AppendDataAsync(string fileId, PipeReader pipeReader, CancellationToken cancellationToken)
     {
+        EnsureValidFileId(fileId);
+
         var offset = await GetUploadOffsetAsync(fileId, cancellationToken);
 
         var guardedReader = new ClientDisconnectAwarePipeReader(pipeReader);
@@ -149,6 +174,11 @@ public sealed class DistributedMediaTusStore :
 
     public async Task DeleteFileAsync(string fileId, CancellationToken cancellationToken)
     {
+        if (!IsValidFileId(fileId))
+        {
+            return;
+        }
+
         await _tempStore.DeleteFileAsync(fileId, cancellationToken);
         await RemoveCacheEntriesAsync(fileId, cancellationToken);
         await RemoveFromFileRegistryAsync(fileId, cancellationToken);
@@ -158,6 +188,11 @@ public sealed class DistributedMediaTusStore :
 
     public async Task SetExpirationAsync(string fileId, DateTimeOffset expires, CancellationToken cancellationToken)
     {
+        if (!IsValidFileId(fileId))
+        {
+            return;
+        }
+
         await _cache.SetStringAsync(
             ExpirationKey(fileId),
             expires.UtcTicks.ToString(),
@@ -167,6 +202,11 @@ public sealed class DistributedMediaTusStore :
 
     public async Task<DateTimeOffset?> GetExpirationAsync(string fileId, CancellationToken cancellationToken)
     {
+        if (!IsValidFileId(fileId))
+        {
+            return null;
+        }
+
         var text = await _cache.GetStringAsync(ExpirationKey(fileId), cancellationToken);
         if (text == null)
         {
@@ -191,6 +231,11 @@ public sealed class DistributedMediaTusStore :
 
         foreach (var fileId in fileIds)
         {
+            if (!IsValidFileId(fileId))
+            {
+                continue;
+            }
+
             var text = await _cache.GetStringAsync(ExpirationKey(fileId), cancellationToken);
             if (text != null && long.TryParse(text, out var ticks) && new DateTimeOffset(ticks, TimeSpan.Zero) < now)
             {
@@ -229,6 +274,8 @@ public sealed class DistributedMediaTusStore :
     /// </summary>
     public Stream OpenReadStream(string fileId)
     {
+        EnsureValidFileId(fileId);
+
         return _tempStore.OpenReadStream(fileId);
     }
 
@@ -237,7 +284,27 @@ public sealed class DistributedMediaTusStore :
     /// </summary>
     public long GetFileLength(string fileId)
     {
+        EnsureValidFileId(fileId);
+
         return _tempStore.GetFileLength(fileId);
+    }
+
+    // File id helpers
+
+    /// <summary>
+    /// Checks that a file id has the format of the ids created by <see cref="CreateFileAsync"/>, as file ids come from the request URL.
+    /// </summary>
+    private static bool IsValidFileId(string fileId)
+    {
+        return Guid.TryParseExact(fileId, "N", out _);
+    }
+
+    private static void EnsureValidFileId(string fileId)
+    {
+        if (!IsValidFileId(fileId))
+        {
+            throw new FileNotFoundException("The TUS upload doesn't exist.", fileId);
+        }
     }
 
     // Cache key helpers

@@ -159,7 +159,7 @@ public partial class ArgumentsTests
         {
             0 => Name,
             1 => Value,
-            _ => throw new ArgumentOutOfRangeException(nameof(index))
+            _ => throw new ArgumentOutOfRangeException(nameof(index)),
         };
     }
 }

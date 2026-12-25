@@ -4,7 +4,8 @@ namespace OrchardCore.BackgroundTasks;
 public sealed class BackgroundTaskAttribute : Attribute
 {
     /// <summary>
-    /// The display name of this background task.
+    /// The display name of this background task, which is not translated. Declare a static
+    /// <see cref="IBackgroundTask.Title"/> on the task instead to have it translated.
     /// </summary>
     public string Title { get; set; }
 
@@ -40,4 +41,10 @@ public sealed class BackgroundTaskAttribute : Attribute
     /// and then executed to allow route urls generation in the background.
     /// </summary>
     public bool UsePipeline { get; set; }
+
+    /// <summary>
+    /// Whether the feature of this background task doesn't work without it. A required task always runs with the settings
+    /// of this attribute: it can't be disabled, nor its settings changed, in the admin.
+    /// </summary>
+    public bool IsRequired { get; set; }
 }

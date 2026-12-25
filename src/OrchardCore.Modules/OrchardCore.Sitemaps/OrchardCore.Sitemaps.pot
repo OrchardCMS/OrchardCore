@@ -31,6 +31,11 @@ msgctxt "OrchardCore.Sitemaps.AdminMenu"
 msgid "Tools"
 msgstr ""
 
+#: Cache/SitemapCacheBackgroundTask.cs
+msgctxt "OrchardCore.Sitemaps.Cache.SitemapCacheBackgroundTask"
+msgid "Sitemap Cache Cleaner"
+msgstr ""
+
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Sitemaps.Controllers.AdminController"
 msgid "Sitemap deleted successfully."
@@ -49,6 +54,13 @@ msgstr ""
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Sitemaps.Controllers.AdminController"
 msgid "Sitemaps successfully removed."
+msgstr ""
+
+#. Format arguments: {0}: string.Join(' ', SitemapHelperService.InvalidCharactersForName)
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.Sitemaps.Controllers.AdminController"
+msgid "The name can't contain '..' or any of the following characters: {0}."
 msgstr ""
 
 #: Controllers/SitemapCacheController.cs
@@ -96,6 +108,13 @@ msgctxt "OrchardCore.Sitemaps.Controllers.SitemapIndexController"
 msgid "Sitemap indices successfully removed."
 msgstr ""
 
+#. Format arguments: {0}: string.Join(' ', SitemapHelperService.InvalidCharactersForName)
+#: Controllers/SitemapIndexController.cs
+#, csharp-format
+msgctxt "OrchardCore.Sitemaps.Controllers.SitemapIndexController"
+msgid "The name can't contain '..' or any of the following characters: {0}."
+msgstr ""
+
 #: Controllers/SourceController.cs
 msgctxt "OrchardCore.Sitemaps.Controllers.SourceController"
 msgid "Sitemap source added successfully."
@@ -128,6 +147,13 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Sitemaps.Drivers.CustomPathSitemapSourceDriver"
 msgid "Your path is too long. The path can only be up to {0} characters."
+msgstr ""
+
+#. Format arguments: {0}: sitemap.Name; {1}: string.Join(' ', SitemapHelperService.InvalidCharactersForName)
+#: Recipes/SitemapsStep.cs
+#, csharp-format
+msgctxt "OrchardCore.Sitemaps.Recipes.SitemapsStep"
+msgid "The sitemap '{0}' can't be imported, as its name can't contain '..' or any of the following characters: {1}."
 msgstr ""
 
 #. Format arguments: {0}: invalidCharactersForMessage

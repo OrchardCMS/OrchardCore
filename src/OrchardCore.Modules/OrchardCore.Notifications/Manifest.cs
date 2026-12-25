@@ -14,7 +14,7 @@ using OrchardCore.Modules.Manifest;
     Category = "Notifications",
     Dependencies =
     [
-        "OrchardCore.Liquid"
+        "OrchardCore.Liquid",
     ]
 )]
 

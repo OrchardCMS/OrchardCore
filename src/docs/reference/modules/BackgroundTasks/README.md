@@ -7,7 +7,7 @@ This module provides tools to manage background tasks. This includes an admin UI
 After enabling the feature, you'll be able to manage background tasks under Tools → Background tasks. This includes the following:
 
 - Enable or disable a task.
-- Change the schedule of the task, i.e. how frequently it runs, with [cron expressions](https://en.wikipedia.org/wiki/Cron#Cron_expression). A schedule that is not a valid cron expression is rejected.
+- Change the schedule of the task, i.e. how frequently it runs, with [cron expressions](https://en.wikipedia.org/wiki/Cron#Cron_expression). The schedule is shown with a description of when it occurs, such as "At 12:00 AM", and its editor shows the next occurrences of the expression as it is typed, offers common schedules and the default schedule of the task, and links to [crontab.guru](https://crontab.guru/). A schedule that is not a valid cron expression is rejected.
 - Whether to build the tenant routing pipeline for the task, allowing it to generate correct routes.
 - See the execution state of each task: when it last ran, whether that run succeeded or failed and with which error, how long it took, and when it is expected to run next.
 - Run a task on demand.
@@ -18,7 +18,7 @@ Each task of the list shows badges next to its title telling whether it is runni
 
 The next run of a task is shown as **due** when its scheduled time passed and the background service didn't start it yet, and as **never** when its schedule never occurs, like `0 0 31 2 *` on February 31, or is not a valid cron expression. Such a schedule only prevents this task from running on schedule, it can still be run on demand and the other tasks are not affected.
 
-The title of a task is the `Title` of its `[BackgroundTask]` attribute. A task that doesn't define one is shown with a title built from the name of its type, for instance **Chunk File Upload** for `ChunkFileUploadBackgroundTask`.
+The title of a task is the static `Title` its class declares, translated in the culture of the user, see [Declaring the Title of a Task](#declaring-the-title-of-a-task).
 
 Clicking the title of a task, or the **Details** item of its **Actions** menu, opens a page with:
 
@@ -32,6 +32,28 @@ The list and the details page stay up to date while they are visible: they check
 
 !!! note
     The execution state is kept in memory by the background service of each server, it is not stored in the database. It reflects the runs of the server handling the request since the application started, so it is reset when the application restarts, and in a web farm each server shows the runs it executed itself, so these pages [require session affinity](#running-in-a-web-farm).
+
+## Declaring the Title of a Task
+
+Declare the title shown in the admin as the static `Title` member of `IBackgroundTask`, a `LocalizationSource` whose context is the class of the task:
+
+```csharp
+[BackgroundTask(Schedule = "0 0 * * *", Description = "Deletes the expired reports.")]
+public sealed class ReportCleanupBackgroundTask : IBackgroundTask
+{
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<ReportCleanupBackgroundTask>("Report cleanup");
+
+    public Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken)
+    {
+        // ...
+        return Task.CompletedTask;
+    }
+}
+```
+
+The title is extracted to the [translation template](../Localize/README.md) of the project, and translated each time it is displayed.
+
+The member is optional. A task that doesn't declare it is shown with the `Title` of its `[BackgroundTask]` attribute, which is not translated, or else with a title built from the name of its type, for instance **Report Cleanup** for `ReportCleanupBackgroundTask`.
 
 ## Running a Task on Demand
 
@@ -56,7 +78,7 @@ The background service can't stop a task that doesn't observe its cancellation t
 
 ## Running in a Web Farm
 
-When the application runs on several servers, each server runs its own background service, which runs the tasks of the tenants independently of the other servers:
+When the application runs on several servers, each server runs its own background service, which runs the tasks of the tenants independently of the other servers. A background task is meant for what every server has to do, such as cleaning its local files. For work that has to be done once whatever the number of servers, such as sending emails, write a [job](../Jobs/README.md) instead: a single server executes each of its runs, and its admin pages show the same from any server.
 
 - A scheduled task runs on every server, each one following its own copy of the schedule. For instance, with three servers, a task scheduled every day at midnight runs three times every day, once per server.
 - By default, these runs can happen at the same time. To prevent two servers from running a task at the same time, make the task atomic by setting its lock timeout and lock expiration, in its `[BackgroundTask]` attribute or in the **Advanced** tab of its settings, and enable a distributed lock feature such as **Redis Lock** (`OrchardCore.Redis.Lock`). Without a distributed lock, these settings are ignored.
@@ -124,6 +146,15 @@ public sealed class MyService
 ```
 
 The name of a task is the full name of its type, as returned by the `GetTaskName()` extension method of `IBackgroundTask`.
+
+## Requiring a Task
+
+When a feature doesn't work without its background task, set `IsRequired` in the `[BackgroundTask]` attribute of the task. The task then always runs with the settings of its attribute: it can't be disabled in the admin, nor its settings changed, and the settings that were saved before are ignored. It can still be run on demand.
+
+```csharp
+[BackgroundTask(Schedule = "* * * * *", IsRequired = true)]
+public sealed class JobsBackgroundTask : IBackgroundTask
+```
 
 ## Videos
 

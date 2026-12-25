@@ -14,7 +14,8 @@ using OrchardCore.Modules.Manifest;
     Description = "The media module adds media management support.",
     Dependencies =
     [
-        "OrchardCore.ContentTypes"
+        "OrchardCore.ContentTypes",
+        "OrchardCore.Media.ImageSharp",
     ],
     Category = "Content Management"
 )]
@@ -26,7 +27,7 @@ using OrchardCore.Modules.Manifest;
     DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/site-search/",
     Dependencies =
     [
-        "OrchardCore.Media"
+        "OrchardCore.Media",
     ],
     Category = "Search",
     EnabledByDependencyOnly = true
@@ -39,7 +40,7 @@ using OrchardCore.Modules.Manifest;
     DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/site-search/",
     Dependencies =
     [
-        "OrchardCore.Media.Indexing"
+        "OrchardCore.Media.Indexing",
     ],
     Category = "Search"
 )]
@@ -51,7 +52,7 @@ using OrchardCore.Modules.Manifest;
     DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/media/media-settings/",
     Dependencies =
     [
-        "OrchardCore.Media"
+        "OrchardCore.Media",
     ],
     Category = "Content Management"
 )]
@@ -63,7 +64,7 @@ using OrchardCore.Modules.Manifest;
     DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/media/media-settings/",
     Dependencies =
     [
-        "OrchardCore.Media"
+        "OrchardCore.Media",
     ],
     Category = "Content Management"
 )]
@@ -74,15 +75,15 @@ using OrchardCore.Modules.Manifest;
     Description = "Adds permissions to restrict access to media folders.",
     Dependencies =
     [
-        "OrchardCore.Media"
+        "OrchardCore.Media",
     ],
     After =
     [
-        "OrchardCore.Users"
+        "OrchardCore.Users",
     ],
     Before =
     [
-        "OrchardCore.Media"
+        "OrchardCore.Media",
     ],
     Category = "Content Management"
 )]
@@ -93,7 +94,7 @@ using OrchardCore.Modules.Manifest;
     Description = "Enables resumable file uploads using the TUS protocol. When enabled, replaces the default chunked upload mechanism with the TUS standard, allowing uploads to be paused and resumed.",
     Dependencies =
     [
-        "OrchardCore.Media"
+        "OrchardCore.Media",
     ],
     Category = "Content Management"
 )]
@@ -105,7 +106,7 @@ using OrchardCore.Modules.Manifest;
     Dependencies =
     [
         "OrchardCore.Media",
-        "OrchardCore.SignalR"
+        "OrchardCore.SignalR",
     ],
     Category = "Content Management"
 )]

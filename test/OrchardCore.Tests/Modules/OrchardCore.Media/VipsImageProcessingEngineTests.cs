@@ -2,6 +2,7 @@
 
 using NetVips;
 using OrchardCore.Media.Core.Processing;
+using OrchardCore.Media.NetVips.Services;
 using OrchardCore.Media.Processing;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Media;
@@ -133,6 +134,26 @@ public sealed class VipsImageProcessingEngineTests
         var (w, h) = await GetOutputPngDimensionsAsync(_engine, input, commands, TestContext.Current.CancellationToken);
         Assert.Equal(100, w);
         Assert.Equal(200, h);
+    }
+
+    [Theory]
+    [InlineData("ff0000", 255)]
+    [InlineData("ff000080", 128)]
+    public async Task Process_PadModeWithBackgroundColor_FillsWithColor(string color, double alpha)
+    {
+        using var image = Image.Black(200, 100, bands: 4);
+        using var input = new MemoryStream(image.WriteToBuffer(".png"));
+        var commands = new ImageProcessingCommands
+        {
+            Width = 100,
+            Height = 100,
+            ResizeMode = ResizeMode.Pad,
+            BackgroundColor = color,
+            Format = Format.Png,
+        };
+        using var result = await _engine.ProcessAsync(input, commands, TestContext.Current.CancellationToken);
+        using var output = Image.NewFromBuffer(((MemoryStream)result.Output).ToArray());
+        Assert.Equal([255, 0, 0, alpha], output.Getpoint(0, 0));
     }
 
     [Fact]

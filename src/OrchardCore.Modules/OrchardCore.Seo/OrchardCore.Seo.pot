@@ -16,13 +16,6 @@ msgctxt "OrchardCore.Seo.AdminMenu"
 msgid "Search engine optimization"
 msgstr ""
 
-#. Format arguments: {0}: SeoConstants.RobotsFileName
-#: Drivers/RobotsSettingsDisplayDriver.cs
-#, csharp-format
-msgctxt "OrchardCore.Seo.Drivers.RobotsSettingsDisplayDriver"
-msgid "A physical {0} file is found for the current site. Until removed, the settings below will have no effect."
-msgstr ""
-
 #: Drivers/SeoMetaPartDisplayDriver.cs
 msgctxt "OrchardCore.Seo.Drivers.SeoMetaPartDisplayDriver"
 msgid "The Google schema is written in an incorrect format."
@@ -165,6 +158,12 @@ msgctxt "OrchardCore.Seo.SeoLocalizationSources"
 msgid "Open Graph"
 msgstr ""
 
+#. Card name, of the preview of the robots.txt file that the site serves.
+#: SeoLocalizationSources.cs
+msgctxt "OrchardCore.Seo.SeoLocalizationSources"
+msgid "Preview"
+msgstr ""
+
 #. Card name.
 #: SeoLocalizationSources.cs
 msgctxt "OrchardCore.Seo.SeoLocalizationSources"
@@ -227,6 +226,38 @@ msgstr ""
 #: Services/SeoJSLocalizer.cs
 msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
 msgid "Remove element from list"
+msgstr ""
+
+#: Views/RobotsFilePreview.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.RobotsFilePreview.Edit"
+msgid "Content"
+msgstr ""
+
+#: Views/RobotsFilePreview.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.RobotsFilePreview.Edit"
+msgid "Open robots.txt"
+msgstr ""
+
+#: Views/RobotsFilePreview.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.RobotsFilePreview.Edit"
+msgid "The file exactly as <code>/robots.txt</code> serves it."
+msgstr ""
+
+#: Views/RobotsFilePreview.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.RobotsFilePreview.Edit"
+msgid "The file is empty, so robots may visit every page."
+msgstr ""
+
+#: Views/RobotsFilePreview.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.RobotsFilePreview.Edit"
+msgid "The site serves its static <code>robots.txt</code> file, so the settings on this page have no effect until the file is removed."
+msgstr ""
+
+#. Format arguments: {0}: "User-agent"; {1}: "User-agent: *"
+#: Views/RobotsSettings.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Seo.Views.RobotsSettings.Edit"
+msgid "A robot that has a <code>{0}</code> group of its own follows only that group, and ignores the <code>{1}</code> rules."
 msgstr ""
 
 #: Views/RobotsSettings.Edit.cshtml
