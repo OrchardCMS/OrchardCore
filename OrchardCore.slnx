@@ -21,7 +21,6 @@
   </Folder>
   <Folder Name="/docs/">
     <File Path="src/docs-site/douze.yml" />
-    <File Path="src/docs-site/sidebars.mjs" />
     <Project Path="src/docs/OrchardCore.Docs.csproj" />
   </Folder>
   <Folder Name="/scripts/" />

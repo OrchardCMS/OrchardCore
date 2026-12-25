@@ -7,7 +7,7 @@ description: Authors OrchardCore documentation — User Manual pages for people 
 
 This skill guides you through writing OrchardCore documentation following project conventions.
 
-The docs site is built with **Douze**. The pages live under `src/docs/`; the site (configuration, navigation, theme, older versions) is in `src/docs-site/`. The navigation is **explicit** in `src/docs-site/sidebars.mjs`: the build fails for a page that isn't there.
+The docs site is built with **Douze**. The pages live under `src/docs/`; the site (configuration, navigation, theme, older versions) is in `src/docs-site/`. The navigation is **explicit** in `src/docs-site/_data/sidebars`, with a file per manual: the build fails for a page that isn't there.
 
 ## Two manuals
 
@@ -53,8 +53,8 @@ Short introduction.
 
 - Quote labels exactly as they appear on screen (everything is in sentence case, except the names of workflow activities and events, see `src/docs/contributing/writing-ui-text.md`).
 - Sentence-case task headings; one action per step; **Click** buttons, **Choose** from lists, **Tick**/**Clear** checkboxes, **Type** text.
-- `technical_manual` paths are relative to `src/docs/`. The script `src/docs-site/scripts/prepare.mjs` turns them into the boxes linking the two manuals; never write those boxes by hand.
-- Add the page to the `userManual` list of `src/docs-site/sidebars.mjs`, under the job it belongs to, with the page title as label. A new feature also needs its row in `user-manual/getting-started/features.md`.
+- `technical_manual` paths are relative to `src/docs/`. The layout `src/docs-site/_includes/doc.html` turns them into the boxes linking the two manuals; never write those boxes by hand.
+- Add the page to `src/docs-site/_data/sidebars/latest-user.yml`, under the job it belongs to, with the page title as label. A new feature also needs its row in `user-manual/getting-started/features.md`.
 - When a label, menu path or feature is renamed or removed, search `src/docs/user-manual/` for the old text and fix every page.
 
 ## Where pages live
@@ -95,30 +95,30 @@ Short description of what the module does.
 
 ### Step 2: Add it to the navigation
 
-Edit `src/docs-site/sidebars.mjs`, under the matching section. A page is `page('Label', 'path/without/extension')`:
+Edit `src/docs-site/_data/sidebars/latest-technical.yml` (or `latest-user.yml`), under the matching section. An item has a label and the address of its page:
 
-```js
-section('Core Modules', [
-  page('Display Management', 'reference/modules/DisplayManagement/README'),
-  page('My Module', 'reference/modules/MyModule/README'), // added
-]),
+```yaml
+- label: Core modules
+  items:
+    - { label: Display management, link: /en/latest/reference/modules/DisplayManagement/ }
+    - { label: My module, link: /en/latest/reference/modules/MyModule/ } # added
 ```
 
 ### Step 3: Build / preview
 
-In `src/docs-site` (Node.js 22+ and the .NET SDK of `global.json`):
+In `src/docs-site`, with the .NET SDK of `global.json`:
 
 ```bash
-npm start               # preview of the current docs, updated as you save
-npm run build:latest    # static site with the current docs only
-npm run build           # static site with every version
+dotnet tool restore                      # once, installs Douze
+dotnet douze serve -s .. -w douze.yml    # preview on http://localhost:8080/en/latest/, updated as you save
+dotnet douze -s .. -w douze.yml          # static site in _site, as the pull request check does
 ```
 
 ## Workflow B: document a new module
 
 1. Create `src/docs/reference/modules/<Name>/README.md` (no `OrchardCore.` prefix) titled with the name of the module, and list its features (ID and name, from `Manifest.cs`) under `features` in the front matter. Never put a feature or module ID in a title or a heading.
 2. Link it from `src/docs/reference/modules/README.md` (the module index).
-3. Add a `page(...)` entry in `src/docs-site/sidebars.mjs` under the right category (CMS Modules / Core Modules / Content Parts / …).
+3. Add an item in `src/docs-site/_data/sidebars/latest-technical.yml` under the right category (CMS Modules / Core Modules / Content Parts / …).
 4. If it's a content part, also link from `reference/modules/ContentParts/README.md`.
 
 Module docs are **not** auto-discovered from the manifest — every link is manual.
@@ -185,7 +185,7 @@ Screenshots follow the specification in `AGENTS.md` (Screenshots) and `src/docs/
 
 ## Docs theme
 
-The docs theme lives in `src/docs-site/_includes/` (the Liquid layouts) and `src/docs-site/static/assets/` (`site.css`, `site.js`, icons and fonts). `site.css` holds its tokens: every color and radius is a custom property defined at its top for the light and dark modes, and the rules use the tokens.
+The site uses the docs theme of Douze. What differs from it is in `src/docs-site/_includes/` (`doc.html`, and a file in `theme/` for each part of the theme it replaces) and `src/docs-site/static/assets/` (`site.css`, `search.js`, icons and fonts); `dotnet douze theme` lists the files of the theme. Prefer a variable or a small part of the theme over a copy of a whole layout. `site.css` holds the tokens: every color and radius is a custom property defined at its top for the light and dark modes, and the rules use the tokens.
 
 When you change the theme, or the HTML of a page such as the cards on the home page, avoid the habits that make a design look generated:
 
@@ -210,15 +210,18 @@ Check the result at phone and desktop widths, in light and dark mode.
 
 ## Moving / renaming a page
 
-Add a redirect so old links survive, in `src/docs-site/redirects.json` under `current`:
+List its old address in its front matter, so old links and the version menu still find it. `aliases` starts from the folder that holds the page, `moved_from` from the root of the docs:
 
-```json
-"old/path/README.md": "new/path/README.md"
+```yaml
+---
+aliases: ../old-folder/old-name/
+moved_from: /old-folder/old-name/
+---
 ```
 
 ## Versions
 
-`src/docs` is the version in development (`/en/latest/`). `src/docs-site/versioned_docs` holds the docs of released versions: leave them alone unless something is wrong for that version. The `create_docs_version_pr.yml` workflow publishes the docs of every release tag as a version, with `npm run new-version`.
+`src/docs` is the version in development (`/en/latest/`). `src/docs-site/versioned_docs` holds the docs of released versions: leave them alone unless something is wrong for that version. The `create_docs_version_pr.yml` workflow publishes the docs of every release tag as a version, with `.scripts/docs/new-version.cs`.
 
 ## Quick Reference
 
@@ -229,10 +232,10 @@ Add a redirect so old links survive, in `src/docs-site/redirects.json` under `cu
 | Generator | Douze |
 | Site | `src/docs-site` |
 | Config | `src/docs-site/douze.yml` |
-| Navigation | `src/docs-site/sidebars.mjs` |
+| Navigation | `src/docs-site/_data/sidebars` |
 | Pages | `src/docs` |
-| Serve | `npm start` |
-| Build | `npm run build` |
+| Serve | `dotnet douze serve -s .. -w douze.yml` |
+| Build | `dotnet douze -s .. -w douze.yml` |
 
 ### Module header
 
@@ -247,11 +250,12 @@ features:
 
 ## Gotchas
 
-- A new page must be added to `src/docs-site/sidebars.mjs`, or the build fails.
+- A new page must be added to a file of `src/docs-site/_data/sidebars`, or the build fails. A page that must stay out of it has `unlisted: true` in its front matter.
 - A block that holds other blocks (tabs, a note with a note) needs more colons than they have. Leave a blank line around the `:::` lines.
 - Use repo-relative Markdown links between docs pages (`../Placement/README.md`), not absolute URLs.
-- When moving a page, add a `redirects.json` entry — broken inbound links otherwise.
-- Match the module-header convention exactly: `npm run check` rejects a title with an `OrchardCore.*` name. A library lists its NuGet packages under `packages` instead of `features`, and a section about another feature has a `**Feature ID:**` line under its heading.
+- When moving a page, add its old address to `aliases` and `moved_from` — broken inbound links otherwise.
+- The build checks the Markdown too, such as the cells of the tables and MkDocs syntax left in a page.
+- Match the module-header convention exactly: the build rejects a title with an `OrchardCore.*` name. A library lists its NuGet packages under `packages` instead of `features`, and a section about another feature has a `**Feature ID:**` line under its heading.
 - Titles, headings, sidebar labels, table headers, tab labels and link texts are in sentence case: only the first word, names and acronyms are capitalized (`## Create a content type`). On-screen names, such as features and menu paths, keep the casing the app shows.
 - The site meets WCAG 2.2 AA in light and dark mode. Describe every image, give every video its own `title`, don't skip heading levels, and check the contrast of any color you add to the theme (4.5:1 for text, 3:1 for icons and borders that carry meaning).
 

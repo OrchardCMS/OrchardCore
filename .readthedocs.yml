@@ -6,6 +6,7 @@ version: 2
 build:
   os: ubuntu-24.04
   tools:
+    # The build doesn't use it, but Read the Docs requires a tool.
     nodejs: "24"
   jobs:
     post_checkout:
@@ -17,7 +18,16 @@ build:
       - bash /tmp/dotnet-install.sh --jsonfile global.json --install-dir "$HOME/.dotnet"
     build:
       html:
-        - node src/docs-site/scripts/check-hosting.mjs
-        - PATH="$HOME/.dotnet:$PATH" DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 npm --prefix src/docs-site run build
+        # The site holds every version of the docs, under /en/<version>/, so Read the Docs has to serve it from the root of
+        # the domain. With another scheme every address would get a second /en/<version>/ prefix, so this fails, which
+        # keeps the last published docs online. The previews of the pull requests work with every scheme.
+        - |
+          case "$READTHEDOCS_VERSION_TYPE $READTHEDOCS_CANONICAL_URL" in
+            external*) ;;
+            *://*/?*) echo 'Set "URL versioning scheme" to "Single version without translations" in the settings of the project.'; exit 1 ;;
+          esac
+        - |
+          export PATH="$HOME/.dotnet:$PATH" DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
+          cd src/docs-site && dotnet tool restore && dotnet douze build -s .. -w douze.yml --plain
         - mkdir -p "$READTHEDOCS_OUTPUT/html"
         - cp -r src/docs-site/_site/. "$READTHEDOCS_OUTPUT/html/"

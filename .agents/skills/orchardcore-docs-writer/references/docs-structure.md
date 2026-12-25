@@ -3,20 +3,18 @@
 ## Toolchain
 
 - **Douze**, in `src/docs-site`. The pages are outside of it, in `src/docs`.
-- `douze.yml`: the steps of the build. `versions.config.mjs`: the versions and their addresses. `redirects.json`: the pages that moved.
-- `sidebars.mjs`: the navigation, with one list per manual.
-- `scripts/prepare.mjs`: copies the pages of every version to `_content`, with the heading ids, links between the manuals, authors and dates.
-- `_includes/`, `static/assets/`: the theme.
-- `versioned_docs/`, `versioned_sidebars/`, `versions.json`: the docs of released versions.
+- `douze.yml`: the steps of the build.
+- `_data/sidebars/`: the navigation, with a file per manual and version. `_data/versions.yml`: the versions and their addresses. `_data/redirects.yml`: the old addresses that no page can list. `_data/theme.yml`: the settings of the theme.
+- `_includes/`, `static/assets/`: what differs from the docs theme of Douze. `_includes/doc.html` adds the feature IDs, the links between the manuals and the authors.
+- `versioned_docs/`: the docs of released versions. `stable` is the current release.
+- `src/docs/**/_folder.yml`: the front matter shared by the pages of a folder, such as their menu.
 
-Commands, in `src/docs-site` (Node.js 22+ and the .NET SDK of `global.json`):
+Commands, in `src/docs-site`, with the .NET SDK of `global.json`:
 
 ```bash
-npm start               # local preview of the current docs
-npm run build           # static output in _site/, with every version
-npm run build:latest    # the same, with the current docs only
-npm run serve           # shows the versions that were built last
-npm run check           # navigation, redirects and leftover MkDocs syntax
+dotnet tool restore                      # once, installs Douze
+dotnet douze serve -s .. -w douze.yml    # preview on http://localhost:8080/en/latest/, updated as you save
+dotnet douze -s .. -w douze.yml          # static site in _site, as the pull request check does
 ```
 
 ## Directory map (`src/docs/`)
@@ -36,17 +34,20 @@ npm run check           # navigation, redirects and leftover MkDocs syntax
 
 ## Navigation
 
-`src/docs-site/sidebars.mjs` is an explicit tree, built with three helpers:
+The files of `src/docs-site/_data/sidebars` are explicit trees:
 
-```js
-page('Title', 'reference/modules/Title/README'),            // a page, by its path without the extension
-link('Commerce', 'https://commerce.orchardcore.net/en/latest'), // another site
-section('Getting started', 'user-manual/getting-started/index', [ /* items */ ]), // the landing page is optional
+```yaml
+- label: Getting started
+  link: /en/latest/user-manual/getting-started/ # its landing page, optional
+  icon: rocket
+  items:
+    - { label: Title, link: /en/latest/reference/modules/Title/ }
+    - { label: Commerce, link: "https://commerce.orchardcore.net/en/latest" } # another site
 ```
 
-Top-level entries only are wrapped in `icon('rocket', section(...))`. The name is a [Lucide](https://lucide.dev) icon in `src/docs-site/static/assets/icons`; to add one, copy its SVG there and add its `.icon--<name>` and `.oc-menu-icon--<name>` rules to `static/assets/site.css`.
+Only the top-level entries have an `icon`. The name is a [Lucide](https://lucide.dev) icon in `src/docs-site/static/assets/icons`; to add one, copy its SVG there and add its `.oc-menu-icon--<name>` rule to `static/assets/site.css`.
 
-`npm run check`, which every build runs, reports the pages that aren't in it.
+The build fails for a page that isn't in them, unless its front matter has `unlisted: true`.
 
 ## Module header convention
 
@@ -65,18 +66,23 @@ The site shows the IDs under the title. List every feature of the module, with t
 
 1. `src/docs/reference/modules/<Name>/README.md` — header + features, configuration, recipe steps, placement, migrations, demo videos as relevant.
 2. Link from `reference/modules/README.md`.
-3. `page(...)` entry under the appropriate category in `src/docs-site/sidebars.mjs`.
+3. Item under the appropriate category in `src/docs-site/_data/sidebars/latest-technical.yml`.
 4. Content part? also link from `reference/modules/ContentParts/README.md`.
 
 No manifest auto-linking — all references are manual.
 
 ## Redirects
 
-When moving/renaming a page, preserve inbound links in `src/docs-site/redirects.json`, under `current`:
+When moving/renaming a page, preserve inbound links with its old address in its front matter. `aliases` starts from the folder that holds the page, `moved_from` from the root of the docs:
 
-```json
-"old/path/README.md": "new/path/README.md"
+```yaml
+---
+aliases: ../old-folder/old-name/
+moved_from: /old-folder/old-name/
+---
 ```
+
+`src/docs-site/_data/redirects.yml` is for the pages that were removed.
 
 ## Contributing notes
 

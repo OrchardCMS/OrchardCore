@@ -50,11 +50,6 @@ jobs:
         fetch-tags: true
         persist-credentials: false
 
-    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-      if: steps.resolve.outputs.version
-      with:
-        node-version-file: '.node-version'
-
     - uses: ./.github/actions/setup-dotnet
       if: steps.resolve.outputs.version
 
@@ -65,12 +60,14 @@ jobs:
         VERSION: ${{ steps.resolve.outputs.version }}
       run: |
         git worktree add --detach "$RUNNER_TEMP/release" "refs/tags/$TAG"
-        npm --prefix src/docs-site run new-version -- "$VERSION" --from "$RUNNER_TEMP/release"
+        dotnet run .scripts/docs/new-version.cs -- "$VERSION" --from "$RUNNER_TEMP/release"
 
     # Fails on broken links and anchors, so the pull request is only opened for a version that can be published.
     - name: Build Documentation
       if: steps.resolve.outputs.version
-      run: npm run build
+      run: |
+        dotnet tool restore
+        dotnet douze build -s .. -w douze.yml --plain
       working-directory: src/docs-site
 
     - name: Open the pull request

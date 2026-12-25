@@ -85,9 +85,9 @@ Every person who signs in has a user account. This page explains how to add and 
 
 - Use task headings that start with a verb, such as "Add a user", in sentence case.
 - Write one action per step, and bold the exact labels shown on screen, with the casing described in [Writing UI text](writing-ui-text.md). Use **Click** for buttons, **Choose** for lists and menus, **Tick** and **Clear** for checkboxes, and **Type** for text.
-- List the related technical manual pages in `technical_manual`, as paths relative to `src/docs/`. A script of the site (`src/docs-site/scripts/prepare.mjs`) adds a "For developers and IT" box to the page, a box linking back to it at the top of each of those technical manual pages, and a short line about missing menus under the Menu / Permission / Feature table. Don't write these boxes yourself.
+- List the related technical manual pages in `technical_manual`, as paths relative to `src/docs/`. The site adds a "For developers and IT" box to the page, a box linking back to it at the top of each of those technical manual pages, and a short line about missing menus under the Menu / Permission / Feature table. Don't write these boxes yourself.
 - Show the main screens, following the [Screenshots](#screenshots) specification.
-- Add the page to the `userManual` list of `src/docs-site/sidebars.mjs`, in the section that matches the job, and use the page title as its label.
+- Add the page to `src/docs-site/_data/sidebars/latest-user.yml`, in the section that matches the job, and use the page title as its label.
 
 ## Editing documentation pages
 
@@ -97,7 +97,14 @@ If you open the Orchard Core solution (`OrchardCore.sln` in the root) in Visual 
 
 - To embed YouTube videos, be sure to tick "Enable privacy-enhanced mode." when generating the embed code (this will create a code that references youtube-nocookie.com).
 - The videos of the [Orchard Core YouTube channel](https://www.youtube.com/@OrchardCore) are made in [OrchardCore.Videos](https://github.com/OrchardCMS/OrchardCore.Videos). A page shows one with a `<!-- video:<slug> -->` comment followed by its embed code; keep the comment, because it is how the embed code is updated when the video gets a new version.
-- If you rename or move a documentation page, external links to it will break. Please add a redirect from the old page to the new one in `src/docs-site/redirects.json`, under `current`.
+- If you rename or move a documentation page, external links to it will break. Please list the old address in the front matter of the page, which sends its visitors to the new one. For a page that moved from `resources/branding` to `reference/branding`, `aliases` starts from the folder that holds the page, and `moved_from`, which the version menu uses, from the root of the docs:
+
+    ```yaml
+    ---
+    aliases: ../resources/branding/
+    moved_from: /resources/branding/
+    ---
+    ```
 
 ## Adding docs for a new extension or topic
 
@@ -106,7 +113,7 @@ Do the following if you're adding docs for a newly developed extension, or if yo
 1. Add a folder under `reference/modules` with the same name as the module's project without `OrchardCore.`. E.g. for `OrchardCore.AuditTrail` use `AuditTrail`.
 2. Add a `README.md` file to it, following the format of existing such files. Its title is the name of the module, and its [feature IDs](#feature-ids) are listed in its front matter. There, add an overview of the extension's features, configuration, embed demo videos.
 3. Link to the `README.md` file from `reference/modules/README.md`.
-4. Add the page to the navigation, in the `technicalManual` list of `src/docs-site/sidebars.mjs`.
+4. Add the page to the navigation, in `src/docs-site/_data/sidebars/latest-technical.yml`.
 5. If the module contains content parts, also link the `README.md` file from `reference/modules/ContentParts/README.md`.
 
 ## Screenshots
@@ -246,11 +253,12 @@ Link to another page by its file, such as `[Placement](../Placement/README.md#fo
 
 You can get the full docs.orchardcore.net experience locally too. If you are looking to contribute a substantial amount of docs then please do run the site locally to make sure what you write will actually look like it should.
 
-1. Install [Node.js](https://nodejs.org/) 22 or later, and the .NET SDK that Orchard Core needs.
+1. Install the .NET SDK that Orchard Core needs. The site doesn't need anything else.
 2. Open a command line in the `src/docs-site` folder of your clone of the repository.
-3. Run `npm start`, and open `http://localhost:3000/en/latest/`. The site shows your changes as you save them. It has the current docs only, without the older versions. Start it again after you add a page or change the navigation.
+3. Run `dotnet tool restore`, which installs Douze in the version of the site.
+4. Run `dotnet douze serve -s .. -w douze.yml`, and open `http://localhost:8080/en/latest/`. The site shows your changes as you save them, and errors such as a broken link in the command line.
 
-Before you push, run `npm run build`: it fails on broken links, missing images and pages that aren't in the navigation, like the check of your pull request. `npm run build:latest` leaves out the older versions, which is faster. `npm run serve` shows every version that was built last.
+Before you push, run `dotnet douze -s .. -w douze.yml`: it fails on broken links, missing images and pages that aren't in the navigation, like the check of your pull request.
 
 ## Versions
 
@@ -259,14 +267,14 @@ The site shows several versions of the docs, chosen with the version menu:
 | Address | Version | Pages |
 | --- | --- | --- |
 | `/en/latest/` | The version in development | `src/docs` |
-| `/en/stable/` | The current release | `src/docs-site/versioned_docs`, the first version of `versions.json` |
-| `/en/2.2/`, `/en/2.1/` | Older releases | `src/docs-site/versioned_docs` |
+| `/en/stable/` | The current release | `src/docs-site/versioned_docs/stable` |
+| `/en/2.2/`, `/en/2.1/` | Older releases | `src/docs-site/versioned_docs/2.2`, `src/docs-site/versioned_docs/2.1` |
 
 Change the pages under `src/docs`. Change an older version only to correct something that is wrong for that version. From 4.0 on, make the same correction in its release branch (e.g. `release/4.0`), because its next patch release replaces the pages of the version.
 
 Every release publishes its docs. The tag of the release (e.g. `v4.0.0`) starts the **Create Documentation Version PR** workflow, which opens a pull request to `main` with the docs as they are in that tag. A new major or minor number becomes the stable version, and a patch release updates the docs of its version. Merging the pull request puts them online.
 
-To do the same by hand, run `npm run new-version -- 4.0 --from <folder>` in `src/docs-site`, where the folder is a checkout of the tag, and commit the files it changes. Without `--from`, it publishes the docs of the current checkout.
+To do the same by hand, run `dotnet run .scripts/docs/new-version.cs -- 4.0 --from <folder>` at the root of the repository, where the folder is a checkout of the tag, and commit the files it changes. Without `--from`, it publishes the docs of the current checkout.
 
 ## Submitting a pull request and gathering feedback
 

@@ -32,13 +32,11 @@ jobs:
         # The authors and the last update of each page come from the Git history.
         fetch-depth: 0
 
-    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-      with:
-        node-version-file: '.node-version'
-
     - uses: ./.github/actions/setup-dotnet
 
     # Fails on broken links and anchors, and on pages that are missing from the navigation.
     - name: Build Documentation
-      run: npm run build
+      run: |
+        dotnet tool restore
+        dotnet douze build -s .. -w douze.yml --plain
       working-directory: src/docs-site
