@@ -55,7 +55,8 @@ internal sealed class HttpRequestTaskAllowedHostsHandler : DelegatingHandler
 
         var response = await base.SendAsync(request, cancellationToken);
 
-        // Redirects are followed the way 'SocketsHttpHandler' does.
+        // Redirects are followed the way 'SocketsHttpHandler' does. After a redirect, it also stops using the credentials that
+        // aren't in a 'CredentialCache', which can't be done from here, so the documentation asks for one.
         for (var redirects = 0; redirects < MaxRedirects && GetRedirectUri(request.RequestUri, response) is { } redirectUri; redirects++)
         {
             var statusCode = response.StatusCode;

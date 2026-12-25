@@ -886,11 +886,11 @@ The `OrchardCore:Workflows:HttpRequestTask` configuration section restricts the 
 - **What is checked.** The host of the URL, once its Liquid expression is evaluated, and the host of each redirect, before it's followed. A `Host` header set in the **Headers** of the task must also name an allowed host; without a port, it has the default port of the URL's scheme. The letter case, the trailing dot of a name, and the Unicode or Punycode form of an internationalized name don't matter.
 - **Other hosts.** A request to another host isn't sent. A warning is logged, and the task fails like when a server can't be reached: the workflow is faulted, unless the task [is retried or follows its Failed outcome](#retrying-failed-tasks-automatically).
 - **Invalid entries.** An entry that isn't a host, such as a URL or `*`, is ignored with a warning in the log. It allows no host, so a list with only invalid entries blocks every request.
-- **Single value.** The hosts can also be set as one value separated by semicolons, such as in the `OrchardCore__Workflows__HttpRequestTask__AllowedHosts` environment variable.
+- **Single value.** The hosts can also be set as one value separated by semicolons, such as in the `OrchardCore__Workflows__HttpRequestTask__AllowedHosts` environment variable. When the hosts are set in both forms, the single value is used and the array is ignored.
 
 The names are compared, not the addresses they resolve to: only allow names whose DNS records you trust.
 
-When the hosts are restricted, the task uses the `HttpClient` named `OrchardCore.Workflows.HttpRequestTask` (`HttpRequestTask.HttpClientName`) instead of the default one. A module can configure it, such as with a proxy, with `services.AddHttpClient(HttpRequestTask.HttpClientName)`. Its primary handler must be a `SocketsHttpHandler` or an `HttpClientHandler`.
+When the hosts are restricted, the task uses the `HttpClient` named `OrchardCore.Workflows.HttpRequestTask` (`HttpRequestTask.HttpClientName`) instead of the default one. A module can configure it, such as with a proxy, with `services.AddHttpClient(HttpRequestTask.HttpClientName)`. Its primary handler must be a `SocketsHttpHandler` or an `HttpClientHandler`. If it needs credentials, set them in a `CredentialCache`, which ties them to their host: any other credentials are also sent to an allowed host that a redirect leads to, when it asks for them.
 
 ## Developing Custom Activities
 

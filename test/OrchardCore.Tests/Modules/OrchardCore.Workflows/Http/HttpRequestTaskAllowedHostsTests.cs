@@ -309,6 +309,7 @@ public class HttpRequestTaskAllowedHostsTests
     [InlineData("\"api.example.com;*.example.org\"", new[] { "api.example.com", "*.example.org" })]
     [InlineData("\";\"", new[] { "", "" })]
     [InlineData("[]", new string[0])]
+    [InlineData("\" \"", new[] { " " })]
     [InlineData("\"\"", new string[0])]
     [InlineData("null", new string[0])]
     public async Task Configuration_Json_KeepsEveryEntry(string json, string[] expected)

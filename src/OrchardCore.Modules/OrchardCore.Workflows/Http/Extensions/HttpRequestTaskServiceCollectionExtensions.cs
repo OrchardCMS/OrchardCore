@@ -24,7 +24,7 @@ internal static class HttpRequestTaskServiceCollectionExtensions
                 // the hosts unrestricted instead of allowing none.
                 var allowedHosts = section.GetSection(nameof(HttpRequestTaskOptions.AllowedHosts));
 
-                options.AllowedHosts = string.IsNullOrWhiteSpace(allowedHosts.Value)
+                options.AllowedHosts = string.IsNullOrEmpty(allowedHosts.Value)
                     ? allowedHosts.GetChildren().Select(entry => entry.Value ?? string.Empty).ToArray()
                     : allowedHosts.Value.Split(';');
             });
