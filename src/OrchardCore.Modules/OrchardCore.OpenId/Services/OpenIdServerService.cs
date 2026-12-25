@@ -430,8 +430,8 @@ public class OpenIdServerService : IOpenIdServerService
         List<Exception> exceptions = null;
 
         var certificates = new List<(string path, X509Certificate2 certificate)>();
-        certificates.AddRange(await GetCertificatesAsync(GetEncryptionCertificateDirectory(_shellOptions.CurrentValue, _shellSettings)));
-        certificates.AddRange(await GetCertificatesAsync(GetSigningCertificateDirectory(_shellOptions.CurrentValue, _shellSettings)));
+        certificates.AddRange(await GetManagedCertificatesAsync(GetEncryptionCertificateDirectory(_shellOptions.CurrentValue, _shellSettings)));
+        certificates.AddRange(await GetManagedCertificatesAsync(GetSigningCertificateDirectory(_shellOptions.CurrentValue, _shellSettings)));
 
         foreach (var (path, certificate) in certificates)
         {
@@ -488,6 +488,22 @@ public class OpenIdServerService : IOpenIdServerService
 
     private async Task<ImmutableArray<(string path, X509Certificate2 certificate)>> GetCertificatesAsync(DirectoryInfo directory)
     {
+        var certificates = ImmutableArray.CreateBuilder<(string, X509Certificate2)>();
+
+        foreach (var (path, certificate) in await GetManagedCertificatesAsync(directory))
+        {
+            // Only add the certificate if it's still valid.
+            if (certificate.NotBefore <= DateTime.Now && certificate.NotAfter > DateTime.Now)
+            {
+                certificates.Add((path, certificate));
+            }
+        }
+
+        return certificates.ToImmutable();
+    }
+
+    private async Task<ImmutableArray<(string path, X509Certificate2 certificate)>> GetManagedCertificatesAsync(DirectoryInfo directory)
+    {
         if (!directory.Exists)
         {
             return ImmutableArray.Create<(string, X509Certificate2)>();
@@ -499,12 +515,7 @@ public class OpenIdServerService : IOpenIdServerService
         {
             try
             {
-                // Only add the certificate if it's still valid.
-                var certificate = await GetCertificateAsync(file.FullName);
-                if (certificate.NotBefore <= DateTime.Now && certificate.NotAfter > DateTime.Now)
-                {
-                    certificates.Add((file.FullName, certificate));
-                }
+                certificates.Add((file.FullName, await GetCertificateAsync(file.FullName)));
             }
             catch (Exception exception)
             {
