@@ -27,12 +27,15 @@ public static class ShellContextExtensions
     /// are created in the background, such as the links of an email, point to the site as when they come from a request.
     /// </summary>
     /// <param name="context">The context created with <see cref="CreateHttpContext(ShellContext)"/>.</param>
-    /// <param name="baseUrl">The base URL of the site. It is ignored when it is empty or not absolute.</param>
+    /// <param name="baseUrl">The base URL of the site. It is ignored when it isn't an absolute HTTP or HTTPS URL.</param>
     public static void SetBaseUrl(this HttpContext context, string baseUrl)
     {
         ArgumentNullException.ThrowIfNull(context);
 
-        if (!Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri))
+        // The base URL is stored as it was set. A value without a scheme can still be parsed as an absolute URI that has
+        // no host, like 'example.com:8080', or '/path' on Linux.
+        if (!Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri) ||
+            (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
         {
             return;
         }
