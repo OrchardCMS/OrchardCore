@@ -165,7 +165,8 @@
 .search fieldset { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.9rem 0 0; padding: 0; border: 0; font-size: 0.9rem; }
 .search legend { float: left; padding: 0; color: var(--muted); }
 
-@media (max-width: 78rem) { .brand span { display: none; } }
+/* Screen readers still read the name of the site. */
+@media (max-width: 78rem) { .brand span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); } }
 @media (max-width: 59.99rem) {
   .header { padding-inline: 0.5rem; }
   .repo-button { display: none; }
