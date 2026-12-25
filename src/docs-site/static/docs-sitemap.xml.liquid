@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{%- for item in collections.all -%}
-{%- if item.data.version == "latest" and item.data.oc.source %}
-<url><loc>{{ item.url | replace: "index.html", "" | absolute_url }}</loc>{% if item.data.oc.updated %}<lastmod>{{ item.data.oc.updated }}</lastmod>{% endif %}</url>
-{%- endif -%}
-{%- endfor %}
-</urlset>

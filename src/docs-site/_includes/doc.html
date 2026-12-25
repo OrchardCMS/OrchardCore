@@ -1,87 +1,69 @@
 ---
-layout: base.html
+layout: theme/doc.html
 ---
-{%- assign menu = nav[version][manual] | nav_active: url -%}
-{%- assign crumbs = nav[version][manual] | nav_breadcrumbs: url -%}
-{%- assign around = nav[version].pages[manual] | nav_prev_next: url -%}
-{%- for v in versions -%}{%- if v.name == version -%}{%- assign current = v -%}{%- endif -%}{%- if v.stable -%}{%- assign stable = v -%}{%- endif -%}{%- endfor -%}
-{%- comment -%} The table of a label and a value, such as Menu / Permission / Feature: its headers are in the first column. {%- endcomment -%}
-{%- comment -%} The generated HTML has LF line endings, whatever those of this file are. {%- endcomment -%}
-{%- assign newline = "%0A" | url_decode -%}
-{%- assign empty_head = "<thead>|<tr>|<th></th>|<th></th>|</tr>|</thead>|" | replace: "|", newline -%}
-{%- assign row_start = "<tr>|<td>" | replace: "|", newline -%}
-{%- assign row_header = "<tr>|<th scope='row'>" | replace: "|", newline -%}
-{%- assign cell_end = "</td>|<td>" | replace: "|", newline -%}
-{%- assign header_end = "</th>|<td>" | replace: "|", newline -%}
-{%- assign body = content -%}
-{%- if body contains empty_head -%}
-  {%- assign tables = body | split: empty_head -%}
-  {%- capture body -%}
-    {%- for table in tables -%}
-      {%- if forloop.first -%}{{ table | raw }}{%- continue -%}{%- endif -%}
-      {%- assign rows = table | split: "</table>" -%}
-      {%- assign facts = rows | first -%}
-      {%- assign rest = table | remove_first: facts -%}
-      {{ facts | replace: row_start, row_header | replace: cell_end, header_end | raw }}
-      {%- if forloop.index == 2 and manual == "user" and facts contains "<strong>Permission</strong>" and oc.source != "src/docs/user-manual/getting-started/roles-and-permissions.md" -%}
-      </table>
-<p class="access-note" data-search-ignore>Missing a menu or a button? It depends on the features turned on for your site and on your role's permissions: see <a href="{{ current.path }}user-manual/getting-started/roles-and-permissions/">Roles and permissions</a>.</p>
-{{ rest | remove_first: "</table>" | raw }}
-      {%- else -%}{{ rest | raw }}{%- endif -%}
-    {%- endfor -%}
-  {%- endcapture -%}
+{%- comment -%}
+  What the docs add to a page of the theme: the IDs of the features it describes, the boxes that link the user manual and
+  the technical manual, and its authors. It also checks what Douze doesn't, for the docs in development.
+{%- endcomment -%}
+{%- assign version = page_versions[url] -%}
+{%- if version.version.name == "latest" -%}
+  {%- assign trail = sidebars[sidebar] | nav_breadcrumbs: url -%}
+  {%- if sidebar and unlisted != true and trail.size == 0 -%}{% error "this page is not in the navigation: add it to a file of src/docs-site/_data/sidebars" %}{%- endif -%}
+  {%- if page.heading contains "OrchardCore." -%}{% error "the title has a technical name: list it under 'features' or 'packages' in the front matter" %}{%- endif -%}
+  {%- if content contains "<p>!!! " or content contains "<p>??? " or content contains "<p>=== &quot;" or content contains " markdown>" -%}{% error "this page has MkDocs syntax: write ':::note' for notes and '::::tabs' for tabs, see src/docs/contributing/contributing-documentation.md" %}{%- endif -%}
+  {%- if content contains 'title="YouTube video player"' -%}{% error "a video has no title: say what it shows in the 'title' of its embed code" %}{%- endif -%}
 {%- endif -%}
-{%- assign body = body | replace: "<iframe ", '<iframe loading="lazy" ' | replace: "<table>", '<div class="table"><table>' | replace: "</table>", "</table></div>" | replace: '<input disabled="disabled" type="checkbox" checked="checked" />', '<input disabled type="checkbox" checked aria-label="Done">' | replace: '<input disabled="disabled" type="checkbox" />', '<input disabled type="checkbox" aria-label="Not done">' -%}
-{%- comment -%} A page without a title, such as the notes of a patch release, is named after its file. {%- endcomment -%}
-{%- unless body contains "</h1>" -%}{%- capture body -%}<h1>{{ oc.title }}</h1>
-{{ body | raw }}{%- endcapture -%}{%- endunless -%}
-{%- assign heading = body | split: "</h1>" | first -%}
-{%- assign rest = body | remove_first: heading | remove_first: "</h1>" -%}
-{%- assign is_home = false -%}{%- if oc.source == "src/docs/README.md" -%}{%- assign is_home = true -%}{%- endif -%}
-<div class="shell{% if is_home %} shell--home{% endif %}{% if hide_table_of_contents %} shell--wide{% endif %}">
-<aside class="sidebar" id="sidebar"><nav aria-label="Documentation">
-{%- if version == "latest" %}<p class="sidebar__manuals"><a href="/en/latest/user-manual/"{% if manual == "user" %} aria-current="true"{% endif %}>User manual</a> <a href="/en/latest/technical-manual/"{% if manual == "technical" %} aria-current="true"{% endif %}>Technical manual</a></p>{% endif %}
-{% render "nav-items.html", items: menu %}</nav></aside>
-<main class="doc" id="main">
-{%- if crumbs.size > 0 %}
-<nav class="crumbs" aria-label="Breadcrumbs" data-search-ignore><ol>{% for item in crumbs %}<li{% if forloop.last %} aria-current="page"{% endif %}>{% if item.link and forloop.last == false %}<a href="{{ item.link }}">{{ item.label }}</a>{% else %}{{ item.label }}{% endif %}</li>{% endfor %}</ol></nav>
-{%- endif %}
-{%- if current.old %}
-{%- assign same = url | replace: "index.html", "" | replace_first: current.path, stable.path -%}
-{%- assign same = stable.moved[same] | default: same %}
-<p class="banner" role="note" data-search-ignore>This is the documentation of Orchard Core <b>{{ current.label }}</b>, an older version. See {% if collections.urls[same] %}<a href="{{ same }}">this page{% else %}<a href="{{ stable.path }}">the documentation{% endif %} for {{ stable.label }}</a>.</p>
-{%- endif %}
-{%- if toc.size > 0 and hide_table_of_contents != true %}
-<details class="toc-mobile" data-search-ignore><summary>On this page</summary>{{ toc | toc: max-depth: 3 }}</details>
-{%- endif %}
-<article class="prose" data-search-body>
-{{ heading | raw }}</h1>
-{%- if features %}
-{% assign size = features | size %}
-{%- if size == 1 %}<p class="ids"><b>Feature ID</b> {% for f in features %}<code>{{ f[0] }}</code>{% endfor %}</p>
-{%- else %}<div class="ids"><p><b>Feature IDs</b></p><dl>{% for f in features %}{% if size > 8 and forloop.index == 5 %}</dl><details><summary>{{ size | minus: 4 }} more feature IDs</summary><dl>{% endif %}<div><dt>{{ f[1] }}</dt><dd><code>{{ f[0] }}</code></dd></div>{% endfor %}</dl>{% if size > 8 %}</details>{% endif %}</div>
+{%- if content contains "</h1>" -%}
+  {%- assign text = content | split: "</h1>" -%}
+  {%- assign heading = text[0] | append: "</h1>" -%}
+  {%- assign text = content | remove_first: heading -%}
+{%- else -%}
+  {%- assign text = content -%}
 {%- endif -%}
-{%- endif -%}
-{%- if packages %}<p class="ids"><b>NuGet package{% if packages.size > 1 %}s{% endif %}</b> {% for p in packages %}<code>{{ p }}</code> {% endfor %}</p>{% endif -%}
-{%- if oc.user.size > 0 %}
-<div class="aside aside--tip" data-search-ignore><p class="aside__title">Using this from the admin screens?</p><p>The user manual explains it step by step, without code: {% for p in oc.user %}<a href="{{ p.url }}">{{ p.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}.</p></div>
+{{ heading | raw }}
+{%- if features.size == 1 %}
+<p class="ids"><b>Feature ID</b> {% for feature in features %}<code>{{ feature[0] }}</code>{% endfor %}</p>
+{%- elsif features.size > 1 %}
+<div class="ids"><p><b>Feature IDs</b></p><dl>
+{%- for feature in features %}
+{%- if features.size > 8 and forloop.index == 5 %}</dl><details><summary>{{ features.size | minus: 4 }} more feature IDs</summary><dl>{% endif %}
+<div><dt>{{ feature[1] }}</dt><dd><code>{{ feature[0] }}</code></dd></div>
+{%- endfor %}</dl>{% if features.size > 8 %}</details>{% endif %}</div>
 {%- endif %}
-{{ rest | raw }}
-{%- if oc.technical.size > 0 %}
-<div class="aside aside--info" data-search-ignore><p class="aside__title">For developers and IT</p><p>The technical manual explains how to install, configure and extend what this page describes:</p><ul>{% for p in oc.technical %}<li><a href="{{ p.url }}">{{ p.title }}</a>{% if p.kind %} ({{ p.kind }}){% endif %}</li>{% endfor %}</ul></div>
+{%- if packages %}
+<p class="ids"><b>NuGet package{% if packages.size > 1 %}s{% endif %}</b> {% for package in packages %}<code>{{ package }}</code> {% endfor %}</p>
 {%- endif %}
-</article>
-<footer class="doc__footer">
-{%- assign authors = oc.authors | default: page_authors -%}
-{%- assign updated = oc.updated | default: last_update.date %}
-<p><a href="https://github.com/OrchardCMS/OrchardCore/edit/main/{{ oc.source }}">Edit this page</a>{% if updated %}<span>Last updated on <time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: "%b %-d, %Y" }}</time></span>{% endif %}</p>
-{%- if authors.size > 0 %}<p>Authors: {{ authors | join: ", " }}</p>{% endif %}
-{%- if around.prev or around.next %}
-<nav class="pager" aria-label="Previous and next pages">{% if around.prev %}<a href="{{ around.prev.link }}" rel="prev"><small>Previous</small>{{ around.prev.label }}</a>{% endif %}{% if around.next %}<a class="pager__next" href="{{ around.next.link }}" rel="next"><small>Next</small>{{ around.next.label }}</a>{% endif %}</nav>
+{%- if manual == "technical" %}
+{%- assign source = titles.urls[version.url].inputPath | split: "/docs/" | last %}
+{%- capture guides %}
+{%- for guide in titles["user-manual"] %}
+{%- if guide.data.technical_manual contains source and guide.data.backlink != false and page_versions[guide.url].version.name == version.version.name %}
+<a href="{{ guide.url | replace: 'index.html', '' }}">{{ guide.data.title }}</a>, {%- endif %}
+{%- endfor %}
+{%- endcapture %}
+{%- if guides != blank %}
+<aside class="aside aside--tip" data-search-ignore><p class="aside__title">Using this from the admin screens?</p><p>The user manual explains it step by step, without code: {{ guides | strip | append: "." | replace: ",.", "." | raw }}</p></aside>
 {%- endif %}
-</footer>
-</main>
-{%- if toc.size > 0 and hide_table_of_contents != true %}
-<aside class="toc" aria-label="On this page"><p>On this page</p>{{ toc | toc: max-depth: 3 }}</aside>
 {%- endif %}
-</div>
+{%- if manual == "user" and text contains "<strong>Permission</strong>" and unlisted != true %}
+{%- capture note %}</table>
+<p class="access-note" data-search-ignore>Missing a menu or a button? It depends on the features turned on for your site and on your role's permissions: see <a href="{{ version.prefix }}/user-manual/getting-started/roles-and-permissions/">Roles and permissions</a>.</p>{% endcapture %}
+{%- assign text = text | replace_first: "</table>", note %}
+{%- endif %}
+<!-- text -->
+{{ text | replace: "<iframe ", '<iframe loading="lazy" ' | raw }}
+{%- if technical_manual %}
+<aside class="aside aside--info" data-search-ignore><p class="aside__title">For developers and IT</p><p>The technical manual explains how to install, configure and extend what this page describes:</p><ul>
+{%- for path in technical_manual %}
+{%- assign link = path | replace: "README.md", "" | replace: "index.md", "" | replace: ".md", "/" | prepend: "/" | prepend: version.prefix %}
+{%- assign target = titles.urls[link] %}
+{%- unless target %}{% error "'technical_manual' lists a page that doesn't exist: " | append: path %}{% endunless %}
+<li><a href="{{ link }}">{{ target.data.page.heading }}</a>
+{%- if path contains "reference/modules/" %} (module reference){% elsif path contains "reference/" %} (reference){% elsif path contains "guides/" %} (guide){% elsif path contains "topics/" %} (topic){% elsif path contains "getting-started/" %} (getting started){% endif %}</li>
+{%- endfor %}
+</ul></aside>
+{%- endif %}
+{%- assign names = page.authors | map: "name" | default: authors %}
+{%- if names.size > 0 %}
+<p class="authors" data-search-ignore>Authors: {{ names | join: ", " }}</p>
+{%- endif %}

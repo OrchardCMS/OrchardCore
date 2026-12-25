@@ -1,7 +1,2 @@
-# Written by scripts/prepare.mjs.
-_content/
-_data/
-_report.json
 # Written by Douze.
 _site/
-.douze/

@@ -208,7 +208,7 @@ With these styles applied, admin editors display with a horizontal form layout:
 
 ![The editor of a new blog post with the horizontal form layout, each label beside its editor.](images/horizontal-form-layout.webp)
 
-### Content part & field wrapper classes
+### Content part & field wrapper classes {#content-part-field-wrapper-classes}
 
 For content parts and fields, render the wrapper classes directly in the view instead of using helper methods:
 

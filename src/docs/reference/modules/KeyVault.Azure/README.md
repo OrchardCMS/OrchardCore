@@ -1,6 +1,8 @@
 ---
 packages:
   - OrchardCore.Configuration.KeyVault
+aliases: ../core/KeyVault.Azure/
+moved_from: /reference/core/KeyVault.Azure/
 ---
 
 # Azure Key Vault

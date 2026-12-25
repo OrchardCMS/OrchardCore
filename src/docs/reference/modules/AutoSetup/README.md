@@ -179,7 +179,7 @@ Make sure you set the Redis configuration string via an environment variable or 
 Optional Distributed Lock Parameters.
 
 | Parameter | Description | Default value |
-| --- | --- |
+| --- | --- | --- |
 | `LockTimeout` | The timeout in milliseconds to acquire a distributed auto setup lock. | 60 seconds |
 | `LockExpiration` | The expiration in milliseconds of the distributed setup lock. | 60 seconds |
 

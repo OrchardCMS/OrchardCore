@@ -1,3 +1,8 @@
+---
+aliases: ../guides/contributing/reviewing-pull-requests/
+moved_from: /guides/contributing/reviewing-pull-requests/
+---
+
 # Reviewing pull requests
 
 Giving feedback on pull requests, i.e. reviewing them, is a very important contribution too. While it's mostly core contributors doing reviews, don't shy away from a review if you aren't one! Anybody can review pull requests, only core contributors can merge them.

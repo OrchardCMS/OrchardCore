@@ -27,7 +27,7 @@ You should:
 
 ### Creating the Orchard Core CMS web application
 
-#### Option 1 - From Visual Studio .NET
+#### Option 1 - From Visual Studio .NET {#option-1-from-visual-studio-net}
 
 Follow this option if you want to use Visual Studio .NET.  
 
@@ -39,7 +39,7 @@ Follow this option if you want to use Visual Studio .NET.
 - Enter a __Project name__ and a __Location__. For this tutorial we'll use "OrchardSite" for the name. Then click __Create__.
 - Select the __Web Application__ template, leave everything else on default and click __Create__.
 
-#### Option 2 - From the command line
+#### Option 2 - From the command line {#option-2-from-the-command-line}
 
 From the folder where the project
 
@@ -205,7 +205,7 @@ You can notice an __Edit__ button in front of each content part. This lets us de
 
 The __Blog Post__ content type is ready to use.
 
-### Creating blog posts
+### Creating blog posts {#creating-blog-posts_1}
 
 - In the left menu, select __Content__ then __ContentItems__
 - Click on __New Blog Post__ to reveal an editor for the newly created `BlogPost` content type.

@@ -1,3 +1,10 @@
+---
+aliases:
+  - ../topics/docs-contributions/
+  - ../guides/contributing/contributing-documentation/
+moved_from: /guides/contributing/contributing-documentation/
+---
+
 # Contributing to the Orchard Core documentation
 
 First of all, thank you for thinking about contributing to the docs! This is especially valuable while you're still new to Orchard because your experiences and revelations can help other newcomers a lot. Be sure to check out [the general contribution docs](README.md) first.

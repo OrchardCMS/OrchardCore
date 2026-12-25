@@ -10,7 +10,7 @@ This documentation is kept for historical reference only.
 
 Orchard Core included a processing pipeline for client-side assets (typically scripts and stylesheets) which was used to perform front-end development workflow tasks such as transpilation, minification and bundling of client-side assets in both core projects and extensions (i.e. modules and themes).
 
-# Overview
+## Overview
 
 The client-side asset pipeline was powered by [Gulp](http://gulpjs.com), a popular open-source task runner based on [Node.js](https://nodejs.org) that can be used to automate a wide variety of tasks in a development workflow.
 
@@ -31,7 +31,7 @@ There are several reasons why the pipeline has been implemented at the solution 
 
 The client-side asset pipeline is not configured by default to be invoked automatically when opening or building Orchard Core. To minimize build time and make it as easy as possible to get started with Orchard Core, all built-in modules and themes in Orchard Core are kept in source control with their processed output files included. This means you don't have to activate and run the client-side asset pipeline to build or run Orchard Core out of the box. You only need to run the client-side asset pipeline if you make changes to these assets, or wish to use it to process assets in your own extensions.
 
-# Getting started (replacement)
+## Getting started (replacement)
 
 The Gulp pipeline is removed and can no longer be executed.
 
@@ -78,7 +78,7 @@ Another common scenario is binding the **watch** task to the **Project Open** so
 
 Note: It's important to be aware that task bindings are stored in a specially formatted comment in the beginning of the Gulp file, so when you configure task bindings you are effectively making a change to one of the core files belonging to the Orchard Core code base which may be overwritten if you later choose to update your code base to a newer version of Orchard Core.
 
-# Using the pipeline for your own module or theme
+## Using the pipeline for your own module or theme
 
 You typically don't have to execute any of the tasks in the client-side asset pipeline unless you are either making changes to Orchard Core itself or creating your own custom extensions and wish to utilize the pipeline to process your own client-side assets. This section explains how to enable the pipeline for your own extension.
 
@@ -380,7 +380,7 @@ Any options you wish to pass through to the TypeScript transpiler (only applicab
 }
 ```
 
-# Advanced scenarios
+## Advanced scenarios
 
 ## Excluding output files from source control
 
@@ -420,6 +420,6 @@ assetManifestPaths = assetManifestPaths.concat(customThemePaths);
 
 The Orchard Core development team is investigating ways to automate this process.
 
-# Evolution of the client-side asset pipeline
+## Evolution of the client-side asset pipeline
 
 For those interested in the history behind the client-side asset pipeline, you can find the initial discussion with reasons for its development and proposed solutions in [issue #5450](https://github.com/OrchardCMS/Orchard/issues/5450).

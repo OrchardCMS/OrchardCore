@@ -4,6 +4,7 @@ description: End-to-end walkthroughs for common goals, such as running a blog, a
 technical_manual:
   - guides/create-cms-application/README.md
   - reference/glossary/README.md
+backlink: false
 ---
 
 # Use cases

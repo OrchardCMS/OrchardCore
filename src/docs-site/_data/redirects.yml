@@ -1,0 +1,22 @@
+# Old addresses that no page can list: a page that moves names its old address in its front matter, with `aliases`.
+/: /en/latest/
+/en/: /en/latest/
+# The aliases of _data/versions.yml.
+/en/main/*: /en/latest/*
+/en/3.0/*: /en/stable/*
+/en/v3.0.0/*: /en/stable/*
+/en/v3.0.1/*: /en/stable/*
+/en/3.0.1-temp/*: /en/stable/*
+# Pages that these versions removed. The home page of a version can't list them.
+/en/stable/samples/: /en/stable/
+/en/stable/samples/snippet1/: /en/stable/
+/en/stable/samples/snippet2/: /en/stable/
+/en/stable/samples/snippet3/: /en/stable/
+/en/2.2/samples/: /en/2.2/
+/en/2.2/samples/snippet1/: /en/2.2/
+/en/2.2/samples/snippet2/: /en/2.2/
+/en/2.2/samples/snippet3/: /en/2.2/
+/en/2.1/samples/: /en/2.1/
+/en/2.1/samples/snippet1/: /en/2.1/
+/en/2.1/samples/snippet2/: /en/2.1/
+/en/2.1/samples/snippet3/: /en/2.1/

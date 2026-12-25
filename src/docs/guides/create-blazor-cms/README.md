@@ -765,7 +765,7 @@ Run the application. Click on the `Orchard Core` link on the Left Nav will load 
 
 ![Sendering Orchard Content in Blazor App](./images/image-006.gif)
 
-# Add multitenancy to the Blazor app
+## Add multitenancy to the Blazor app
 One of the key features of Orchard Core is its multi-tenancy support. In this section, we will add multi-tenancy support to our Blazor application.
 
 :::note
@@ -849,7 +849,7 @@ Now set up the first tenant by clicking the `Setup` button.
 
 After setup is finished, you can access the first tenant by navigating to `https://localhost:5001/tenant01`. Since Orchard listens to ```/``` (and on ```/tenant01/```), it presents the login screen. You can log in with the user you just created in the setup procedure.
 
-# The base URL
+## The base URL
 In App.razor in the Razor class library that contains our Blazor app, we need to add the base URL to the base tag. This is necessary because the Blazor app is served from a subpath of the Orchard Core application.
 
 ```razor

@@ -10,7 +10,7 @@ The gallery talks to the Media API — the `api/media` endpoints, the TUS upload
 
 The gallery works out of the box: requests use the ambient same-origin admin cookie, and mutating requests (uploads, renames, moves, deletes) carry the antiforgery token, which the API validates. No additional setup is needed.
 
-### Bearer (OAuth2 + PKCE)
+### Bearer (OAuth2 + PKCE) {#bearer-oauth2-pkce}
 
 The API accepts only Bearer tokens via the `"Api"` scheme, and the gallery acquires one **silently**: an OAuth2 authorization-code + PKCE flow runs in a hidden iframe (`prompt=none`) against the tenant's OpenID Connect server, using the existing admin cookie session — no interactive login. The token auto-renews and is attached to every API call, Uppy/TUS upload request, and the SignalR connection. A request rejected with `401` is retried once after a silent renewal.
 

@@ -1,3 +1,10 @@
+---
+aliases:
+  - samples/snippet1/
+  - samples/snippet2/
+  - samples/snippet3/
+---
+
 # Samples
 
 The Markdown these docs support, to check how it looks. Pages are plain Markdown: Liquid's `{{ }}` and generics such as `List<T>` need no escaping.
@@ -113,7 +120,7 @@ public override void ConfigureServices(IServiceCollection services)
 
 ## Emoji
 
-:smile: :heart: :thumbsup:
+😄 ❤️ 👍
 
 ## Links
 

@@ -817,7 +817,7 @@ The following section describes the internal architecture of the asset managemen
 
 The OrchardCore asset management system uses a **three-tier package structure** designed to separate concerns and minimize version conflicts:
 
-#### 1. Root `package.json` - Workspace orchestrator
+#### 1. Root `package.json` - Workspace orchestrator {#1-root-packagejson-workspace-orchestrator}
 **Location:** Root of the repository  
 **Purpose:** 
 
@@ -833,7 +833,7 @@ The OrchardCore asset management system uses a **three-tier package structure** 
 - Delegates build tooling to the assets-manager package
 - Avoids dependency duplication across the workspace
 
-#### 2. `.scripts/assets-manager/package.json` - Build toolchain package
+#### 2. `.scripts/assets-manager/package.json` - Build toolchain package {#2-scriptsassets-managerpackagejson-build-toolchain-package}
 **Location:** `.scripts/assets-manager/`  
 **Purpose:**
 

@@ -95,7 +95,7 @@ media-picker app  (orchardcore-media-picker → media-picker2.js, type="module")
 
 ## Key design decisions
 
-### 1. `openMediaPicker` as a named ESM export in `media-picker` — no window global
+### 1. `openMediaPicker` as a named ESM export in `media-picker` — no window global {#1-openmediapicker-as-a-named-esm-export-in-media-picker-no-window-global}
 
 Both Vite bundles (`media2.js` and `media-field2.js`) are already served with `type="module"` via
 `.SetAttribute("type", "module")` in the C# resource manifest. The browser's ES module cache
@@ -133,7 +133,7 @@ so the programmatic path works without a component ref.
 The return type is `IMediaFieldItem[]` (has `mediaPath`). The trumbowyg/MDE scripts already map the
 result to their own types (`filePath`, `url`, `name`) — the mapping stays in those scripts.
 
-### 2. `picker-api.ts` uses a dynamic import via `data-picker-src` — no window delegation
+### 2. `picker-api.ts` uses a dynamic import via `data-picker-src` — no window delegation {#2-picker-apits-uses-a-dynamic-import-via-data-picker-src-no-window-delegation}
 
 The trumbowyg/MDE Parcel packages declare `orchardcore-media-gallery` as a workspace dependency and
 import from `orchardcore-media-gallery/src/picker-api`. The package reference stays unchanged.
@@ -197,7 +197,7 @@ After the migration `mountMediaAppAsPicker` is consumed only by `media-picker`'s
 
 ## Implementation steps
 
-### Phase 1 — Rename `media-field` → `media-picker`
+### Phase 1 — Rename `media-field` → `media-picker` {#phase-1-rename-media-field-media-picker}
 
 **Files changed:**
 
@@ -213,7 +213,7 @@ After the migration `mountMediaAppAsPicker` is consumed only by `media-picker`'s
 
 No logic changes in this phase — it is a pure rename/move.
 
-### Phase 2 — Add `openMediaPicker` and `autoOpen` prop to `media-picker`
+### Phase 2 — Add `openMediaPicker` and `autoOpen` prop to `media-picker` {#phase-2-add-openmediapicker-and-autoopen-prop-to-media-picker}
 
 1. Add `autoOpen?: boolean` prop to `MediaPickerModal.vue`. On `onMounted`, if `autoOpen` is true,
    call `open()`.
@@ -222,7 +222,7 @@ No logic changes in this phase — it is a pure rename/move.
 3. Add `openMediaPicker(config)` factory function to `media-picker/src/main.ts` as a **named ES
    module export only** — no `window.*` assignment.
 
-### Phase 3 — Rewrite `picker-api.ts` in `media-gallery`
+### Phase 3 — Rewrite `picker-api.ts` in `media-gallery` {#phase-3-rewrite-picker-apits-in-media-gallery}
 
 Replace the window-lookup delegation with a pure ESM dynamic import:
 
@@ -231,14 +231,14 @@ Replace the window-lookup delegation with a pure ESM dynamic import:
 3. `await import(pickerSrc)` to obtain the `media-picker` module and call its `openMediaPicker`.
 4. Ensure `MediaPickerFile` type covers `filePath`, `url`, and `name` as optional fields.
 
-### Phase 4 — Remove picker concerns from `media-gallery`
+### Phase 4 — Remove picker concerns from `media-gallery` {#phase-4-remove-picker-concerns-from-media-gallery}
 
 1. Delete `media-gallery/src/components/MediaPickerModal.vue`.
 2. Remove the `openMediaPicker` function and its imports from `media-gallery/src/main.ts`.
 3. Remove `window.OrchardCoreMedia` global declaration and assignment.
 4. Keep `mountMediaAppAsPicker` as a named ESM export — do not put it on window.
 
-### Phase 5 — Update Razor wrapper views
+### Phase 5 — Update Razor wrapper views {#phase-5-update-razor-wrapper-views}
 
 In all three wrapper views:
 
@@ -266,7 +266,7 @@ In all three wrapper views:
 Register `media-picker` (script + style) in `ResourceManifestOptionsConfiguration.cs` in the
 Media module with `SetAttribute("type", "module")` — consistent with `media` and `media-field`.
 
-### Phase 6 — Deduplicate trumbowyg source files
+### Phase 6 — Deduplicate trumbowyg source files {#phase-6-deduplicate-trumbowyg-source-files}
 
 1. Move `trumbowyg.media.tag.ts` and `trumbowyg.media.url.ts` into
    `media-gallery/src/trumbowyg/` (they live in `orchardcore-media-gallery` which is already a dep of both
@@ -279,7 +279,7 @@ Media module with `SetAttribute("type", "module")` — consistent with `media` a
 3. Parcel resolves the workspace import and bundles the canonical source into each module's wwwroot
    output. No change to resource registrations or wwwroot paths.
 
-### Phase 7 — Convert to Tailwind only
+### Phase 7 — Convert to Tailwind only {#phase-7-convert-to-tailwind-only}
 
 Both apps currently use scoped custom CSS namespaces alongside Tailwind. The goal is to eliminate
 those separate stylesheets and express all styling as inline Tailwind utilities.

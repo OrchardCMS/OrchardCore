@@ -1,0 +1,259 @@
+- { label: About Orchard Core, link: /en/stable/, icon: door-open }
+- label: Getting started
+  icon: rocket
+  items:
+    - { label: Development tools, link: /en/stable/getting-started/development-tools/ }
+    - { label: Create a CMS web application, link: /en/stable/getting-started/ }
+    - { label: Test drive Orchard Core, link: /en/stable/getting-started/test-drive-orchard-core/ }
+    - { label: Configure preview package source, link: /en/stable/getting-started/preview-package-source/ }
+    - { label: Recipes and starter themes, link: /en/stable/getting-started/starter-recipes/ }
+    - { label: Code generation templates, link: /en/stable/getting-started/templates/ }
+    - { label: Create a theme, link: /en/stable/getting-started/theme/ }
+    - { label: External resources, link: /en/stable/getting-started/external-resources/ }
+- label: Guides
+  icon: compass
+  items:
+    - { label: Follow the guides, link: /en/stable/guides/ }
+    - { label: Create a modular application, link: /en/stable/guides/create-modular-application-mvc/ }
+    - { label: Create a website, link: /en/stable/guides/create-cms-application/ }
+    - { label: Leverage CSPROJ meta information, link: /en/stable/guides/leverage-csproj-meta-info/ }
+    - { label: Create a decoupled CMS site, link: /en/stable/guides/decoupled-cms/ }
+    - { label: Create a decoupled CMS site with a .NET Blazor application (server side), link: /en/stable/guides/create-blazor-cms/ }
+    - { label: Create a webshop using the Commerce module, link: https://commerce.orchardcore.net/en/latest/guides/create-webshop/ }
+    - { label: Add an admin menu, link: /en/stable/guides/add-admin-menu/ }
+    - { label: Implement full text search, link: /en/stable/guides/implement-fulltext-search/ }
+    - { label: Install localization files, link: /en/stable/guides/install-localization-files/ }
+    - { label: Integrate Facebook plugins, link: /en/stable/guides/integrate-facebook-plugins/ }
+    - { label: Run code on startup, link: /en/stable/guides/run-code-on-startup/ }
+    - { label: Creating an admin theme, link: /en/stable/guides/create-admin-theme/ }
+    - { label: Create a custom module, link: /en/stable/guides/create-install-custom-module/ }
+    - { label: Customize encoding settings, link: /en/stable/guides/encoding-settings/ }
+    - { label: Understanding content definitions stores, link: /en/stable/guides/content-definitions/ }
+    - { label: Change password configuration, link: /en/stable/guides/password-configuration/ }
+    - { label: Change lockout configuration, link: /en/stable/guides/lockout-configuration/ }
+    - { label: Microsoft Entra ID (Azure AD) integration, link: /en/stable/guides/microsoft-entra-id-integration/ }
+    - { label: Create a Liquid widget, link: /en/stable/guides/create-liquid-widget/ }
+    - { label: Query content items based on taxonomy, link: /en/stable/guides/query-content-items-based-on-taxonomy/ }
+    - { label: Data protection, link: /en/stable/guides/data-protection/ }
+    - label: Manage assets and NPM dependencies
+      items:
+        - { label: Assets manager, link: /en/stable/guides/assets-manager/ }
+        - { label: Using NPM aliases, link: /en/stable/guides/assets-manager/NPM_ALIASING_GUIDE/ }
+        - { label: Gulp pipeline, link: /en/stable/guides/gulp-pipeline/ }
+    - { label: Lucene query syntax, link: /en/stable/guides/lucene-query-syntax/ }
+- label: Key topics
+  icon: layers
+  items:
+    - { label: Manage your content, link: /en/stable/topics/content-management/ }
+    - { label: Content relationships, link: /en/stable/topics/content-relationships/ }
+    - { label: Customize the display, link: /en/stable/topics/display/ }
+    - { label: Localize your site, link: /en/stable/topics/localize/ }
+    - { label: Handle the media, link: /en/stable/topics/media/ }
+    - { label: Navigate between pages, link: /en/stable/topics/navigation/ }
+    - { label: Query and search data, link: /en/stable/topics/search/ }
+    - { label: Secure your application, link: /en/stable/topics/security/ }
+    - { label: Data, link: /en/stable/topics/data/ }
+    - { label: Configuration, link: /en/stable/topics/configuration/ }
+    - { label: Workflows, link: /en/stable/topics/workflows/ }
+    - { label: Publishing a new release, link: /en/stable/topics/publishing-releases/ }
+    - { label: Using Docker, link: /en/stable/topics/docker/ }
+    - { label: Using local NuGet packages, link: /en/stable/topics/local-nuget-packages/ }
+    - { label: Managing the Orchard Core Red Hat Ecosystem Catalog certification, link: /en/stable/topics/red-hat-ecosystem-catalog-certification/ }
+    - { label: Source generators, link: /en/stable/topics/source-generators/ }
+- label: Reference
+  icon: code-xml
+  items:
+    - label: Modules
+      items:
+        - { label: Overview, link: /en/stable/reference/ }
+        - label: CMS modules
+          items:
+            - { label: Content types, link: /en/stable/reference/modules/ContentTypes/ }
+            - label: Content parts
+              items:
+                - { label: Add parts to your content, link: /en/stable/reference/modules/ContentParts/ }
+                - { label: Title, link: /en/stable/reference/modules/Title/ }
+                - { label: Autoroute, link: /en/stable/reference/modules/Autoroute/ }
+                - { label: Alias, link: /en/stable/reference/modules/Alias/ }
+                - { label: Archive later, link: /en/stable/reference/modules/ArchiveLater/ }
+                - { label: HTML, link: /en/stable/reference/modules/Html/ }
+                - { label: Markdown, link: /en/stable/reference/modules/Markdown/ }
+                - { label: List, link: /en/stable/reference/modules/Lists/ }
+                - { label: Flow, link: /en/stable/reference/modules/Flow/ }
+                - { label: Bag, link: /en/stable/reference/modules/Flow/BagPart/ }
+                - { label: Publish later, link: /en/stable/reference/modules/PublishLater/ }
+                - { label: SEO meta, link: /en/stable/reference/modules/Seo/ }
+            - { label: Content fields, link: /en/stable/reference/modules/ContentFields/ }
+            - { label: Content preview, link: /en/stable/reference/modules/ContentPreview/ }
+            - { label: Content localization, link: /en/stable/reference/modules/ContentLocalization/ }
+            - { label: Layers, link: /en/stable/reference/modules/Layers/ }
+            - { label: Widgets, link: /en/stable/reference/modules/Widgets/ }
+            - { label: Forms, link: /en/stable/reference/modules/Forms/ }
+            - { label: Templates, link: /en/stable/reference/modules/Templates/ }
+            - { label: Placements, link: /en/stable/reference/modules/Placements/ }
+            - { label: Themes, link: /en/stable/reference/modules/Themes/ }
+            - { label: Admin theme conventions, link: /en/stable/reference/themes/admin-theme/ }
+            - { label: Liquid, link: /en/stable/reference/modules/Liquid/ }
+            - label: Media
+              items:
+                - { label: Media, link: /en/stable/reference/modules/Media/ }
+                - { label: Media slugify, link: /en/stable/reference/modules/Media.Slugify/ }
+                - { label: Media Amazon S3, link: /en/stable/reference/modules/Media.AmazonS3/ }
+                - { label: Media Azure, link: /en/stable/reference/modules/Media.Azure/ }
+            - { label: ReCaptcha, link: /en/stable/reference/modules/ReCaptcha/ }
+            - { label: Resources, link: /en/stable/reference/modules/Resources/ }
+            - { label: Rules, link: /en/stable/reference/modules/Rules/ }
+            - label: "Search, indexing, querying"
+              items:
+                - { label: Search, link: /en/stable/reference/modules/Search/ }
+                - { label: Azure AI Search, link: /en/stable/reference/modules/AzureAISearch/ }
+                - { label: Elasticsearch, link: /en/stable/reference/modules/Elasticsearch/ }
+                - { label: Indexing, link: /en/stable/reference/modules/Indexing/ }
+                - { label: Lucene, link: /en/stable/reference/modules/Lucene/ }
+                - { label: SQL indexing, link: /en/stable/reference/modules/SQLIndexing/ }
+                - { label: Queries, link: /en/stable/reference/modules/Queries/ }
+            - { label: Shortcodes, link: /en/stable/reference/modules/Shortcodes/ }
+            - { label: Sitemaps, link: /en/stable/reference/modules/Sitemaps/ }
+            - { label: SMS, link: /en/stable/reference/modules/Sms/ }
+            - { label: Azure Communication SMS, link: /en/stable/reference/modules/Sms.Azure/ }
+            - { label: Spatial, link: /en/stable/reference/modules/Spatial/ }
+            - { label: XML-RPC, link: /en/stable/reference/modules/XmlRpc/ }
+            - { label: Menu, link: /en/stable/reference/modules/Menu/ }
+            - { label: Navigation, link: /en/stable/reference/modules/Navigation/ }
+            - { label: Admin, link: /en/stable/reference/modules/Admin/ }
+            - { label: Admin dashboard, link: /en/stable/reference/modules/AdminDashboard/ }
+            - { label: Admin menu, link: /en/stable/reference/modules/AdminMenu/ }
+            - { label: Taxonomies, link: /en/stable/reference/modules/Taxonomies/ }
+            - label: Authentication
+              items:
+                - { label: Microsoft, link: /en/stable/reference/modules/Microsoft.Authentication/ }
+                - { label: Facebook, link: /en/stable/reference/modules/Facebook/ }
+                - { label: X (Twitter), link: /en/stable/reference/modules/X/ }
+                - { label: GitHub, link: /en/stable/reference/modules/GitHub/ }
+                - { label: Google, link: /en/stable/reference/modules/Google/ }
+            - label: Users
+              items:
+                - { label: Overview, link: /en/stable/reference/modules/Users/ }
+                - { label: Custom user settings, link: /en/stable/reference/modules/Users/CustomUserSettings/ }
+                - { label: Notifications, link: /en/stable/reference/modules/Notifications/ }
+                - { label: Ticket store, link: /en/stable/reference/modules/Users/TicketStore/ }
+            - { label: Home route, link: /en/stable/reference/modules/HomeRoute/ }
+            - { label: Feeds, link: /en/stable/reference/modules/Feeds/ }
+            - { label: Commerce, link: https://commerce.orchardcore.net/en/latest }
+        - label: Core modules
+          items:
+            - { label: Display management, link: /en/stable/reference/modules/DisplayManagement/ }
+            - { label: Audit trail, link: /en/stable/reference/modules/AuditTrail/ }
+            - { label: Auto setup, link: /en/stable/reference/modules/AutoSetup/ }
+            - { label: Features, link: /en/stable/reference/modules/Features/ }
+            - { label: Contents, link: /en/stable/reference/modules/Contents/ }
+            - { label: Configuration, link: /en/stable/reference/modules/Configuration/ }
+            - { label: CORS, link: /en/stable/reference/modules/Cors/ }
+            - { label: Custom settings, link: /en/stable/reference/modules/CustomSettings/ }
+            - { label: Settings, link: /en/stable/reference/modules/Settings/ }
+            - { label: Deployment, link: /en/stable/reference/modules/Deployment/ }
+            - { label: Placement, link: /en/stable/reference/modules/Placement/ }
+            - { label: Data, link: /en/stable/reference/modules/Data/ }
+            - { label: Data migrations, link: /en/stable/reference/modules/Migrations/ }
+            - { label: Diagnostics, link: /en/stable/reference/modules/Diagnostics/ }
+            - { label: Dynamic cache, link: /en/stable/reference/modules/DynamicCache/ }
+            - { label: Email, link: /en/stable/reference/modules/Email/ }
+            - { label: SMTP provider, link: /en/stable/reference/modules/Email.Smtp/ }
+            - { label: Azure email provider, link: /en/stable/reference/modules/Email.Azure/ }
+            - { label: GraphQL, link: /en/stable/reference/modules/Apis.GraphQL/ }
+            - { label: GraphQL queries, link: /en/stable/reference/modules/Apis.GraphQL.Abstractions/ }
+            - { label: Health check, link: /en/stable/reference/modules/HealthChecks/ }
+            - { label: HTTPS, link: /en/stable/reference/modules/Https/ }
+            - { label: Key Vault (Azure), link: /en/stable/reference/modules/KeyVault.Azure/ }
+            - { label: Localization, link: /en/stable/reference/modules/Localize/ }
+            - { label: JavaScript localization, link: /en/stable/reference/modules/Localize/javascript-localization/ }
+            - { label: Data localization, link: /en/stable/reference/modules/DataLocalization/ }
+            - { label: Serilog logging, link: /en/stable/reference/modules/Logging.Serilog/ }
+            - { label: Mini Profiler, link: /en/stable/reference/modules/MiniProfiler/ }
+            - { label: Modules, link: /en/stable/reference/modules/Modules/ }
+            - { label: OpenID, link: /en/stable/reference/modules/OpenId/ }
+            - { label: Permissions, link: /en/stable/reference/modules/Security/Permissions/ }
+            - { label: Razor helpers, link: /en/stable/reference/modules/Razor/ }
+            - { label: Recipes, link: /en/stable/reference/modules/Recipes/ }
+            - { label: Redis, link: /en/stable/reference/modules/Redis/ }
+            - { label: Remote deployment, link: /en/stable/reference/modules/Deployment.Remote/ }
+            - { label: Response compression, link: /en/stable/reference/modules/ResponseCompression/ }
+            - { label: Roles, link: /en/stable/reference/modules/Roles/ }
+            - { label: Sanitizer, link: /en/stable/reference/modules/Sanitizer/ }
+            - { label: Scripting, link: /en/stable/reference/modules/Scripting/ }
+            - { label: Security, link: /en/stable/reference/modules/Security/ }
+            - { label: Setup, link: /en/stable/reference/modules/Setup/ }
+            - { label: Shells, link: /en/stable/reference/modules/Shells/ }
+            - { label: Tenants, link: /en/stable/reference/modules/Tenants/ }
+            - { label: Workflows, link: /en/stable/reference/modules/Workflows/ }
+            - { label: Data protection (Azure Storage), link: /en/stable/reference/modules/DataProtection.Azure/ }
+            - { label: Background tasks, link: /en/stable/reference/modules/BackgroundTasks/ }
+            - { label: URL rewriting, link: /en/stable/reference/modules/UrlRewriting/ }
+            - { label: Reverse proxy, link: /en/stable/reference/modules/ReverseProxy/ }
+    - { label: Branding, link: /en/stable/reference/branding/ }
+    - { label: Libraries, link: /en/stable/reference/libraries/ }
+    - { label: Glossary, link: /en/stable/reference/glossary/ }
+- label: Release notes
+  icon: history
+  items:
+    - { label: 3.0.1, link: /en/stable/releases/3.0.1/ }
+    - { label: 3.0.0, link: /en/stable/releases/3.0.0/ }
+    - { label: 2.2.1, link: /en/stable/releases/2.2.1/ }
+    - { label: 2.2.0, link: /en/stable/releases/2.2.0/ }
+    - { label: 2.1.9, link: /en/stable/releases/2.1.9/ }
+    - { label: 2.1.8, link: /en/stable/releases/2.1.8/ }
+    - { label: 2.1.7, link: /en/stable/releases/2.1.7/ }
+    - { label: 2.1.6, link: /en/stable/releases/2.1.6/ }
+    - { label: 2.1.5, link: /en/stable/releases/2.1.5/ }
+    - { label: 2.1.4, link: /en/stable/releases/2.1.4/ }
+    - { label: 2.1.3, link: /en/stable/releases/2.1.3/ }
+    - { label: 2.1.2, link: /en/stable/releases/2.1.2/ }
+    - { label: 2.1.1, link: /en/stable/releases/2.1.1/ }
+    - { label: 2.1.0, link: /en/stable/releases/2.1.0/ }
+    - { label: 2.0.2, link: /en/stable/releases/2.0.2/ }
+    - { label: 2.0.1, link: /en/stable/releases/2.0.1/ }
+    - { label: 2.0.0, link: /en/stable/releases/2.0.0/ }
+    - { label: 1.8.4, link: /en/stable/releases/1.8.4/ }
+    - { label: 1.8.3, link: /en/stable/releases/1.8.3/ }
+    - { label: 1.8.2, link: /en/stable/releases/1.8.2/ }
+    - { label: 1.8.1, link: /en/stable/releases/1.8.1/ }
+    - { label: 1.8.0, link: /en/stable/releases/1.8.0/ }
+    - { label: 1.7.2, link: /en/stable/releases/1.7.2/ }
+    - { label: 1.7.1, link: /en/stable/releases/1.7.1/ }
+    - { label: 1.7.0, link: /en/stable/releases/1.7.0/ }
+    - { label: 1.6.0, link: /en/stable/releases/1.6.0/ }
+    - { label: 1.5.0, link: /en/stable/releases/1.5.0/ }
+    - { label: 1.4.0, link: /en/stable/releases/1.4.0/ }
+    - { label: 1.3.0, link: /en/stable/releases/1.3.0/ }
+    - { label: 1.2.2, link: /en/stable/releases/1.2.2/ }
+    - { label: 1.2.1, link: /en/stable/releases/1.2.1/ }
+    - { label: 1.2.0, link: /en/stable/releases/1.2.0/ }
+    - { label: 1.1.0, link: /en/stable/releases/1.1.0/ }
+    - { label: 1.0.0, link: /en/stable/releases/1.0.0/ }
+    - { label: 1.0.0-rc2, link: /en/stable/releases/1.0.0-rc2/ }
+    - { label: 1.0.0-rc1, link: /en/stable/releases/1.0.0-rc1/ }
+    - { label: 1.0.0-beta3, link: /en/stable/releases/1.0.0-beta3/ }
+    - { label: 1.0.0-beta2, link: /en/stable/releases/1.0.0-beta2/ }
+    - { label: 1.0.0-beta1, link: /en/stable/releases/1.0.0-beta1/ }
+- label: Contributing
+  icon: git-pull-request
+  items:
+    - { label: Overview, link: /en/stable/contributing/ }
+    - { label: Opening and managing issues, link: /en/stable/contributing/managing-issues/ }
+    - { label: Contributing code, link: /en/stable/contributing/contributing-code/ }
+    - { label: Contributing documentation, link: /en/stable/contributing/contributing-documentation/ }
+    - { label: Reviewing pull requests, link: /en/stable/contributing/reviewing-pull-requests/ }
+    - { label: Using agent skills, link: /en/stable/contributing/using-skills/ }
+    - { label: Benchmarking, link: /en/stable/contributing/benchmarking/ }
+    - { label: Contributing to orchardcore.net, link: /en/stable/contributing/contributing-to-orchardcore-net/ }
+    - { label: Developer meetings, link: /en/stable/contributing/meetings/ }
+- label: Community
+  icon: messages-square
+  items:
+    - { label: Contributors, link: /en/stable/community/contributors/ }
+    - { label: Contributors map, link: /en/stable/community/contributors/Map/ }
+    - { label: Feature owners, link: /en/stable/community/owners/ }
+    - label: Honorable contributors
+      items:
+        - { label: Jean-Thierry Kéchichian, link: /en/stable/community/jean-thierry/ }
+    - { label: Jean-Thierry Kéchichian Community Award, link: /en/stable/community/jean-thierry-community-award/ }

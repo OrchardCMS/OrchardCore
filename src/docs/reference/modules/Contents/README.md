@@ -212,7 +212,7 @@ It is usually better to **create a dedicated user for performing API calls**, ma
 
 ### Contents API controller endpoints
 
-#### GET /api/content/{contentItemId}
+#### GET /api/content/{contentItemId} {#get-apicontentcontentitemid}
 
 ##### Parameters
 
@@ -234,7 +234,7 @@ Creates a content item, or updates the content item with the same `contentItemId
 
 Creating a content item requires the permissions to edit and to publish it. Updating a content item requires the permission to edit it, the permission to publish it unless `draft` is `true`, and the permission to edit its owner when the payload changes the `owner`. A payload without an `owner` keeps the current one.
 
-##### Parameters
+##### Parameters {#parameters_1}
 
 | Name  | Located in | Description                                                         | Required | Schema  |
 |-------|------------|---------------------------------------------------------------------|----------|---------|
@@ -263,7 +263,7 @@ Creating a content item requires the permissions to edit and to publish it. Upda
 
 > This payload example model was obtained using the GraphiQL panel available in the Admin: **Tools → GraphiQL**. In this [video](https://www.youtube.com/watch?v=8SbW3TLNhF0) you can find an overview of how to use GraphiQL. 
 
-##### Responses
+##### Responses {#responses_1}
 
 | Code | Description |
 |------|-------------|
@@ -271,15 +271,15 @@ Creating a content item requires the permissions to edit and to publish it. Upda
 
 ***
 
-#### DELETE /api/content/{contentItemId}
+#### DELETE /api/content/{contentItemId} {#delete-apicontentcontentitemid}
 
-##### Parameters
+##### Parameters {#parameters_2}
 
 | Name          | Located in | Description                               | Required | Schema |
 |---------------|------------|-------------------------------------------|----------|--------|
 | contentItemId | path       | The ID of the Content Item to be deleted. | Yes      | string |
 
-##### Responses
+##### Responses {#responses_2}
 
 | Code | Description |
 |------|-------------|

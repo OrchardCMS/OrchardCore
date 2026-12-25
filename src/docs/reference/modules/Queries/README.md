@@ -62,7 +62,7 @@ Here is a sample step:
 
 ## Web APIs
 
-### `api/queries/{name}`
+### `api/queries/{name}` {#apiqueriesname}
 
 Executes a query with the specified name.
 
@@ -180,7 +180,7 @@ Here is an example for creating a SQL query from a Queries recipe step:
 You can access queries from liquid views and templates by using the `Queries` property.  
 Queries are accessed by name, for example `Queries.RecentBlogPosts`.
 
-### query
+### query {#query_1}
 
 The `query` filter provides a way to execute queries.
 

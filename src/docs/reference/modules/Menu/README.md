@@ -59,7 +59,7 @@ In Liquid templates, you can use the `shape` tag to render a menu:
 | `cache_fixed_duration`   | Optional. Fixed duration for caching (e.g., `00:05:00` for 5 minutes).       |
 | `cache_sliding_duration` | Optional. Sliding expiration duration for caching.                           |
 
-#### Example with cache context
+#### Example with cache context {#example-with-cache-context_1}
 
 ```liquid
 {% shape "menu", alias: "alias:main-menu", cache_id: "main-menu", cache_fixed_duration: "00:05:00", cache_tag: "alias:main-menu", cache_context: "user.roles" %}

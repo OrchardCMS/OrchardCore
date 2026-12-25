@@ -434,7 +434,7 @@ This template is called when a shape type is rendered in a given content part na
 |------------------------------------------------------------|----------------------------------------------------------------|
 | `Blog_Summary__Services__ListPartFeed__CustomMode_Display` | `Blog-Services-ListPartFeed-CustomMode.Display.Summary.cshtml` |
 
-### Widget parts / stereotype parts
+### Widget parts / stereotype parts {#widget-parts-stereotype-parts}
 
 Content Part attached to Content type of the stereotype (e.g. `Widget`, `Menu`) also has following alternates. This applies to any stereotype other than `Content`.
 
@@ -488,7 +488,7 @@ Following alternates are available to Content parts that supports different disp
 
 This template is called when a content part is rendered for a given stereo type, with given display mode, without a display type.
 
-#### Display mode with part type without display type examples
+#### Display mode with part type without display type examples {#display-mode-with-part-type-without-display-type-examples_1}
 
 | Template                                | Filename                                     |
 |-----------------------------------------|----------------------------------------------|
@@ -508,7 +508,7 @@ This template is called when a content part is rendered for a given stereo type,
 
 This template is called when a content part name is rendered for a given stereotype, for given display mode, without a given display type.
 
-#### Display mode with part name without display type examples
+#### Display mode with part name without display type examples {#display-mode-with-part-name-without-display-type-examples_1}
 
 | Template                                            | Filename                                                |
 |-----------------------------------------------------|---------------------------------------------------------|
@@ -518,7 +518,7 @@ This template is called when a content part name is rendered for a given stereot
 
 This template is called when a content part name is rendered for a given stereotype, for given display mode, with a given display type.
 
-#### Display mode with part name with display type examples
+#### Display mode with part name with display type examples {#display-mode-with-part-name-with-display-type-examples_1}
 
 | Template                                                    | Filename                                                        |
 |-------------------------------------------------------------|-----------------------------------------------------------------|
@@ -528,7 +528,7 @@ This template is called when a content part name is rendered for a given stereot
 
 This template is called when a shape type is rendered in a given content part type for a given stereotype, for given display mode without a given display type.
 
-#### Display mode with part type and shape without display type examples
+#### Display mode with part type and shape without display type examples {#display-mode-with-part-type-and-shape-without-display-type-examples_1}
 
 | Template                                             | Filename                                                 |
 |------------------------------------------------------|----------------------------------------------------------|
@@ -538,7 +538,7 @@ This template is called when a shape type is rendered in a given content part ty
 
 This template is called when a shape type is rendered in a given content part type for a given stereotype, for given display mode with a given display type.
 
-#### Display mode with part type and shape with display type examples
+#### Display mode with part type and shape with display type examples {#display-mode-with-part-type-and-shape-with-display-type-examples_1}
 
 | Template                                                     | Filename                                                         |
 |--------------------------------------------------------------|------------------------------------------------------------------|
@@ -548,7 +548,7 @@ This template is called when a shape type is rendered in a given content part ty
 
 This template is called when a shape type is rendered in a given content part name for a given stereotype, without a given display type.
 
-#### Display mode with part name and custom shape without display type examples
+#### Display mode with part name and custom shape without display type examples {#display-mode-with-part-name-and-custom-shape-without-display-type-examples_1}
 
 | Template                                                       | Filename                                                          |
 |----------------------------------------------------------------|-------------------------------------------------------------------|
@@ -558,7 +558,7 @@ This template is called when a shape type is rendered in a given content part na
 
 This template is called when a shape type is rendered in a given content part name for a given stereotype, with a given display type.
 
-#### Display mode with part name and custom shape with display type examples
+#### Display mode with part name and custom shape with display type examples {#display-mode-with-part-name-and-custom-shape-with-display-type-examples_1}
 
 | Template                                                               | Filename                                                                  |
 |------------------------------------------------------------------------|---------------------------------------------------------------------------|
@@ -861,7 +861,7 @@ This morphing behavior allows you to customize the icon and text independently b
 
 #### Default templates
 
-##### `UserDisplayName.SummaryAdmin.cshtml` / `UserDisplayName.SummaryAdmin.liquid`
+##### `UserDisplayName.SummaryAdmin.cshtml` / `UserDisplayName.SummaryAdmin.liquid` {#userdisplaynamesummaryadmincshtml-userdisplaynamesummaryadminliquid}
 
 ::::tabs
 
@@ -889,7 +889,7 @@ This morphing behavior allows you to customize the icon and text independently b
 
 ::::
 
-##### `UserDisplayNameIcon.cshtml` / `UserDisplayNameIcon.liquid`
+##### `UserDisplayNameIcon.cshtml` / `UserDisplayNameIcon.liquid` {#userdisplaynameiconcshtml-userdisplaynameiconliquid}
 
 ::::tabs
 
@@ -911,7 +911,7 @@ This morphing behavior allows you to customize the icon and text independently b
 
 ::::
 
-##### `UserDisplayNameText.cshtml` / `UserDisplayNameText.liquid`
+##### `UserDisplayNameText.cshtml` / `UserDisplayNameText.liquid` {#userdisplaynametextcshtml-userdisplaynametextliquid}
 
 ::::tabs
 
@@ -933,7 +933,7 @@ This morphing behavior allows you to customize the icon and text independently b
 
 ::::
 
-##### `UserDisplayName.cshtml` / `UserDisplayName.liquid` (base template)
+##### `UserDisplayName.cshtml` / `UserDisplayName.liquid` (base template) {#userdisplaynamecshtml-userdisplaynameliquid-base-template}
 
 ::::tabs
 

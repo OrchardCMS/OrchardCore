@@ -175,7 +175,7 @@ start  <  before  <  numbers  <  after  <  free-text (PrefixPosition)  <  end
 - **`PrefixPosition()`** produces a **non-numeric** value that alphabetizes an item against its siblings (surviving translation). Because it is not a number, it sorts **after `after`**. This is exactly what you want for leaf items in a shared submenu (they line up alphabetically after any pinned, numbered items), which is why the guide uses it above.
 - **`start` / `end`** are true terminals: `start` sorts before *everything* (including `before`), and `end` sorts after *everything* (including `PrefixPosition()` values). They also support sub-ordering (`"end.50"` before `"end.100"`).
 
-:::warning[`after` is not the last position; `end` is]
+:::warning[after is not the last position; end is]
 
 Because `PrefixPosition()` values sort after `after`, an item positioned with `"after"` (or `"after.100"`) is **not** guaranteed to be last — any sibling using `PrefixPosition()` will come after it. If you need an item to be genuinely first or last regardless of its siblings, use `start` / `end` instead of `before` / `after`. For this reason the built-in **Settings** and **Tools** top-level menus use `"end.100"` and `"end.50"`, so custom top-level items added with `PrefixPosition()` appear *before* them.
 

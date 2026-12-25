@@ -121,7 +121,7 @@ services.AddLuceneIndexingSource("CustomSource", o =>
 });
 ```
 
-## Recipe step
+## Recipe step {#recipe-step_1}
 
 Lucene indices can be created during recipe execution using the `LuceneIndexSettings` step.  
 Here is a sample step:

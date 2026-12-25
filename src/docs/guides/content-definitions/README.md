@@ -13,7 +13,7 @@ As you move your site to a `Production` phase you may wish to disable the featur
 
 To migrate your `ContentDefinition.json` file to the database use the following procedure:
 
-## Step one - Create a deployment plan
+## Step one - Create a deployment plan {#step-one-create-a-deployment-plan}
 
 - Go to the **Tools → Deployments → Plans** menu
 - Select _Add Deployment Plan_
@@ -26,12 +26,12 @@ To migrate your `ContentDefinition.json` file to the database use the following 
 
 This will download a file called `ContentDefinitions.zip` to your computer.
 
-## Step two - Disable the file content definition feature
+## Step two - Disable the file content definition feature {#step-two-disable-the-file-content-definition-feature}
 
 - Go to the **Tools → Features** menu
 - Disable the Feature named `File Content Definition`
 
-## Step three - Import your deployment plan
+## Step three - Import your deployment plan {#step-three-import-your-deployment-plan}
 
 - Go to the **Tools → Deployments → Package import** menu
 - Choose the file you created in Step One, and select _Import_

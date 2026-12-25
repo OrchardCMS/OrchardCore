@@ -35,8 +35,8 @@ The following properties are available on `HtmlBodyPart`:
 | Name          | Type                                   | Description                                                                                                                                                          |
 |---------------|----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `Body`        | `string`                               | The exact authored HTML source. Liquid syntax is not executed. |
-| `Content`     | The raw content of the part.           |
-| `ContentItem` | The content item containing this part. |
+| `Content`     | `dynamic` | The raw content of the part. |
+| `ContentItem` | `ContentItem` | The content item containing this part. |
 
 ## Sanitization
 
@@ -105,7 +105,7 @@ You can override the HTML editor for the `Default` editor by creating a shape fi
 `HtmlBodyPart.Edit.cshtml`. The WYSIWYG editor is defined by using the file named  
 `HtmlBodyPart-Wysiwyg.Edit.cshtml`.
 
-## Video
+## Video {#video_1}
 
 This video writes the body of a content item with the Html and Markdown editors.
 

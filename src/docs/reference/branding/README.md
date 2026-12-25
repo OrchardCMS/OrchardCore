@@ -1,12 +1,17 @@
+---
+aliases: ../resources/branding/
+moved_from: /resources/branding/
+---
+
 # Orchard Core branding
 
 Here you can find some guidelines and graphic assets for Orchard Core's branding.
 
-# Branding guidelines
+## Branding guidelines
 
 When referring to Orchard Core, please use one of the logo variations, without altering anything apart from the resolution (so don't change the colors, aspect ratio, graphics, or anything else). For further information on how to use these assets and colors, see the [Branding Guidelines (PDF)](assets/orchard-core-branding-guidelines.pdf) (and [here's the AI version](assets/orchard-core-branding-guidelines.ai)).
 
-# Logo variations
+## Logo variations
 
 ## Color logo
 
@@ -86,7 +91,7 @@ Other formats:
 - [PDF](assets/logo/symbol/light/orchard-core-symbol-logo-light.pdf)
 - [SVG](assets/logo/symbol/light/orchard-core-symbol-logo-light.svg)
 
-# Printable 3D logo
+## Printable 3D logo
 
 A printable 3D model of the Orchard Core symbol logo is available below.
 
@@ -95,12 +100,12 @@ A printable 3D model of the Orchard Core symbol logo is available below.
 - [STL](assets/stl/OrchardCoreLogo3D.stl)
 - [Orca Slicer project file](assets/stl/OrchardCoreLogo3D.3mf) that contains the model with colored surfaces.
 
-# Fonts
+## Fonts
 
 We use the [Open Sans font family](https://fonts.google.com/specimen/Open+Sans). You can find all the font files in [the `assets/fonts` folder](https://github.com/OrchardCMS/OrchardCore/tree/main/src/docs/reference/branding/assets/fonts) of this documentation page. Be sure to adhere to [the font's license](assets/fonts/LICENSE.txt).
 
-# Screensaver
+## Screensaver
 
 Displays a bouncing (DVD-style) Orchard Core logo, with the logo being encoded into the file, i.e. it is self-contained and offline-compatible. Double-clicking anywhere displays a dialog to set up (or remove) a countdown in the middle of the screen.
 
-- [Orchard Core Screensaver with Countdown](pathname:///en/latest/reference/branding/assets/orchard-core-screensaver.html)
+- [Orchard Core Screensaver with Countdown](/en/latest/reference/branding/assets/orchard-core-screensaver.html)

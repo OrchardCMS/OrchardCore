@@ -1,3 +1,8 @@
+---
+aliases: ../core/Configuration/
+moved_from: /reference/core/Configuration/
+---
+
 # Configuration
 
 Orchard Core extends ASP.NET Core `IConfiguration` with `IShellConfiguration` to allow tenant-specific configuration on top of the application-wide one.

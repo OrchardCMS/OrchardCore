@@ -15,7 +15,7 @@ To search for documents containing both "lorem" and "man", use the following que
 ![The search page with the results of lorem and man.](images/operator-and.webp)
 
 
-### +
+### + {#_1}
 The *+* operator requires that the term following the "+" symbol exists somewhere in a single document's field. To search for documents that must contain "Man" and may contain "explore", use the following query:
 
 `+Man explore`

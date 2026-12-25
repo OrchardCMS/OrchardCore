@@ -1,6 +1,8 @@
 ---
 packages:
   - OrchardCore.Data
+aliases: ../core/Data/
+moved_from: /reference/core/Data/
 ---
 
 # Data

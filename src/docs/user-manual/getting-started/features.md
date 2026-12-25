@@ -4,6 +4,7 @@ description: Turn a feature on or off in **Tools → Features**, understand depe
 technical_manual:
   - reference/modules/Features/README.md
   - reference/README.md
+backlink: false
 ---
 
 # Features

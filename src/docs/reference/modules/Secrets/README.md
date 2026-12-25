@@ -1375,7 +1375,7 @@ By default, Data Protection stores keys in a local folder, which works for devel
 - Multiple server instances can't share keys
 - Secrets encrypted on one server can't be decrypted on another
 
-#### For Azure App Service / Azure deployments
+#### For Azure App Service / Azure deployments {#for-azure-app-service-azure-deployments}
 
 Use Azure Blob Storage and Azure Key Vault for key persistence:
 
@@ -1401,7 +1401,7 @@ Or use the `OrchardCore.DataProtection.Azure` module:
 }
 ```
 
-#### For Docker / Kubernetes
+#### For Docker / Kubernetes {#for-docker-kubernetes}
 
 Mount a persistent volume for keys:
 

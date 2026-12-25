@@ -1,3 +1,8 @@
+---
+aliases: ../guides/contributing/contributing-code/
+moved_from: /guides/contributing/contributing-code/
+---
+
 # Contributing code to Orchard Core
 
 First of all, thank you for thinking about contributing to the code! Be sure to check out [the general contribution docs](README.md) first.

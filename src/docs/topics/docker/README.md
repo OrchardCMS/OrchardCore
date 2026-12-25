@@ -143,7 +143,7 @@ volumes:
 
 ```
 
-## Prune intermediate images
+## Prune intermediate images {#prune-intermediate-images_1}
 
 ### When using `docker-compose` command
 

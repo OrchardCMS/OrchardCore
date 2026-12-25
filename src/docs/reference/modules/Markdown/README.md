@@ -34,9 +34,9 @@ The following properties are available on `MarkdownBodyPart`:
 
 | Name          | Type                                                                                                                                                             | Description |
 |---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
-| `Markdown`    | The exact authored Markdown source. Liquid syntax is not executed. |
-| `Content`     | The raw content of the part.                                                                                                                                     |
-| `ContentItem` | The content item containing this part.                                                                                                                           |
+| `Markdown`    | `string` | The exact authored Markdown source. Liquid syntax is not executed. |
+| `Content`     | `dynamic` | The raw content of the part. |
+| `ContentItem` | `ContentItem` | The content item containing this part. |
 
 ### `MarkdownField`
 

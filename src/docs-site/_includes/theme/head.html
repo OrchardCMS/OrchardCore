@@ -1,0 +1,15 @@
+{%- unless description %}{% assign summary = content | split: "<!-- text -->" | last | excerpt | strip_html | strip_newlines | strip | truncate: 160 | default: heading %}
+<meta name="description" content="{{ summary }}">
+{%- endunless %}
+<meta property="og:type" content="article">
+<meta property="og:description" content="{{ summary }}">
+<meta property="og:image" content="{{ '/assets/social-card.png' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="help" type="text/plain" href="/llms.txt">
+<link rel="preload" href="/assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Orchard Core Documentation","url":"https://docs.orchardcore.net/","publisher":{"@type":"Organization","name":"Orchard Core","url":"https://orchardcore.net/","sameAs":["https://github.com/OrchardCMS/OrchardCore","https://twitter.com/OrchardCMS","https://www.youtube.com/@OrchardCore"]}}</script>
+{%- assign crumbs = sidebars[sidebar] | nav_breadcrumbs: url %}
+{%- if crumbs.size > 0 %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{% for item in crumbs %}{"@type":"ListItem","position":{{ forloop.index }},"name":{{ item.label | json }}{% if item.link %},"item":{{ item.link | absolute_url | json }}{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
+{%- endif %}
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/en/*"},"eagerness":"moderate"}]}</script>

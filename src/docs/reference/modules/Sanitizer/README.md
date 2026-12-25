@@ -1,3 +1,8 @@
+---
+aliases: ../core/Sanitizer/
+moved_from: /reference/core/Sanitizer/
+---
+
 # HTML sanitizer
 
 An HTML Sanitizer is available as part of the Orchard Core Infrastructure.

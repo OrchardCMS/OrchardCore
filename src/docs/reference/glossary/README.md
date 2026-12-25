@@ -1,3 +1,8 @@
+---
+aliases: ../glossary/
+moved_from: /glossary/
+---
+
 # Glossary
 
 A list of terms and concepts that you can find in Orchard Core.

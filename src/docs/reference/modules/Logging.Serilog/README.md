@@ -1,6 +1,8 @@
 ---
 packages:
   - OrchardCore.Logging.Serilog
+aliases: ../core/Logging.Serilog/
+moved_from: /reference/core/Logging.Serilog/
 ---
 
 # Serilog logging

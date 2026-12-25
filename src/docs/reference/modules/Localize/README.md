@@ -203,7 +203,7 @@ namespace MyNamespace
 }
 ```
 
-#### PO file
+#### PO file {#po-file_1}
 
 ```
 msgctxt "MyNamespace.MyService"

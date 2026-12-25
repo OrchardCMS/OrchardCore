@@ -1,3 +1,8 @@
+---
+aliases: ../resources/meeting/
+moved_from: /resources/meeting/
+---
+
 # Developer meetings
 
 Every week, we organize 2 meetings on <http://orchardcore.net/meeting>.  

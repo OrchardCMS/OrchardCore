@@ -1,6 +1,7 @@
 ---
 packages:
   - OrchardCore.DisplayManagement
+aliases: ../core/DisplayManagement/
 ---
 
 # Display management

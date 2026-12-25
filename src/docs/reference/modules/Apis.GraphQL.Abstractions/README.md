@@ -1,3 +1,8 @@
+---
+aliases: ../core/Apis.GraphQL.Abstractions/
+moved_from: /reference/core/Apis.GraphQL.Abstractions/
+---
+
 # GraphQL
 
 ## Queries

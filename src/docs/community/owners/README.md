@@ -1,3 +1,8 @@
+---
+aliases: ../resources/owners/
+moved_from: /resources/owners/
+---
+
 # Owners
 
 The below table lists the different code/features areas and their owners:

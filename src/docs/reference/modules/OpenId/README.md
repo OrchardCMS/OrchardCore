@@ -207,7 +207,7 @@ A sample of OpenID Connect Scope recipe step:
 
 ### Configuring certificates
 
-#### Windows / IIS
+#### Windows / IIS {#windows-iis}
 
 Several tools are available for generating a signing certificate on Windows and/or IIS, for example:
 

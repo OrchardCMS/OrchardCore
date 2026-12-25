@@ -88,7 +88,7 @@ TheBlogTheme is based on the [Start Bootstrap Clean Blog Theme](https://startboo
 - Liquid templates, in the TheBlogTheme source code
 - Bootstrap
 
-### Blog - Lucene query recipe
+### Blog - Lucene query recipe {#blog-lucene-query-recipe}
 
 The Lucene Query recipe is an optional recipe in the TheBlogTheme.
 This recipe runs the Blog Lucene Search recipe and as an example,
@@ -99,7 +99,7 @@ the recipe replaces the RecentBlogPosts SQL query with a Lucene query.
 - Runs the Blog Lucene Search recipe
 - Replace RecentBlogPosts SQL query with Lucene
 
-### Blog - Lucene search recipe
+### Blog - Lucene search recipe {#blog-lucene-search-recipe}
 
 The Lucene Search recipe is an optional recipe in the TheBlogTheme.
 This recipe enables the Lucene feature and creates Search setting, Lucene indices and permissions.

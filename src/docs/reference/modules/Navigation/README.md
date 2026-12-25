@@ -403,7 +403,7 @@ var shape = await _shapeFactory.BreadcrumbAsync("RecordsEdit", items, heading: "
 
 The caller must supply the complete ordered sequence, including its terminal current node, with authorized `Href` values and `IsCurrent` already resolved, keeping the last node unlinked. This API does not append an explicit title node, invoke providers, build a trail from a name, load parent entities, authorize links, add the Dashboard node, or register the browser title. Prefer the tag helper with `title` and inline ancestors when authoring a view.
 
-### Theming
+### Theming {#theming_1}
 
 The trail renders as the `Breadcrumb` shape, with one `BreadcrumbItem` shape per node. Both carry alternates built from the name of the trail, so a single screen can be templated on its own.
 

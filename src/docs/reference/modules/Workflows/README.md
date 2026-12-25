@@ -472,7 +472,7 @@ A specialized type of activity.
 Like tasks, events can perform actions, but typically all they do is halt the workflow, awaiting an event to happen before continuing on to the next activity.  
 When an event is configured as the starting activity of a workflow, that workflow is started when that event is triggered.
 
-### Workflow designer
+### Workflow designer {#workflow-designer_1}
 
 The editor that allows you to create and manage a workflow definition visually. See [Workflow Designer](#workflow-designer).
 
@@ -542,7 +542,7 @@ When a workflow executes, each activity can set property values to the workflow 
 Each activity can set and access these properties, allowing a workflow to compute and retrieve information that can then be processed by other activities further down the chain.  
 This is analogous to a function setting local variables.
 
-### Variables
+### Variables {#variables_1}
 
 Variables are typed workflow properties that a workflow declares, with default values. See [Variables](#variables).
 
@@ -832,16 +832,16 @@ The following activities are available with any default Orchard installation:
 | Set Property                  | Task  | Evaluate a JavaScript or Liquid expression and store the result into workflow properties. |
 | Set Variable                  | Task  | Evaluate a JavaScript or Liquid expression and store the result into a [workflow variable](#variables). |
 | While Loop                    | Task  | Iterate while a JavaScript or Liquid condition is true.                             |
-| **HTTP Workflow Activities**  | *     | *                                                                                   | * |
+| **HTTP Workflow Activities**  | *     | *                                                                                   |
 | HTTP Redirect                 | Task  | Redirect the user agent to the specified URL (301/302).                             |
 | HTTP Request                  | Task  | Perform a HTTP request to a given URL.                                              |
 | Filter Incoming HTTP Request  | Event | Executes when the specified HTTP request comes in. Similar to an MVC Action Filter. |
 | Signal                        | Event | Executes when a signal is triggered.                                                |
-| **Email**                     | *     | *                                                                                   | * |
+| **Email**                     | *     | *                                                                                   |
 | Send Email                    | Task  | Send an email.                                                                      |
-| **Timer Workflow Activities** | *     | *                                                                                   | * |
+| **Timer Workflow Activities** | *     | *                                                                                   |
 | Timer                         | Event | Executes repeatedly according to a specified cron expression. The timers are evaluated every minute by the **Workflow timers** [job](../Jobs/README.md), on a single server whatever their number. |
-| **Contents**                  | *     | *                                                                                   | * |
+| **Contents**                  | *     | *                                                                                   |
 | Content Created               | Event | Executes when content is created.                                                   |
 | Content Deleted               | Event | Executes when content is deleted.                                                   |
 | Content Published             | Event | Executes when content is published.                                                 |
@@ -851,7 +851,7 @@ The following activities are available with any default Orchard installation:
 | Create Content                | Task  | Create a content item.                                                              |
 | Delete Content                | Task  | Delete a content item.                                                              |
 | Publish Content               | Task  | Publish a content item.                                                             |
-| **User**                      | *     | *                                                                                   | * |
+| **User**                      | *     | *                                                                                   |
 | ValidateUser                  | Task  | Used to check if the user is logged in and has the specified role(s).               |
 
 ### Securing the HTTP Request Task

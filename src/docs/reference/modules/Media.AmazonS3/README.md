@@ -269,7 +269,7 @@ Cache files are only removed for a tenant when removing the tenant itself if you
 
 :::
 
-### Configuration
+### Configuration {#configuration_1}
 
 The following configuration values are used by default and can be customized:
 

@@ -1,3 +1,8 @@
+---
+aliases: ../guides/contributing/benchmarking/
+moved_from: /guides/contributing/benchmarking/
+---
+
 # Benchmarking
 
 To measure how fast Orchard Core is (usually, it's pretty fast :)), we employ some benchmarking. You can help extend the benchmarking suite too! (See the [code contribution guidelines](contributing-code.md).)

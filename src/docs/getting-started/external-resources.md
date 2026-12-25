@@ -1,3 +1,8 @@
+---
+aliases: ../resources/tutorials/
+moved_from: /resources/tutorials/
+---
+
 # External resources
 
 If you want to learn or improve your knowledge about Orchard Core, you can follow some tutorials.

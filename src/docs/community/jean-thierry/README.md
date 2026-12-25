@@ -1,4 +1,4 @@
-# In honor of Jean-Thierry Kéchichian
+# In honor of Jean-Thierry Kéchichian {#in-honor-of-jean-thierry-kechichian}
 
 ![Jean-Thierry Kéchichian](images/profile.png)
 

@@ -1,6 +1,6 @@
 ---
-displayed_sidebar: null
-hide_table_of_contents: true
+sidebar: false
+outline: false
 ---
 
 # Orchard Core

@@ -1,3 +1,8 @@
+---
+aliases: ../core/Shells/
+moved_from: /reference/core/Shells/
+---
+
 # Shells configuration providers
 
 The Azure Shells Configuration and Database Shells Configuration providers allow hosting of shell / tenant

@@ -1,6 +1,8 @@
 ---
 packages:
   - OrchardCore.DisplayManagement
+aliases: ../core/Placement/
+moved_from: /reference/core/Placement/
 ---
 
 # Placement
@@ -668,7 +670,7 @@ The `.Column()` method parameters are: `name`, `position`, `width`. For example,
 
 Methods can be called in any order after `.Zone()`. Levels can be skipped (e.g., `.Zone().Card()` without a `.Tab()` is valid).
 
-### Examples
+### Examples {#examples_1}
 
 Place a shape at position 5 in the Content zone:
 

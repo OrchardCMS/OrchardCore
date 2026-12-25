@@ -683,7 +683,7 @@ The following properties are available on the `TrackingConsent` object.
 | `CookieName`      | `ConsentCookie` | The name of the consent cookie.                       |
 | `CookieValue`     | `true`          | The value of the consent cookie.                      |
 
-#### Usage
+#### Usage {#usage_1}
 
 Here is an example of how to use the `TrackingConsent` object in a Liquid template:
 

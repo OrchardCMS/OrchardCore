@@ -92,7 +92,7 @@ For more information please refer to [Configuration](../Configuration/README.md)
 
 Google module settings can be configured using the `Settings` recipe step:
 
-### Google authentication
+### Google authentication {#google-authentication_1}
 
 ```json
 {
@@ -117,7 +117,7 @@ Google module settings can be configured using the `Settings` recipe step:
 | `CallbackPath` | String  | The request path where the user-agent will be returned after authentication. |
 | `SaveTokens`   | Boolean | Whether to save the access and refresh tokens.                               |
 
-### Google Analytics
+### Google Analytics {#google-analytics_1}
 
 ```json
 {
@@ -136,7 +136,7 @@ Google module settings can be configured using the `Settings` recipe step:
 |--------------|--------|-------------------------------------------------|
 | `TrackingID` | String | The Google Analytics tracking ID. **Required.** |
 
-### Google Tag Manager
+### Google Tag Manager {#google-tag-manager_1}
 
 ```json
 {

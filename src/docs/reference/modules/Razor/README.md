@@ -1,3 +1,8 @@
+---
+aliases: ../core/Razor/
+moved_from: /reference/core/Razor/
+---
+
 # Razor helpers
 
 Many extensions methods are available in Razor with `@Orchard`.

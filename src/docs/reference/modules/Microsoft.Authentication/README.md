@@ -179,7 +179,7 @@ Both Microsoft Account and Microsoft Entra ID settings can also be configured us
 | `CallbackPath` | String  | The request path where the user-agent will be returned after authentication.               |
 | `SaveTokens`   | Boolean | Whether to save the access and refresh tokens.                                             |
 
-## Microsoft Account & Microsoft Entra ID (Azure Active Directory) settings configuration
+## Microsoft Account & Microsoft Entra ID (Azure Active Directory) settings configuration {#microsoft-account-microsoft-entra-id-azure-active-directory-settings-configuration}
 
 The `OrchardCore.Microsoft.Authentication` module allows the user to use configuration values to override the settings configured from the admin area by calling the `ConfigureMicrosoftAccountSettings()` or `ConfigureAzureADSettings()` extension methods on `OrchardCoreBuilder` when initializing the app.
 
