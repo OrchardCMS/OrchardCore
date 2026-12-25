@@ -4,7 +4,7 @@ using OrchardCore.Tests.Functional.Helpers;
 namespace OrchardCore.Tests.Functional.Tests.Cms;
 
 // Covers the browser validation of the admin forms with tabs: the browser can't focus an invalid field of a hidden tab,
-// so the admin theme shows its tab first (invalidFields.ts). Uses the PartToggleEditorTests recipe for its ToggleContainer
+// so the admin themes show its tab first (invalidFields.ts). Uses the PartToggleEditorTests recipe for its ToggleContainer
 // content type, whose BagPart items have tabs of their own.
 public sealed class AdminTabsTests : CmsTestBase<PartToggleEditorTestsFixture>, IClassFixture<PartToggleEditorTestsFixture>
 {
@@ -81,6 +81,43 @@ public sealed class AdminTabsTests : CmsTestBase<PartToggleEditorTestsFixture>, 
         await Assertions.Expect(latitude).ToBeFocusedAsync();
 
         await page.CloseAsync();
+    }
+
+    [Fact]
+    public async Task Save_InvalidFieldInHiddenTabOfTheOldAdmin_ShowsItsTab()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+        await SetAdminThemeAsync(page, "TheOldAdmin");
+
+        try
+        {
+            await page.GotoAndAssertOkAsync("/Admin/Settings/general");
+            await Assertions.Expect(page.Locator("script[src*='/TheOldAdmin/js/theoldadmin/']")).ToHaveCountAsync(1);
+
+            var cdnBaseUrl = page.Locator("#ISite_CdnBaseUrl");
+
+            await Tab(page, "Resources").ClickAsync();
+            await cdnBaseUrl.FillAsync("/cdn");
+            await Tab(page, "Site").ClickAsync();
+            await Assertions.Expect(cdnBaseUrl).ToBeHiddenAsync();
+
+            await page.ClickSaveAsync();
+            await Assertions.Expect(cdnBaseUrl).ToBeVisibleAsync();
+            await Assertions.Expect(cdnBaseUrl).ToBeFocusedAsync();
+        }
+        finally
+        {
+            await SetAdminThemeAsync(page, "TheAdmin");
+            await page.CloseAsync();
+        }
+    }
+
+    private static async Task SetAdminThemeAsync(IPage page, string theme)
+    {
+        await page.GotoAndAssertOkAsync("/Admin/Themes");
+        await page.Locator($"form[action*='SetCurrentTheme/{theme}'] button").ClickAsync();
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
     }
 
     private static ILocator Tab(IPage page, string name)
