@@ -148,6 +148,16 @@ msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
 msgid "Content item info"
 msgstr ""
 
+#: ContentsLocalizationSources.cs
+msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
+msgid "Content version pruning"
+msgstr ""
+
+#: ContentsLocalizationSources.cs
+msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
+msgid "Deletes the old versions of content items that are neither the latest nor the published one."
+msgstr ""
+
 #. Card name.
 #: ContentsLocalizationSources.cs
 msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
@@ -448,11 +458,6 @@ msgstr ""
 #: VersionPruning/ContentVersionPruningPermissions.cs
 msgctxt "OrchardCore.Contents.VersionPruning.ContentVersionPruningPermissions"
 msgid "Manage content version pruning settings"
-msgstr ""
-
-#: VersionPruning/Tasks/ContentVersionPruningBackgroundTask.cs
-msgctxt "OrchardCore.Contents.VersionPruning.Tasks.ContentVersionPruningBackgroundTask"
-msgid "Content Version Pruning Background Task"
 msgstr ""
 
 #: Views/Admin/Create.cshtml

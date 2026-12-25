@@ -157,6 +157,8 @@ Find the feature by the name shown in **Tools → Features**. The categories are
 | **Markdown** (`OrchardCore.Markdown`) | Adds the Markdown body part and field, so editors can format text with Markdown, a simple writing syntax. | [Edit text](../content/editing-text.md) |
 | **Media** (`OrchardCore.Media`) | Adds the media library, where you upload, organize and pick images and files, and the Media field that attaches them to content. | [Media library](../media/media-library.md) |
 | **Media Cache** (`OrchardCore.Media.Cache`) | Keeps local copies of media files stored in the cloud, so the site doesn't fetch them each time; turns on with cloud storage. | [Media settings](../media/media-settings.md) |
+| **Media ImageSharp Image Processing** (`OrchardCore.Media.ImageSharp`) | Turned on automatically by the Media feature. Resizes and converts images; no screen of its own. | [Media settings](../media/media-settings.md) |
+| **Media NetVips Image Processing** (`OrchardCore.Media.NetVips`) | Resizes and converts images with another image library instead of the default one. No screen of its own; ask your IT team before turning it on. | [Media settings](../media/media-settings.md) |
 | **Media SignalR** (`OrchardCore.Media.SignalR`) | Updates an open media library by itself when someone uploads, renames, moves or deletes a file, without reloading the page. | [Media library](../media/media-library.md) |
 | **Media Slugify** (`OrchardCore.Media.Slugify`) | Turns the names of new media files and folders into web-friendly names: lowercase, with dashes and without special characters. | [Media settings](../media/media-settings.md) |
 | **Media TUS Uploads** (`OrchardCore.Media.Tus`) | Makes media uploads resumable: you can pause an upload, and an interrupted upload continues where it stopped. | [Media library](../media/media-library.md) |
@@ -396,6 +398,7 @@ Find the feature by the name shown in **Tools → Features**. The categories are
 | Feature | What it does | User manual page |
 | --- | --- | --- |
 | **Background Tasks** (`OrchardCore.BackgroundTasks`) | Lets you see the site's scheduled background jobs, run them, turn them off and change their schedule, in **Tools → Background tasks**. | [Background tasks](../settings/background-tasks.md) |
+| **Jobs** (`OrchardCore.Jobs`) | Runs work in the background once, even on several servers, and keeps the history of each run. Lets you follow, cancel and rerun the runs, run jobs, and schedule them, in **Tools → Jobs**. | [Jobs](../settings/jobs.md) |
 
 ### Theming
 

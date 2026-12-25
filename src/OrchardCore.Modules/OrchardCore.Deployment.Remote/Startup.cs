@@ -1,7 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using OrchardCore.Admin;
-using OrchardCore.Deployment.Remote;
 using OrchardCore.Deployment.Remote.Services;
 using OrchardCore.Deployment.Remote.Models;
 using OrchardCore.Deployment.Remote.Drivers;
@@ -12,7 +11,7 @@ using OrchardCore.Modules;
 using OrchardCore.Navigation;
 using OrchardCore.Security.Permissions;
 
-namespace OrchardCore.Deployment;
+namespace OrchardCore.Deployment.Remote;
 
 public sealed class Startup : StartupBase
 {

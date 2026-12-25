@@ -37,7 +37,7 @@ Keep the description short, a sentence or two saying what the recipe does: the a
 {
   "name": "MediaApiStandalone",
   "displayName": "Media API — Standalone external app",
-  // Re-declares the 'media_gallery' client with the callback addresses of the app added.
+  // Redeclares the 'media_gallery' client with the callback addresses of the app added.
   "description": "Lets the media gallery run as a standalone application on its own origin.",
   "issetuprecipe": false,
   "steps": []
@@ -93,6 +93,10 @@ The following methods are commonly used in `js` expressions. They are JavaScript
 Environment variables are only available through `configuration` when they are part of the `OrchardCore` section. For example, an `OrchardCore__MY_ENV_VAR` environment variable can be read with `[js:configuration('MY_ENV_VAR')]`, but a root-level `MY_ENV_VAR` variable is not exposed to the tenant configuration. See the [Configuration](../Configuration/README.md) documentation for more details.
 
 ---
+
+## Running a recipe from the admin
+
+The recipes of the enabled features are listed under **Tools** > **Recipes**, where they can be run. When the [Jobs](../Jobs/README.md) feature is enabled, a recipe runs in the background, as a run of the **Recipe** job: a long recipe doesn't make the request wait, a recipe that is already running is not started again, and the page links to the run, which tells how the recipe went. Otherwise the recipe runs in the request.
 
 ## Unknown steps
 

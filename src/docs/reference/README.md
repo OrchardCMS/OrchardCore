@@ -112,6 +112,7 @@ Here's a categorized overview of all built-in Orchard Core features at a glance.
 - [Shells](modules/Shells/README.md)
 - [Workflows](modules/Workflows/README.md)
 - [Background tasks](modules/BackgroundTasks/README.md)
+- [Jobs](modules/Jobs/README.md)
 - [URL rewriting](modules/UrlRewriting/README.md)
 
 ### Hosting and operations

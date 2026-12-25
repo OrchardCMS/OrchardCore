@@ -7,7 +7,7 @@ technical_manual:
 
 # Background tasks
 
-Background tasks are jobs the site runs on its own, on a schedule, without anyone opening a page: publishing content scheduled for later, cleaning up old audit trail events, abandoned uploads and old content versions, refreshing search indexes, running timed workflows. The features you turn on add their own tasks. **Tools → Background tasks** shows them all, tells you when each one last ran and whether it worked, and lets you run, pause or reschedule them.
+Background tasks are work the site runs on its own, on a schedule, on each of its servers, without anyone opening a page: looking for content scheduled to be published or archived, cleaning up abandoned uploads, refreshing the search indexes each server keeps. The features you turn on add their own tasks. The work that must happen once, even on several servers, such as cleaning up old audit trail events and old content versions, or running timed workflows, runs as [jobs](jobs.md) instead. **Tools → Background tasks** shows them all, tells you when each one last ran and whether it worked, and lets you run, pause or reschedule them.
 
 | | |
 | --- | --- |
@@ -55,6 +55,8 @@ Many features depend on their task. For example, while **Content Items Archiver*
 
 :::
 
+A task that its feature can't work without, such as **Jobs**, is always enabled and keeps its schedule: its row has **Details** in place of **Edit** and **Disable**.
+
 ## See the details of a task
 
 1. In the task's row, open the **Actions** menu and click **Details**.
@@ -81,7 +83,7 @@ You see *The task has been updated.* The **Next run** in the list follows the ne
 | --- | --- |
 | **Title** | The name shown in the list. |
 | **Description** | The description shown in the list. |
-| **Schedule** | When the task runs, as a cron expression (see below). It must be valid, otherwise you see *The schedule must be a valid cron expression.* Click **Reset schedule** to go back to the task's default schedule. |
+| **Schedule** | When the task runs, as a cron expression (see below). It must be valid, otherwise you see *The schedule must be a valid cron expression.* Below the field, the editor describes the schedule and shows its next occurrences. Pick **Default** in **Common schedules** to go back to the task's default schedule. |
 | **Use tenant pipeline** | For developers. Prepares the site's routes before the task runs, so the task can build page addresses. Leave it as it is. |
 
 On the **Advanced** tab:

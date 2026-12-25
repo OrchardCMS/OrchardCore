@@ -46,6 +46,8 @@ The **Localization** feature also translates the admin screens and the theme's b
 
 ## Make a content type translatable
 
+Only content types with the **Localization** part can be translated. When you turn on the **Content Localization** feature, a message reminds you to add the part and links to the content types.
+
 1. Open **Design → Content definition → Content types** and click **Edit** on the type.
 2. Click **Add parts**, tick **Localization** and click **Add selected parts**. The part is added right away; there is nothing else to save.
 

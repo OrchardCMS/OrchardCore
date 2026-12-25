@@ -125,6 +125,8 @@ This class is responsible for:
 
 * Converting the admin node info in the database to menuItems and adding them to the global builder.
 
+* Setting the id of the menu item to the `UniqueId` of the node, so that a template can target it, e.g. `NavigationItemText_Id-[UniqueId].cshtml`. A node that builds several menu items adds a suffix, separated by an underscore, to keep their ids unique, e.g. `[UniqueId]_[ContentType]`.
+
 * Calling the same `BuildNavigationAsync()` method on each of their AdminNode's children.
 
 This pattern ensures that at the end of the process the full tree will be processed.
@@ -160,6 +162,7 @@ public Task BuildNavigationAsync(MenuItem menuItem, NavigationBuilder builder, I
         }
 
         // Add the actual link.
+        itemBuilder.Id(node.UniqueId);
         itemBuilder.Url(nodeLinkUrl);
         itemBuilder.Priority(node.Priority);
         itemBuilder.Position(node.Position);

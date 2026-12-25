@@ -30,6 +30,8 @@ The built-in **General** group is available in the admin under **Settings → Ge
 | `AppendVersion`     | Whether to append a version token to static asset URLs for cache busting.   |
 | `CacheMode`         | The default caching behavior for resources.                                 |
 
+`BaseUrl` and `CdnBaseUrl` are stored as they are set. The editor only accepts absolute `http` or `https` URLs without a query or a fragment, or an empty value that removes them, while the `Settings` recipe step and deployments store the value they get. As the CDN base URL is prefixed to the URLs written in the tags of scripts and stylesheets, a value that contains characters not allowed in a URL, such as `"` or `<`, or a scheme other than `http` or `https`, is ignored and a warning is logged.
+
 A separate **Debugging** group exposes diagnostic options.
 
 ## Permissions

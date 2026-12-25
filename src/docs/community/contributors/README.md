@@ -1,7 +1,7 @@
 # Contributors ✨
 
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-414-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-415-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/docs/en/emoji-key))!
@@ -576,6 +576,9 @@ You can add new contributors by [using the All Contributors bot](https://allcont
       <td align="center" valign="top" width="16.66%"><a href="http://alisalarvand.com/"><img src="https://avatars.githubusercontent.com/u/8214930?v=4&size=100" width="100px" height="100px" alt="Ali Salarvand"/><br /><sub><b>Ali Salarvand</b></sub></a><br /><a href="https://github.com/OrchardCMS/OrchardCore/commits?author=salarvand" title="Code">💻</a></td>
       <td align="center" valign="top" width="16.66%"><a href="https://github.com/NginxL"><img src="https://avatars.githubusercontent.com/u/8777777?v=4&size=100" width="100px" height="100px" alt="NginxL"/><br /><sub><b>NginxL</b></sub></a><br /><a href="https://github.com/OrchardCMS/OrchardCore/commits?author=NginxL" title="Code">💻</a></td>
       <td align="center" valign="top" width="16.66%"><a href="https://heek1.github.io/"><img src="https://avatars.githubusercontent.com/u/173942343?v=4&size=100" width="100px" height="100px" alt="Vlad"/><br /><sub><b>Vlad</b></sub></a><br /><a href="https://github.com/OrchardCMS/OrchardCore/commits?author=Heek1" title="Code">💻</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="16.66%"><a href="https://sakthikarthick3107.netlify.app/"><img src="https://avatars.githubusercontent.com/u/117448824?v=4&size=100" width="100px" height="100px" alt="Sakthikarthick"/><br /><sub><b>Sakthikarthick</b></sub></a><br /><a href="https://github.com/OrchardCMS/OrchardCore/commits?author=Sakthikarthick3107" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>

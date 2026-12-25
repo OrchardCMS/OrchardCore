@@ -196,7 +196,7 @@ Each publish of a versionable content type keeps the previous version. Over time
 | **Archived versions to keep per item** | How many of the most recent old versions to keep for each item, whatever their age. The default is 1. Set 0 to keep none. |
 | **Content types to prune** | The content types to clean up. When none is ticked, nothing is deleted. |
 
-The latest version and the published version of an item are never deleted. The cleanup runs as the **Content Version Pruning Background Task**, which you can see in **Tools → Background tasks**, see [Background tasks](../settings/background-tasks.md).
+The latest version and the published version of an item are never deleted. The cleanup runs as the **Content version pruning** job, whose schedule is disabled by default: enable it in **Tools → Jobs → Schedules**, see [Jobs](../settings/jobs.md).
 
 :::warning
 

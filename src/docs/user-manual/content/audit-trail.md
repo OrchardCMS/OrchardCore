@@ -36,7 +36,7 @@ The **Content** events are **Created**, **Saved**, **Published**, **Unpublished*
 
 ### Keep the audit trail small
 
-Old events are deleted once a day by a background task.
+Old events are deleted once a day by the **Audit trail trimming** job, see [Jobs](../settings/jobs.md).
 
 | Setting | What it does |
 | --- | --- |

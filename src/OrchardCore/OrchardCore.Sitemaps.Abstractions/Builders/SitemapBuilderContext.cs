@@ -9,8 +9,8 @@ public class SitemapBuilderContext
 
     /// <summary>
     /// Gets or sets the scheme and host the sitemap URLs start with, without a trailing slash.
-    /// Builders append root-relative paths to it, so a trailing slash, as in
-    /// <c>ISite.BaseUrl</c>, is removed.
+    /// Builders append root-relative paths to it, so a trailing slash, which
+    /// <c>ISite.BaseUrl</c> can have, is removed.
     /// </summary>
     public string HostPrefix
     {

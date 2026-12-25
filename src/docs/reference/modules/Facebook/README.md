@@ -154,6 +154,48 @@ Facebook settings can be configured using the `Settings` recipe step:
 | `ConversionsApiAccessToken`   | String | The Meta Conversions API access token, generated from the Events Manager. Stored encrypted.            |
 | `ConversionsApiTestEventCode` | String | Optional test event code from the Events Manager "Test Events" tab. Remove it before going live.       |
 
+### FacebookCoreSettings recipe step
+
+The core settings can also be set with the `FacebookCoreSettings` recipe step, which is the format of the plans exported with the **Facebook login settings** deployment step:
+
+```json
+{
+  "steps": [
+    {
+      "name": "FacebookCoreSettings",
+      "AppId": "your-app-id",
+      "AppSecretSecretName": "Facebook.AppSecret",
+      "FBInit": true,
+      "FBInitParams": "status: true,\nxfbml: true,\nautoLogAppEvents: true",
+      "SdkJs": "sdk.js",
+      "Version": "v3.2"
+    }
+  ]
+}
+```
+
+The step reads the properties of the [core settings](#core-settings), and `AppSecretSecretName`, the name of the secret of the [Secrets](../Secrets/README.md) module that contains the app secret. It takes precedence over `AppSecret`. The plan only contains the name of the secret, so the secret itself must also exist in the site that imports the plan, see the [Secrets deployment step](../Secrets/README.md#deployment-step).
+
+The step keeps the current value of `AppSecretSecretName` when it's omitted. To stop using a secret of the Secrets module and use `AppSecret` instead, set `AppSecretSecretName` to an empty string.
+
+### FacebookLoginSettings recipe step
+
+The login settings can also be set with the `FacebookLoginSettings` recipe step, when the **Meta Login** feature is enabled:
+
+```json
+{
+  "steps": [
+    {
+      "name": "FacebookLoginSettings",
+      "CallbackPath": "/signin-facebook",
+      "SaveTokens": false
+    }
+  ]
+}
+```
+
+The step reads the properties of the [login settings](#login-settings). It keeps the current value of `SaveTokens` when it's omitted. When `CallbackPath` is omitted, it's reset, and the default path is used.
+
 ## Meta settings configuration
 
 The `OrchardCore.Facebook` module allows the user to use configuration values to override the settings configured from the admin area by calling the `ConfigureFacebookSettings()` extension method on `OrchardCoreBuilder` when initializing the app.

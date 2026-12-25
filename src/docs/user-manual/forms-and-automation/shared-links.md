@@ -45,7 +45,7 @@ The message *The link to '...' no longer works.* appears, and the row shows **Re
 1. In the link's row, open the **Actions** menu and click **Delete**.
 2. Confirm with **Ok**.
 
-The message *The link to '...' was deleted.* appears, and the link and its file are deleted. You don't need to clean up by hand: a background task deletes every link, and its file, a day after the link stops working (expired, used up or revoked).
+The message *The link to '...' was deleted.* appears, and the link and its file are deleted. You don't need to clean up by hand: the **Shared links cleanup** job deletes every link, and its file, a day after the link stops working (expired, used up or revoked).
 
 **View the source**, in the same menu, opens what shared the link, such as the pipeline.
 

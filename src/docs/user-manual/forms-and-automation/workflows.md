@@ -175,14 +175,14 @@ The **Activities** list groups activities by category. A category appears only w
 
 ## Trim old instances
 
-Instances pile up over time. A background task deletes old ones once a day.
+Instances pile up over time. The **Workflow trimming** job deletes old ones once a day, see [Jobs](../settings/jobs.md).
 
 1. Open **Settings → Workflow trimming**.
 2. Set the **Retention period**: the number of days an instance is kept (90 by default).
 3. Under **Statuses**, check the statuses of the instances to delete: **Idle**, **Starting**, **Resuming**, **Executing**, **Halted**, **Finished**, **Faulted**, **Aborted**.
 4. Click **Save**.
 
-**Last run** shows when the task last ran. Check **Disable** to stop trimming.
+**Last run** shows when the job last ran. Check **Disable** to stop trimming.
 
 :::warning
 

@@ -80,7 +80,7 @@ Your browser downloads a `.zip` file with what the steps export, including the m
 2. Under **Select a file**, choose the `.zip` file (a `.json` recipe file works too).
 3. Click **Import**.
 
-*Deployment package imported.* means it worked. If something's wrong, the message lists the errors, such as a content type that doesn't exist on the destination. Fix the plan (for example add **Update content definitions**) and try again.
+*Deployment package imported.* means it worked. With the [Jobs](../settings/jobs.md) feature on, the import runs in the background instead: click **View its run** in the message, and wait until its status is **Succeeded**. If something's wrong, the message, or the page of the run, lists the errors, such as a content type that doesn't exist on the destination. Fix the plan (for example add **Update content definitions**) and try again.
 
 **Tools → Deployments → JSON import** does the same with JSON you paste in the **JSON** box, which is handy for a small recipe someone sent you.
 
