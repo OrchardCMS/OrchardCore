@@ -59,8 +59,9 @@ public sealed class BuildIntegrationTests
         Assert.Equal("Catalog content", ReadResource(assembly, "RazorModule.Localization.pot"));
         Assert.Equal("Other content", ReadResource(assembly, "module.asset.Other.pot"));
 
-        var items = await RequireSuccessAsync(["msbuild", project, "-t:Build", "-getItem:ModuleAssetFiles", "--nologo", .. arguments]);
-        using var document = JsonDocument.Parse(items);
+        var items = Path.Combine(workspace.DirectoryPath, "items.json");
+        await RequireSuccessAsync(["msbuild", project, "-t:Build", "-getItem:ModuleAssetFiles", "-getResultOutputFile:" + items, "--nologo", .. arguments]);
+        using var document = JsonDocument.Parse(await File.ReadAllTextAsync(items, TestContext.Current.CancellationToken));
         var assets = document.RootElement.GetProperty("Items").GetProperty("ModuleAssetFiles")
             .EnumerateArray().Select(item => item.GetProperty("FullPath").GetString()).ToArray();
         Assert.DoesNotContain(Path.Combine(workspace.DirectoryPath, catalog.Replace('/', Path.DirectorySeparatorChar)), assets);
