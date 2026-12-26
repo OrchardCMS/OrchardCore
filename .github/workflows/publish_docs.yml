@@ -1,0 +1,58 @@
+name: Publish Documentation
+
+# Builds the docs site from main and publishes it to GitHub Pages, at https://docs.orchardcore.net/.
+
+on:
+  push:
+    paths:
+      - 'src/docs/**'
+      - 'src/docs-site/**'
+      - '.github/workflows/publish_docs.yml'
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A deployment that has started is never cancelled, and only the newest of the waiting ones runs.
+  group: publish_docs
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'OrchardCMS/OrchardCore' && github.ref == 'refs/heads/main'
+    name: Build Documentation
+    runs-on: ubuntu-26.04
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        # The authors and the last update of each page come from the Git history.
+        fetch-depth: 0
+
+    - uses: ./.github/actions/setup-dotnet
+
+    # Fails on broken links and anchors, which keeps the last published docs online.
+    - name: Build Documentation
+      run: |
+        dotnet tool restore
+        dotnet douze build -s .. -w douze.yml --plain
+      working-directory: src/docs-site
+
+    - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      with:
+        path: src/docs-site/_site
+
+  publish:
+    needs: build
+    name: Publish Documentation
+    runs-on: ubuntu-26.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - id: deployment
+      uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

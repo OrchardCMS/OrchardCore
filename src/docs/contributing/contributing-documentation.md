@@ -9,7 +9,7 @@ moved_from: /guides/contributing/contributing-documentation/
 
 First of all, thank you for thinking about contributing to the docs! This is especially valuable while you're still new to Orchard because your experiences and revelations can help other newcomers a lot. Be sure to check out [the general contribution docs](README.md) first.
 
-The [Orchard Core documentation site](https://docs.orchardcore.net/) is built with [Douze](https://sebastienros.github.io/douze/) and served from [Read the Docs](https://readthedocs.org/projects/orchardcore/). The pages are Markdown files under `src/docs`, and the site that shows them (its configuration, navigation, theme and older versions) is under `src/docs-site`.
+The [Orchard Core documentation site](https://docs.orchardcore.net/) is built with [Douze](https://sebastienros.github.io/douze/) and served from [GitHub Pages](https://docs.github.com/en/pages). The pages are Markdown files under `src/docs`, and the site that shows them (its configuration, navigation and theme) is under `src/docs-site`.
 
 :::info
 
@@ -97,7 +97,7 @@ If you open the Orchard Core solution (`OrchardCore.sln` in the root) in Visual 
 
 - To embed YouTube videos, be sure to tick "Enable privacy-enhanced mode." when generating the embed code (this will create a code that references youtube-nocookie.com).
 - The videos of the [Orchard Core YouTube channel](https://www.youtube.com/@OrchardCore) are made in [OrchardCore.Videos](https://github.com/OrchardCMS/OrchardCore.Videos). A page shows one with a `<!-- video:<slug> -->` comment followed by its embed code; keep the comment, because it is how the embed code is updated when the video gets a new version.
-- If you rename or move a documentation page, external links to it will break. Please list the old address in the front matter of the page, which sends its visitors to the new one. For a page that moved from `resources/branding` to `reference/branding`, `aliases` starts from the folder that holds the page, and `moved_from`, which the version menu uses, from the root of the docs:
+- If you rename or move a documentation page, external links to it will break. Please list the old address in the front matter of the page, which sends its visitors to the new one. For a page that moved from `resources/branding` to `reference/branding`, `aliases` starts from the folder that holds the page, and `moved_from`, which matches the page with its old address in other versions of the docs, from the root of the docs:
 
     ```yaml
     ---
@@ -260,21 +260,11 @@ You can get the full docs.orchardcore.net experience locally too. If you are loo
 
 Before you push, run `dotnet douze -s .. -w douze.yml`: it fails on broken links, missing images and pages that aren't in the navigation, like the check of your pull request.
 
-## Versions
+## Publishing
 
-The site shows several versions of the docs, chosen with the version menu:
+The site shows the docs of the `main` branch, at `/en/latest/`. When a change to `src/docs` or `src/docs-site` is merged to `main`, the **Publish Documentation** workflow builds the site and publishes it. If the build fails, the docs that are online stay as they are.
 
-| Address | Version | Pages |
-| --- | --- | --- |
-| `/en/latest/` | The version in development | `src/docs` |
-| `/en/stable/` | The current release | `src/docs-site/versioned_docs/stable` |
-| `/en/2.2/`, `/en/2.1/` | Older releases | `src/docs-site/versioned_docs/2.2`, `src/docs-site/versioned_docs/2.1` |
-
-Change the pages under `src/docs`. Change an older version only to correct something that is wrong for that version. From 4.0 on, make the same correction in its release branch (e.g. `release/4.0`), because its next patch release replaces the pages of the version.
-
-Every release publishes its docs. The tag of the release (e.g. `v4.0.0`) starts the **Create Documentation Version PR** workflow, which opens a pull request to `main` with the docs as they are in that tag. A new major or minor number becomes the stable version, and a patch release updates the docs of its version. Merging the pull request puts them online.
-
-To do the same by hand, run `dotnet run .scripts/docs/new-version.cs -- 4.0 --from <folder>` at the root of the repository, where the folder is a checkout of the tag, and commit the files it changes. Without `--from`, it publishes the docs of the current checkout.
+The site doesn't have the docs of each release. Their addresses, such as `/en/stable/` and `/en/2.2/`, open the same page of the docs of `main`. To read the docs of a release, open the `src/docs` folder of its tag on GitHub, such as [the one of 3.0.1](https://github.com/OrchardCMS/OrchardCore/tree/v3.0.1/src/docs).
 
 ## Submitting a pull request and gathering feedback
 

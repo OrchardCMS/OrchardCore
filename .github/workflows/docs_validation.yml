@@ -1,14 +1,14 @@
 name: Validating Building the Documentation
 
 on:
-  # Run it on main and release pushes too, in case we merge from a branch that's not up-to-date with the target branch
-  # and breaks something after merge (or if we push to main).
+  # Run it on release pushes too, in case we merge from a branch that's not up-to-date with the target branch and breaks
+  # something after merge. publish_docs.yml builds the docs of main.
   push:
     paths:
       - 'src/docs/**'
       - 'src/docs-site/**'
       - '.github/workflows/docs_validation.yml'
-    branches: [ main, release/** ]
+    branches: [ release/** ]
   pull_request:
     paths:
       - 'src/docs/**'

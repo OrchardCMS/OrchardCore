@@ -4,9 +4,8 @@
 
 - **Douze**, in `src/docs-site`. The pages are outside of it, in `src/docs`.
 - `douze.yml`: the steps of the build.
-- `_data/sidebars/`: the navigation, with a file per manual and version. `_data/versions.yml`: the versions and their addresses. `_data/redirects.yml`: the old addresses that no page can list. `_data/theme.yml`: the settings of the theme.
+- `_data/sidebars/`: the navigation, with a file per manual. `_data/versions.yml`: the versions and their addresses. `_data/redirects.yml`: the old addresses that no page can list. `_data/theme.yml`: the settings of the theme.
 - `_includes/`, `static/assets/`: what differs from the docs theme of Douze. `_includes/doc.html` adds the feature IDs, the links between the manuals and the authors.
-- `versioned_docs/`: the docs of released versions. `stable` is the current release.
 - `src/docs/**/_folder.yml`: the front matter shared by the pages of a folder, such as their menu.
 
 Commands, in `src/docs-site`, with the .NET SDK of `global.json`:

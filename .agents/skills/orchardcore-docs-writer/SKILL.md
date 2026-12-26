@@ -7,7 +7,7 @@ description: Authors OrchardCore documentation — User Manual pages for people 
 
 This skill guides you through writing OrchardCore documentation following project conventions.
 
-The docs site is built with **Douze**. The pages live under `src/docs/`; the site (configuration, navigation, theme, older versions) is in `src/docs-site/`. The navigation is **explicit** in `src/docs-site/_data/sidebars`, with a file per manual: the build fails for a page that isn't there.
+The docs site is built with **Douze**. The pages live under `src/docs/`; the site (configuration, navigation, theme) is in `src/docs-site/`. The navigation is **explicit** in `src/docs-site/_data/sidebars`, with a file per manual: the build fails for a page that isn't there.
 
 ## Two manuals
 
@@ -210,7 +210,7 @@ Check the result at phone and desktop widths, in light and dark mode.
 
 ## Moving / renaming a page
 
-List its old address in its front matter, so old links and the version menu still find it. `aliases` starts from the folder that holds the page, `moved_from` from the root of the docs:
+List its old address in its front matter, so old links still find it. `aliases` starts from the folder that holds the page, `moved_from` from the root of the docs:
 
 ```yaml
 ---
@@ -219,9 +219,9 @@ moved_from: /old-folder/old-name/
 ---
 ```
 
-## Versions
+## Publishing
 
-`src/docs` is the version in development (`/en/latest/`). `src/docs-site/versioned_docs` holds the docs of released versions: leave them alone unless something is wrong for that version. The `create_docs_version_pr.yml` workflow publishes the docs of every release tag as a version, with `.scripts/docs/new-version.cs`.
+The site shows the docs of `main`, at `/en/latest/`. The `publish_docs.yml` workflow builds it and publishes it to GitHub Pages for every change of `src/docs` or `src/docs-site` in `main`.
 
 ## Quick Reference
 
