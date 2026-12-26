@@ -261,6 +261,14 @@ The cookies of the `OrchardCore.Admin` module, available through `IOptions<Admin
 | --- | --- | --- |
 | `ListLayout` | `orchardcore_admin_list_layout` | The layout picked for the admin lists. |
 
+#### `Cookies:ContentTypes`
+
+The cookies of the `OrchardCore.ContentTypes` module, available through `IOptions<ContentTypesCookieOptions>`.
+
+| Setting | Default name | Usage |
+| --- | --- | --- |
+| `ListGrouping` | `orchardcore_content_types_grouping` | The grouping by category picked for the content types list. |
+
 #### `Cookies:Themes`
 
 The cookies of the `OrchardCore.Themes` module, also used by the admin themes, available through `IOptions<ThemesCookieOptions>`.

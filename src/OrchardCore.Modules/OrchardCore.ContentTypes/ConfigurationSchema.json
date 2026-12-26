@@ -4,6 +4,22 @@
     "OrchardCore": {
       "type": "object",
       "properties": {
+        "Cookies": {
+          "type": "object",
+          "description": "Configures the names of the cookies used by the tenant, in a section per module. Leave a name empty to keep its default name. Can be set in a section named after a tenant, e.g. 'OrchardCore:MyTenant:Cookies'; names set directly under 'OrchardCore' apply to all tenants. See https://docs.orchardcore.net/en/latest/reference/modules/Configuration/#cookie-names.",
+          "properties": {
+            "ContentTypes": {
+              "type": "object",
+              "description": "The names of the cookies used by the 'OrchardCore.ContentTypes' module.",
+              "properties": {
+                "ListGrouping": {
+                  "type": "string",
+                  "description": "The cookie remembering that a user groups the content types by category. Defaults to 'orchardcore_content_types_grouping'."
+                }
+              }
+            }
+          }
+        },
         "ContentTypes": {
           "type": "object",
           "description": "Configures the default values applied to the content types created from the Content Types admin. The values can also be defined per tenant under 'OrchardCore:{TenantName}:ContentTypes'. See https://docs.orchardcore.net/en/latest/reference/modules/ContentTypes/.",

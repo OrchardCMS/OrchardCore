@@ -1,0 +1,24 @@
+@using OrchardCore.Localization.Data
+
+@inject IDataLocalizer D
+
+@*
+    The header of a category of the content types admin list, when the content types are grouped by category.
+
+    Properties:
+        Category  The category, empty for the content types without one.
+*@
+@{
+    string category = Model.Category;
+}
+
+<h2 class="h6 m-0 text-reset">
+    @if (string.IsNullOrEmpty(category))
+    {
+        @T["Uncategorized"]
+    }
+    else
+    {
+        @D[category, DataLocalizationContext.ContentType]
+    }
+</h2>

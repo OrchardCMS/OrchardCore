@@ -304,6 +304,61 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         await page.CloseAsync();
     }
 
+    [Fact]
+    public async Task ContentTypesGrouping_UserPicksCategory_ListsTypesByCategoryAndKeepsTheChoice()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+        var consoleErrors = page.CollectConsoleErrors();
+        await page.SetAdminListSettingsAsync("List", allowUserSelection: true);
+
+        await page.GotoAndAssertOkAsync("/Admin/ContentTypes/Edit/Article");
+        await page.GetByLabel("Category", new() { Exact = true }).FillAsync("Publishing");
+        await page.ClickSaveAsync();
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        // The types are in a single list until the user groups them.
+        await page.GotoAndAssertOkAsync("/Admin/ContentTypes/List?layout=List");
+        var rows = page.Locator(".admin-list [data-type-name]");
+        var typesCount = await rows.CountAsync();
+        await Assertions.Expect(page.Locator(".list-management-group")).ToHaveCountAsync(0);
+
+        await PickGroupingAsync(page, "Category");
+
+        string[] layouts = ["List", "Grid"];
+        foreach (var layout in layouts)
+        {
+            // The choice is kept, so the list opens the same way without the query string.
+            await page.GotoAndAssertOkAsync($"/Admin/ContentTypes/List?layout={layout}");
+            var groups = page.Locator(".list-management-group");
+            await Assertions.Expect(groups.Locator("h2")).ToHaveTextAsync(["Publishing", "Uncategorized"]);
+            await Assertions.Expect(groups.First.Locator("[data-type-name='Article']")).ToBeVisibleAsync();
+            await Assertions.Expect(rows).ToHaveCountAsync(typesCount);
+            await Assertions.Expect(page.Locator(".admin-list-layout-selector a[title='Grid']")).ToHaveCountAsync(1);
+
+            // A category without any match is hidden with its rows.
+            await page.Locator("#search-box").FillAsync("Article");
+            await Assertions.Expect(groups.First).ToBeVisibleAsync();
+            await Assertions.Expect(groups.Last).ToBeHiddenAsync();
+        }
+
+        await PickGroupingAsync(page, "None");
+        await page.GotoAndAssertOkAsync("/Admin/ContentTypes/List?layout=List");
+        await Assertions.Expect(page.Locator(".list-management-group")).ToHaveCountAsync(0);
+        await Assertions.Expect(rows).ToHaveCountAsync(typesCount);
+
+        Assert.Empty(consoleErrors);
+        await page.CloseAsync();
+    }
+
+    private static async Task PickGroupingAsync(IPage page, string name)
+    {
+        var grouping = page.Locator(".content-types-grouping");
+        await grouping.GetByRole(AriaRole.Button).ClickAsync();
+        await grouping.GetByRole(AriaRole.Link, new() { Name = name, Exact = true }).ClickAsync();
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+    }
+
     private static async Task VerifyFeatureSearchAsync(IPage page)
     {
         var rows = page.Locator(".admin-list [data-filter-value]");
