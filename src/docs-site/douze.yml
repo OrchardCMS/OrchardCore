@@ -5,7 +5,8 @@
 #   dotnet douze serve -s .. -w douze.yml   previews the docs on http://localhost:8080 and updates as you edit them
 #   dotnet douze -s .. -w douze.yml         writes the site to _site
 #
-# The source folder is src: the pages are in docs, those of the released versions in docs-site/versioned_docs.
+# The source folder is src, and the pages are in docs. The steps also read docs-site/versioned_docs, where each folder is a
+# released version of _data/versions.yml. There is none yet.
 
 site:
   url: https://docs.orchardcore.net

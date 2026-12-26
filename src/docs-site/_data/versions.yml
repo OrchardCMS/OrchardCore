@@ -6,11 +6,3 @@
   folder: en/latest
   status: unreleased
   aliases: en/main
-- name: "3.0"
-  folder: en/stable
-  status: stable
-  aliases: [en/3.0, en/v3.0.0, en/v3.0.1, en/3.0.1-temp]
-- name: "2.2"
-  folder: en/2.2
-- name: "2.1"
-  folder: en/2.1

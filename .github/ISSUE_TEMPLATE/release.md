@@ -105,7 +105,6 @@ dotnet run occms
 
 ## Step 7: Post-Release Tasks
 
-- [ ] **Publish the Documentation of the Version**: The release tag starts the [**Create Documentation Version PR** workflow](https://github.com/OrchardCMS/OrchardCore/actions/workflows/create_docs_version_pr.yml), which opens a pull request to `main` with the docs of the new version. Merge it to put them online as the stable version.
 - [ ] **Create New Milestone**: Set up a new milestone for the next release and close the previous one.
 - [ ] **Prepare Documentation for Next Major Version**: Create a new release notes file for the next version in the `OrchardCore.Docs` project (e.g., `/releases/4.0.0.md`). Set `unlisted: true` in its front matter, since it isn't in the navigation yet.
 - [ ] **Update `OrchardCore.Commons.props` for Next Release**: Set `<VersionPrefix></VersionPrefix>` to the next planned release number, but at least a minor one.

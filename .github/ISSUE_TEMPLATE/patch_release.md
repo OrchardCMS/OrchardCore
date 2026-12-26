@@ -72,7 +72,6 @@ assignees: ''
 
 ## Step 6: Housekeeping
 
-- [ ] **Update the Documentation of the Version**: From 4.0 on, the release tag starts the [**Create Documentation Version PR** workflow](https://github.com/OrchardCMS/OrchardCore/actions/workflows/create_docs_version_pr.yml), which opens a pull request to `main` with the docs of the patch release. Merge it to put them online. For a patch of an earlier version, edit its pages in `src/docs-site/versioned_docs` on `main`.
 - [ ] Assign the milestone for the release version to this issue. Create one if it doesn't exist.
 - [ ] Assign the milestone to the issues that were released in the version.
 - [ ] Close the milestone.

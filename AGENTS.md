@@ -334,7 +334,7 @@ The documentation site has two manuals, and both must stay accurate as the code 
 - Describe the current behavior, without "new", "now" or version wording; changes between versions go in the release notes.
 - **Changing the docs theme** (`src/docs-site/_includes/`, `src/docs-site/static/`)? Take colors and radii from the tokens in `src/docs-site/static/assets/site.css`, and follow the design rules in the `orchardcore-docs-writer` skill: no thick colored borders for emphasis, no emoji, icons or ALL-CAPS labels on every item, no hover effects that move the layout.
 - **Screenshots** follow the specification in [Screenshots](#screenshots): taken by `.scripts/docs/screenshots.cs`, never by hand.
-- The docs site is built with **Douze**: the pages are in `src/docs`, and the site (configuration, navigation, theme, older versions) in `src/docs-site`. Write notes as `:::note` blocks and tabs as `::::tabs` with `:::tab[Label]` blocks, see `src/docs/contributing/contributing-documentation.md`. Never change `src/docs-site/versioned_docs` along with the current pages: it holds the docs of released versions.
+- The docs site is built with **Douze**: the pages are in `src/docs`, and the site (configuration, navigation, theme) in `src/docs-site`. Write notes as `:::note` blocks and tabs as `::::tabs` with `:::tab[Label]` blocks, see `src/docs/contributing/contributing-documentation.md`.
 - Build the docs before pushing (in `src/docs-site`: `dotnet tool restore`, then `dotnet douze -s .. -w douze.yml`) and fix every error and warning: broken links and anchors, and pages missing from the navigation, are reported there.
 
 ### Translation Templates
