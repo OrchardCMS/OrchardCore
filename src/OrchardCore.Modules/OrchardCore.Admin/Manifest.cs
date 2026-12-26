@@ -10,6 +10,7 @@ using OrchardCore.Modules.Manifest;
     Category = "Infrastructure",
     Dependencies =
     [
+        "OrchardCore.Navigation",
         "OrchardCore.Resources",
         "OrchardCore.Settings",
     ]
