@@ -11,10 +11,12 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <EmbeddedResource Include="Views/Nested.liquid" />
+    <EmbeddedResource Include="**/*.pot" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
   </ItemGroup>
   <Import Project="$(LocalizationBuildDirectory)/OrchardCore.Localization.Build.props" />
-  <Target Name="RewriteModuleResources" AfterTargets="AfterResolveReferences" BeforeTargets="GenerateAssemblyInfo">
+  <Target Name="OrchardCoreEmbedModuleAssets" AfterTargets="AfterResolveReferences" BeforeTargets="GenerateAssemblyInfo">
     <ItemGroup>
+      <ModuleAssetFiles Include="@(EmbeddedResource)" />
       <EmbeddedResource LogicalName="module.asset.%(Filename)%(Extension)" />
     </ItemGroup>
   </Target>
