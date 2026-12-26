@@ -2,9 +2,13 @@ using System.Net.Mime;
 using System.Text;
 using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Workflows.Abstractions.Models;
 using OrchardCore.Workflows.Activities;
+using OrchardCore.Workflows.Http.Models;
 using OrchardCore.Workflows.Models;
 using OrchardCore.Workflows.Services;
 
@@ -12,6 +16,13 @@ namespace OrchardCore.Workflows.Http.Activities;
 
 public class HttpRequestTask : TaskActivity<HttpRequestTask>
 {
+    /// <summary>
+    /// The name of the <see cref="HttpClient"/> the task sends requests with when <see cref="HttpRequestTaskOptions.AllowedHosts"/>
+    /// restricts its hosts. Configure it with <c>services.AddHttpClient(HttpRequestTask.HttpClientName)</c>, such as to add a proxy.
+    /// Otherwise, the task uses the default one.
+    /// </summary>
+    public const string HttpClientName = "OrchardCore.Workflows.HttpRequestTask";
+
     private static readonly string[] _separator = ["\r\n", "\n", "\r"];
 
     private static readonly Dictionary<int, string> _httpStatusCodeDictionary = new()
@@ -84,19 +95,45 @@ public class HttpRequestTask : TaskActivity<HttpRequestTask>
     private readonly IWorkflowExpressionEvaluator _expressionEvaluator;
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly UrlEncoder _urlEncoder;
+    private readonly HttpRequestTaskOptions _options;
 
     protected readonly IStringLocalizer S;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="HttpRequestTask"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing options are resolved from the current shell scope. Without one, the task
+    /// uses the client named <see cref="HttpClientName"/>, which applies the options of its tenant.
+    /// </remarks>
     public HttpRequestTask(
         IWorkflowExpressionEvaluator expressionEvaluator,
         UrlEncoder urlEncoder,
         IHttpClientFactory httpClientFactory,
         IStringLocalizer<HttpRequestTask> localizer
     )
+        : this(
+            expressionEvaluator,
+            urlEncoder,
+            httpClientFactory,
+            ShellScope.Services?.GetRequiredService<IOptions<HttpRequestTaskOptions>>(),
+            localizer)
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
+    public HttpRequestTask(
+        IWorkflowExpressionEvaluator expressionEvaluator,
+        UrlEncoder urlEncoder,
+        IHttpClientFactory httpClientFactory,
+        IOptions<HttpRequestTaskOptions> options,
+        IStringLocalizer<HttpRequestTask> localizer
+    )
     {
         _expressionEvaluator = expressionEvaluator;
         _urlEncoder = urlEncoder;
         _httpClientFactory = httpClientFactory;
+        _options = options?.Value;
         S = localizer;
     }
 
@@ -180,7 +217,10 @@ public class HttpRequestTask : TaskActivity<HttpRequestTask>
             request.Content = new StringContent(body, Encoding.UTF8, contentType);
         }
 
-        var httpClient = _httpClientFactory.CreateClient();
+        // The options are only missing when the task was created without them and outside of a shell scope.
+        var httpClient = _options is null || _options.AllowedHosts is { Length: > 0 }
+            ? _httpClientFactory.CreateClient(HttpClientName)
+            : _httpClientFactory.CreateClient();
 
         var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseContentRead);
 
