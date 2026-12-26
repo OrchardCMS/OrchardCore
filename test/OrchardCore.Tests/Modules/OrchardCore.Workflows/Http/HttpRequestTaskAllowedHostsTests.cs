@@ -332,17 +332,44 @@ public class HttpRequestTaskAllowedHostsTests
 
         await scope.UsingServiceScopeAsync(async shellScope =>
         {
-            var task = new HttpRequestTask(
-                CreateEvaluator(),
-                UrlEncoder.Default,
-                shellScope.ServiceProvider.GetRequiredService<IHttpClientFactory>(),
-                Mock.Of<IStringLocalizer<HttpRequestTask>>());
+            var task = CreateTaskWithoutOptions(shellScope.ServiceProvider);
 
             // Act & Assert
             await Assert.ThrowsAsync<HttpRequestException>(() => ExecuteAsync(task, "https://evil.com/"));
         });
 
         AssertRejectionIsLogged(services);
+    }
+
+    // The options can't be resolved without a shell scope, so the client applies the ones of its tenant.
+    [Fact]
+    public async Task CompatibilityConstructorWithoutShellScope_AllowedHosts_AreEnforced()
+    {
+        // Arrange
+        await using var server = await TestServer.StartAsync();
+        await using var services = CreateServices(new() { [$"{Section}:0"] = "api.example.com" });
+        var task = CreateTaskWithoutOptions(services);
+
+        // Act & Assert
+        await Assert.ThrowsAsync<HttpRequestException>(() => ExecuteAsync(task, server.Url("/")));
+
+        Assert.Empty(server.Requests);
+        AssertRejectionIsLogged(services);
+    }
+
+    [Fact]
+    public async Task CompatibilityConstructorWithoutShellScope_NoAllowedHosts_SendsTheRequest()
+    {
+        // Arrange
+        await using var server = await TestServer.StartAsync();
+        await using var services = CreateServices([]);
+        var task = CreateTaskWithoutOptions(services);
+
+        // Act
+        await ExecuteAsync(task, server.RedirectUrl("/target"));
+
+        // Assert
+        Assert.Equal("/target", server.Requests.Last().Path);
     }
 
     [Theory]
@@ -352,6 +379,7 @@ public class HttpRequestTaskAllowedHostsTests
     [InlineData("\"api.example.com;*.example.org\"", new[] { "api.example.com", "*.example.org" })]
     [InlineData("\";\"", new[] { "", "" })]
     [InlineData("[]", new string[0])]
+    [InlineData("\" \"", new[] { " " })]
     [InlineData("\"\"", new string[0])]
     [InlineData("null", new string[0])]
     public async Task Configuration_Json_KeepsEveryEntry(string json, string[] expected)
@@ -443,6 +471,13 @@ public class HttpRequestTaskAllowedHostsTests
 
         return await ExecuteAsync(task, url, headers, method);
     }
+
+    private static HttpRequestTask CreateTaskWithoutOptions(IServiceProvider services)
+        => new(
+            CreateEvaluator(),
+            UrlEncoder.Default,
+            services.GetRequiredService<IHttpClientFactory>(),
+            Mock.Of<IStringLocalizer<HttpRequestTask>>());
 
     private static IWorkflowExpressionEvaluator CreateEvaluator()
     {

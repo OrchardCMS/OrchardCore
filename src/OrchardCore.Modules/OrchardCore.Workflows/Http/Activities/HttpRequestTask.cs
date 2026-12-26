@@ -103,7 +103,8 @@ public class HttpRequestTask : TaskActivity<HttpRequestTask>
     /// Initializes a new instance of the <see cref="HttpRequestTask"/> class.
     /// </summary>
     /// <remarks>
-    /// Kept for compatibility with 3.0.1. The missing options are resolved from the current shell scope.
+    /// Kept for compatibility with 3.0.1. The missing options are resolved from the current shell scope. Without one, the task
+    /// uses the client named <see cref="HttpClientName"/>, which applies the options of its tenant.
     /// </remarks>
     public HttpRequestTask(
         IWorkflowExpressionEvaluator expressionEvaluator,
@@ -216,7 +217,8 @@ public class HttpRequestTask : TaskActivity<HttpRequestTask>
             request.Content = new StringContent(body, Encoding.UTF8, contentType);
         }
 
-        var httpClient = _options?.AllowedHosts is { Length: > 0 }
+        // The options are only missing when the task was created without them and outside of a shell scope.
+        var httpClient = _options is null || _options.AllowedHosts is { Length: > 0 }
             ? _httpClientFactory.CreateClient(HttpClientName)
             : _httpClientFactory.CreateClient();
 
