@@ -409,7 +409,8 @@ internal sealed class DistributedShellHostedService : BackgroundService
     }
 
     /// <summary>
-    /// Called before releasing a tenant to update the related shell identifiers, locally and in the distributed cache.
+    /// Called before releasing a tenant, or after updating its options without releasing it locally,
+    /// to update the related shell identifiers, locally and in the distributed cache.
     /// </summary>
     public async Task ReleasingAsync(string name)
     {
@@ -441,13 +442,21 @@ internal sealed class DistributedShellHostedService : BackgroundService
         {
             // Update this tenant in the local collection with a new release identifier.
             var identifier = _identifiers.GetOrAdd(name, name => new ShellIdentifier());
-            identifier.ReleaseId = IdGenerator.GenerateId();
+            var releaseId = IdGenerator.GenerateId();
+
+            // If a change made by another instance is not yet synced, keep the local identifier so that this tenant
+            // is still released locally, as this instance may only have updated its options.
+            var sharedReleaseId = await distributedCache.GetStringAsync(ReleaseIdKey(name));
+            if (sharedReleaseId is null || sharedReleaseId == identifier.ReleaseId)
+            {
+                identifier.ReleaseId = releaseId;
+            }
 
             // Update the release identifier of this tenant in the distributed cache.
-            await distributedCache.SetStringAsync(ReleaseIdKey(name), identifier.ReleaseId);
+            await distributedCache.SetStringAsync(ReleaseIdKey(name), releaseId);
 
             // Also update the global identifier specifying that a tenant has changed.
-            await distributedCache.SetStringAsync(ShellChangedIdKey, identifier.ReleaseId);
+            await distributedCache.SetStringAsync(ShellChangedIdKey, releaseId);
         }
         catch (Exception ex) when (!ex.IsFatal())
         {
