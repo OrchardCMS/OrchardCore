@@ -197,6 +197,8 @@ A sample of OpenID Connect Scope recipe step:
 
 ### Configuring Certificates
 
+When no signing or encryption certificate is configured, the server creates its own, valid for three months, and stores them with their protected passwords in the `IdentityModel-Signing-Certificates` and `IdentityModel-Encryption-Certificates` folders of the tenant, under `App_Data/Sites/{TenantName}`. When the tenant starts and none of its certificates has more than seven days left, a new one is created. The **OpenID Cleaner** background task deletes the certificates that expired more than seven days ago.
+
 #### Windows / IIS
 
 Several tools are available for generating a signing certificate on Windows and/or IIS, for example:
