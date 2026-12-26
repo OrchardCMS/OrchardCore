@@ -8,8 +8,9 @@ The Orchard Core repository includes `OrchardCore.AspireHost`, an [Aspire](https
 ## Prerequisites
 
 - The .NET SDK selected by the `global.json` file of the repository.
-- The [Aspire CLI](https://aspire.dev/get-started/install-cli/), which provides the dashboard and the orchestrator the host uses.
 - A trusted ASP.NET Core development certificate for the default `https` launch profile. Run `dotnet dev-certs https --trust` to create and trust one.
+
+You don't need to install the [Aspire CLI](https://aspire.dev/get-started/install-cli/), which runs the host and provides its dashboard. When no compatible version of it is installed, the .NET SDK downloads the matching one from NuGet.
 
 ## Start the host
 
@@ -25,7 +26,7 @@ To run the dashboard over HTTP, use the `http` launch profile:
 dotnet run --project src/OrchardCore.AspireHost --launch-profile http
 ```
 
-Open the dashboard from the login link the host prints, wait for the `OrchardCoreCms` resource to run, and open its endpoint to set up or browse the site. The site is the same as when you run `OrchardCore.Cms.Web` directly: its data is in `src/OrchardCore.Cms.Web/App_Data`. The host configures it to send its telemetry to the dashboard, see [OpenTelemetry](../reference/modules/OpenTelemetry/README.md).
+Open the dashboard from the login link the host prints, wait while the host builds the application until the `OrchardCoreCms` resource is running, and open its endpoint to set up or browse the site. The site is the same as when you run `OrchardCore.Cms.Web` directly: its data is in `src/OrchardCore.Cms.Web/App_Data`. The host configures it to send its telemetry to the dashboard, see [OpenTelemetry](../reference/modules/OpenTelemetry/README.md).
 
 Press `Ctrl+C` in the terminal to stop the host and the resources it started.
 
