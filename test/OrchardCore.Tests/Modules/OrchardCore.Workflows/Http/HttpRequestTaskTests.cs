@@ -12,6 +12,7 @@ using OrchardCore.Modules;
 using OrchardCore.Workflows.Activities;
 using OrchardCore.Workflows.Expressions;
 using OrchardCore.Workflows.Http.Activities;
+using OrchardCore.Workflows.Http.Models;
 using OrchardCore.Workflows.Models;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Workflows.Http;
@@ -127,6 +128,7 @@ public class HttpRequestTaskTests
             evaluator,
             UrlEncoder.Default,
             httpClientFactory.Object,
+            Options.Create(new HttpRequestTaskOptions()),
             new NullStringLocalizerFactory(), Mock.Of<IStringLocalizer<HttpRequestTask>>());
     }
 

@@ -156,6 +156,9 @@ public sealed class Startup : StartupBase
         services.AddScoped<IWorkflowExpressionEvaluator, LiquidWorkflowExpressionEvaluator>();
         services.AddScoped<IWorkflowScriptEvaluator, JavaScriptWorkflowScriptEvaluator>();
 
+        // Not in the startup of the HTTP feature, as the activities of other features can derive from the HTTP Request task.
+        services.AddHttpRequestTaskAllowedHosts();
+
         // Expression syntaxes; modules can add their own.
         services.AddWorkflowExpressionProvider<LiteralExpressionProvider>();
         services.AddWorkflowExpressionProvider<LiquidExpressionProvider>();
