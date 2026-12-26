@@ -97,14 +97,14 @@ Each turns on **Media Indexing** (`OrchardCore.Media.Indexing`), which you don't
 
 When someone creates, saves, publishes, unpublishes or deletes a content item, the indexes are updated at the end of that request.
 
-**Indexing Worker** (`OrchardCore.Indexing.Worker`) adds a background task, **Indexes Content Updater**, that runs every minute and catches up with any change the indexes missed, for example when the site runs on several servers. **Lucene Worker** (`OrchardCore.Search.Lucene.Worker`) and **Elasticsearch Worker** (`OrchardCore.Search.Elasticsearch.Worker`) are kept for older sites; on a site that uses them, **Indexing Worker** is turned on and does this work. See [Background tasks](../settings/background-tasks.md).
+**Indexing Worker** (`OrchardCore.Indexing.Worker`) adds a background task, **Indexes Content Updater**, that runs every minute and catches up with any change the indexes missed, for example when the site runs on several servers. It also removes the content items that were deleted, and those that were unpublished unless the index has **Index latest version** ticked. **Lucene Worker** (`OrchardCore.Search.Lucene.Worker`) and **Elasticsearch Worker** (`OrchardCore.Search.Elasticsearch.Worker`) are kept for older sites; on a site that uses them, **Indexing Worker** is turned on and does this work. See [Background tasks](../settings/background-tasks.md).
 
 To fix an index by hand, open **Search → Indexes** and use the row's **Actions** menu:
 
 | Action | What it does |
 | --- | --- |
-| **Synchronize** | Adds the changes made since the index was last updated. Use it when a few items are missing. |
-| **Reset** | Starts indexing every content item again, without deleting the index first. |
+| **Synchronize** | Applies the changes made since the index was last updated: adds or updates content items, and removes those that no longer belong in the index, such as deleted ones. Use it when a few items are missing or out of date. |
+| **Reset** | Starts indexing every content item again, without deleting the index first. Use it when the index still finds content items that were deleted a while ago. |
 | **Rebuild** | Deletes the index in the search engine, creates it again and indexes every content item. Use it after changing the analyzer, the index settings of a content type, or media indexing. Search results are incomplete until it finishes. |
 | **Force delete** | Deletes the index even when the search engine can't be reached. |
 | **Query index** | Lucene and Elasticsearch: opens **Run Lucene Query** or **Run Elasticsearch Query** for this index, see [Queries](queries.md). |
