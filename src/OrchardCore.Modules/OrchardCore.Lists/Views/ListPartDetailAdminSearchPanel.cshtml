@@ -9,6 +9,7 @@
     var dropdownClassList = CultureInfo.CurrentUICulture.IsRightToLeft() 
        ? "dropdown-menu dropdown-menu-start" 
        : "dropdown-menu";
+    var partNameQuery = Model.PartName == null ? null : "&partName=" + Uri.EscapeDataString(Model.PartName);
 }
 
 <div class="card text-bg-theme mb-3 position-sticky action-bar">
@@ -22,10 +23,14 @@
                         </button>
                         <div class="@dropdownClassList" aria-labelledby="filter-dropdown">
                             @* Latest not surfaced here to be consistent with the main content items list filter. *@
-                            <a class="dropdown-item" href="?Status=Draft">@T["Only draft items"]</a>
-                            <a class="dropdown-item" href="?Status=Published">@T["Only published items"]</a>
-                            <a class="dropdown-item" href="?Status=Owner">@T["Owned by me"]</a>
+                            <a class="dropdown-item" href="?Status=Draft@(partNameQuery)">@T["Only draft items"]</a>
+                            <a class="dropdown-item" href="?Status=Published@(partNameQuery)">@T["Only published items"]</a>
+                            <a class="dropdown-item" href="?Status=Owner@(partNameQuery)">@T["Owned by me"]</a>
                         </div>
+                        @if (Model.PartName != null)
+                        {
+                            <input name="partName" value="@Model.PartName" type="hidden" />
+                        }
                         <input name="@nameof(ListPartFilterViewModel.Status)" value="@Model.ListPartFilterViewModel.Status" class="form-control" type="hidden" />
                         <input name="@nameof(ListPartFilterViewModel.DisplayText)" value="@Model.ListPartFilterViewModel.DisplayText" class="form-control" placeholder="@Localize(CommonLocalizationSources.Commands.Search)" type="search" autofocus />
                         <button type="submit" class="btn btn-outline-secondary" title="@Localize(CommonLocalizationSources.Commands.Search)" aria-label="@Localize(CommonLocalizationSources.Commands.Search)"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>

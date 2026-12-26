@@ -73,7 +73,7 @@ public sealed class ListPartSettingsDisplayDriver : ContentTypePartDefinitionDis
             // Update order of existing content if enable ordering has been turned on.
             if (settings.EnableOrdering != model.EnableOrdering && model.EnableOrdering == true)
             {
-                await _containerService.SetInitialOrder(contentTypePartDefinition.ContentTypeDefinition.Name);
+                await _containerService.SetInitialOrder(contentTypePartDefinition.ContentTypeDefinition.Name, contentTypePartDefinition);
             }
         }
 

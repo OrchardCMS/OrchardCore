@@ -10,6 +10,7 @@ using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Contents;
 using OrchardCore.FileStorage;
+using OrchardCore.Lists.Helpers;
 using OrchardCore.Lists.Indexes;
 using OrchardCore.Lists.Models;
 using OrchardCore.Media;
@@ -545,7 +546,7 @@ public class MetaWeblogHandler : IXmlRpcHandler
     private async Task<IEnumerable<ContentTypeDefinition>> GetContainedContentTypesAsync(ContentItem contentItem)
     {
         var contentTypeDefinition = await _contentDefinitionManager.GetTypeDefinitionAsync(contentItem.ContentType);
-        var contentTypePartDefinition = contentTypeDefinition.Parts.FirstOrDefault(x => string.Equals(x.PartDefinition.Name, "ListPart", StringComparison.Ordinal));
+        var contentTypePartDefinition = contentTypeDefinition.GetListPart();
         var settings = contentTypePartDefinition.GetSettings<ListPartSettings>();
         var contentTypes = settings.ContainedContentTypes ?? [];
 

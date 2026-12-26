@@ -17,8 +17,14 @@ public class ListPartViewModel
     public bool EnableOrdering { get; set; }
 
     /// <summary>
+    /// The name of the list part, to pass as the <c>partName</c> query string value of the links to this list. It's
+    /// <see langword="null"/> when the content type has a single list part.
+    /// </summary>
+    public string PartName { get; set; }
+
+    /// <summary>
     /// Whether the contained items can be reordered by dragging them on this rendering: ordering is enabled on
-    /// the list, there is more than one item, and the items are neither filtered by status nor searched.
+    /// the list, there is more than one item, the items are neither filtered by status nor searched, and no other list is displayed.
     /// </summary>
     public bool IsOrdering { get; set; }
 

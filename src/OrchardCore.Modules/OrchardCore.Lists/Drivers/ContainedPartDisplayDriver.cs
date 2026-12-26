@@ -4,6 +4,7 @@ using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Lists.Helpers;
 using OrchardCore.Lists.Models;
 using OrchardCore.Lists.Services;
 using OrchardCore.Lists.ViewModels;
@@ -35,7 +36,7 @@ public sealed class ContainedPartDisplayDriver : ContentDisplayDriver
         // needs to be rendered in the edit form to maintain the relationship with the parent.
         if (model.TryGet<ContainedPart>(out var containedPart))
         {
-            return await BuildViewModelAsync(containedPart.ListContentItemId, containedPart.ListContentType, model.ContentType);
+            return await BuildViewModelAsync(containedPart.ListContentItemId, containedPart.ListContentType, containedPart.ListPartName, model.ContentType);
         }
 
         var viewModel = new EditContainedPartViewModel();
@@ -53,13 +54,14 @@ public sealed class ContainedPartDisplayDriver : ContentDisplayDriver
             {
                 part.ListContentItemId = viewModel.ContainerId;
                 part.ListContentType = viewModel.ContainerContentType;
+                part.ListPartName = viewModel.ListPartName;
                 if (viewModel.EnableOrdering)
                 {
                     part.Order = await _containerService.GetNextOrderNumberAsync(viewModel.ContainerId);
                 }
             });
 
-            return await BuildViewModelAsync(viewModel.ContainerId, viewModel.ContainerContentType, model.ContentType, viewModel.EnableOrdering);
+            return await BuildViewModelAsync(viewModel.ContainerId, viewModel.ContainerContentType, viewModel.ListPartName, model.ContentType, viewModel.EnableOrdering);
         }
 
         return null;
@@ -78,6 +80,7 @@ public sealed class ContainedPartDisplayDriver : ContentDisplayDriver
             {
                 part.ListContentItemId = viewModel.ContainerId;
                 part.ListContentType = viewModel.ContainerContentType;
+                part.ListPartName = viewModel.ListPartName;
 
                 // If creating get next order number so item is added to the end of the list.
                 if (viewModel.EnableOrdering)
@@ -90,7 +93,7 @@ public sealed class ContainedPartDisplayDriver : ContentDisplayDriver
         return await EditAsync(model, context);
     }
 
-    private async Task<IDisplayResult> BuildViewModelAsync(string containerId, string containerContentType, string contentType, bool enableOrdering = false)
+    private async Task<IDisplayResult> BuildViewModelAsync(string containerId, string containerContentType, string listPartName, string contentType, bool enableOrdering = false)
     {
         var results = new List<IDisplayResult>()
         {
@@ -100,6 +103,7 @@ public sealed class ContainedPartDisplayDriver : ContentDisplayDriver
                 m.ContainerContentType = containerContentType;
                 m.EnableOrdering = enableOrdering;
                 m.ContentType = contentType;
+                m.ListPartName = listPartName;
             })
             .Location("Content"),
         };
@@ -110,7 +114,7 @@ public sealed class ContainedPartDisplayDriver : ContentDisplayDriver
 
             if (definition != null)
             {
-                var listPart = definition.Parts.FirstOrDefault(x => x.PartDefinition.Name == nameof(ListPart));
+                var listPart = definition.GetListPart(listPartName);
                 var settings = listPart?.GetSettings<ListPartSettings>();
 
                 if (settings != null)
@@ -126,6 +130,8 @@ public sealed class ContainedPartDisplayDriver : ContentDisplayDriver
                             model.Container = container;
                             model.EnableOrdering = settings.EnableOrdering;
                             model.ContainerContentTypeDefinition = definition;
+                            model.TypePartDefinition = listPart;
+                            model.HasSeveralLists = definition.GetListParts().Length > 1;
                         }).Location("Content:1.5"));
 
                         if (settings.ShowHeader)

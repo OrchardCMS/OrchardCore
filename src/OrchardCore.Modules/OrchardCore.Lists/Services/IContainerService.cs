@@ -1,4 +1,5 @@
 using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.Lists.Models;
 using OrchardCore.Navigation;
 
@@ -46,5 +47,7 @@ public interface IContainerService
     /// <summary>
     /// Update order of the content items when ordering is enabled.
     /// </summary>
-    Task SetInitialOrder(string containerContentType);
+    /// <param name="containerContentType">The content type of the containers.</param>
+    /// <param name="listPart">The list part whose items are ordered, or <see langword="null"/> for the items of all the list parts.</param>
+    Task SetInitialOrder(string containerContentType, ContentTypePartDefinition listPart = null);
 }

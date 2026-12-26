@@ -184,7 +184,26 @@ public class ContainedPartHandlerTests
         Assert.False(context.ContentValidateResult.Succeeded);
     }
 
-    private void SetupBlogWithBlogPostContainedType(bool creatable = false)
+    [Fact]
+    public async Task ValidatingAsync_TypeContainedByNamedListPart_Fails()
+    {
+        SetupBlogWithBlogPostContainedType(namedListPart: true);
+
+        var contentItem = new ContentItem { ContentType = "BlogPost" };
+        contentItem.Alter<ContainedPart>(p =>
+        {
+            p.ListContentItemId = string.Empty;
+            p.ListContentType = "Blog";
+        });
+
+        var context = new ValidateContentContext(contentItem);
+
+        await _handler.ValidatingAsync(context);
+
+        Assert.False(context.ContentValidateResult.Succeeded);
+    }
+
+    private void SetupBlogWithBlogPostContainedType(bool creatable = false, bool namedListPart = false)
     {
         var listPartSettings = new JsonObject
         {
@@ -194,15 +213,16 @@ public class ContainedPartHandlerTests
             }),
         };
 
+        var listPart = new ContentPartDefinition(nameof(ListPart));
+
+        ContentTypePartDefinition[] blogParts = namedListPart
+            ? [new(nameof(ListPart), listPart, []), new("Posts", listPart, listPartSettings)]
+            : [new(nameof(ListPart), listPart, listPartSettings)];
+
         var blogTypeDef = new ContentTypeDefinition(
             "Blog",
             "Blog",
-            [
-                new ContentTypePartDefinition(
-                    nameof(ListPart),
-                    new ContentPartDefinition(nameof(ListPart)),
-                    listPartSettings),
-            ],
+            blogParts,
             new JsonObject());
 
         var blogPostTypeSettings = new JsonObject();

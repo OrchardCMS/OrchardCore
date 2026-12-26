@@ -45,6 +45,11 @@ msgstr ""
 
 #: GraphQL/ContainedQueryObjectType.cs
 msgctxt "OrchardCore.Lists.GraphQL.ContainedQueryObjectType"
+msgid "the name of the list part owning the current content item. When it's empty, the content item belongs to the one named 'ListPart'."
+msgstr ""
+
+#: GraphQL/ContainedQueryObjectType.cs
+msgctxt "OrchardCore.Lists.GraphQL.ContainedQueryObjectType"
 msgid "the order of the current content item in the list."
 msgstr ""
 
@@ -258,7 +263,7 @@ msgctxt "OrchardCore.Lists.Views.ListPartFeed.Edit"
 msgid "Provide a custom public URL which will be used to proxy the local RSS feed."
 msgstr ""
 
-#. Format arguments: {0}: Url.Action("Index", "Feed", new { area = "OrchardCore.Feeds", ContentItemId = Model.ContentItem.ContentItemId }, Context.Request.Scheme)
+#. Format arguments: {0}: Url.Action("Index", "Feed", new { area = "OrchardCore.Feeds", ContentItemId = Model.ContentItem.ContentItemId, partName = Model.PartName }, Context.Request.Scheme)
 #: Views/ListPartFeed.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Lists.Views.ListPartFeed.Edit"
@@ -289,7 +294,7 @@ msgctxt "OrchardCore.Lists.Views.ListPartNavigationAdmin"
 msgid "List items"
 msgstr ""
 
-#. Format arguments: {0}: D[Model.ContainedContentTypeDefinitions[0].DisplayName, DataLocalizationContext.ContentType]
+#. Format arguments: {0}: D[Model.ContainedContentTypeDefinitions[0].DisplayName, DataLocalizationContext.ContentType], Model.TypePartDefinition.DisplayName()
 #: Views/ListPartNavigationAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Lists.Views.ListPartNavigationAdmin"
@@ -356,7 +361,7 @@ msgctxt "OrchardCore.Lists.Views.ListPartSummaryAdmin"
 msgid "List items"
 msgstr ""
 
-#. Format arguments: {0}: D[Model.ContainedContentTypeDefinitions[0].DisplayName, DataLocalizationContext.ContentType]
+#. Format arguments: {0}: D[Model.ContainedContentTypeDefinitions[0].DisplayName, DataLocalizationContext.ContentType], Model.TypePartDefinition.DisplayName()
 #: Views/ListPartSummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Lists.Views.ListPartSummaryAdmin"

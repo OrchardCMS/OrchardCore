@@ -48,6 +48,40 @@ the `List` layout and hides its layout selector, even when the site's default or
 `Grid`. Drag a row's handle to change its order; the change is persisted immediately. Searching or filtering
 the list disables drag ordering and allows the normal admin list layout selection.
 
+### Several lists on a content type
+
+A content type can have several lists: `ListPart` is a reusable part, so it can be added several times as a named part. A contained item
+belongs to a single list, recorded in the properties of its `ContainedPart`:
+
+| Property            | Description                                                                 |
+|---------------------|-----------------------------------------------------------------------------|
+| `ListContentItemId` | The content item id of the container.                                       |
+| `ListContentType`   | The content type of the container.                                          |
+| `ListPartName`      | The name of the list part.                                                  |
+| `Order`             | The position of the item in the list.                                       |
+
+The list part that isn't a named part is named `ListPart`. An item without a `ListPartName` belongs to that one, so the items of a content type
+that only has this list, like a blog, don't need a name.
+
+When an item is created without a `ListPartName`, for instance by a recipe or the content API, and `ListPart` doesn't accept its content type,
+it's assigned to the first list part that does.
+
+When a content type has a single list part, all the items of the container belong to it, whatever their `ListPartName` is. With several ones,
+the items of a list part that was removed from the content type aren't displayed until it's added back with the same name.
+
+Each feature selects a list by the name of its part:
+
+| Feature                | Without a name                      | With a name                                                              |
+|------------------------|-------------------------------------|--------------------------------------------------------------------------|
+| `IContainerService`    | The items of all the lists          | `new ContainedItemOptions { ListPartName = "Articles" }`                 |
+| Orchard helpers        | The items of all the lists          | `Orchard.QueryListItemsAsync(contentItemId, listPartName: "Articles")`   |
+| Liquid filters         | The items of all the lists          | `{{ Model.ContentItem \| list_items: "Articles" }}`                      |
+| GraphQL                | The items of `ListPart`, in `list`  | `magazine { articles { contentItems { displayText } } }`                 |
+| RSS feed               | The feed of `ListPart`              | `/Contents/Lists/{contentItemId}/rss?partName=Articles`                  |
+| Page of the container  | The first page of all the lists     | `?partName=Articles` selects the list to filter and page                 |
+
+With GraphQL, the `listPartName` field of the parent of a contained item returns the name of its list part, when it has one.
+
 ### Template
 
 The following example is used to render the items of a `ListPart` and customize the pager.  
@@ -73,21 +107,32 @@ For instance, it can be set in a file named `Blog-ListPart.liquid` to override t
 
 ### QueryListItemsCountAsync
 
-Returns the count of `IEnumerable<ContentItem>` satisfying the given predicate.
+Returns the count of `IEnumerable<ContentItem>` satisfying the given predicate, optionally only for the list part with the given `listPartName`.
 
 ### QueryListItemsAsync
 
-Returns the `IEnumerable<ContentItem>` satisfying the given predicate.
+Returns the `IEnumerable<ContentItem>` satisfying the given predicate, optionally only for the list part with the given `listPartName`.
 
 ## Liquid Tags
 
 ### list_count
 
 The `list_count` filter counts published content items for a given `ContentItem` object or explicit `ContentItem` id given as a string in a list.
+Its optional argument is the name of the list part to count the items of.
+
+```liquid
+{{ Model.ContentItem | list_count }}
+{{ Model.ContentItem | list_count: "Articles" }}
+```
 
 ### list_items
 
 The `list_items` filter loads published content items for a given `ContentItem` object or explicit `ContentItem` id given as a string in a list.
+Its optional argument is the name of the list part to load the items of.
+
+```liquid
+{% assign articles = Model.ContentItem | list_items: "Articles" %}
+```
 
 ## Videos
 
