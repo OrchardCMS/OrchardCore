@@ -4,7 +4,9 @@ using Jint;
 using Jint.Constraints;
 using Jint.Runtime.Interop;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
+using JintOptions = Jint.Options;
 
 namespace OrchardCore.Scripting.JavaScript;
 
@@ -14,9 +16,14 @@ public static class ServiceCollectionExtensions
     {
         services.AddSingleton<IScriptingEngine, JavaScriptEngine>();
 
-        services.Configure<Options>(option =>
+        services.AddOptions<JintOptions>().Configure<IOptions<JavaScriptEngineOptions>>((option, engineOptions) =>
         {
             option.ExperimentalFeatures |= ExperimentalFeature.TaskInterop;
+
+            // A script runs on the thread of its caller, which for a layer rule is the thread of the request, so
+            // without a timeout a script that never returns holds that thread for as long as the process lives.
+            // An application can still change or remove it with its own Configure<Jint.Options> call.
+            option.TimeoutInterval(engineOptions.Value.TimeoutInterval);
 
             // The cancellation token IScriptingManager.EvaluateAsync() accepts has to reach the interpreter
             // somehow, and the built-in helpers cannot carry it: Options.CancellationToken() takes the token

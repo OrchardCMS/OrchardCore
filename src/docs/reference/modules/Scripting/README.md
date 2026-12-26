@@ -92,7 +92,7 @@ Three things are worth knowing about how that instance is used:
 - **Do not register an `IObjectConverter` that handles `Delegate`.** Global methods are `Delegate` values, and converters are consulted before Jint's own delegate wrapping, so such a converter would change the shape of the globals that are created on demand while leaving the eagerly created ones alone.
 - **Do not use `Engine.Advanced.HostDefined` on an engine the scripting engine created.** A global that is created on demand is built long after its engine was, so the services it belongs to have to travel with the engine, and that slot is where they travel. It is reachable, because `JavaScriptScope.Engine` is public. Writing to it replaces the services and the next global to be created is built from whatever was put there instead. A scope built around an engine of your own is the exception: it claims the slot only if nothing else has, so an engine you are already using it on keeps what you put there, and the registered globals on that engine fail with a message saying so rather than silently taking your value.
 
-No execution *budget* is configured by default, so a script such as `while (true) {}` runs until the process is recycled. Sites that let non-administrators author scripts should set at least one of the limits above.
+One of these limits is configured by default: an evaluation that runs for more than 30 seconds is stopped, see [Execution timeout](#execution-timeout). There is no default limit on statements or memory.
 
 A workflow script stopped by one of these limits, or cancelled, faults the workflow at the activity that was running it, so the workflow does not carry on as though the script had returned a value. A script that throws an error or returns a value of the wrong type still evaluates to the default value of the expression, and the error is logged.
 
@@ -111,9 +111,46 @@ One constraint *is* registered, and it bounds nothing until asked to. `IScriptin
 
 - **Cancelling the token stops the script**, not only the promise settlement. It surfaces as `OperationCanceledException` carrying the token — the type the rest of a .NET call stack already filters on — rather than as a scripting error.
 - **A token cancelled before the call is observed before the script starts.** One cancelled while the script is running is observed on the engine's amortized constraint cadence, so a runaway script stops within a bounded number of statements rather than at the exact statement cancellation arrived. That cadence is why the interpreter keeps its tight-loop fast path, and it is the same cadence the built-in `CancellationToken()` and `TimeoutInterval()` constraints are checked on.
-- **No time budget is introduced.** The constraint is armed with `Timeout.InfiniteTimeSpan`, its cancellation-only shape. How long a script may run stays a policy for the site to set with the helpers above. A disarmed `OperationDeadlineConstraint` — every synchronous evaluation, and every asynchronous one whose token cannot be cancelled — reads two fields and takes no timestamp.
+- **The token adds no time budget.** The constraint is armed with `Timeout.InfiniteTimeSpan`, its cancellation-only shape. How long a script may run is set by the [execution timeout](#execution-timeout), which applies next to the token: whichever comes first stops the script. A disarmed `OperationDeadlineConstraint` — every synchronous evaluation, and every asynchronous one whose token cannot be cancelled — reads two fields and takes no timestamp.
 
 The built-in `CancellationToken()` helper cannot serve this: it takes the token when the options are configured, and one `Jint.Options` instance serves every engine of the tenant for the tenant's lifetime, while the token belongs to a single evaluation.
+
+### Execution timeout
+
+A script runs on the thread of its caller, which for a layer rule is the thread of the request being served. So that a script such as `while (true) {}` doesn't hold that thread for as long as the process lives, an evaluation that runs for more than 30 seconds fails with a `TimeoutException`.
+
+Change the timeout in the `OrchardCore:Scripting:JavaScript` configuration section, for all tenants or for one of them:
+
+```json
+{
+  "OrchardCore": {
+    "Scripting": {
+      "JavaScript": {
+        "TimeoutInterval": "00:01:00"
+      }
+    }
+  }
+}
+```
+
+| Setting           | Description                                                                                                               |
+|-------------------|---------------------------------------------------------------------------------------------------------------------------|
+| `TimeoutInterval` | How long a single evaluation can run before it fails. Defaults to `00:00:30`. `00:00:00` applies no timeout.              |
+| `EnginePoolSize`  | How many idle engines the tenant keeps for reuse, see [Sizing the pool](#sizing-the-pool). Defaults to `8`.                |
+
+The same settings can be changed in code:
+
+```csharp
+services.Configure<JavaScriptEngineOptions>(options => options.TimeoutInterval = TimeSpan.FromMinutes(1));
+```
+
+A `TimeoutInterval()` call in the application's own `Configure<Jint.Options>` replaces this value, and `TimeoutInterval(TimeSpan.MaxValue)` removes the timeout.
+
+What the timeout bounds:
+
+- **One evaluation, not a request or a recipe.** Each evaluation starts with the whole interval. A page with several JavaScript layer rules evaluates them one by one, and a recipe evaluates each of its `[js:...]` values separately, so the total can be longer than the interval.
+- **Each part of an asynchronous script.** The interval starts again once the synchronous part of the script is done, so a script that awaits something can run for up to twice the interval. How long it waits for a promise has its own limit, `Constraints.PromiseTimeout`, which is 10 seconds by default.
+- **Elapsed time, not work done.** The time spent in the .NET methods a script calls counts, although such a call isn't interrupted. A script close to the limit can pass on an idle server and fail on a busy one. `MaxStatements()` doesn't depend on the load, and can be set next to the timeout.
 
 ### Global methods are created on demand
 
@@ -173,7 +210,7 @@ or re-rented — to.
 services.Configure<JavaScriptEngineOptions>(options => options.EnginePoolSize = 16);
 ```
 
-The default is `8`, and `0` turns reuse off and builds a new engine for every evaluation.
+The default is `8`, and `0` turns reuse off and builds a new engine for every evaluation. The value can also be set as `EnginePoolSize` in the `OrchardCore:Scripting:JavaScript` configuration section.
 
 This is **not** a concurrency limit. An evaluation that starts while every pooled engine is in use builds
 its own and lets it go afterwards, exactly as every evaluation did before pooling existed, so the value can

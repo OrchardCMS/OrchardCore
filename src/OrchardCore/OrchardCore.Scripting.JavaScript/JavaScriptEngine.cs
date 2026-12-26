@@ -154,8 +154,8 @@ public sealed class JavaScriptEngine : IScriptingEngine
     /// The interpreter is bounded instead by the engine's <see cref="OperationDeadlineConstraint"/>, armed
     /// here with the token and disarmed in the <see langword="finally"/>. It is armed with
     /// <see cref="Timeout.InfiniteTimeSpan"/>, which is that constraint's cancellation-only shape: no time
-    /// budget is introduced, because how long a script may run is a policy for the site to set through
-    /// <c>IOptions&lt;Jint.Options&gt;</c> and not for this method to invent.
+    /// budget is introduced here, because how long a script may run is already bounded by the site's
+    /// <see cref="JavaScriptEngineOptions.TimeoutInterval"/>.
     /// </para>
     /// <para>
     /// Cancellation surfaces as <see cref="OperationCanceledException"/> carrying the token, the type the

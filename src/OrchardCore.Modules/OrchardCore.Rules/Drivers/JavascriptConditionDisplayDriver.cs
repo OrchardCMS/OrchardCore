@@ -89,7 +89,7 @@ public sealed class JavascriptConditionDisplayDriver : DisplayDriver<Condition, 
             context.Updater.ModelState.AddModelError(Prefix, nameof(model.Script), S["JavaScript evaluation resulted in an exception. Details: {0}", ex.Message]);
             await _notifier.ErrorAsync(H["JavaScript evaluation resulted in an exception. Details: {0}", ex.Message]);
         }
-        catch (Exception ex) when (ex is InvalidCastException or FormatException) // Evaluation completes successfully, but the result cannot be converted to Boolean
+        catch (Exception ex) when (ex is InvalidCastException or FormatException or TimeoutException) // The result cannot be converted to Boolean, or the script exceeded its timeout
         {
             context.Updater.ModelState.AddModelError(Prefix, nameof(model.Script), S["The script evaluation failed. Details: {0}", ex.Message]);
             await _notifier.ErrorAsync(H["The script evaluation failed. Details: {0}", ex.Message]);

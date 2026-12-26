@@ -1,8 +1,11 @@
 using System.Text.Json.Dynamic;
 using System.Text.Json.Nodes;
+using Jint;
 using Jint.Runtime;
+using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Scripting;
 using OrchardCore.Scripting.JavaScript;
+using OrchardCore.Scripting.Providers;
 
 namespace OrchardCore.Tests.Scripting;
 
@@ -203,6 +206,95 @@ public class JavaScriptEngineTests
         Assert.Equal("3: 1,2,3", engine.Evaluate(scope, "var r = [1].concat(numbers()); return r.length + ': ' + r.join(',');"));
     }
 
+    // Runs for much longer than a millisecond, but always ends.
+    private const string LongerThanAMillisecond = "var n = 0; for (var i = 0; i < 300000; i++) { n += i; } return n > 0;";
+
+    [Fact]
+    public void TimeoutInterval_Default_IsThirtySeconds()
+        => Assert.Equal(TimeSpan.FromSeconds(30), new JavaScriptEngineOptions().TimeoutInterval);
+
+    [Fact]
+    public void Evaluate_ScriptExceedsTheTimeout_Throws()
+    {
+        var (engine, scope) = CreateScope(services => services
+            .Configure<JavaScriptEngineOptions>(options => options.TimeoutInterval = TimeSpan.FromMilliseconds(100)));
+
+        Assert.Throws<TimeoutException>(() => engine.Evaluate(scope, "while (true) { }"));
+
+        // The deadline belongs to the evaluation that ran out of time, not to the scope.
+        Assert.Equal(2, Convert.ToInt32(engine.Evaluate(scope, "return 1 + 1;")));
+    }
+
+    [Theory]
+    [InlineData("while (true) { }")]
+    [InlineData("return (async () => { await pendingAsync(); while (true) { } })();")]
+    public async Task EvaluateAsync_ScriptExceedsTheTimeoutWithACancellableToken_ThrowsTimeoutException(string script)
+    {
+        var (engine, scope) = CreateScope(
+            services => services.Configure<JavaScriptEngineOptions>(options => options.TimeoutInterval = TimeSpan.FromMilliseconds(100)),
+            new GlobalMethod
+            {
+                Name = "pendingAsync",
+                Method = _ => (Func<Task>)(async () => await Task.Delay(20)),
+            });
+
+        using var cts = new CancellationTokenSource();
+
+        await Assert.ThrowsAsync<TimeoutException>(() => engine.EvaluateAsync(scope, script, cts.Token));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void Evaluate_TimeoutIsNotPositive_AppliesNoTimeout(int ticks)
+    {
+        var (engine, scope) = CreateScope(services => services
+            .Configure<JavaScriptEngineOptions>(options => options.TimeoutInterval = TimeSpan.FromTicks(ticks)));
+
+        Assert.True((bool)engine.Evaluate(scope, LongerThanAMillisecond));
+    }
+
+    [Fact]
+    public void Evaluate_ApplicationRemovesTheTimeoutFromTheJintOptions_AppliesNoTimeout()
+    {
+        void SetTimeout(IServiceCollection services) => services
+            .Configure<JavaScriptEngineOptions>(options => options.TimeoutInterval = TimeSpan.FromMilliseconds(1));
+
+        var (engine, scope) = CreateScope(SetTimeout);
+
+        Assert.Throws<TimeoutException>(() => engine.Evaluate(scope, LongerThanAMillisecond));
+
+        (engine, scope) = CreateScope(services =>
+        {
+            SetTimeout(services);
+            services.Configure<Jint.Options>(options => options.TimeoutInterval(TimeSpan.MaxValue));
+        });
+
+        Assert.True((bool)engine.Evaluate(scope, LongerThanAMillisecond));
+    }
+
+    [Fact]
+    public void ConfigureServices_ScriptingSectionIsConfigured_BindsTheEngineOptions()
+    {
+        var configuration = new ShellConfiguration(new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string>
+            {
+                ["Scripting:JavaScript:TimeoutInterval"] = "00:01:00",
+                ["Scripting:JavaScript:EnginePoolSize"] = "2",
+            })
+            .Build());
+
+        var services = new ServiceCollection();
+        // The Feeds module also declares an 'OrchardCore.Scripting.Startup', so the type is taken from its assembly.
+        var startupType = typeof(LogProvider).Assembly.GetType("OrchardCore.Scripting.Startup");
+        ((global::OrchardCore.Modules.IStartup)Activator.CreateInstance(startupType, configuration)).ConfigureServices(services);
+
+        var options = services.BuildServiceProvider().GetRequiredService<IOptions<JavaScriptEngineOptions>>().Value;
+
+        Assert.Equal(TimeSpan.FromMinutes(1), options.TimeoutInterval);
+        Assert.Equal(2, options.EnginePoolSize);
+    }
+
     private static GlobalMethod Method(string name, Func<dynamic> value)
         => new()
         {
@@ -211,12 +303,18 @@ public class JavaScriptEngineTests
         };
 
     private static (IScriptingEngine Engine, IScriptingScope Scope) CreateScope(params GlobalMethod[] methods)
+        => CreateScope(configure: null, methods);
+
+    private static (IScriptingEngine Engine, IScriptingScope Scope) CreateScope(Action<IServiceCollection> configure, params GlobalMethod[] methods)
     {
-        var serviceProvider = new ServiceCollection()
+        var services = new ServiceCollection()
             .AddMemoryCache()
             .AddScripting()
-            .AddJavaScriptEngine()
-            .BuildServiceProvider();
+            .AddJavaScriptEngine();
+
+        configure?.Invoke(services);
+
+        var serviceProvider = services.BuildServiceProvider();
 
         var engine = serviceProvider.GetServices<IScriptingEngine>().First(engine => engine.Prefix == "js");
 

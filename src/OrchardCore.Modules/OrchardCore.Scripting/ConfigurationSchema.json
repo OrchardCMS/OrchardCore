@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "OrchardCore": {
+      "type": "object",
+      "properties": {
+        "Scripting": {
+          "type": "object",
+          "properties": {
+            "JavaScript": {
+              "type": "object",
+              "description": "Configures the JavaScript engine that evaluates the scripts of recipes, workflows and layer rules. The values can also be defined per tenant under 'OrchardCore:{TenantName}:Scripting:JavaScript'. See https://docs.orchardcore.net/en/latest/reference/modules/Scripting/.",
+              "properties": {
+                "TimeoutInterval": {
+                  "type": "string",
+                  "description": "The time a single evaluation of a script can run before it fails, as a TimeSpan in the 'hh:mm:ss' format. '00:00:00' applies no timeout.",
+                  "default": "00:00:30"
+                },
+                "EnginePoolSize": {
+                  "type": "integer",
+                  "description": "The number of idle engines the tenant keeps for reuse. This is not a concurrency limit. 0 builds a new engine for every evaluation.",
+                  "default": 8,
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
