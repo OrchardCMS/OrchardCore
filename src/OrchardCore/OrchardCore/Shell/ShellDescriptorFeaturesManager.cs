@@ -72,9 +72,15 @@ public class ShellDescriptorFeaturesManager : IShellDescriptorFeaturesManager
             await featureEventHandlers.InvokeAsync((handler, featureInfo) => handler.DisablingAsync(featureInfo), feature, _logger);
         }
 
+        // The enabled 'EnabledByDependencyOnly' features were all removed above, even the ones that are still needed.
+        // They have to be enabled again, but they are not missing dependencies.
+        var availableFeatureIds = enabledFeatureIds
+            .Concat(byDependencyOnlyFeaturesToDisable.Select(feature => feature.Id))
+            .ToHashSet();
+
         var allFeaturesToEnable = featuresToEnable
             .Where(feature => !feature.EnabledByDependencyOnly)
-            .SelectMany(feature => GetFeaturesToEnable(feature, enabledFeatureIds, force))
+            .SelectMany(feature => GetFeaturesToEnable(feature, enabledFeatureIds, availableFeatureIds, force))
             .Distinct()
             .ToList();
 
@@ -158,16 +164,17 @@ public class ShellDescriptorFeaturesManager : IShellDescriptorFeaturesManager
     /// </summary>
     /// <param name="featureInfo">The info of the feature to be enabled.</param>
     /// <param name="enabledFeatureIds">The list of feature ids which are currently enabled.</param>
-    /// <param name="force">Boolean parameter indicating if the feature should enable it's dependencies.</param>
-    /// <returns>An enumeration of the features to disable, empty if 'force' = true and a dependency is disabled.</returns>
-    private List<IFeatureInfo> GetFeaturesToEnable(IFeatureInfo featureInfo, IEnumerable<string> enabledFeatureIds, bool force)
+    /// <param name="availableFeatureIds">The list of feature ids which are not missing dependencies: the enabled ones, and the 'EnabledByDependencyOnly' ones to enable again.</param>
+    /// <param name="force">Boolean parameter indicating if the missing dependencies of the feature should be enabled too. Otherwise, a feature with a missing dependency is not enabled.</param>
+    /// <returns>The feature and its dependencies to enable, empty if 'force' = false and a dependency is missing.</returns>
+    private List<IFeatureInfo> GetFeaturesToEnable(IFeatureInfo featureInfo, HashSet<string> enabledFeatureIds, HashSet<string> availableFeatureIds, bool force)
     {
         var featuresToEnable = _extensionManager
             .GetFeatureDependencies(featureInfo.Id)
             .Where(f => !enabledFeatureIds.Contains(f.Id))
             .ToList();
 
-        if (featuresToEnable.Count > 1 && !force)
+        if (!force && featuresToEnable.Any(f => f.Id != featureInfo.Id && !availableFeatureIds.Contains(f.Id)))
         {
             if (_logger.IsEnabled(LogLevel.Warning))
             {
@@ -185,8 +192,8 @@ public class ShellDescriptorFeaturesManager : IShellDescriptorFeaturesManager
     /// </summary>
     /// <param name="featureInfo">The info of the feature to be disabled.</param>
     /// <param name="enabledFeatureIds">The list of feature ids which are currently enabled.</param>
-    /// <param name="force">Boolean parameter indicating if the feature should disable it's dependents.</param>
-    /// <returns>An enumeration of the features to enable, empty if 'force' = true and a dependent is enabled.</returns>
+    /// <param name="force">Boolean parameter indicating if the enabled dependents of the feature should be disabled too. Otherwise, a feature with an enabled dependent is not disabled.</param>
+    /// <returns>The feature and its dependents to disable, empty if 'force' = false and a dependent is enabled.</returns>
     private List<IFeatureInfo> GetFeaturesToDisable(IFeatureInfo featureInfo, IEnumerable<string> enabledFeatureIds, bool force)
     {
         var featuresToDisable = _extensionManager
