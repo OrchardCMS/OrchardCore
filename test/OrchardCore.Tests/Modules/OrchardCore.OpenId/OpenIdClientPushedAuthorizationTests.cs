@@ -1,11 +1,13 @@
 using System.Text.Json.Nodes;
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using OpenIddict.Abstractions;
+using OpenIddict.Client;
 using OrchardCore.Environment.Shell;
 using OrchardCore.OpenId.Configuration;
 using OrchardCore.OpenId.Recipes;
 using OrchardCore.OpenId.Services;
 using OrchardCore.OpenId.Settings;
 using OrchardCore.Recipes.Models;
+using static OpenIddict.Client.OpenIddictClientEvents;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.OpenId;
 
@@ -64,14 +66,59 @@ public class OpenIdClientPushedAuthorizationTests
     }
 
     [Theory]
-    [InlineData(OpenIdPushedAuthorizationBehavior.UseIfAvailable, PushedAuthorizationBehavior.UseIfAvailable)]
-    [InlineData(OpenIdPushedAuthorizationBehavior.Disable, PushedAuthorizationBehavior.Disable)]
-    [InlineData(OpenIdPushedAuthorizationBehavior.Require, PushedAuthorizationBehavior.Require)]
-    public void OpenIdClientConfiguration_BindsPushedAuthorizationBehavior(OpenIdPushedAuthorizationBehavior behavior, PushedAuthorizationBehavior expected)
+    [InlineData(OpenIdPushedAuthorizationBehavior.UseIfAvailable, false)]
+    [InlineData(OpenIdPushedAuthorizationBehavior.Disable, true)]
+    [InlineData(OpenIdPushedAuthorizationBehavior.Require, false)]
+    public void OpenIdClientConfiguration_BindsPushedAuthorizationBehavior(OpenIdPushedAuthorizationBehavior behavior, bool disabled)
     {
-        var options = ConfigureOptions(behavior);
+        var registration = Assert.Single(ConfigureOptions(behavior).Registrations);
 
-        Assert.Equal(expected, options.PushedAuthorizationBehavior);
+        Assert.Equal(disabled, registration.DisablePushedAuthorizationRequests);
+    }
+
+    [Theory]
+    [InlineData(OpenIdPushedAuthorizationBehavior.UseIfAvailable, false, false)]
+    [InlineData(OpenIdPushedAuthorizationBehavior.Disable, false, false)]
+    [InlineData(OpenIdPushedAuthorizationBehavior.Require, true, false)]
+    [InlineData(OpenIdPushedAuthorizationBehavior.Require, false, true)]
+    public async Task OpenIdClientChallenge_PushedAuthorizationBehavior_FailsWhenRequiredEndpointIsMissing(
+        OpenIdPushedAuthorizationBehavior behavior,
+        bool hasEndpoint,
+        bool fails)
+    {
+        // Arrange
+        var options = ConfigureOptions(behavior);
+        var descriptor = Assert.Single(options.Handlers, x => x.ServiceDescriptor.ServiceType.Assembly == typeof(OpenIdClientConfiguration).Assembly).ServiceDescriptor;
+
+        var services = new ServiceCollection();
+        services.Add(descriptor);
+        await using var serviceProvider = services.BuildServiceProvider();
+
+        var handler = (IOpenIddictClientHandler<ProcessChallengeContext>)serviceProvider.GetRequiredService(descriptor.ServiceType);
+
+        var context = new ProcessChallengeContext(new OpenIddictClientTransaction
+        {
+            Configuration = new OpenIddictConfiguration
+            {
+                PushedAuthorizationEndpoint = hasEndpoint ? new Uri("https://identity.example.com/par") : null,
+            },
+            Logger = NullLogger.Instance,
+            Options = options,
+            Registration = Assert.Single(options.Registrations),
+        });
+
+        // Act
+        var exception = await Record.ExceptionAsync(() => handler.HandleAsync(context).AsTask());
+
+        // Assert
+        if (fails)
+        {
+            Assert.IsType<InvalidOperationException>(exception);
+        }
+        else
+        {
+            Assert.Null(exception);
+        }
     }
 
     [Fact]
@@ -80,7 +127,7 @@ public class OpenIdClientPushedAuthorizationTests
         Assert.Equal(OpenIdPushedAuthorizationBehavior.UseIfAvailable, new OpenIdClientSettings().PushedAuthorizationBehavior);
     }
 
-    private static OpenIdConnectOptions ConfigureOptions(OpenIdPushedAuthorizationBehavior behavior)
+    private static OpenIddictClientOptions ConfigureOptions(OpenIdPushedAuthorizationBehavior behavior)
     {
         var settings = new OpenIdClientSettings
         {
@@ -103,13 +150,13 @@ public class OpenIdClientPushedAuthorizationTests
 
         var configuration = new OpenIdClientConfiguration(
             clientService.Object,
-            new ServiceCollection().BuildServiceProvider(),
             new EphemeralDataProtectionProvider(),
+            new ServiceCollection().BuildServiceProvider(),
             new ShellSettings(),
             NullLogger<OpenIdClientConfiguration>.Instance);
 
-        var options = new OpenIdConnectOptions();
-        configuration.Configure(OpenIdConnectDefaults.AuthenticationScheme, options);
+        var options = new OpenIddictClientOptions();
+        configuration.Configure(options);
 
         return options;
     }

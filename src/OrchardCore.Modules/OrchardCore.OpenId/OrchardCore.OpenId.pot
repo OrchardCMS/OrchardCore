@@ -506,11 +506,6 @@ msgctxt "OrchardCore.OpenId.Views.Access.Authorize"
 msgid "Do you want to grant <strong>{0}</strong> access to your data? (scopes requested: {1})"
 msgstr ""
 
-#: Views/Access/Error.cshtml
-msgctxt "OrchardCore.OpenId.Views.Access.Error"
-msgid "Oops, something went really wrong! :("
-msgstr ""
-
 #: Views/Access/Logout.cshtml
 msgctxt "OrchardCore.OpenId.Views.Access.Logout"
 msgid "Are you sure you want to log out?"
@@ -1776,6 +1771,11 @@ msgstr ""
 #: Views/ServerConfiguration/Index.cshtml
 msgctxt "OrchardCore.OpenId.Views.ServerConfiguration.Index"
 msgid "The website might be restarted upon saving the settings, potentially leading to temporary unresponsiveness during the process."
+msgstr ""
+
+#: Views/Shared/Error.cshtml
+msgctxt "OrchardCore.OpenId.Views.Shared.Error"
+msgid "Oops, something went really wrong! :("
 msgstr ""
 
 #: Views/ValidationConfiguration/Index.cshtml
