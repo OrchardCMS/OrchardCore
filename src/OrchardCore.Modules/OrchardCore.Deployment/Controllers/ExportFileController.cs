@@ -3,13 +3,16 @@ using System.Net.Mime;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using OrchardCore.Admin;
 using OrchardCore.Deployment.Core.Mvc;
 using OrchardCore.Deployment.Core.Services;
 using OrchardCore.Deployment.Services;
 using OrchardCore.Deployment.Steps;
 using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Mvc.Core.Utilities;
 using OrchardCore.Mvc.Utilities;
 using OrchardCore.Recipes.Models;
@@ -27,6 +30,27 @@ public sealed class ExportFileController : Controller
     private readonly INotifier _notifier;
     private readonly IHtmlLocalizer<ExportFileController> H;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ExportFileController"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
+    public ExportFileController(
+        IAuthorizationService authorizationService,
+        ISession session,
+        IDeploymentManager deploymentManager)
+        : this(
+            authorizationService,
+            session,
+            deploymentManager,
+            ShellScope.Services?.GetService<ILogger<ExportFileController>>() ?? NullLogger<ExportFileController>.Instance,
+            ShellScope.Services?.GetRequiredService<INotifier>(),
+            ShellScope.Services?.GetRequiredService<IHtmlLocalizer<ExportFileController>>())
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
     public ExportFileController(
         IAuthorizationService authorizationService,
         ISession session,

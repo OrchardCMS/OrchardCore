@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Html.Models;
 using OrchardCore.Html.ViewModels;
 using OrchardCore.Liquid;
@@ -18,6 +20,21 @@ public sealed class HtmlBodyPartSettingsDisplayDriver : ContentTypePartDefinitio
 
     internal readonly IStringLocalizer S;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="HtmlBodyPartSettingsDisplayDriver"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
+    public HtmlBodyPartSettingsDisplayDriver()
+        : this(
+            ShellScope.Services?.GetRequiredService<IAuthorizationService>(),
+            ShellScope.Services?.GetRequiredService<IHttpContextAccessor>(),
+            ShellScope.Services?.GetRequiredService<IStringLocalizer<HtmlBodyPartSettingsDisplayDriver>>())
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
     public HtmlBodyPartSettingsDisplayDriver(
         IAuthorizationService authorizationService,
         IHttpContextAccessor httpContextAccessor,

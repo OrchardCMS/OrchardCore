@@ -5,6 +5,7 @@ using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.ContentManagement.Display.Models;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Media.Fields;
 using OrchardCore.Media.Services;
 using OrchardCore.Media.Settings;
@@ -79,6 +80,28 @@ public sealed class MediaFieldDisplayDriver : ContentFieldDisplayDriver<MediaFie
             model.PartFieldDefinition = context.PartFieldDefinition;
             model.AllowMediaText = settings.AllowMediaText;
             model.AllowedExtensions = settings.AllowedExtensions ?? [];
+        }).Processing<EditMediaFieldViewModel>(async model =>
+        {
+            // The editor is rendered after an update when the content item wasn't saved. The next submission may be for another content
+            // item, so the files uploaded with this one are restored in the temporary folder of the user.
+            var hasUploads = false;
+            var isValid = context.Updater?.ModelState?.IsValid ?? true;
+
+            foreach (var item in itemPaths)
+            {
+                var uploadPath = await _attachedMediaFieldFileService.RestoreUploadAsync(item.Path, isValid);
+
+                if (uploadPath is not null)
+                {
+                    item.Path = uploadPath;
+                    hasUploads = true;
+                }
+            }
+
+            if (hasUploads)
+            {
+                model.Paths = JConvert.SerializeObject(itemPaths, JOptions.CamelCase);
+            }
         });
     }
 
@@ -96,9 +119,16 @@ public sealed class MediaFieldDisplayDriver : ContentFieldDisplayDriver<MediaFie
         // If it's an attached media field editor the files are automatically handled by _attachedMediaFieldFileService.
         if (string.Equals(context.PartFieldDefinition.Editor(), "Attached", StringComparison.OrdinalIgnoreCase))
         {
+            var modelState = context.Updater.ModelState;
+
+            // Whether the form is valid is only known at the end of the request, once all the drivers have run.
+            ShellScope.RegisterBeforeDispose(_ => modelState.IsValid
+                ? Task.CompletedTask
+                : _attachedMediaFieldFileService.RestoreUploadsAsync());
+
             try
             {
-                await _attachedMediaFieldFileService.HandleFilesOnFieldUpdateAsync(items, context.ContentPart.ContentItem);
+                await _attachedMediaFieldFileService.HandleFilesOnFieldUpdateAsync(items, context.ContentPart.ContentItem, storedPaths: field.Paths);
             }
             catch (AggregateException e)
             {

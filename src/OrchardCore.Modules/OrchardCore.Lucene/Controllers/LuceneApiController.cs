@@ -1,9 +1,11 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.ContentManagement;
 using OrchardCore.Contents;
 using OrchardCore.Entities;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Indexing;
 using OrchardCore.Indexing.Core;
 using OrchardCore.Queries;
@@ -22,6 +24,23 @@ public sealed class LuceneApiController : ControllerBase
     private readonly IQueryManager _queryManager;
     private readonly IIndexProfileStore _indexProfileStore;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LuceneApiController"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
+    public LuceneApiController(
+        IAuthorizationService authorizationService,
+        IQueryManager queryManager)
+        : this(
+            authorizationService,
+            queryManager,
+            ShellScope.Services?.GetRequiredService<IIndexProfileStore>())
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
     public LuceneApiController(
         IAuthorizationService authorizationService,
         IQueryManager queryManager,
