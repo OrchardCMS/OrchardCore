@@ -50,7 +50,7 @@ public sealed class AdminControllerTests
     }
 
     [Fact]
-    public async Task GetStrings_DefaultTranslation_IsTheDefaultValue()
+    public async Task GetStrings_DefaultTranslation_IsTheFallback()
     {
         // Arrange
         var controller = CreateController(CreateLocalizationManager("el-GR", ("Content", "Περιεχόμενο"), ("Settings", "Ρυθμίσεις (προεπιλογή)")));
@@ -61,7 +61,7 @@ public sealed class AdminControllerTests
         // Assert
         var groups = (IList<TranslatableStringGroupViewModel>)result.Value.GetType().GetProperty("providers").GetValue(result.Value);
         var strings = Assert.Single(groups).Strings;
-        Assert.Equal(["Ρυθμίσεις (προεπιλογή)", "Περιεχόμενο", null], strings.Select(value => value.DefaultValue));
+        Assert.Equal(["Ρυθμίσεις (προεπιλογή)", "Περιεχόμενο", null], strings.Select(value => value.Fallback?.Single()));
         Assert.Equal(["Ρυθμίσεις", string.Empty, string.Empty], strings.Select(value => value.Value));
     }
 

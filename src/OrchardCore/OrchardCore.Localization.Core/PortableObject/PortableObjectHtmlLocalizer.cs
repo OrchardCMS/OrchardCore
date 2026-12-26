@@ -22,7 +22,7 @@ public class PortableObjectHtmlLocalizer : HtmlLocalizer
 
     /// <inheritdocs />
     public override LocalizedHtmlString this[string name]
-        => ToHtmlString(_localizer[name]);
+        => Localize(_localizer[name]);
 
     /// <inheritdocs />
     public override LocalizedHtmlString this[string name, params object[] arguments]
@@ -45,10 +45,16 @@ public class PortableObjectHtmlLocalizer : HtmlLocalizer
                 var (translation, argumentsWithCount) = pluralLocalizer.GetTranslation(name, arguments);
 
                 // Formatting will use non plural arguments if any.
-                return ToHtmlString(translation, argumentsWithCount);
+                return Localize(translation, argumentsWithCount);
             }
 
-            return ToHtmlString(_localizer[name], arguments);
+            return Localize(_localizer[name], arguments);
         }
     }
+
+    private LocalizedHtmlString Localize(LocalizedString value)
+        => value is PlainTextLocalizedString ? new PlainTextLocalizedHtmlString(value.Name, value.Value) : ToHtmlString(value);
+
+    private LocalizedHtmlString Localize(LocalizedString value, object[] arguments)
+        => value is PlainTextLocalizedString ? new PlainTextLocalizedHtmlString(value.Name, value.Value, arguments) : ToHtmlString(value, arguments);
 }

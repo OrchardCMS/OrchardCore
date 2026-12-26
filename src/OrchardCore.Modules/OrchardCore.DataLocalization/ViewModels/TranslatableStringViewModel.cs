@@ -21,8 +21,29 @@ public class TranslatableStringViewModel
     public string Value { get; set; }
 
     /// <summary>
-    /// The translation shown when <see cref="Value"/> is empty: the default translation of the culture, otherwise the
-    /// translation of a parent culture, or <c>null</c> when the original string is shown.
+    /// The plural source identifier for a UI catalog entry, or null for a singular entry.
     /// </summary>
-    public string DefaultValue { get; set; }
+    public string Plural { get; set; }
+
+    /// <summary>
+    /// The UI override forms, with an empty input for each required form when no override exists.
+    /// Null for dynamic data translations.
+    /// </summary>
+    public string[] Values { get; set; }
+
+    /// <summary>
+    /// The translation forms used when no override exists: those of the localization files of the edited culture, or
+    /// of a parent culture. Null when the original string is shown.
+    /// </summary>
+    public string[] Fallback { get; set; }
+
+    /// <summary>
+    /// Extracted UI catalog comments, flags and source references.
+    /// </summary>
+    public string[] Metadata { get; set; }
+
+    /// <summary>
+    /// Format placeholders and their argument descriptions from the UI catalog.
+    /// </summary>
+    public string[] FormatArguments { get; set; }
 }
