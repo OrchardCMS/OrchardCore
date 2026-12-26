@@ -2,16 +2,16 @@
 
 **Recommendation: Douze.** The maintainers prefer it, and the reasons an earlier version of this page gave against it are mostly gone: versions, redirects, tabs, dates, authors and a docs theme are now part of the tool, so this site no longer has its own.
 
-- **For Douze:** a clean build of four versions takes about a third of the time and a fifth of the memory, its pages are 3 to 5 times lighter, and it needs only the .NET SDK. The site has about 590 lines of its own, where the Docusaurus one has about 2,700.
+- **For Douze:** a clean build of four versions takes about a third of the time and a fifth of the memory, its pages are 3 to 5 times lighter, and it needs only the .NET SDK. The site has about 590 lines of its own with four versions, where the Docusaurus one has about 2,700.
 - **For Docusaurus:** it has been public since 2017, has stable releases, a plugin system and a large community. Douze is still at 0.x, and one person writes nearly all of it. That is the risk to accept.
 
-One thing has to be tried before the site goes live: a build on Read the Docs, which neither site has had.
+The site is published to GitHub Pages, with the docs of `main` only at first. The docs of the releases follow, from their release branches. Both tools were compared with four versions, and those figures stay valid: with the same pages, taking the versions from branches gave the same 4,110 files.
 
 Measured on 25 December 2026 with Docusaurus 3.10.2 and Douze 0.6.1, on the same machine. The first comparison, of 22 December, used Douze 0.5.5. The Docusaurus site is in the `ma/docs-docusaurus` branch.
 
 ## What was compared
 
-- **Same content in both:** the current docs and versions 3.0, 2.2 and 2.1. The Douze site has 944 pages, and the Docusaurus one 942, since `main` was merged only in this branch.
+- **Same content in both:** the current docs and versions 3.0, 2.2 and 2.1. The Douze site has 944 pages, and the Docusaurus one 942, since `main` was merged only in this branch. The Douze site that was measured is the one of commit 9c8da7092a.
 - **Pages:** Douze reads the pages of `src/docs` and `versioned_docs` as they are. Nothing converts them before a build.
 - **Both sites work.** Having to write a part ourselves counts against a tool, even when that part is done.
 
@@ -43,10 +43,10 @@ Measured on 25 December 2026 with Docusaurus 3.10.2 and Douze 0.6.1, on the same
 | Error messages | Exact source line, long stack traces | Short, every error at once, but the line of a broken link is the one of the HTML | Tie | Ran |
 | WCAG 2.2 AA, light and dark | No violation | No violation | Tie | Ran, axe-core |
 | SEO tags, sitemap, structured data | Mostly built in | Mostly built in | Tie | Ran, all pages |
-| New version for a release | Our script | Our script | Tie | Ran with a test 4.0 on Douze only |
+| Docs of the releases | A folder per version | A folder per version | Tie | Ran on Douze only, with copies in `main` and with branches |
 | Languages needed | JavaScript, React, MDX, CSS | Liquid, YAML, CSS, a little JavaScript | Douze for this team | Read |
 | Extending it | Plugins, React components, large ecosystem | Liquid includes and external commands; no plugin API | Docusaurus | Read |
-| Our own code, without the menus | About 2,700 lines | About 590 lines | Douze | Counted |
+| Our own code, without the menus | About 2,700 lines | About 590 lines, of which 156 publish the releases | Douze | Counted |
 | Dependencies | 1,389 npm packages | One .NET tool | Douze | Counted |
 | Maturity and community | 67,000 stars, 1,369 contributors, stable releases | 8 stars, 3 contributors, 0.x releases | Docusaurus | Read |
 
@@ -69,15 +69,14 @@ These are the points the first comparison held against Douze, checked again on t
 | `check-links` gives the line of the generated HTML | **Open** ([issue 87](https://github.com/sebastienros/douze/issues/87)). The message names the source file and the link, so it is quick to find | A planted broken link |
 | No plugin API | **Open.** A step can run any command, and nothing here needs more | Read |
 | No stable release | **Open** ([issue 92](https://github.com/sebastienros/douze/issues/92)) | Read |
-| No build on Read the Docs | **Open**, for both tools. The build on GitHub Actions passes | Continuous integration |
+| No build on Read the Docs | Not needed any more: GitHub Actions builds the site, and GitHub Pages serves it | Continuous integration |
 
 Eight of the ten issues this work opened in Douze are fixed in 0.6.0 and 0.6.1. The last two are the open ones above.
 
-What is still ours, about 590 lines without the menus:
+What is still ours, about 430 lines without the menus:
 
 - `douze.yml`, 85 lines, and the templates, 143 lines: the boxes that link the two manuals, the feature IDs, the header and footer, and checks for pages that are missing from the menu or still have MkDocs syntax.
 - `site.css`, 176 lines, for the Orchard Core look, and `search.js`, 26 lines.
-- `new-version.cs`, 156 lines. `douze versions add` can't take the docs of a release from another checkout, or update a version for a patch release.
 
 Three of the small templates show the version menu, the banner and the canonical address. Douze has this in its theme since a change that isn't released yet, so they can go with the next version.
 
@@ -85,7 +84,7 @@ Docusaurus has gaps of its own:
 
 - The search plugin comes from a third party, and we patch it to filter by manual.
 - On 22 December, `npm audit` listed 43 vulnerable packages, 17 of them critical. They run in the build or the dev server and never reach readers, but someone has to triage them.
-- Memory grows with each version. Read the Docs allows 7 GB and 15 minutes, and four versions take 5 GB here.
+- Memory grows with each version: four take 5 GB here.
 
 ## Measurements
 
@@ -146,17 +145,16 @@ The third point of the first comparison, versions, tabs and a docs theme that sh
 
 ## Hosting
 
-The output is a folder of files in both cases, and one build holds every version.
+The output is a folder of files in both cases, and one build holds every version, so any static host works. The choice is GitHub Pages: the `publish_docs.yml` workflow builds the site with the .NET SDK and publishes it, without the settings and the limits of another service.
 
-| Host | Docusaurus | Douze |
+| GitHub Pages allows 1 GB | Docusaurus | Douze |
 |---|---|---|
-| Read the Docs | The URL scheme has to be "Single version without translations". Not tried | The same. Read the Docs has no .NET, so `.readthedocs.yml` installs the SDK first. Not tried |
-| GitHub Pages | Fits: 400 MB of 1 GB | Fits: 311 MB |
+| Four versions | 400 MB | 311 MB |
+| The docs of `main` only | Not measured | 78 MB |
 
 ## Not verified
 
-- Builds of either site on Read the Docs.
-- The workflow that publishes a version, on GitHub. Its script was tested with a 4.0 version and a patch of it.
+- Publishing to GitHub Pages: the workflow runs only on `main`.
 - Screen readers; axe-core finds only part of the accessibility problems.
 - Firefox and Safari; everything ran in a Chromium browser.
 - How Docusaurus handles a new version.
