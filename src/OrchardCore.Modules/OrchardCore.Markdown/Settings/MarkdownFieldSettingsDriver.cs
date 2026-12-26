@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Markdown.Fields;
 using OrchardCore.Markdown.ViewModels;
 using OrchardCore.Liquid;
@@ -18,6 +20,21 @@ public sealed class MarkdownFieldSettingsDriver : ContentPartFieldDefinitionDisp
 
     internal readonly IStringLocalizer S;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MarkdownFieldSettingsDriver"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
+    public MarkdownFieldSettingsDriver()
+        : this(
+            ShellScope.Services?.GetRequiredService<IAuthorizationService>(),
+            ShellScope.Services?.GetRequiredService<IHttpContextAccessor>(),
+            ShellScope.Services?.GetRequiredService<IStringLocalizer<MarkdownFieldSettingsDriver>>())
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
     public MarkdownFieldSettingsDriver(
         IAuthorizationService authorizationService,
         IHttpContextAccessor httpContextAccessor,

@@ -66,6 +66,9 @@ public sealed class Startup : StartupBase
         services.AddScoped<IWorkflowExpressionEvaluator, LiquidWorkflowExpressionEvaluator>();
         services.AddScoped<IWorkflowScriptEvaluator, JavaScriptWorkflowScriptEvaluator>();
 
+        // Not in the startup of the HTTP feature, as the activities of other features can derive from the HTTP Request task.
+        services.AddHttpRequestTaskAllowedHosts();
+
         services.AddScoped<IWorkflowFaultHandler, DefaultWorkflowFaultHandler>();
         services.AddActivity<WorkflowFaultEvent, WorkflowFaultEventDisplayDriver>();
         services.AddActivity<Activity, ActivityMetadataDisplayDriver>();

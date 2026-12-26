@@ -1,7 +1,9 @@
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment.ViewModels;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Mvc.ModelBinding;
 
 namespace OrchardCore.Deployment.Steps;
@@ -10,6 +12,19 @@ public sealed class CustomFileDeploymentStepDriver : DisplayDriver<DeploymentSte
 {
     private readonly IStringLocalizer<CustomFileDeploymentStepDriver> S;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CustomFileDeploymentStepDriver"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
+    public CustomFileDeploymentStepDriver()
+        : this(
+            ShellScope.Services?.GetRequiredService<IStringLocalizer<CustomFileDeploymentStepDriver>>())
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
     public CustomFileDeploymentStepDriver(IStringLocalizer<CustomFileDeploymentStepDriver> stringLocalizer) =>
         S = stringLocalizer;
 

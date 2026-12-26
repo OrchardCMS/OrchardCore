@@ -255,7 +255,11 @@ public sealed class AdminController : Controller
             return NotFound();
         }
 
-        ValidateName(model.Name);
+        // A sitemap that was named before the names were validated can still be edited without renaming it.
+        if (!string.Equals(model.Name, sitemap.Name, StringComparison.Ordinal))
+        {
+            ValidateName(model.Name);
+        }
 
         if (ModelState.IsValid)
         {

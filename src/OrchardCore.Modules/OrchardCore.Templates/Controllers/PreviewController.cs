@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
 using OrchardCore.Autoroute;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display;
@@ -40,24 +41,27 @@ public sealed class PreviewController : Controller
         _homeUrl = httpContextAccessor.HttpContext.Request.PathBase.Add("/");
     }
 
-    public async Task<IActionResult> Index()
+    // The actions are authorized here rather than in each of them, so that the signature of 'Index()' stays the same as in 3.0.1.
+    public override async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
     {
         if (!await IsAuthorizedAsync())
         {
-            return this.ChallengeOrForbid();
+            context.Result = this.ChallengeOrForbid();
+
+            return;
         }
 
+        await base.OnActionExecutionAsync(context, next);
+    }
+
+    public IActionResult Index()
+    {
         return View();
     }
 
     [HttpPost]
     public async Task<IActionResult> Render()
     {
-        if (!await IsAuthorizedAsync())
-        {
-            return this.ChallengeOrForbid();
-        }
-
         // Mark request as a `Preview` request so that drivers / handlers or underlying services can be aware of an active preview mode.
         HttpContext.Features.Set(ContentPreviewFeature.Instance);
 

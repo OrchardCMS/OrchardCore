@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Scope;
@@ -14,6 +15,29 @@ public class CreateTenantTask : TenantTask
 {
     private readonly ITenantValidator _tenantValidator;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CreateTenantTask"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
+    public CreateTenantTask(
+        IShellSettingsManager shellSettingsManager,
+        IShellHost shellHost,
+        IWorkflowExpressionEvaluator expressionEvaluator,
+        IWorkflowScriptEvaluator scriptEvaluator,
+        IStringLocalizer<CreateTenantTask> localizer)
+        : this(
+            shellSettingsManager,
+            shellHost,
+            expressionEvaluator,
+            scriptEvaluator,
+            ShellScope.Services?.GetRequiredService<ITenantValidator>(),
+            localizer)
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
     public CreateTenantTask(
         IShellSettingsManager shellSettingsManager,
         IShellHost shellHost,

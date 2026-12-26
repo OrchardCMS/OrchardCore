@@ -18,7 +18,12 @@ public class UserTaskEvent : EventActivity
     private readonly IDataLocalizer _dataLocalizer;
     protected readonly IStringLocalizer S;
 
-    [Obsolete("Use the constructor that accepts an IDataLocalizer, so that the actions are translated with Data Localization.")]
+    /// <summary>
+    /// Initializes a new instance of the <see cref="UserTaskEvent"/> class, without translating the actions with Data Localization.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. Use the constructor that accepts an <see cref="IDataLocalizer"/> instead.
+    /// </remarks>
     public UserTaskEvent(IStringLocalizer<UserTaskEvent> localizer)
     {
         S = localizer;

@@ -2,6 +2,7 @@ using System.Text.Encodings.Web;
 using Fluid.Values;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.ContentFields.Fields;
 using OrchardCore.ContentFields.Settings;
@@ -10,6 +11,7 @@ using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.ContentManagement.Display.Models;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Infrastructure.Html;
 using OrchardCore.Liquid;
 using OrchardCore.Mvc.ModelBinding;
@@ -29,6 +31,30 @@ public sealed class HtmlFieldDisplayDriver : ContentFieldDisplayDriver<HtmlField
 
     internal readonly IStringLocalizer S;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="HtmlFieldDisplayDriver"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
+    public HtmlFieldDisplayDriver(
+        ILiquidTemplateManager liquidTemplateManager,
+        HtmlEncoder htmlEncoder,
+        IHtmlSanitizerService htmlSanitizerService,
+        IShortcodeService shortcodeService,
+        IStringLocalizer<HtmlFieldDisplayDriver> localizer)
+        : this(
+            liquidTemplateManager,
+            htmlEncoder,
+            htmlSanitizerService,
+            shortcodeService,
+            ShellScope.Services?.GetRequiredService<IAuthorizationService>(),
+            ShellScope.Services?.GetRequiredService<IHttpContextAccessor>(),
+            localizer)
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
     public HtmlFieldDisplayDriver(
         ILiquidTemplateManager liquidTemplateManager,
         HtmlEncoder htmlEncoder,
