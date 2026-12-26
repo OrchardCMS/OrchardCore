@@ -74,6 +74,7 @@ public sealed class AdminController : Controller, IUpdateModel
         [FromServices] IOptions<PagerOptions> pagerOptions,
         [FromServices] IShapeFactory shapeFactory,
         [FromServices] IContentsAdminListQueryService contentsAdminListQueryService,
+        [FromServices] IAdminListGroupingService groupingService,
         [ModelBinder(BinderType = typeof(ContentItemFilterEngineModelBinder), Name = "q")] QueryFilterResult<ContentItem> queryFilterResult,
         ContentOptionsViewModel options,
         PagerParameters pagerParameters,
@@ -227,12 +228,23 @@ public sealed class AdminController : Controller, IUpdateModel
         // With the populated options, filter the query allowing the filters to alter the options.
         var query = await contentsAdminListQueryService.QueryAsync(options, this);
 
+        // The rows of a group must be contiguous across pages, so the query is ordered by the group first.
+        var grouping = groupingService.GetSelection(ContentsAdminList.Name);
+        if (grouping.Provider is IContentsAdminListGroupingProvider groupingProvider)
+        {
+            // The sort of the filter is otherwise only mapped to the options when their editor is built.
+            options.FilterResult.MapTo(options);
+
+            query = groupingProvider.OrderByGroup(query).ThenByContentsOrder(options.OrderBy);
+        }
+
         // The search text is provided back to the UI.
         options.SearchText = options.FilterResult.ToString();
         options.OriginalSearchText = options.SearchText;
 
         // Populate route values to maintain previous route data when generating page links.
         options.RouteValues.TryAdd("q", options.FilterResult.ToString());
+        options.RouteValues[AdminListGroupingSelection.QueryKey] = grouping.Name;
 
         var pager = new Pager(pagerParameters, pagerOptions.Value);
 
@@ -318,14 +330,18 @@ public sealed class AdminController : Controller, IUpdateModel
     [HttpPost]
     [ActionName(nameof(List))]
     [FormValueRequired("submit.Filter")]
-    public async Task<ActionResult> ListFilterPOST(ContentOptionsViewModel options)
+    public async Task<ActionResult> ListFilterPOST(ContentOptionsViewModel options, [FromServices] IAdminListGroupingService groupingService)
     {
+        var grouping = groupingService.GetSelection(ContentsAdminList.Name);
+        options.RouteValues[AdminListGroupingSelection.QueryKey] = grouping.Name;
+
         // When the user has typed something into the search input no further evaluation of the form post is required.
         if (!string.Equals(options.SearchText, options.OriginalSearchText, StringComparison.OrdinalIgnoreCase))
         {
             return RedirectToAction(nameof(List), new RouteValueDictionary
             {
                 { "q", options.SearchText },
+                { AdminListGroupingSelection.QueryKey, grouping.Name },
             });
         }
 

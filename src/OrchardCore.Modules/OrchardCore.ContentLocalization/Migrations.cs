@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using OrchardCore.ContentLocalization.Indexes;
 using OrchardCore.ContentLocalization.Models;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata;
@@ -13,10 +14,12 @@ namespace OrchardCore.ContentLocalization.Records;
 public sealed class Migrations : DataMigration
 {
     private readonly IContentDefinitionManager _contentDefinitionManager;
+    private readonly IStore _store;
 
-    public Migrations(IContentDefinitionManager contentDefinitionManager)
+    public Migrations(IContentDefinitionManager contentDefinitionManager, IStore store)
     {
         _contentDefinitionManager = contentDefinitionManager;
+        _store = store;
     }
 
     public async Task<int> CreateAsync()
@@ -43,8 +46,10 @@ public sealed class Migrations : DataMigration
             "Latest")
         );
 
+        await CreateLocalizationSetIndexAsync();
+
         // Shortcut other migration steps on new content definition schemas.
-        return 4;
+        return 5;
     }
 
     // This code can be removed in a later version.
@@ -93,5 +98,26 @@ public sealed class Migrations : DataMigration
         });
 
         return 4;
+    }
+
+    /// <summary>
+    /// Records the localization set of every content item version, including the items that aren't localized.
+    /// </summary>
+    public async Task<int> UpdateFrom4Async()
+    {
+        await CreateLocalizationSetIndexAsync();
+
+        return 5;
+    }
+
+    private async Task CreateLocalizationSetIndexAsync()
+    {
+        await SchemaBuilder.CreateMapIndexTableAsync<LocalizationSetIndex>(table => table
+            .Column<string>(nameof(LocalizationSetIndex.LocalizationSet), column => column.WithLength(26)));
+        await SchemaBuilder.AlterIndexTableAsync<LocalizationSetIndex>(table => table
+            .CreateIndex("IDX_LocalizationSetIndex_DocumentId", "DocumentId", nameof(LocalizationSetIndex.LocalizationSet)));
+
+        // Index the content items that the site already has.
+        await LocalizationSetIndexBackfill.RunAsync(SchemaBuilder.Transaction, _store.Configuration);
     }
 }

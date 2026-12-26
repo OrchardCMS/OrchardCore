@@ -79,6 +79,21 @@ msgctxt "OrchardCore.Admin.Views.AdminList-Grid"
 msgid "No results found."
 msgstr ""
 
+#: Views/AdminListGroupingSelector.cshtml
+msgctxt "OrchardCore.Admin.Views.AdminListGroupingSelector"
+msgid "Group"
+msgstr ""
+
+#: Views/AdminListGroupingSelector.cshtml
+msgctxt "OrchardCore.Admin.Views.AdminListGroupingSelector"
+msgid "Group by"
+msgstr ""
+
+#: Views/AdminListGroupingSelector.cshtml
+msgctxt "OrchardCore.Admin.Views.AdminListGroupingSelector"
+msgid "None"
+msgstr ""
+
 #: Views/AdminListLayoutSelector.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminListLayoutSelector"
 msgid "Grid"

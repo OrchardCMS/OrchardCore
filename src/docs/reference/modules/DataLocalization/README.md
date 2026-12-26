@@ -144,10 +144,10 @@ Admin menu providers, including content-type admin menu nodes, require both `Orc
 
 ### Content Type Provider
 
-Provides the display names of content types and of their parts for translation.
+Provides the display names and the categories of content types, and the display names of their parts, for translation.
 
 - **Context**: `Content Types`
-- **Strings**: Display names of all content types, and of the parts attached to them
+- **Strings**: Display names and categories of all content types, and display names of the parts attached to them
 
 ### Content Field Provider
 
