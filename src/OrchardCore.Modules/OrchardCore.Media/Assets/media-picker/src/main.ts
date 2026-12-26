@@ -21,6 +21,8 @@ import type { IMediaFieldConfig, IMediaFieldPath } from "./interfaces/MediaField
 import type { IAttachedFieldConfig } from "./components/MediaFieldAttached.vue";
 import type { IMediaFieldItem } from "./interfaces/MediaFieldTypes";
 import { sanitizeFieldPaths } from "./services/MediaPath";
+import { uploadFile } from "./services/FieldUploadService";
+import { trackUpload } from "./services/PasteUploadToast";
 import { configureMediaAuth } from "@media-gallery-auth";
 
 import "vue-final-modal/style.css";
@@ -262,7 +264,8 @@ const mountFns: Record<string, (el: HTMLElement) => void> = {
 let fieldAuthConfigured = false;
 
 function configureFieldAuth(el: HTMLElement) {
-  if (fieldAuthConfigured) return;
+  // An element that doesn't render the mode, e.g. a picker config element of an older view, doesn't decide it.
+  if (fieldAuthConfigured || !el.dataset.apiAuthScheme) return;
   fieldAuthConfigured = true;
   if (el.dataset.apiAuthScheme === "Bearer") {
     configureMediaAuth({ basePath: el.dataset.basePath || "/" });
@@ -289,8 +292,35 @@ observeAndInit("[data-media-field-type]", autoMountField);
 // into Parcel/Webpack builds for trumbowyg/MDE) can call it directly without
 // needing to dynamically import this module by URL. Config elements can also be
 // added later along with the editors fetched by the Flow and Bag part editors.
-observeAndInit("[data-media-picker-config]", (configEl) => {
-  (configEl as { __openMediaPicker?: typeof openMediaPicker }).__openMediaPicker = openMediaPicker;
+// __uploadMediaFile is registered the same way, for the images pasted in the editors, and shows the progress of the
+// uploads in the upload toast. The config element configures the bearer authentication of the Media API like the media
+// fields do.
+type MediaPickerConfigElement = HTMLElement & {
+  __openMediaPicker?: typeof openMediaPicker;
+  __uploadMediaFile?: (
+    file: File,
+    folder: string,
+    options?: { onProgress?: (bytesUploaded: number, bytesTotal: number) => void },
+  ) => Promise<{ filePath: string; url: string; name: string }>;
+};
+
+observeAndInit("[data-media-picker-config]", (el) => {
+  const configEl = el as MediaPickerConfigElement;
+  configureFieldAuth(configEl);
+  configEl.__openMediaPicker = openMediaPicker;
+  configEl.__uploadMediaFile = async (file, folder, options) => {
+    const { mediaPath, url, name } = await trackUpload(
+      file,
+      (onProgress) =>
+        uploadFile(file, file.name, folder, configEl.dataset.uploadFilesUrl || "", (bytesUploaded, bytesTotal) => {
+          onProgress(bytesUploaded, bytesTotal);
+          options?.onProgress?.(bytesUploaded, bytesTotal);
+        }),
+      configEl.dataset.translations,
+    );
+
+    return { filePath: mediaPath, url, name };
+  };
 });
 
 // Also export for manual mounting and dev mode

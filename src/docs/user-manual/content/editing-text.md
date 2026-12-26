@@ -1,6 +1,6 @@
 ---
 title: Edit text
-description: Write the body of a content item with the HTML, rich text, code or Markdown editors, insert images and shortcodes, and understand what the site removes from your HTML.
+description: Write the body of a content item with the HTML, rich text, code or Markdown editors, insert and paste images, insert shortcodes, and understand what the site removes from your HTML.
 technical_manual:
   - reference/modules/Html/README.md
   - reference/modules/Markdown/README.md
@@ -69,9 +69,23 @@ In the rich text editors and the Markdown **WYSIWYG editor**:
 3. In the media library window, pick one or more files, or upload new ones. See [Media library](../media/media-library.md).
 4. Confirm your choice.
 
-The editor adds an `[image]` shortcode with the file path, for example `[image]photos/beach.jpg[/image]`. The site turns it into the picture when the page is shown. In the **Trumbowyg editor**, the site builder can choose **Insert Media with url** instead: then the editor adds the picture itself, using the file's address.
+The editor adds an `[image]` shortcode with the file path, for example `[image]photos/beach.jpg[/image]`. The site turns it into the picture when the page is shown. In the **Trumbowyg editor**, the site builder can choose **Insert media with URL** instead: then the editor adds the picture itself, using the file's address.
 
 In the other editors, type the shortcode yourself, or insert it with the shortcode button (see below).
+
+## Paste an image
+
+When the **Media** feature is on, the rich text editors (**WYSIWYG editor** and **Trumbowyg editor**) and the Markdown **WYSIWYG editor** upload an image you paste to the `upload/pasted` folder of the media library, and insert it like an image picked with **Insert Media** or **Insert Image**. You need the permission to manage the media of this folder.
+
+1. Copy the image, for example a screenshot, or an image in another program.
+2. Place the cursor where the image should go, and press **Ctrl+V** (**Cmd+V** on a Mac).
+3. Wait until the message under the editor says that the image was uploaded.
+
+While the image uploads, a small placeholder shows where it will go, and the page can't be saved. The **Uploads** box at the bottom of the page shows how much of each image is sent, and lists the uploads that failed until you close them. If the upload fails, the message under the editor says why, for example when you aren't allowed to upload files to the media library. Each pasted image is uploaded as a new file, with a generated name, and stays in the media library even when you don't save the content item.
+
+When what you copied also holds text, for example a selection in Word or on a web page, the editor pastes it as usual. In the rich text editors, the pictures Word puts in the copy itself are uploaded to the media library like a pasted image, and the pictures of a web page keep showing from that web site: to keep a copy, save the picture and upload it with **Insert Media**. Pictures that point to files on your computer can't be shown on the site: they are removed, and a message under the editor says so. In the Markdown editor, only the text is pasted.
+
+When the **Media** feature is off, the rich text editors put a pasted image in the text itself. The site removes such images when the page is shown, so visitors don't see them. The Markdown editor inserts nothing.
 
 ## Insert a shortcode
 
@@ -122,7 +136,7 @@ Which tags and attributes are allowed is set by your IT team, see the Technical 
 | --- | --- | --- |
 | **Sanitize HTML** | Every editor | Cleans the HTML before it is shown, see above. |
 | **Hint** | **HTML** and **Markdown** fields | A help text shown under the box. |
-| **Insert Media with url** | **Trumbowyg editor** | Inserts pictures as images with their address, instead of an `[image]` shortcode. |
+| **Insert media with URL** | **Trumbowyg editor** | Inserts pictures as images with their address, instead of an `[image]` shortcode. |
 | **Enter the editor options** | **Trumbowyg editor**, Markdown **WYSIWYG editor** | The toolbar and behavior of the editor, written in the editor's own configuration format. Follow the **Documentation for options** link, or ask a developer. |
 | **Enter the editor options, language is always set to `html` when saved.** | **Monaco editor** | The behavior of the code editor, in its configuration format. |
 

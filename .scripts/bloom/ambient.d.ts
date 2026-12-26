@@ -59,11 +59,15 @@ declare const sortingListManager: {
 // classic global resources (easymde.min.js, OrchardCore.Markdown's mde.mediatoolbar.js).
 interface EasyMdeInstance {
     codemirror: CodeMirrorEditor;
+    element: HTMLTextAreaElement;
+    gui: { toolbar: HTMLElement };
 }
 
 declare class EasyMDE implements EasyMdeInstance {
     constructor(options: Record<string, unknown>);
     codemirror: CodeMirrorEditor;
+    element: HTMLTextAreaElement;
+    gui: { toolbar: HTMLElement };
 }
 
 declare const mdeToolbar: Array<string | Record<string, unknown>>;

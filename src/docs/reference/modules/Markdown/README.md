@@ -125,6 +125,20 @@ You can override the HTML editor for the `Default` editor by creating a shape fi
 `Markdown.Edit.cshtml`. The WYSIWYG editor is defined by using the file named
 `Markdown-Wysiwyg.Edit.cshtml`.
 
+## Pasted images
+
+When the `OrchardCore.Media` feature is enabled, the `Wysiwyg` editor of the `MarkdownBodyPart` and the `MarkdownField`
+uploads the images pasted from the clipboard to the media library, and inserts them as `[image]` shortcodes, like the
+**Insert Image** button does. See [Pasted images](../Html/README.md#pasted-images) for the folder, the accepted images and
+the uploads.
+
+Only a paste holding image files and no text is handled; a paste that also holds text is pasted as text. Dropped files
+are left to the editor. The placeholders of the images uploading are never written to the textarea of the editor, which
+the form posts and the content preview reads: it has the text the paste replaced in their place, if any.
+
+When the `OrchardCore.Media` feature is disabled, the editor keeps EasyMDE's own behavior, which doesn't insert the pasted
+images. The behavior is implemented by `mde.mediatoolbar.js`.
+
 ## Razor Helper
 
 To render a Markdown string to HTML within Razor use the `MarkdownToHtmlAsync` helper extension method on the view's base `Orchard` property, e.g.:

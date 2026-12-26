@@ -118,6 +118,13 @@ or, to display the exact authored source:
 
 Liquid syntax in `HtmlField` is not executed. Use `LiquidField` when templating is required.
 
+#### Pasted images
+
+When the `OrchardCore.Media` feature is enabled, the `Wysiwyg` and `Trumbowyg` editors of an `HtmlField` upload the images
+pasted from the clipboard to the media library, as the `HtmlBodyPart` editors do: see
+[Pasted images](../Html/README.md#pasted-images). They insert URLs when `InsertMediaWithUrl` is set in the
+`HtmlFieldTrumbowygEditorSettings` of a `Trumbowyg` editor.
+
 ### `DateTimeField`
 
 #### `DisplayDateTimeFieldViewModel`

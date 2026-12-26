@@ -205,3 +205,8 @@ public sealed class PartToggleEditorTestsFixture : CmsRecipeFixture
 {
     protected override string RecipeName => "PartToggleEditorTests";
 }
+
+public sealed class PasteImageTestsFixture : CmsRecipeFixture
+{
+    protected override string RecipeName => "PasteImageTests";
+}

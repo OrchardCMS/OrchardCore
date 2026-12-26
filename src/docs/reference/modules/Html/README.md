@@ -100,6 +100,40 @@ You can override the HTML editor for the `Default` editor by creating a shape fi
 `HtmlBodyPart.Edit.cshtml`. The WYSIWYG editor is defined by using the file named  
 `HtmlBodyPart-Wysiwyg.Edit.cshtml`.
 
+## Pasted images
+
+When the `OrchardCore.Media` feature is enabled, the `Wysiwyg` and `Trumbowyg` editors of the `HtmlBodyPart` and the
+`HtmlField` upload the images pasted from the clipboard to the `upload/pasted` folder of the media library:
+
+- A paste holding image files and no text, such as a screenshot, is handled instead of the editor.
+- A paste that also holds text, such as a selection copied from Word or a web page, is pasted by the editor as usual.
+  The images it added are then handled: the images carried as `data:` URLs, as Word does, are uploaded, the images with
+  a web address (`http:`, `https:` or a relative URL) are left as they are, and the others, such as `file:` or `blob:`
+  images, which the site can't show, are removed with a notice. The images that were in the editor before the paste are
+  never changed.
+- The PNG, JPEG, GIF, WebP and BMP images are accepted. The other types, and the images larger than the
+  `MaxFileSize` of the [Media options](../Media/README.md#configuration), are reported and not uploaded.
+- Each image is uploaded to `api/media/Upload?path=upload/pasted` with the name `pasted-{guid}.{extension}`, one at a time,
+  in the order of the paste. The upload requires the permissions of any upload to that folder, and the extension must
+  be allowed by the Media options. The error of the server is shown under the editor.
+- The uploads are listed in the upload toast of the media fields, at the bottom of the page, with their progress and
+  their errors. The title of the placeholder of each image shows its progress too.
+- A placeholder holds the place of each image while it uploads, and is never saved: the textarea of the editor, which
+  the code view shows and the form posts, has the content the paste replaced in its place, if any. The form can't be
+  submitted while an upload is running; a script calling `form.submit()` directly isn't blocked.
+- The image is inserted as an `[image]` shortcode with its path, or as an `img` element with its URL when
+  **Insert media with URL** (`InsertMediaWithUrl`) is checked for the `Trumbowyg` editor. The `Wysiwyg` editor always
+  inserts shortcodes, like its **Insert Media** button.
+- The uploaded files stay in the media library when the content item isn't saved.
+
+When the `OrchardCore.Media` feature is disabled, the editors keep Trumbowyg's own behavior: the `pasteImage` plugin
+inserts the images as Base64 `data:` URLs, which the [HTML Sanitizer](../Sanitizer/README.md) removes from the rendered
+HTML.
+
+The behavior is implemented by the `mediaPasteImage` Trumbowyg plugin, which `trumbowyg.media.tag.js` and
+`trumbowyg.media.url.js` register. It replaces `pasteImage` in the editors with a `data-paste-image-insert` ancestor,
+rendered by the Media wrapper of the editor, whose value is `shortcode` or `url`.
+
 ## Video
 
 This video writes the body of a content item with the Html and Markdown editors.
