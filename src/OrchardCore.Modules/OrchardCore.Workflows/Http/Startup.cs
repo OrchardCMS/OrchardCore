@@ -29,7 +29,6 @@ public sealed class Startup : StartupBase
         });
 
         services.AddHttpClient();
-        services.AddHttpRequestTaskAllowedHosts();
 
         services.AddLiquidFilter<SignalUrlFilter>("signal_url");
 
