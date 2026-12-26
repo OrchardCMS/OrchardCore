@@ -1,5 +1,12 @@
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using OrchardCore.Environment.Shell;
+using OrchardCore.Json;
+using OrchardCore.Recipes.Models;
 using OrchardCore.Sitemaps.Cache;
+using OrchardCore.Sitemaps.Models;
+using OrchardCore.Sitemaps.Recipes;
 using OrchardCore.Sitemaps.Services;
 
 namespace OrchardCore.Tests.Sitemaps;
@@ -149,6 +156,49 @@ public sealed class DefaultSitemapCacheProviderTests : IDisposable
     public void IsValidName_Name_ReturnsExpected(string name, bool expected)
     {
         Assert.Equal(expected, SitemapHelperService.IsValidName(name));
+    }
+
+    // The names of 3.0.1 that work on the platforms that allow them in a file name can still be imported.
+    [Theory]
+    [InlineData("Blog", true)]
+    [InlineData("Blog: posts?", true)]
+    [InlineData("../evil", false)]
+    [InlineData("sub/name", false)]
+    [InlineData("sub\\name", false)]
+    public async Task SitemapsStep_Name_IsImportedWhenSafe(string name, bool isImported)
+    {
+        var sitemapManager = new Mock<ISitemapManager>();
+        var localizer = new Mock<IStringLocalizer<SitemapsStep>>();
+        localizer
+            .Setup(l => l[It.IsAny<string>(), It.IsAny<object[]>()])
+            .Returns<string, object[]>((value, arguments) => new LocalizedString(value, string.Format(CultureInfo.InvariantCulture, value, arguments)));
+
+        var resolver = new DefaultJsonTypeInfoResolver();
+        resolver.Modifiers.Add(typeInfo =>
+        {
+            if (typeInfo.Type == typeof(SitemapType))
+            {
+                typeInfo.PolymorphismOptions = new JsonPolymorphismOptions { DerivedTypes = { new JsonDerivedType(typeof(Sitemap), nameof(Sitemap)) } };
+            }
+        });
+
+        var options = new DocumentJsonSerializerOptions();
+        options.SerializerOptions.TypeInfoResolver = resolver;
+
+        var context = new RecipeExecutionContext
+        {
+            Name = "Sitemaps",
+            Step = new JsonObject
+            {
+                ["name"] = "Sitemaps",
+                ["data"] = new JsonArray(new JsonObject { ["$type"] = nameof(Sitemap), ["Name"] = name }),
+            },
+        };
+
+        await new SitemapsStep(sitemapManager.Object, Options.Create(options), localizer.Object).ExecuteAsync(context);
+
+        sitemapManager.Verify(m => m.UpdateSitemapAsync(It.Is<SitemapType>(sitemap => sitemap.Name == name)), isImported ? Times.Once() : Times.Never());
+        Assert.Equal(isImported, context.Errors.Count == 0);
     }
 
     private async Task SetCacheAsync(string cacheFileName)

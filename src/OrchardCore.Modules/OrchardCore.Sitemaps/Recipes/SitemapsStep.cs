@@ -1,6 +1,8 @@
 using System.Text.Json.Nodes;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Json;
 using OrchardCore.Recipes.Models;
 using OrchardCore.Recipes.Services;
@@ -19,6 +21,23 @@ public sealed class SitemapsStep : NamedRecipeStepHandler
 
     internal readonly IStringLocalizer S;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SitemapsStep"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
+    public SitemapsStep(
+        ISitemapManager sitemapManager,
+        IOptions<DocumentJsonSerializerOptions> documentJsonSerializerOptions)
+        : this(
+            sitemapManager,
+            documentJsonSerializerOptions,
+            ShellScope.Services?.GetRequiredService<IStringLocalizer<SitemapsStep>>())
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
     public SitemapsStep(
         ISitemapManager sitemapManager,
         IOptions<DocumentJsonSerializerOptions> documentJsonSerializerOptions,
@@ -38,9 +57,9 @@ public sealed class SitemapsStep : NamedRecipeStepHandler
         {
             var sitemap = token.ToObject<SitemapType>(_documentJsonSerializerOptions.SerializerOptions);
 
-            if (!SitemapHelperService.IsValidName(sitemap.Name))
+            if (!SitemapHelperService.IsImportableName(sitemap.Name))
             {
-                context.Errors.Add(S["The sitemap '{0}' can't be imported, as its name can't contain '..' or any of the following characters: {1}.", sitemap.Name, string.Join(' ', SitemapHelperService.InvalidCharactersForName)]);
+                context.Errors.Add(S["The sitemap '{0}' can't be imported, as its name can't contain '..' or any of the following characters: {1}.", sitemap.Name, "/ \\"]);
 
                 continue;
             }

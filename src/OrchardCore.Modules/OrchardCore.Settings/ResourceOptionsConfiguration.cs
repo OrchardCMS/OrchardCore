@@ -1,5 +1,8 @@
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.ResourceManagement;
 
 namespace OrchardCore.Settings;
@@ -9,6 +12,21 @@ public class ResourceOptionsConfiguration : IPostConfigureOptions<ResourceOption
     private readonly ISiteService _siteService;
     private readonly ILogger _logger;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ResourceOptionsConfiguration"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
+    public ResourceOptionsConfiguration(
+        ISiteService siteService)
+        : this(
+            siteService,
+            ShellScope.Services?.GetService<ILogger<ResourceOptionsConfiguration>>() ?? NullLogger<ResourceOptionsConfiguration>.Instance)
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
     public ResourceOptionsConfiguration(ISiteService siteService, ILogger<ResourceOptionsConfiguration> logger)
     {
         _siteService = siteService;
