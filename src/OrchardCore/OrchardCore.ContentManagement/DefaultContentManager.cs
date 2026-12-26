@@ -1098,9 +1098,6 @@ public class DefaultContentManager : IContentManager
 
     private async Task<ContentValidateResult> UpdateContentItemVersionAsync(ContentItem updatingVersion, ContentItem updatedVersion, IEnumerable<ContentItem> evictionVersions)
     {
-        // Replaces the id to force the current item to be updated
-        updatingVersion.Id = updatedVersion.Id;
-
         var modifiedUtc = updatedVersion.ModifiedUtc;
         var publishedUtc = updatedVersion.PublishedUtc;
 
