@@ -1,3 +1,5 @@
+# Create a decoupled CMS site with a .NET Blazor application (server side)
+
 ## Introduction
 
 In this article, you will learn how to use Orchard CMS as a decoupled CMS with the .NET Blazor (SSR/Server Interactive) Application.
@@ -13,7 +15,7 @@ In this article, you will learn how to use Orchard CMS as a decoupled CMS with t
 - Be familiar with C# and HTML.
 - Basic knowledge of Orchard Core CMS modules, e.g. creating content definitions, creating content, and executing recipes.
 
-### Create Orchard Core CMS Application
+### Create Orchard Core CMS application
  
 - Create a new Orchard Core CMS application and set up the default site using a `headless` recipe. Follow the [Create an Orchard Core CMS website guide](https://docs.orchardcore.net/en/latest/docs/guides/create-cms-application/) to create a new Orchard Core website.
 - Alternatively, you can run the following commands to create a new Orchard Core application. 
@@ -140,23 +142,25 @@ dotnet sln add ./BlazorCms
 }
 ```
 
-- Go to **Content → Content Items** and verify that the content item is available as shown in the image below.
+- Go to **Content → Content items** and verify that the content item is available as shown in the image below.
  
 ![The content items list, with the Markdown Page ORCHARD CORE.](images/content-items.webp)
 
-### Create a Blazor App in the Razor Class library.
+### Create a Blazor app in the Razor class library.
 
 In this section, we will create a .NET Blazor application, as Razor Class library and then, we will reference it in the Orchard Core application.
 
-> !!! NOTE
-> 
-> You can add `.razor` files in the main Orchard Core Web application, however adding `.razor` files in Orchard Core modules is not supported. For this reason, and to have maximum reusability of your razor components, always use the razor class library and add it as a reference to your Orchard Core Web project or Orchard Core module.
+:::note
+
+You can add `.razor` files in the main Orchard Core Web application, however adding `.razor` files in Orchard Core modules is not supported. For this reason, and to have maximum reusability of your razor components, always use the razor class library and add it as a reference to your Orchard Core Web project or Orchard Core module.
+
+:::
 
 - Create a Razor class library project `OCBlazorLib.csproj` and add it to the solution `BlazorCms`. 
 - Add the project's reference to your web application project.
 - You can run the following commands to create a new Razor class library project.
 
-```dotnetcli
+```bash
 dotnet new razorclasslib -f net11.0 -o OCBlazorLib
 dotnet sln add ./OCBlazorLib
 dotnet add ./BlazorCms/BlazorCms.csproj reference ./OCBlazorLib/OCBlazorLib.csproj
@@ -179,364 +183,390 @@ Now, your project explorer should look like the image below.
 - Add New Item -> Stylesheet -> `App.razor.css`
 - Update `App.razor`, `App.razor.css`, and `_Imports.razor` with the following code.
 
-=== "App.razor"
+::::tabs
 
-    ```razor
-        <!DOCTYPE html>
-        <html lang="en">
-            
-            <head>
-                <meta charset="utf-8" />
-                <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-                <base href="/" />
-                <link rel="stylesheet" href="OrchardCore.Resources/Styles/bootstrap.min.css" />
-                <link rel="stylesheet" href="_content/BlazorCms/styles.css" />
-                <HeadOutlet />
-            </head>
-            
-            <body>
-                <Routes />
-                <script src="_framework/blazor.web.js"></script>
-            </body>
-        </html>
-    ```
+:::tab[App.razor]
 
-=== "App.razor.css"
+```razor
+    <!DOCTYPE html>
+    <html lang="en">
 
-    ```css
-        html, body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-        }
-        
-        a, .btn-link {
-            color: #006bb7;
-        }
-        
-        .btn-primary {
-            color: #fff;
-            background-color: #1b6ec2;
-            border-color: #1861ac;
-        }
-        
-        .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-            box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-        }
-        
-        .content {
-            padding-top: 1.1rem;
-        }
-        
-        h1:focus {
-            outline: none;
-        }
-        
-        .valid.modified:not([type=checkbox]) {
-            outline: 1px solid #26b050;
-        }
-        
-        .invalid {
-            outline: 1px solid #e50000;
-        }
-        
-        .validation-message {
-            color: #e50000;
-        }
-        
-        .blazor-error-boundary {
-            background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNDkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDAiPjxyZWN0IHg9IjIzNSIgeT0iNTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0OSIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yMzUgLTUxKSI+PHBhdGggZD0iTTI2My41MDYgNTFDMjY0LjcxNyA1MSAyNjUuODEzIDUxLjQ4MzcgMjY2LjYwNiA1Mi4yNjU4TDI2Ny4wNTIgNTIuNzk4NyAyNjcuNTM5IDUzLjYyODMgMjkwLjE4NSA5Mi4xODMxIDI5MC41NDUgOTIuNzk1IDI5MC42NTYgOTIuOTk2QzI5MC44NzcgOTMuNTEzIDI5MSA5NC4wODE1IDI5MSA5NC42NzgyIDI5MSA5Ny4wNjUxIDI4OS4wMzggOTkgMjg2LjYxNyA5OUwyNDAuMzgzIDk5QzIzNy45NjMgOTkgMjM2IDk3LjA2NTEgMjM2IDk0LjY3ODIgMjM2IDk0LjM3OTkgMjM2LjAzMSA5NC4wODg2IDIzNi4wODkgOTMuODA3MkwyMzYuMzM4IDkzLjAxNjIgMjM2Ljg1OCA5Mi4xMzE0IDI1OS40NzMgNTMuNjI5NCAyNTkuOTYxIDUyLjc5ODUgMjYwLjQwNyA1Mi4yNjU4QzI2MS4yIDUxLjQ4MzcgMjYyLjI5NiA1MSAyNjMuNTA2IDUxWk0yNjMuNTg2IDY2LjAxODNDMjYwLjczNyA2Ni4wMTgzIDI1OS4zMTMgNjcuMTI0NSAyNTkuMzEzIDY5LjMzNyAyNTkuMzEzIDY5LjYxMDIgMjU5LjMzMiA2OS44NjA4IDI1OS4zNzEgNzAuMDg4N0wyNjEuNzk1IDg0LjAxNjEgMjY1LjM4IDg0LjAxNjEgMjY3LjgyMSA2OS43NDc1QzI2Ny44NiA2OS43MzA5IDI2Ny44NzkgNjkuNTg3NyAyNjcuODc5IDY5LjMxNzkgMjY3Ljg3OSA2Ny4xMTgyIDI2Ni40NDggNjYuMDE4MyAyNjMuNTg2IDY2LjAxODNaTTI2My41NzYgODYuMDU0N0MyNjEuMDQ5IDg2LjA1NDcgMjU5Ljc4NiA4Ny4zMDA1IDI1OS43ODYgODkuNzkyMSAyNTkuNzg2IDkyLjI4MzcgMjYxLjA0OSA5My41Mjk1IDI2My41NzYgOTMuNTI5NSAyNjYuMTE2IDkzLjUyOTUgMjY3LjM4NyA5Mi4yODM3IDI2Ny4zODcgODkuNzkyMSAyNjcuMzg3IDg3LjMwMDUgMjY2LjExNiA4Ni4wNTQ3IDI2My41NzYgODYuMDU0N1oiIGZpbGw9IiNGRkU1MDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvZz48L3N2Zz4=) no-repeat 1rem/1.8rem, #b32121;
-            padding: 1rem 1rem 1rem 3.7rem;
-            color: white;
-        }
-        
-        .blazor-error-boundary::after {
-            content: "An error has occurred."
-        }
-    
-        .darker-border-checkbox.form-check-input {
-            border-color: #929292;
-        }
-    ```
+        <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <base href="/" />
+            <link rel="stylesheet" href="OrchardCore.Resources/Styles/bootstrap.min.css" />
+            <link rel="stylesheet" href="_content/BlazorCms/styles.css" />
+            <HeadOutlet />
+        </head>
 
-=== "_Imports.razor"
+        <body>
+            <Routes />
+            <script src="_framework/blazor.web.js"></script>
+        </body>
+    </html>
+```
 
-    ```csharp
-        @using System.Net.Http
-        @using System.Net.Http.Json
-        @using Microsoft.AspNetCore.Components.Forms
-        @using Microsoft.AspNetCore.Components.Routing
-        @using Microsoft.AspNetCore.Components.Web
-        @using static Microsoft.AspNetCore.Components.Web.RenderMode
-        @using Microsoft.AspNetCore.Components.Web.Virtualization
-        @using Microsoft.JSInterop
-        @using OCBlazorLib
-    ```
-    
+:::
+
+:::tab[App.razor.css]
+
+```css
+    html, body {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    a, .btn-link {
+        color: #006bb7;
+    }
+
+    .btn-primary {
+        color: #fff;
+        background-color: #1b6ec2;
+        border-color: #1861ac;
+    }
+
+    .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+        box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    }
+
+    .content {
+        padding-top: 1.1rem;
+    }
+
+    h1:focus {
+        outline: none;
+    }
+
+    .valid.modified:not([type=checkbox]) {
+        outline: 1px solid #26b050;
+    }
+
+    .invalid {
+        outline: 1px solid #e50000;
+    }
+
+    .validation-message {
+        color: #e50000;
+    }
+
+    .blazor-error-boundary {
+        background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNDkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDAiPjxyZWN0IHg9IjIzNSIgeT0iNTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0OSIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yMzUgLTUxKSI+PHBhdGggZD0iTTI2My41MDYgNTFDMjY0LjcxNyA1MSAyNjUuODEzIDUxLjQ4MzcgMjY2LjYwNiA1Mi4yNjU4TDI2Ny4wNTIgNTIuNzk4NyAyNjcuNTM5IDUzLjYyODMgMjkwLjE4NSA5Mi4xODMxIDI5MC41NDUgOTIuNzk1IDI5MC42NTYgOTIuOTk2QzI5MC44NzcgOTMuNTEzIDI5MSA5NC4wODE1IDI5MSA5NC42NzgyIDI5MSA5Ny4wNjUxIDI4OS4wMzggOTkgMjg2LjYxNyA5OUwyNDAuMzgzIDk5QzIzNy45NjMgOTkgMjM2IDk3LjA2NTEgMjM2IDk0LjY3ODIgMjM2IDk0LjM3OTkgMjM2LjAzMSA5NC4wODg2IDIzNi4wODkgOTMuODA3MkwyMzYuMzM4IDkzLjAxNjIgMjM2Ljg1OCA5Mi4xMzE0IDI1OS40NzMgNTMuNjI5NCAyNTkuOTYxIDUyLjc5ODUgMjYwLjQwNyA1Mi4yNjU4QzI2MS4yIDUxLjQ4MzcgMjYyLjI5NiA1MSAyNjMuNTA2IDUxWk0yNjMuNTg2IDY2LjAxODNDMjYwLjczNyA2Ni4wMTgzIDI1OS4zMTMgNjcuMTI0NSAyNTkuMzEzIDY5LjMzNyAyNTkuMzEzIDY5LjYxMDIgMjU5LjMzMiA2OS44NjA4IDI1OS4zNzEgNzAuMDg4N0wyNjEuNzk1IDg0LjAxNjEgMjY1LjM4IDg0LjAxNjEgMjY3LjgyMSA2OS43NDc1QzI2Ny44NiA2OS43MzA5IDI2Ny44NzkgNjkuNTg3NyAyNjcuODc5IDY5LjMxNzkgMjY3Ljg3OSA2Ny4xMTgyIDI2Ni40NDggNjYuMDE4MyAyNjMuNTg2IDY2LjAxODNaTTI2My41NzYgODYuMDU0N0MyNjEuMDQ5IDg2LjA1NDcgMjU5Ljc4NiA4Ny4zMDA1IDI1OS43ODYgODkuNzkyMSAyNTkuNzg2IDkyLjI4MzcgMjYxLjA0OSA5My41Mjk1IDI2My41NzYgOTMuNTI5NSAyNjYuMTE2IDkzLjUyOTUgMjY3LjM4NyA5Mi4yODM3IDI2Ny4zODcgODkuNzkyMSAyNjcuMzg3IDg3LjMwMDUgMjY2LjExNiA4Ni4wNTQ3IDI2My41NzYgODYuMDU0N1oiIGZpbGw9IiNGRkU1MDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvZz48L3N2Zz4=) no-repeat 1rem/1.8rem, #b32121;
+        padding: 1rem 1rem 1rem 3.7rem;
+        color: white;
+    }
+
+    .blazor-error-boundary::after {
+        content: "An error has occurred."
+    }
+
+    .darker-border-checkbox.form-check-input {
+        border-color: #929292;
+    }
+```
+
+:::
+
+:::tab[_Imports.razor]
+
+```csharp
+    @using System.Net.Http
+    @using System.Net.Http.Json
+    @using Microsoft.AspNetCore.Components.Forms
+    @using Microsoft.AspNetCore.Components.Routing
+    @using Microsoft.AspNetCore.Components.Web
+    @using static Microsoft.AspNetCore.Components.Web.RenderMode
+    @using Microsoft.AspNetCore.Components.Web.Virtualization
+    @using Microsoft.JSInterop
+    @using OCBlazorLib
+```
+
+:::
+
+::::
+
 - Now create a Layout for our Blazor application in `OCBlazorLib`. Create a folder `Layout` and add new files `MainLayout.razor` and `MainLayout.razor.css` with the following content.
 
-=== "MainLayout.razor"
+::::tabs
 
-    ```razor
-        @inherits LayoutComponentBase
+:::tab[MainLayout.razor]
 
-        <div class="page">
-            <div class="sidebar">
-                <NavMenu />
+```razor
+    @inherits LayoutComponentBase
+
+    <div class="page">
+        <div class="sidebar">
+            <NavMenu />
+        </div>
+
+        <main>
+            <div class="top-row px-4">
+                <a href="https://docs.orchardcore.net/" target="_blank">Learn Orchard</a>
             </div>
-        
-            <main>
-                <div class="top-row px-4">
-                    <a href="https://docs.orchardcore.net/" target="_blank">Learn Orchard</a>
-                </div>
-        
-                <article class="content px-4">
-                    @Body
-                </article>
-            </main>
-        </div>
-        
-        <div id="blazor-error-ui">
-            An unhandled error has occurred.
-            <a href="" class="reload">Reload</a>
-            <a class="dismiss">🗙</a>
-        </div>
-    ```
 
-=== "MainLayout.razor.css"
+            <article class="content px-4">
+                @Body
+            </article>
+        </main>
+    </div>
 
-    ```css
-        .page {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        main {
-            flex: 1;
-        }
-        
-        .sidebar {
-            background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
-        }
-        
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+```
+
+:::
+
+:::tab[MainLayout.razor.css]
+
+```css
+    .page {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+
+    main {
+        flex: 1;
+    }
+
+    .sidebar {
+        background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+    }
+
+    .top-row {
+        background-color: #f7f7f7;
+        border-bottom: 1px solid #d6d5d5;
+        justify-content: flex-end;
+        height: 3.5rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .top-row ::deep a, .top-row ::deep .btn-link {
+        white-space: nowrap;
+        margin-left: 1.5rem;
+        text-decoration: none;
+    }
+
+    .top-row ::deep a:hover, .top-row ::deep .btn-link:hover {
+        text-decoration: underline;
+    }
+
+    .top-row ::deep a:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    @media (max-width: 640.98px) {
         .top-row {
-            background-color: #f7f7f7;
-            border-bottom: 1px solid #d6d5d5;
-            justify-content: flex-end;
-            height: 3.5rem;
-            display: flex;
-            align-items: center;
+            justify-content: space-between;
         }
-        
+
         .top-row ::deep a, .top-row ::deep .btn-link {
-            white-space: nowrap;
-            margin-left: 1.5rem;
-            text-decoration: none;
+            margin-left: 0;
         }
-    
-        .top-row ::deep a:hover, .top-row ::deep .btn-link:hover {
-            text-decoration: underline;
+    }
+
+    @media (min-width: 641px) {
+        .page {
+            flex-direction: row;
         }
-    
-        .top-row ::deep a:first-child {
-            overflow: hidden;
-            text-overflow: ellipsis;
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: sticky;
+            top: 0;
         }
-        
-        @media (max-width: 640.98px) {
-            .top-row {
-                justify-content: space-between;
-            }
-        
-            .top-row ::deep a, .top-row ::deep .btn-link {
-                margin-left: 0;
-            }
+
+        .top-row {
+            position: sticky;
+            top: 0;
+            z-index: 1;
         }
-        
-        @media (min-width: 641px) {
-            .page {
-                flex-direction: row;
-            }
-        
-            .sidebar {
-                width: 250px;
-                height: 100vh;
-                position: sticky;
-                top: 0;
-            }
-        
-            .top-row {
-                position: sticky;
-                top: 0;
-                z-index: 1;
-            }
-        
-            .top-row.auth ::deep a:first-child {
-                flex: 1;
-                text-align: right;
-                width: 0;
-            }
-        
-            .top-row, article {
-                padding-left: 2rem !important;
-                padding-right: 1.5rem !important;
-            }
+
+        .top-row.auth ::deep a:first-child {
+            flex: 1;
+            text-align: right;
+            width: 0;
         }
-        
-        #blazor-error-ui {
-            background: lightyellow;
-            bottom: 0;
-            box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
-            display: none;
-            left: 0;
-            padding: 0.6rem 1.25rem 0.7rem 1.25rem;
-            position: fixed;
-            width: 100%;
-            z-index: 1000;
+
+        .top-row, article {
+            padding-left: 2rem !important;
+            padding-right: 1.5rem !important;
         }
-        
-        #blazor-error-ui .dismiss {
-            cursor: pointer;
-            position: absolute;
-            right: 0.75rem;
-            top: 0.5rem;
-        }
-    ```
+    }
+
+    #blazor-error-ui {
+        background: lightyellow;
+        bottom: 0;
+        box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+        display: none;
+        left: 0;
+        padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+        position: fixed;
+        width: 100%;
+        z-index: 1000;
+    }
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
+```
+
+:::
+
+::::
 
 - Let's create the navigation component. Add new files `NavMenu.razor` and `NavMenu.razor.css` in the `Layout` folder and add the following code.
 
-=== "NavMenu.razor"
+::::tabs
 
-    ```razor
-        <div class="top-row ps-3 navbar navbar-dark">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="">BlazorCMS</a>
+:::tab[NavMenu.razor]
+
+```razor
+    <div class="top-row ps-3 navbar navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="">BlazorCMS</a>
+        </div>
+    </div>
+
+    <input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+    <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+        <nav class="flex-column">
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                    <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
+                </NavLink>
             </div>
-        </div>
-        
-        <input type="checkbox" title="Navigation menu" class="navbar-toggler" />
-        
-        <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-            <nav class="flex-column">
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                        <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-                    </NavLink>
-                </div>
-                @*More Nav links here *@
-            </nav>
-        </div>
-    ```
+            @*More Nav links here *@
+        </nav>
+    </div>
+```
 
-=== "NavMenu.razor.css"
+:::
 
-    ```css
+:::tab[NavMenu.razor.css]
+
+```css
+    .navbar-toggler {
+        appearance: none;
+        cursor: pointer;
+        width: 3.5rem;
+        height: 2.5rem;
+        color: white;
+        position: absolute;
+        top: 0.5rem;
+        right: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") no-repeat center/1.75rem rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar-toggler:checked {
+        background-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .top-row {
+        height: 3.5rem;
+        background-color: rgba(0,0,0,0.4);
+    }
+
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+
+    .bi {
+        display: inline-block;
+        position: relative;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-right: 0.75rem;
+        top: -1px;
+        background-size: cover;
+    }
+
+    .bi-house-door-fill-nav-menu {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-house-door-fill' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5Z'/%3E%3C/svg%3E");
+    }
+
+    .bi-plus-square-fill-nav-menu {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-plus-square-fill' viewBox='0 0 16 16'%3E%3Cpath d='M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm6.5 4.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3a.5.5 0 0 1 1 0z'/%3E%3C/svg%3E");
+    }
+
+    .bi-list-nested-nav-menu {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-list-nested' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4.5 11.5A.5.5 0 0 1 5 11h10a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zm-2-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm-2-4A.5.5 0 0 1 1 3h10a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5z'/%3E%3C/svg%3E");
+    }
+
+    .nav-item {
+        font-size: 0.9rem;
+        padding-bottom: 0.5rem;
+    }
+
+        .nav-item:first-of-type {
+            padding-top: 1rem;
+        }
+
+        .nav-item:last-of-type {
+            padding-bottom: 1rem;
+        }
+
+        .nav-item ::deep .nav-link {
+            color: #d7d7d7;
+            background: none;
+            border: none;
+            border-radius: 4px;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            line-height: 3rem;
+            width: 100%;
+        }
+
+    .nav-item ::deep a.active {
+        background-color: rgba(255,255,255,0.37);
+        color: white;
+    }
+
+    .nav-item ::deep .nav-link:hover {
+        background-color: rgba(255,255,255,0.1);
+        color: white;
+    }
+
+    .nav-scrollable {
+        display: none;
+    }
+
+    .navbar-toggler:checked ~ .nav-scrollable {
+        display: block;
+    }
+
+    @media (min-width: 641px) {
         .navbar-toggler {
-            appearance: none;
-            cursor: pointer;
-            width: 3.5rem;
-            height: 2.5rem;
-            color: white;
-            position: absolute;
-            top: 0.5rem;
-            right: 1rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") no-repeat center/1.75rem rgba(255, 255, 255, 0.1);
-        }
-        
-        .navbar-toggler:checked {
-            background-color: rgba(255, 255, 255, 0.5);
-        }
-        
-        .top-row {
-            height: 3.5rem;
-            background-color: rgba(0,0,0,0.4);
-        }
-        
-        .navbar-brand {
-            font-size: 1.1rem;
-        }
-        
-        .bi {
-            display: inline-block;
-            position: relative;
-            width: 1.25rem;
-            height: 1.25rem;
-            margin-right: 0.75rem;
-            top: -1px;
-            background-size: cover;
-        }
-        
-        .bi-house-door-fill-nav-menu {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-house-door-fill' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5Z'/%3E%3C/svg%3E");
-        }
-        
-        .bi-plus-square-fill-nav-menu {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-plus-square-fill' viewBox='0 0 16 16'%3E%3Cpath d='M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm6.5 4.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3a.5.5 0 0 1 1 0z'/%3E%3C/svg%3E");
-        }
-        
-        .bi-list-nested-nav-menu {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-list-nested' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4.5 11.5A.5.5 0 0 1 5 11h10a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zm-2-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm-2-4A.5.5 0 0 1 1 3h10a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5z'/%3E%3C/svg%3E");
-        }
-        
-        .nav-item {
-            font-size: 0.9rem;
-            padding-bottom: 0.5rem;
-        }
-        
-            .nav-item:first-of-type {
-                padding-top: 1rem;
-            }
-        
-            .nav-item:last-of-type {
-                padding-bottom: 1rem;
-            }
-        
-            .nav-item ::deep .nav-link {
-                color: #d7d7d7;
-                background: none;
-                border: none;
-                border-radius: 4px;
-                height: 3rem;
-                display: flex;
-                align-items: center;
-                line-height: 3rem;
-                width: 100%;
-            }
-        
-        .nav-item ::deep a.active {
-            background-color: rgba(255,255,255,0.37);
-            color: white;
-        }
-        
-        .nav-item ::deep .nav-link:hover {
-            background-color: rgba(255,255,255,0.1);
-            color: white;
-        }
-        
-        .nav-scrollable {
             display: none;
         }
-        
-        .navbar-toggler:checked ~ .nav-scrollable {
+
+        .nav-scrollable {
+            /* Never collapse the sidebar for wide screens */
             display: block;
+
+            /* Allow sidebar to scroll for tall menus */
+            height: calc(100vh - 3.5rem);
+            overflow-y: auto;
         }
-        
-        @media (min-width: 641px) {
-            .navbar-toggler {
-                display: none;
-            }
-        
-            .nav-scrollable {
-                /* Never collapse the sidebar for wide screens */
-                display: block;
-        
-                /* Allow sidebar to scroll for tall menus */
-                height: calc(100vh - 3.5rem);
-                overflow-y: auto;
-            }
-        }
-        
-    ```
+    }
+
+```
+
+:::
+
+::::
 
 - Now, let's create a router. Select `OCBlazorLib` project, add a new Item -> Razor component -> `Routes.razor` at same level as `App.razor` and add following code.
 
@@ -554,37 +584,45 @@ Our blazor application's basic structure is finished. Now we are ready to create
 - Let's create new folder `Pages` and add a home page. To add home page, Add New Item -> Razor Component -> `Home.razor`
 - Also create Content Page `Content.razor`. Replace the page content with following code:
 
-=== "Home.razor"
+::::tabs
 
-    ```razor
-        @page "/"
+:::tab[Home.razor]
 
-        <PageTitle>Home</PageTitle>
-        
-        <h1>Hello, Orchard!</h1>
-        
-        Welcome to your new Blazor CMS app.
-    ```
-    
-=== "Content.razor"
+```razor
+    @page "/"
 
-    ```razor
-        @page "/content"
-        <h3>Content</h3>
-        
-        @code
-        {
-         protected override async Task OnInitializedAsync()
-         {
-        
-         }
-        
-         protected override async Task OnParametersSetAsync()
-         {
-        
-         }
-        }        
-    ```
+    <PageTitle>Home</PageTitle>
+
+    <h1>Hello, Orchard!</h1>
+
+    Welcome to your new Blazor CMS app.
+```
+
+:::
+
+:::tab[Content.razor]
+
+```razor
+    @page "/content"
+    <h3>Content</h3>
+
+    @code
+    {
+     protected override async Task OnInitializedAsync()
+     {
+
+     }
+
+     protected override async Task OnParametersSetAsync()
+     {
+
+     }
+    }        
+```
+
+:::
+
+::::
 
 - Next, let's add a link to our `/content` page in `NavMenu.razor`. Use the following code to add a new NavLink in `NavMenu.razor` to our content page below `Home` link.
 
@@ -598,7 +636,7 @@ Our blazor application's basic structure is finished. Now we are ready to create
 
 - Our Blazor application razor class library is now complete.
  
-### Serving Blazor App from Orchard Core CMS.
+### Serving Blazor app from Orchard Core CMS.
 
 The Blazor application razor class library is not ready to be served by the ASP.NET pipeline yet. To achieve this, in the `BlazorCms` project, open `Program.cs` and replace all comments for `\\Orchard Specific Pipeline` with the following code.
 
@@ -625,13 +663,13 @@ Now, it's time to run our application. Once the application is running, notice t
 
 ![Working Blazor App served from Orchard Core](./images/image-004.gif)
 
-### Add Orchard Core CMS content to the Blazor Page
+### Add Orchard Core CMS content to the Blazor page
 
 In our `OCBlazorLib` blazor Library project, Let's enrich our `/content` page to serve content from Orchard Core CMS. To achieve this, follow these steps:
 
 - In `OCBlazorLib.csproj` Add a NuGet package reference to `OrchardCore.ContentManagement`
 
-```dotnetcli
+```bash
 dotnet add ./OCBlazorLib/OCBlazorLib.csproj package OrchardCore.ContentManagement --version 3.0.1
 ```
 
@@ -727,53 +765,64 @@ Run the application. Click on the `Orchard Core` link on the Left Nav will load 
 
 ![Sendering Orchard Content in Blazor App](./images/image-006.gif)
 
-# Add multitenancy to the Blazor App
+## Add multitenancy to the Blazor app
 One of the key features of Orchard Core is its multi-tenancy support. In this section, we will add multi-tenancy support to our Blazor application.
 
-!!! note
-    Orchard Core listens for requests, also on '/' (e.g. when a site needs to be configured). So having our Blazor app listening to '/' as well can pose a problem.
-    A solution is to replace `@page "/"` with `@page "/home"` in our `home.razor` file (and update our `navmenu.razor`), so Blazor (the app) will listen to `/home` while Orchard Core is not hindered by that.
+:::note
 
-=== "Home.razor"
+Orchard Core listens for requests, also on '/' (e.g. when a site needs to be configured). So having our Blazor app listening to '/' as well can pose a problem.
+A solution is to replace `@page "/"` with `@page "/home"` in our `home.razor` file (and update our `navmenu.razor`), so Blazor (the app) will listen to `/home` while Orchard Core is not hindered by that.
 
-    ```razor
-         @page "/home"
-         
-         <PageTitle>Home</PageTitle>
-         
-         <h1>Hello, Orchard!</h1>
-         
-         Welcome to your new Blazor CMS app.
-    ```
-    
-=== "NavMenu.razor"
+:::
 
-    ```razor
-        <div class="top-row ps-3 navbar navbar-dark">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="">BlazorCMS</a>
+::::tabs
+
+:::tab[Home.razor]
+
+```razor
+     @page "/home"
+
+     <PageTitle>Home</PageTitle>
+
+     <h1>Hello, Orchard!</h1>
+
+     Welcome to your new Blazor CMS app.
+```
+
+:::
+
+:::tab[NavMenu.razor]
+
+```razor
+    <div class="top-row ps-3 navbar navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="">BlazorCMS</a>
+        </div>
+    </div>
+
+    <input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+    <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+        <nav class="flex-column">
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="home" Match="NavLinkMatch.All">
+                    <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
+                </NavLink>
             </div>
-        </div>
-        
-        <input type="checkbox" title="Navigation menu" class="navbar-toggler" />
-        
-        <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-            <nav class="flex-column">
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="home" Match="NavLinkMatch.All">
-                        <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-                    </NavLink>
-                </div>
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="content">
-                        <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Orchard Core
-                    </NavLink>
-                </div>
-                @*More Nav links here *@
-            </nav>
-        </div>
-    ```
-    
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="content">
+                    <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Orchard Core
+                </NavLink>
+            </div>
+            @*More Nav links here *@
+        </nav>
+    </div>
+```
+
+:::
+
+::::
+
 ## Enable the tenant feature.
 
 In orchard core admin, go to **Tools → Features** and enable the `Tenants` feature.
@@ -787,7 +836,7 @@ Navigate to **Multi-Tenancy → Tenants** and add a new tenant with the followin
 ![The Tenants page, listing the Default tenant.](images/tenants.webp)
 
 - Tenant name: FirstTenant
-- URL Prefix: tenant01
+- URL prefix: tenant01
 - Recipe: Headless site
 
 ![The Create Tenant page, with FirstTenant as the name and tenant01 as the URL prefix.](images/first-tenant.webp)
@@ -800,7 +849,7 @@ Now set up the first tenant by clicking the `Setup` button.
 
 After setup is finished, you can access the first tenant by navigating to `https://localhost:5001/tenant01`. Since Orchard listens to ```/``` (and on ```/tenant01/```), it presents the login screen. You can log in with the user you just created in the setup procedure.
 
-# The base URL
+## The base URL
 In App.razor in the Razor class library that contains our Blazor app, we need to add the base URL to the base tag. This is necessary because the Blazor app is served from a subpath of the Orchard Core application.
 
 ```razor

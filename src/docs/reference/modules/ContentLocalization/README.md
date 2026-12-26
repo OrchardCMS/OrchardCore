@@ -1,4 +1,11 @@
-# ContentLocalization (`OrchardCore.ContentLocalization`)
+---
+features:
+  OrchardCore.ContentLocalization: Content Localization
+  OrchardCore.ContentLocalization.ContentCulturePicker: Content Culture Picker
+  OrchardCore.ContentLocalization.Sitemaps: Localized Content Item Sitemaps
+---
+
+# Content localization
 
 This module allows you to localize your content items.
 
@@ -6,9 +13,11 @@ This module allows you to localize your content items.
 
 Attach this part to a content type to manage multiple localized versions of a content item.
 
-## ContentCulturePicker (`OrchardCore.ContentLocalization.ContentCulturePicker`)
+## ContentCulturePicker {#contentculturepicker-orchardcorecontentlocalizationcontentculturepicker}
 
-## ContentCulturePicker Feature
+**Feature ID:** `OrchardCore.ContentLocalization.ContentCulturePicker`
+
+## ContentCulturePicker feature
 
 The `ContentCulturePicker` feature helps you manage cultures for the frontend.
 
@@ -23,7 +32,7 @@ The `ContentCulturePicker` selects the url to redirect using the following rules
 - OR If a HomePage is specified, attempts to find a Localization of the Homepage `ContentItem` for the current culture.
 - OR redirects to the current page.
 
-### Localization Cookie
+### Localization cookie
 
 By default, the `ContentCulturePicker` sets a cookie for the `CookieRequestCultureProvider`. This can be disabled in the  `Settings/Localization/Content Culture Picker` settings page.
 
@@ -31,7 +40,7 @@ The cookie is `HttpOnly`, as it is only read on the server, and it is marked as 
 
 The `ContentRequestCultureProvider` can set the cookie based on the ContentItem that matches the current url. This setting can be edited in the  `Settings/Localization/Content Culture` settings page.
 
-#### Recipe Step
+#### Recipe step
 
 The cookie can be set during recipes using the settings step. Here is a sample step:
 
@@ -81,7 +90,7 @@ Output
 Title
 ```
 
-## Recipe Configuration
+## Recipe configuration
 
 Content localization settings can be configured using the `Settings` recipe step:
 
@@ -133,7 +142,7 @@ The following configuration is used by default and can be customized:
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="Creating a multi-language Orchard Core site with Content Localization - Dojo Course 3 (18)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video adds localized content and Razor Pages to sitemaps.
 

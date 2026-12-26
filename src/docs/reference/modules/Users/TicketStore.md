@@ -1,4 +1,4 @@
-# Users Authentication Ticket Store
+# Users authentication ticket store
 
 Out of the box Orchard Core stores the authentication tickets inside a cookie that resides on the client/browser. For some scenarios, requirement is to store lot of permissions that result in larger cookie on request - that could result in failed request due to exceeding header limit. Use this feature to reduce the cookie size and store the authentication tickets server side.
 

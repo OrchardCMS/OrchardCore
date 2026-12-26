@@ -1,3 +1,8 @@
+---
+aliases: ../core/Apis.GraphQL.Abstractions/
+moved_from: /reference/core/Apis.GraphQL.Abstractions/
+---
+
 # GraphQL
 
 ## Queries
@@ -183,7 +188,7 @@ Shown in the example above, we have an autoroutePart argument, this is registere
 
 Done.
 
-### Using default Content-Type query filters
+### Using default content-type query filters
 
 In the previous section, we demonstrated how to create filters for complex requirements, allowing you to create custom filtration methods. However, in case you need to add a simple filter on Content-Type queries, there is also a simpler solution.
 
@@ -256,7 +261,7 @@ public class AutoroutePartIndexAliasProvider : IIndexAliasProvider
 }
 ```
 
-#### Updating the Startup Class
+#### Updating the startup class
 
 Update Startup class like below.
 
@@ -279,7 +284,7 @@ public sealed class Startup : StartupBase
 ```
 With these configurations, you can navigate to your GraphQL interface, and you should see the new filters available for use in all Content type queries.
 
-#### Example Query Filters
+#### Example query filters
 
 Below are the resulting query filters applied to an autoroutePart:
 
@@ -365,7 +370,7 @@ The following query gives us the results we want:
 }
 ```
 
-### Retrieve the parent content item using the List Part
+### Retrieve the parent content item using the list part
 
 When utilizing the List Part, you can also access the parent list content item. The following query demonstrates how to retrieve the parent blog content item for a blog post:
 
@@ -385,7 +390,7 @@ When utilizing the List Part, you can also access the parent list content item. 
 
 This query will return the displayText of the parent blog content item associated with a specific blog post.
 
-## More Info
+## More info
 
 For more information on GraphQL you can visit the following links:
 

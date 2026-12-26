@@ -1,3 +1,8 @@
+---
+aliases: ../core/Modules/
+moved_from: /reference/core/Modules/
+---
+
 # Modules
 
 The library Orchard Core Modules provide a mechanism to have a self-contained modular system where you can opt into a specific application framework and not have the design of your application be dictated to by such.
@@ -35,7 +40,7 @@ You can add your favourite application framework to the pipeline, easily. The be
 
 The modular framework wrappers below are designed to work directly with the modular application framework, so avoid just adding the raw framework and expect it to just work.
 
-### Asp.Net Mvc
+### ASP.NET MVC
 
 Install `OrchardCore.Application.Mvc.Targets` into the project by managing the project NuGet packages.
 
@@ -49,8 +54,11 @@ Next, within `Startup.cs`, modify the method `ConfigureServices` to look like th
                 ;
 ```
 
-!!! note
-    Note the addition of `.AddMvc()`
+:::note
+
+Note the addition of `.AddMvc()`
+
+:::
 
 Asp.Net Mvc is now part of your pipeline.
 
@@ -73,7 +81,7 @@ The following configuration values are used by default for module embedded stati
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/yMzqwvr6Lgo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/yMzqwvr6Lgo" title="Plugins in Orchard Core: modules and themes - Dojo Course 3 (05)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video creates your first Orchard Core module.
 

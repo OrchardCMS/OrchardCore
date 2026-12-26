@@ -13,11 +13,14 @@ The dashboard is the first page you see after signing in to the admin, and the p
 | | |
 | --- | --- |
 | **Menu** | **Dashboard** (top of the admin menu) |
-| **Permission** | *Access the Admin Dashboard* to see the widgets; *Manage the Admin Dashboard* to change them |
+| **Permission** | *Access the admin dashboard* to see the widgets; *Manage the admin dashboard* to change them |
 | **Feature** | **Admin** (`OrchardCore.Admin`) for the welcome page; **Admin Dashboard** (`OrchardCore.AdminDashboard`) for widgets |
 
-!!! tip "Don't see the widgets?"
-    Administrators have both permissions by default; Editors, Moderators, Authors and Contributors can see the dashboard but not change it. See [Roles and permissions](../getting-started/roles-and-permissions.md).
+:::tip[Don't see the widgets?]
+
+Administrators have both permissions by default; Editors, Moderators, Authors and Contributors can see the dashboard but not change it. See [Roles and permissions](../getting-started/roles-and-permissions.md).
+
+:::
 
 ## The welcome dashboard
 
@@ -79,8 +82,8 @@ Only published widgets appear on the dashboard. **Manage dashboard** shows the l
 
 ## Who sees which widget
 
-- People with *Access the Admin Dashboard* see the published widgets that their roles are allowed to view. Use the view permissions of each widget type in [Roles](../users/roles.md) to show a widget to some roles only.
-- People with *Manage the Admin Dashboard* see every widget, and the widget types they are allowed to edit in **Add widget**.
+- People with *Access the admin dashboard* see the published widgets that their roles are allowed to view. Use the view permissions of each widget type in [Roles](../users/roles.md) to show a widget to some roles only.
+- People with *Manage the admin dashboard* see every widget, and the widget types they are allowed to edit in **Add widget**.
 
 ## Create your own widget types
 

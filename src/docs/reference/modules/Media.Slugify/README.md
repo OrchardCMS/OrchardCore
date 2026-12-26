@@ -1,4 +1,9 @@
-# Media Slugify (`OrchardCore.Media.Slugify`)
+---
+features:
+  OrchardCore.Media.Slugify: Media Slugify
+---
+
+# Media slugify
 
 The Media Slugify feature enables _slugifying_ assets in the Media Library.
 
@@ -27,8 +32,11 @@ By default, transliteration happens when the feature is enabled. The following c
 }
 ```
 
-!!! note
-    Enabling the Media Slugify feature will not rename existing folders and files, only new folders and files will be _slugified_.
+:::note
+
+Enabling the Media Slugify feature will not rename existing folders and files, only new folders and files will be _slugified_.
+
+:::
 
 ## Videos
 

@@ -1,13 +1,13 @@
 ---
-title: User Manual
+title: User manual
 description: Step-by-step instructions for the people who use an Orchard Core site in the browser, from editors to administrators. No code required.
 ---
 
-# User Manual
+# User manual
 
 This manual is for the people who **use an Orchard Core site every day**: editors who write pages and posts, content managers who organize the site, site builders who shape it from the admin screens, and administrators who manage users, features and settings. It explains what each screen is for, when you would use it, and how to use it, one task at a time.
 
-You don't need to write code or edit files to follow anything here. When a task needs a developer or your IT team, the page says so, and the **For developers and IT** box at the bottom of the page links to the [Technical Manual](../technical-manual/index.md).
+You don't need to write code or edit files to follow anything here. When a task needs a developer or your IT team, the page says so, and the **For developers and IT** box at the bottom of the page links to the [Technical manual](../technical-manual/index.md).
 
 ## New here? Start with these
 
@@ -32,74 +32,57 @@ You don't need to write code or edit files to follow anything here. When a task 
 
 Each role has an ordered reading list in [Training paths](getting-started/training-paths.md).
 
-!!! tip "You may not see everything described here"
-    What you see in the admin depends on two things: which **features** are turned on for your site, and which **permissions** your **role** gives you. Most people are not administrators, so some menus, buttons and settings in this manual may be missing for you. Every feature page lists the menu, the permission and the feature it needs. If something is missing, see [Roles and permissions](getting-started/roles-and-permissions.md).
+:::tip[You may not see everything described here]
+
+What you see in the admin depends on two things: which **features** are turned on for your site, and which **permissions** your **role** gives you. Most people are not administrators, so some menus, buttons and settings in this manual may be missing for you. Every feature page lists the menu, the permission and the feature it needs. If something is missing, see [Roles and permissions](getting-started/roles-and-permissions.md).
+
+:::
 
 ## What's in this manual
 
 The manual follows the work you do, from your first day to running the site. The admin menu each screen lives in is listed in [Find your way around](getting-started/finding-your-way.md).
 
-<div class="grid cards" markdown>
+<div class="oc-cards">
 
--   __[Getting started](getting-started/index.md)__
+- <span class="oc-card-icon oc-menu-icon--rocket"></span> **[Getting started](getting-started/index.md)**
 
-    ---
+  Find your way around the admin, sign in, and understand roles and permissions.
 
-    Find your way around the admin, sign in, and understand roles and permissions.
+- <span class="oc-card-icon oc-menu-icon--lightbulb"></span> **[Use cases](use-cases/index.md)**
 
--   __[Use cases](use-cases/index.md)__
+  Complete jobs from start to finish, like building a blog or adding a contact form.
 
-    ---
+- <span class="oc-card-icon oc-menu-icon--file-pen-line"></span> **[Write and publish](content/index.md)**
 
-    Complete jobs from start to finish, like building a blog or adding a contact form.
+  Create, edit, preview, schedule and translate content, and add images and files.
 
--   __[Write and publish](content/index.md)__
+- <span class="oc-card-icon oc-menu-icon--folder-tree"></span> **[Organize content](organize/index.md)**
 
-    ---
+  Group content in lists and blogs, tag it with taxonomies, build pages from widgets, and edit menus.
 
-    Create, edit, preview, schedule and translate content, and add images and files.
+- <span class="oc-card-icon oc-menu-icon--search"></span> **[Search and discovery](search/index.md)**
 
--   __[Organize content](organize/index.md)__
+  Set up site search and queries, and help search engines and feed readers find your content.
 
-    ---
+- <span class="oc-card-icon oc-menu-icon--palette"></span> **[Design](design/index.md)**
 
-    Group content in lists and blogs, tag it with taxonomies, build pages from widgets, and edit menus.
+  Choose the theme, shape content types, place widgets, and change templates and shortcodes.
 
--   __[Search and discovery](search/index.md)__
+- <span class="oc-card-icon oc-menu-icon--workflow"></span> **[Forms and automation](forms-and-automation/index.md)**
 
-    ---
+  Build forms, automate work with workflows and data pipelines, and send notifications.
 
-    Set up site search and queries, and help search engines and feed readers find your content.
+- <span class="oc-card-icon oc-menu-icon--users"></span> **[Users and access](users/index.md)**
 
--   __[Design](design/index.md)__
+  Add people, give them roles, and set up login, registration and external sign-in.
 
-    ---
+- <span class="oc-card-icon oc-menu-icon--sliders-horizontal"></span> **[Site settings](settings/index.md)**
 
-    Choose the theme, shape content types, place widgets, and change templates and shortcodes.
+  Site name and time zone, email and SMS, media, security, analytics, and the admin itself.
 
--   __[Forms and automation](forms-and-automation/index.md)__
+- <span class="oc-card-icon oc-menu-icon--wrench"></span> **[Administration](administration/index.md)**
 
-    ---
-
-    Build forms, automate work with workflows and data pipelines, and send notifications.
-
--   __[Users and access](users/index.md)__
-
-    ---
-
-    Add people, give them roles, and set up login, registration and external sign-in.
-
--   __[Site settings](settings/index.md)__
-
-    ---
-
-    Site name and time zone, email and SMS, media, security, analytics, and the admin itself.
-
--   __[Administration](administration/index.md)__
-
-    ---
-
-    Features, tenants, recipes, import and export, the audit trail and other tools.
+  Features, tenants, recipes, import and export, the audit trail and other tools.
 
 </div>
 
@@ -107,7 +90,7 @@ Stuck? See [Troubleshooting](troubleshooting.md). Not sure what a word means? Se
 
 ## Searching the manual
 
-The search box at the top searches both manuals. To search only one, clear the other under **Search in** at the top of the results: **User Manual** or **Technical Manual**. Your choice is remembered in this browser. User Manual pages also rank higher in the results, and the browser tab of a User Manual page ends with **User Manual**, so you can tell the two apart.
+The search box at the top searches both manuals. To search only one, clear the other under **Search in** at the top of the results: **User manual** or **Technical manual**. Your choice is remembered in this browser. The browser tab of a user manual page ends with **User manual**, so you can tell the two apart.
 
 ## Training your team
 

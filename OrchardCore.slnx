@@ -20,7 +20,7 @@
     <File Path="src/OrchardCore/Directory.Build.targets" />
   </Folder>
   <Folder Name="/docs/">
-    <File Path="mkdocs.yml" />
+    <File Path="src/docs-site/douze.yml" />
     <Project Path="src/docs/OrchardCore.Docs.csproj" />
   </Folder>
   <Folder Name="/scripts/" />

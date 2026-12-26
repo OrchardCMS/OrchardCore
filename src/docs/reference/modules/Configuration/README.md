@@ -1,3 +1,8 @@
+---
+aliases: ../core/Configuration/
+moved_from: /reference/core/Configuration/
+---
+
 # Configuration
 
 Orchard Core extends ASP.NET Core `IConfiguration` with `IShellConfiguration` to allow tenant-specific configuration on top of the application-wide one.
@@ -6,16 +11,19 @@ To learn more about ASP.NET Core `IConfiguration` visit <https://docs.microsoft.
 
 Note that while this documentation page explains configuration in the root web app project by using `OrchardCore.Cms.Web.csproj` as an example, if you use Orchard from NuGet packages in your own web app, the same is available in that web app project too.
 
-## Configuration Sources
+## Configuration sources
 
 Orchard Core is built on top of the ASP.NET Core configuration framework, which supports a variety of different configuration options. Developers are not limited to using a single configuration source. In fact, several may be set up together such that a default configuration is overridden by settings from another source if they are present.
 
 The Configuration Sources are loaded in the order described in [Configuration Sources Order](#configuration-sources-order) below.
 
-!!! note
-    The `IShellConfiguration` patterns in the `appsettings.json` examples below will only work for modules that specifically support such configuration. You can check out the given module's code or documentation to see if this is the case.
+:::note
 
-### `IShellConfiguration` in the `OrchardCore.Cms.Web.csproj` Startup Project
+The `IShellConfiguration` patterns in the `appsettings.json` examples below will only work for modules that specifically support such configuration. You can check out the given module's code or documentation to see if this is the case.
+
+:::
+
+### `IShellConfiguration` in the `OrchardCore.Cms.Web.csproj` startup project
 
 Orchard Core stores all Configuration data under the `OrchardCore` section in `appsettings.json` files:
 
@@ -44,11 +52,17 @@ Each Orchard Core module has its own configuration section under the `OrchardCor
 
 See the `appsettings.json` file for more examples.
 
-!!! tip
-    When creating your own modules, follow the same convention: name your configuration sections without an `OrchardCore_` prefix, and group them by service using nesting, e.g. `OrchardCore:MyService:MyProvider`. This keeps environment variable names like `OrchardCore__MyService__MyProvider__MySetting` short.
+:::tip
 
-!!! warning
-    Tenant specific sections share the same path as the configuration sections, e.g. `OrchardCore:MyTenant`. Avoid giving a tenant the name of a configuration section, like `Media` or `Email`.
+When creating your own modules, follow the same convention: name your configuration sections without an `OrchardCore_` prefix, and group them by service using nesting, e.g. `OrchardCore:MyService:MyProvider`. This keeps environment variable names like `OrchardCore__MyService__MyProvider__MySetting` short.
+
+:::
+
+:::warning
+
+Tenant specific sections share the same path as the configuration sections, e.g. `OrchardCore:MyTenant`. Avoid giving a tenant the name of a configuration section, like `Media` or `Email`.
+
+:::
 
 #### Deprecated section names
 
@@ -116,21 +130,27 @@ The Orchard Core packages that read a configuration section include a `Configura
 
 Besides the section and setting names, the editor suggests the known values of settings like the database providers, the setup recipes, the time zones, the cultures, the AWS regions, or the security headers. The deprecated section names are flagged as such, and are not suggested.
 
-!!! note
-    Visual Studio applies the same schema to all the `appsettings.json` files of a project, so the tenant specific `App_Data/Sites/{tenant}/appsettings.json` files, whose sections are not nested in an `OrchardCore` section, don't get IntelliSense. Visual Studio Code doesn't support JSON schema segments yet.
+:::note
 
-!!! tip
-    A module can describe its own configuration sections the same way. Include a `ConfigurationSchema.json` file describing the sections under the `OrchardCore` property at the root of the NuGet package, and a `buildTransitive/{PackageId}.targets` file declaring it as a JSON schema segment:
+Visual Studio applies the same schema to all the `appsettings.json` files of a project, so the tenant specific `App_Data/Sites/{tenant}/appsettings.json` files, whose sections are not nested in an `OrchardCore` section, don't get IntelliSense. Visual Studio Code doesn't support JSON schema segments yet.
 
-    ```xml
-    <Project>
-      <ItemGroup>
-        <JsonSchemaSegment Include="$(MSBuildThisFileDirectory)..\ConfigurationSchema.json" FilePathPattern="appsettings\..*json" />
-      </ItemGroup>
-    </Project>
-    ```
+:::
 
-### Tenant Pre-configuration
+:::tip
+
+A module can describe its own configuration sections the same way. Include a `ConfigurationSchema.json` file describing the sections under the `OrchardCore` property at the root of the NuGet package, and a `buildTransitive/{PackageId}.targets` file declaring it as a JSON schema segment:
+
+```xml
+<Project>
+  <ItemGroup>
+    <JsonSchemaSegment Include="$(MSBuildThisFileDirectory)..\ConfigurationSchema.json" FilePathPattern="appsettings\..*json" />
+  </ItemGroup>
+</Project>
+```
+
+:::
+
+### Tenant pre-configuration
 
 To pre configure the setup values for a tenant before it has been created you can specify a section named for the tenant,
 with a `State` value of `Uninitialized`
@@ -150,7 +170,7 @@ with a `State` value of `Uninitialized`
 
 The preconfigured tenant will then appear in the `Tenants` list in the admin, and these values will be used when the tenant is setup.
 
-### Tenant Post-configuration
+### Tenant post-configuration
 
 To configure the values for a tenant after it has been created you can specify a section named for the tenant,
 without having to provide a state value.
@@ -205,7 +225,7 @@ Notes on the above configuration:
 
 This way, the app can be easily moved between environments (like a staging and production one) by configuring the corresponding database's settings in the given environment. Tenants' shell settings won't contain this information, all tenants will use the same, global configuration.
 
-A related topic is [Shells Configuration Providers](../Shells/README.md). See especially the section about Database Shells Configuration Provider, on how to keep all shell configuration in the database.
+A related topic is [Shells configuration providers](../Shells/README.md). See especially the section about Database Shells Configuration Provider, on how to keep all shell configuration in the database.
 
 ### Cookie names
 
@@ -299,8 +319,11 @@ Set the names in a section named after the tenant to configure a single tenant:
 }
 ```
 
-!!! warning
-    Names set directly in the `OrchardCore:Cookies` section apply to all tenants. Tenants sharing the same host must not use the same name for a cookie that depends on the tenant, such as `Users:Authentication` or `Core:Antiforgery`, otherwise they overwrite each other's cookie.
+:::warning
+
+Names set directly in the `OrchardCore:Cookies` section apply to all tenants. Tenants sharing the same host must not use the same name for a cookie that depends on the tenant, such as `Users:Authentication` or `Core:Antiforgery`, otherwise they overwrite each other's cookie.
+
+:::
 
 Renaming a cookie on a running site discards the cookie the browsers already have, e.g. renaming `Users:Authentication` signs out every user.
 
@@ -308,7 +331,7 @@ The cookies of the external authentication providers, such as the correlation an
 
 A module that adds cookies of its own defines an options class for their names, binds it from a `Cookies:{Module}` section of the tenant configuration, and documents its cookies in this section.
 
-### `IOptions` Configuration
+### `IOptions` configuration
 
 You can also configure `IOptions` from code in the web project's `Startup` class as explained in the [ASP.NET documentation](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/options).
 
@@ -348,8 +371,11 @@ services
     });
 ```
 
-!!! note
-    On the admin there will be no indication that this override happened, and the value displayed there will still be the one configured in site settings, so if you choose to do this you'll need to let your users know.
+:::note
+
+On the admin there will be no indication that this override happened, and the value displayed there will still be the one configured in site settings, so if you choose to do this you'll need to let your users know.
+
+:::
 
 #### Live tenant options with `IOptionsMonitor`
 
@@ -409,17 +435,17 @@ For named options, register `IOptionsChangeTokenSource<TOptions>` manually with 
 
 In multi-node environments, use a distributed `ISignal` implementation such as the Redis Bus feature from [`OrchardCore.Redis`](../Redis/README.md). This ensures every node invalidates its local `IOptionsMonitor<TOptions>` cache and rebuilds the updated options from the committed tenant state.
 
-### `ORCHARD_APP_DATA` Environment Variable
+### `ORCHARD_APP_DATA` environment variable
 
 The location of the `App_Data` folder can be configured by setting the `ORCHARD_APP_DATA` environment variable.
 Paths can be relative to the application path (./App_Data), absolute (/path/from/root), or fully qualified (D:\Path\To\App_Data).
 If the folder does not exist the application will attempt to create it.
 
-### `IShellConfiguration` in the Global Tenant Configuration `App_Data/appsettings.json`
+### `IShellConfiguration` in the global tenant configuration `App_Data/appsettings.json`
 
 These settings can also be located in an `App_Data/appsettings.json` folder (not created by default), and any settings specified there will override settings from the `Startup` Project.
 
-### `IShellConfiguration` in the Individual Tenants Folder
+### `IShellConfiguration` in the individual tenants folder
 
 These settings are mutable and written during the setup for the tenant. For this reason, reading from Environment Name is not supported.
 Additionally, these `appsettings.json` files do not need the `OrchardCore` section.
@@ -432,7 +458,7 @@ Additionally, these `appsettings.json` files do not need the `OrchardCore` secti
 }
 ```
 
-### `IShellConfiguration` via Environment Variables
+### `IShellConfiguration` via environment variables
 
 Environment variables are also translated into `IShellConfiguration`, for example
 
@@ -444,10 +470,13 @@ OrchardCore__Default__Media__MaxFileSize
 OrchardCore__MyTenant__Media__MaxFileSize
 ```
 
-!!! note
-    A double underscore `__` separates each level of the configuration path, e.g. `OrchardCore__Media__Azure__ConnectionString` for the `OrchardCore:Media:Azure:ConnectionString` setting.
+:::note
 
-### Configuration Sources Order
+A double underscore `__` separates each level of the configuration path, e.g. `OrchardCore__Media__Azure__ConnectionString` for the `OrchardCore:Media:Azure:ConnectionString` setting.
+
+:::
+
+### Configuration sources order
 
 By default an Orchard Core site will use `CreateDefaultBuilder` in the Startup Project's `Program.cs` which will load `IConfiguration` in the following order
 
@@ -459,10 +488,13 @@ By default an Orchard Core site will use `CreateDefaultBuilder` in the Startup P
     1. Global Tenant Configuration `App_Data/appsettings.json`
     2. Individual Tenant Configuration files located under each Tenant Folder in the `App_Data/Sites/{tenant_name}/appsettings.json` folder.
 
-!!! note
-    Configurations with the same key that are loaded later take precedence over those which were loaded earlier (last wins).
+:::note
 
-### Configuration during Deployment
+Configurations with the same key that are loaded later take precedence over those which were loaded earlier (last wins).
+
+:::
+
+### Configuration during deployment
 
 Azure App Settings are supported as Environment Variables on a Windows Environment, or a Linux Environment.
 
@@ -483,7 +515,7 @@ If building with the nightly dev builds from the preview package feed, the CI/CD
 
 The `IShellConfiguration` values stored in the `App_Data` folder, and individual tenants `appsettings.json` files, can also be stored in alternate locations.
 
-Refer to the [Shells Section](../Shells/README.md) for more details on this.
+Refer to the [Shells section](../Shells/README.md) for more details on this.
 
 ## Videos
 

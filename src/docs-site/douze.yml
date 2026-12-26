@@ -1,0 +1,86 @@
+# The Orchard Core docs, built with Douze: https://sebastienros.github.io/douze/
+#
+# Run in this folder, after `dotnet tool restore`:
+#
+#   dotnet douze serve -s .. -w douze.yml   previews the docs on http://localhost:8080 and updates as you edit them
+#   dotnet douze -s .. -w douze.yml         writes the site to _site
+#
+# The source folder is src, and the pages are in docs. The steps also read docs-site/versioned_docs, where each folder is a
+# released version of _data/versions.yml. There is none yet.
+
+site:
+  url: https://docs.orchardcore.net
+  theme: docs
+  content: docs-site/static
+  data: docs-site/_data
+  includes: docs-site/_includes
+  output: docs-site/_site
+
+markdown:
+  extensions: [gfm-pipetables, tasklists, attributes, autolinks, strikethrough, customcontainers]
+  aside: { kinds: [note, tip, info, warning, danger] }
+
+steps:
+  site-data: { inputs: "docs-site/_data/**", uses: data, with: { scope: site } }
+  # The docs have .yml files to download, so only these ones are data.
+  folder-data: { inputs: ["docs/**/_folder.yml", "docs-site/versioned_docs/*/_folder.yml"], uses: data, with: { scope: folder, root: . } }
+  pages:
+    inputs: ["docs/**", "!docs/{.vscode,bin,obj}/**", "!docs/*.csproj", "docs-site/{static,versioned_docs}/**", "!**/_folder.yml"]
+    needs: [site-data, folder-data]
+    uses: frontmatter
+  # The dates and the authors of the pages. Those of a released version are in its front matter.
+  git: { needs: pages, uses: git, match: "docs/**/*.md" }
+
+  # The addresses: /en/latest/ for docs, /en/<folder>/ for the released versions.
+  latest-urls: { needs: git, uses: permalink, match: "docs/**", with: { root: docs, prefix: en/latest } }
+  version-urls: { needs: latest-urls, uses: permalink, match: "docs-site/versioned_docs/**", with: { root: docs-site/versioned_docs, prefix: en } }
+  permalink: { needs: version-urls, uses: permalink, match: "docs-site/static/**", with: { root: docs-site/static } }
+  collections: { needs: permalink, uses: collect }
+  versions: { needs: permalink, uses: versions }
+
+  check-markdown: { needs: permalink, uses: check-markdown, match: "en/latest/**/*.md" }
+  markdown: { needs: [check-markdown, collections], uses: markdown }
+  headings: { needs: markdown, uses: headings, with: { anchors: true } }
+  highlight:
+    needs: headings
+    uses: highlight
+    with:
+      themes: [github-light, github-dark]
+      aliases: { cshtml: razor, batch: bat, dotnet: bash }
+      # It takes some comments of .po files for a file name.
+      title-from-comment: false
+      stylesheet: assets/code.css
+
+  # The menus, rendered once for all the pages.
+  theme-nav-html: { inputs: docs-site/_includes/theme/theme_nav.json, needs: [site-data, collections], uses: liquid, with: { encode: html } }
+  theme-nav: { needs: theme-nav-html, uses: data, match: docs-site/_includes/theme/theme_nav.json, with: { scope: site, root: docs-site/_includes/theme } }
+  # The pages with their titles, for the links between the manuals.
+  titles: { needs: headings, uses: collect, with: { name: titles, sidebar: false } }
+  layout: { needs: [highlight, versions, titles, theme-nav], uses: layout }
+
+  redirects: { needs: layout, uses: redirects, with: { data: docs-site/_data/redirects.yml } }
+  # The images and the downloads of a version, at its aliases.
+  aliases: { needs: layout, uses: version-aliases, match: ["**", "!**/*.html"] }
+  # The index of the docs for AI tools, at the root of the site, with links to the pages on GitHub.
+  llms:
+    needs: aliases
+    uses: fork
+    match: en/latest/llms.txt
+    with:
+      permalink: /llms.txt
+      content: "{{ content | replace: '](', '](https://github.com/OrchardCMS/OrchardCore/blob/main/src/docs/' | replace: 'src/docs/https:', 'https:' }}"
+  links: { needs: llms, uses: links }
+  theme-nav-check: { inputs: docs-site/_includes/theme/theme_nav.html, needs: [site-data, collections], uses: liquid }
+  theme-nav-links: { needs: theme-nav-check, uses: links }
+  # The bot of the contributors page links some contributions to anchors that don't exist.
+  check-links: { needs: [links, redirects, theme-nav-links], uses: check-links, with: { skip: "en/*/community/contributors/**" } }
+
+  # One index per version, each with the manual of its pages.
+  search:
+    needs: links
+    match: "en/**/index.html"
+    uses: minisearch
+    group-by: "{{ data.page_versions[data.url].version.name }}"
+    with: { output: "search/{group}", fields: [manual] }
+  sitemap: { needs: layout, uses: sitemap, with: { output: docs-sitemap.xml } }
+  write: { needs: [links, redirects, search, sitemap], uses: write }

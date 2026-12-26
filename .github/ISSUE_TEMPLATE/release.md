@@ -28,7 +28,7 @@ assignees: ''
       - Prerequisites for running the new version.
       - Upgrade steps and any breaking changes.
   - **Update Analyzer Release Tracking Files**: For analyzer projects (for example, `src/OrchardCore/OrchardCore.SourceGenerators`), move the rules being released from `AnalyzerReleases.Unshipped.md` to `AnalyzerReleases.Shipped.md`. Keep `AnalyzerReleases.Unshipped.md` checked in and reserve it for rules that have not shipped yet.
-  - **Update Documentation Navigation**: Add the release notes page to `mkdocs.yml` navigation and remove it from `not_in_nav`.
+  - **Update Documentation Navigation**: Add the release notes page to `src/docs-site/_data/sidebars/latest-technical.yml`, and remove `unlisted: true` from its front matter.
   - **Version Mentions**: Update all references to the new version throughout the documentation, including:
     - [Status in the root README](https://docs.orchardcore.net/en/latest/#status)
     - CLI templates and commands.
@@ -106,7 +106,7 @@ dotnet run occms
 ## Step 7: Post-Release Tasks
 
 - [ ] **Create New Milestone**: Set up a new milestone for the next release and close the previous one.
-- [ ] **Prepare Documentation for Next Major Version**: Create a new release notes file for the next version in the `OrchardCore.Docs` project (e.g., `/releases/4.0.0.md`). Exclude it from navigation and validation under `not_in_nav` in `mkdocs.yml`.
+- [ ] **Prepare Documentation for Next Major Version**: Create a new release notes file for the next version in the `OrchardCore.Docs` project (e.g., `/releases/4.0.0.md`). Set `unlisted: true` in its front matter, since it isn't in the navigation yet.
 - [ ] **Update `OrchardCore.Commons.props` for Next Release**: Set `<VersionPrefix></VersionPrefix>` to the next planned release number, but at least a minor one.
 - [ ] **Reassign Issues**: Reassign all still open, postponed issues from the current version milestone to the upcoming version milestone.
 - [ ] Update [`OrchardCore.Samples`](https://github.com/OrchardCMS/OrchardCore.Samples) to the newly released version (just change the `OrchardCoreVersion` property in the root `Directory.Build.props` file).

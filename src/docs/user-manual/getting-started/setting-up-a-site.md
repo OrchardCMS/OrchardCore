@@ -18,8 +18,11 @@ A new Orchard Core site, or a new tenant, starts with a **Setup** screen. You an
 | **Permission** | None. Anyone who can reach the page can fill it in, so set up a site as soon as it is installed. A tenant's setup page needs the link from the tenant list (see below). |
 | **Feature** | **Setup** (`OrchardCore.Setup`). It is only active on a site that isn't set up yet, so **Tools → Features** shows it as disabled afterward. |
 
-!!! note "Who sees this screen"
-    The first site of an installation shows the setup screen the first time someone opens it. A tenant shows it after an administrator adds the tenant in **Multi-Tenancy → Tenants**, see [Tenants](../administration/tenants.md).
+:::note[Who sees this screen]
+
+The first site of an installation shows the setup screen the first time someone opens it. A tenant shows it after an administrator adds the tenant in **Multi-Tenancy → Tenants**, see [Tenants](../administration/tenants.md).
+
+:::
 
 ## Open the setup screen of a tenant
 
@@ -59,8 +62,11 @@ Setup takes a few seconds to a minute, depending on the recipe. When it is done,
 | **Password** | Required. Click in the box to see the rules. By default it needs at least 6 characters with an uppercase letter, a lowercase letter, a digit and a symbol. A bar under the box shows how strong it is, and the eye button shows what you typed. Your IT team can change the rules. |
 | **Password confirmation** | Required. Type the password again. It must match. |
 
-!!! warning "The super user"
-    The super user has all the rights. Use it to finish setting up the site and in an emergency, and create a separate account with the right role for everyday work, see [Users](../users/users.md).
+:::warning[The super user]
+
+The super user has all the rights. Use it to finish setting up the site and in an emergency, and create a separate account with the right role for everyday work, see [Users](../users/users.md).
+
+:::
 
 If the database fields are missing, your IT team has already chosen the database for this site or tenant in its configuration, and setup uses it.
 
@@ -86,12 +92,15 @@ Every recipe except **Software as a Service** adds the roles **Moderator**, **Ed
 | **Headless site** | Content management with the GraphQL API and the OpenID Connect server (applications, scopes, token validation). No site theme: the home page of the site opens the admin. | Another application (a mobile app, a JavaScript site) reads the content through the API. A developer sets up the API clients, see [OpenID Connect server](../users/openid-server.md). |
 | **Software as a Service** | A minimal site with **The Default Theme** that turns on **Tenants**, so you can run several sites from this one, plus localization and the admin. No content types and no content. | You host several sites (tenants) from one installation, see [Tenants](../administration/tenants.md). |
 
-!!! note
-    Your installation can contain more recipes, added by developers or by other modules, and the list on your setup screen is the one that counts. Recipes marked as hidden, used by developer tools, never show in the list.
+:::note
+
+Your installation can contain more recipes, added by developers or by other modules, and the list on your setup screen is the one that counts. Recipes marked as hidden, used by developer tools, never show in the list.
+
+:::
 
 ## Set up a site without the setup screen
 
-Your IT team can set up sites automatically from configuration with the **Auto Setup** feature (`OrchardCore.AutoSetup`), without anyone filling in the setup screen. They choose the site name, recipe, database and super user in the configuration. See the Technical Manual.
+Your IT team can set up sites automatically from configuration with the **Auto Setup** feature (`OrchardCore.AutoSetup`), without anyone filling in the setup screen. They choose the site name, recipe, database and super user in the configuration. See the technical manual.
 
 ## Videos
 

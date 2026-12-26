@@ -1,4 +1,9 @@
-# Bag (`OrchardCore.Flows`)
+---
+features:
+  OrchardCore.Flows: Flows
+---
+
+# Bag
 
 The BagPart is part of the Flows module, and is a content part that can contain multiple types of content items directly within it.
 
@@ -17,11 +22,11 @@ An example of this can be found in TheAgencyTheme where four Named BagParts are 
 - About
 - Team
 
-## Blocks Editor
+## Blocks editor
 
-The blocks editor provides an alternative editor for BagPart that uses a modal-based content type picker instead of the standard dropdown menu. Content types displayed in the picker can be organised with categories and thumbnails. See [Content Type Settings for Block Pickers](../ContentTypes/README.md#content-type-settings-for-block-pickers) for configuration details.
+The blocks editor provides an alternative editor for BagPart that uses a modal-based content type picker instead of the standard dropdown menu. Content types displayed in the picker can be organised with categories and thumbnails. See [Content type settings for block pickers](../ContentTypes/README.md#content-type-settings-for-block-pickers) for configuration details.
 
-### Enabling the Blocks Editor
+### Enabling the blocks editor
 
 To enable the blocks editor for a BagPart, set the **Editor** option to `Blocks` in the content type definition.
 
@@ -42,7 +47,7 @@ _contentDefinitionManager.AlterTypeDefinition("MyContentType", type => type
 );
 ```
 
-### Blocks Editor Settings
+### Blocks editor settings
 
 When the blocks editor is enabled for a BagPart, additional settings become available in the part editor options:
 
@@ -55,28 +60,36 @@ When the blocks editor is enabled for a BagPart, additional settings become avai
 
 When templating in a decoupled manner the content items are accessed directly through the name of the BagPart.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% for service in Model.ContentItem.Content.Services.ContentItems %}
-        <h4 class="service-heading">{{ service.DisplayText }}</h4>
-        <p class="text-muted">{{ service.HtmlBodyPart.Html | raw }}</p>
-    {% endfor %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% for service in Model.ContentItem.Content.Services.ContentItems %}
+    <h4 class="service-heading">{{ service.DisplayText }}</h4>
+    <p class="text-muted">{{ service.HtmlBodyPart.Html | raw }}</p>
+{% endfor %}
+```
 
-    ``` html
-    @foreach (var item in Model.ContentItem.Content.Services.ContentItems)
-    {
-        <h4 class="service-heading">@item.DisplayText</h4>
-        <p class="text-muted">@Html.Raw(item.Content.HtmlBodyPart.Html)</p>
-    }
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+@foreach (var item in Model.ContentItem.Content.Services.ContentItems)
+{
+    <h4 class="service-heading">@item.DisplayText</h4>
+    <p class="text-muted">@Html.Raw(item.Content.HtmlBodyPart.Html)</p>
+}
+```
+
+:::
+
+::::
 
 In this example Services is a Named BagPart.
 
-## Templating with Display Management
+## Templating with display management
 
 When templating with Liquid the `shape_build_display` filter is used on the contained items to build
 the display shapes for the content items, then the `shape_render` filter is used to render these shapes.
@@ -84,35 +97,43 @@ the display shapes for the content items, then the `shape_render` filter is used
 When templating with Razor the `IContentItemDisplayManager` is used on the contained items to call `BuildDisplayAsync`
 to build the display shapes for the content items, then `DisplayAsync` is used to render these shapes.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    <section class="flow">
-        {% for item in Model.ContentItems %}
-            {{ item | shape_build_display: "Detail" | shape_render }}
-        {% endfor %}
-    </section>
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+<section class="flow">
+    {% for item in Model.ContentItems %}
+        {{ item | shape_build_display: "Detail" | shape_render }}
+    {% endfor %}
+</section>
+```
 
-    ``` html
-    @using OrchardCore.Flows.ViewModels
+:::
 
-    @model BagPartViewModel
-    @inject OrchardCore.ContentManagement.Display.IContentItemDisplayManager ContentItemDisplayManager
+:::tab[Razor]
 
-    <section class="flow">
-        @foreach (var item in Model.BagPart.ContentItems)
-        {
-            var itemContent = await ContentItemDisplayManager.BuildDisplayAsync(item, Model.BuildPartDisplayContext.Updater, Model.Settings.DisplayType ?? "Detail", Model.BuildPartDisplayContext.GroupId);
+```html
+@using OrchardCore.Flows.ViewModels
 
-            @await DisplayAsync(itemContent)
-        }
-    </section>
-    ```
+@model BagPartViewModel
+@inject OrchardCore.ContentManagement.Display.IContentItemDisplayManager ContentItemDisplayManager
 
-## Template Alternates
+<section class="flow">
+    @foreach (var item in Model.BagPart.ContentItems)
+    {
+        var itemContent = await ContentItemDisplayManager.BuildDisplayAsync(item, Model.BuildPartDisplayContext.Updater, Model.Settings.DisplayType ?? "Detail", Model.BuildPartDisplayContext.GroupId);
+
+        @await DisplayAsync(itemContent)
+    }
+</section>
+```
+
+:::
+
+::::
+
+## Template alternates
 
 The BagPart supports standard alternates and for a Named BagPart, you can include the name of the part, in the alternate.
 
@@ -126,10 +147,13 @@ In the second example we have an alternate for the Content Type `MyBag`, and the
 
 The templates and alternate names for the Content Items contained in a BagPart are the same as standard Content Items.
 
-!!! note
+:::note
+
 More alternates are available. You can examine these using the `ConsoleLog` Razor Helper or `console_log` liquid filter.
 
-## Placement Differentiator
+:::
+
+## Placement differentiator
 
 The name of a BagPart is used as the differentiator in `placement.json`
 
@@ -188,7 +212,7 @@ For a non-named BagPart, use the part type as the part name:
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" title="Listing and querying content items on the UI in Orchard Core - Dojo Course 3 (16)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video compares the starter recipes you can choose from when you set up a site.
 

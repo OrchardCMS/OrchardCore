@@ -1,4 +1,10 @@
-# Azure AI Search (`OrchardCore.AzureAI`)
+---
+features:
+  OrchardCore.AzureAI: Azure AI Search
+  OrchardCore.Search.AzureAI: Azure AI Search (Obsolete)
+---
+
+# Azure AI Search
 
 The Azure AI Search module allows you to manage Azure AI Search indices.
 
@@ -27,7 +33,7 @@ Alternatively, you can configure the Azure Search AI service for all your tenant
 
 Then navigate to **Search → Indexes** to add an index.
 
-![image](images/management.gif)
+![Adding a search index in the admin](images/management.gif)
 
 ## Indexing custom data
 
@@ -150,8 +156,11 @@ documentIndex.Set(
     });
 ```
 
-!!! note
-    If a vector field doesn't specify `VectorSearchConfiguration`, Orchard Core uses the first configured profile from `AzureAISearchIndexMetadata.VectorSearchMappings.Profiles`. If no profile is configured, it falls back to the built-in default profile and algorithm.
+:::note
+
+If a vector field doesn't specify `VectorSearchConfiguration`, Orchard Core uses the first configured profile from `AzureAISearchIndexMetadata.VectorSearchMappings.Profiles`. If no profile is configured, it falls back to the built-in default profile and algorithm.
+
+:::
 
 ### Querying vector fields
 
@@ -218,7 +227,7 @@ For hybrid search, keep the `VectorSearch` section and replace `"*"` with the fu
 
 ## Recipes 
 
-### Creating Azure AI Search Index Step
+### Creating Azure AI Search index step
 
 The `Create Index Step` create an Azure AI Search index if one does not already exists. It will also index all the content items starting at the beginning. 
 
@@ -254,8 +263,11 @@ The `Create Index Step` create an Azure AI Search index if one does not already 
 }
 ```
 
-!!! note
-    It's recommended to use the `CreateOrUpdateIndexProfile` recipe step instead as the `azureai-index-create` step is obsolete. 
+:::note
+
+It's recommended to use the `CreateOrUpdateIndexProfile` recipe step instead as the `azureai-index-create` step is obsolete. 
+
+:::
 
 Here is an example of how to create `AzureAISearch` index profile using the `IndexProfile` for Content items.
 
@@ -293,7 +305,7 @@ Here is an example of how to create `AzureAISearch` index profile using the `Ind
 }
 ```
 
-### Reset Azure AI Search Index Step
+### Reset Azure AI Search index step
 
 The `Reset Index Step` resets an Azure AI Search index. Restarts the indexing process from the beginning in order to update current content items. It doesn't delete existing entries from the index.
 
@@ -324,10 +336,13 @@ To reset all indices:
 }
 ```
 
-!!! note
-    It's recommended to use the `ResetIndex` recipe step instead as the `azureai-index-reset` step is obsolete. 
+:::note
 
-### Rebuild Azure AI Search Index Step
+It's recommended to use the `ResetIndex` recipe step instead as the `azureai-index-reset` step is obsolete. 
+
+:::
+
+### Rebuild Azure AI Search index step
 
 The `Rebuild Index Step` rebuilds an Azure AI Search index. It deletes and recreates the full index content.
 
@@ -358,17 +373,22 @@ To rebuild all indices:
 }
 ```
 
-!!! note
-    It's recommended to use the `RebuildIndex` recipe step instead as the `azureai-index-rebuild` step is obsolete. 
+:::note
 
-## Search Module (`OrchardCore.Search`)
+It's recommended to use the `RebuildIndex` recipe step instead as the `azureai-index-rebuild` step is obsolete. 
+
+:::
+
+## Search module {#search-module-orchardcoresearch}
+
+**Feature ID:** `OrchardCore.Search`
 
 When the Search module is enabled along with Azure AI Search, you'll be able to use run the frontend site search against your Azure AI Search indices.
 
 To configure the frontend site search settings, navigate to **Settings → Search → Site search**. Select the default index to use.
 
-### Using the Search Feature to Perform Full-Text Search
-![image](images/frontend-search.gif)
+### Using the search feature to perform full-text search
+![Searching the site with the search feature](images/frontend-search.gif)
 
-### Frontend Search Settings
-![image](images/settings.gif)
+### Frontend search settings
+![Changing the settings of the site search in the admin](images/settings.gif)

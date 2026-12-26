@@ -1,4 +1,9 @@
-# Publish Later (`OrchardCore.PublishLater`)
+---
+features:
+  OrchardCore.PublishLater: Publish Later
+---
+
+# Publish later
 
 The Publish Later module schedules a draft content item to be published at a specific date and time.
 
@@ -33,8 +38,11 @@ The editor accepts a local date and time and converts it to UTC before storing i
 
 The local time zone is selected through `ILocalClock`. A configured user time zone takes precedence when the **User Time Zone** feature is enabled; otherwise, the site time zone is used. If neither provides a time zone, Orchard Core falls back to the server's system time zone.
 
-!!! warning
-    Local times skipped or repeated by a daylight-saving transition are converted strictly. Choose an unambiguous local time; otherwise, the conversion fails and the schedule is not saved.
+:::warning
+
+Local times skipped or repeated by a daylight-saving transition are converted strictly. Choose an unambiguous local time; otherwise, the conversion fails and the schedule is not saved.
+
+:::
 
 The editor does not require the value to be in the future. A time already in the past becomes eligible the next time the background task runs.
 
@@ -58,10 +66,13 @@ Publication can therefore happen after, but not before, the requested time. The 
 
 Because the task uses the normal content publication API, content handlers, workflows, indexing, notifications, and other publication integrations run as they do for an editor-triggered publication.
 
-Enable the [Background Tasks](../BackgroundTasks/README.md) feature to manage the task from the admin. Disabling the task, stopping the application, or leaving a tenant unavailable keeps due items as drafts until a later run can process them.
+Enable the [Background tasks](../BackgroundTasks/README.md) feature to manage the task from the admin. Disabling the task, stopping the application, or leaving a tenant unavailable keeps due items as drafts until a later run can process them.
 
-!!! note
-    The task processes all due items without a defined ordering or batch limit. If publishing an item throws an exception, the background-task infrastructure logs the error and the current run stops before later items are processed. A subsequent run queries eligible items again.
+:::note
+
+The task processes all due items without a defined ordering or batch limit. If publishing an item throws an exception, the background-task infrastructure logs the error and the current run stops before later items are processed. A subsequent run queries eligible items again.
+
+:::
 
 ## Programmatic scheduling
 
@@ -89,7 +100,7 @@ The built-in display driver exposes the `PublishLaterPart_Edit` editor shape in 
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/E7UH8R14EUA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/E7UH8R14EUA" title="Publish Later module - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video schedules content with Publish Later and Archive Later.
 

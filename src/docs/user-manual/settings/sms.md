@@ -13,7 +13,7 @@ The site can send text messages (SMS), for example two-factor sign-in codes, not
 | | |
 | --- | --- |
 | **Menu** | **Settings → Communication → SMS**, **Tools → Testing → SMS test** |
-| **Permission** | *Manage SMS Settings* (the Administrator role has it by default) |
+| **Permission** | *Manage SMS settings* (the Administrator role has it by default) |
 | **Feature** | **SMS** (`OrchardCore.Sms`), which includes Twilio. For Azure, also **Azure Communication Services SMS** (`OrchardCore.Sms.Azure`). |
 
 ## Before you start

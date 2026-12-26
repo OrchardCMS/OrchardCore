@@ -1,4 +1,9 @@
-# Navigation (`OrchardCore.Navigation`)
+---
+features:
+  OrchardCore.Navigation: Navigation
+---
+
+# Navigation
 
 ## Purpose
 
@@ -139,18 +144,26 @@ The page sizes are passed as `PageSizes` rather than `Items`: every shape alread
 
 In order to block search engines from crawling all your pagers links, it is possible to override the Pager anchors "rel" attributes with "no-follow". To achieve this, you can simply do this:
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% shape_pager Model.Pager attributes: "{\"rel\": \"no-follow\"}" %}
-    ```
+:::tab[Liquid]
 
-=== "C#"
+```liquid
+{% shape_pager Model.Pager attributes: "{\"rel\": \"no-follow\"}" %}
+```
 
-    ``` html
-    Model.Pager.Attributes["rel"] = "no-follow;
-    @await DisplayAsync(Model.Pager)
-    ```
+:::
+
+:::tab[C#]
+
+```html
+Model.Pager.Attributes["rel"] = "no-follow;
+@await DisplayAsync(Model.Pager)
+```
+
+:::
+
+::::
 
 ## Breadcrumbs
 
@@ -390,7 +403,7 @@ var shape = await _shapeFactory.BreadcrumbAsync("RecordsEdit", items, heading: "
 
 The caller must supply the complete ordered sequence, including its terminal current node, with authorized `Href` values and `IsCurrent` already resolved, keeping the last node unlinked. This API does not append an explicit title node, invoke providers, build a trail from a name, load parent entities, authorize links, add the Dashboard node, or register the browser title. Prefer the tag helper with `title` and inline ancestors when authoring a view.
 
-### Theming
+### Theming {#theming_1}
 
 The trail renders as the `Breadcrumb` shape, with one `BreadcrumbItem` shape per node. Both carry alternates built from the name of the trail, so a single screen can be templated on its own.
 
@@ -468,7 +481,7 @@ The content management views use these literal trail names. Their children obtai
 | `ContentsCreate` | The content item creation form. |
 | `ContentsEdit` | The content item editing form. When the content type is listable, the trail includes that type between **Manage content** and the edit title. The type links to the local `returnUrl` when the edit request includes one, and otherwise to the content items list filtered to that type. A `returnUrl` that is not a local URL is ignored. |
 
-## Extending Navigation
+## Extending navigation
 
 Navigation can be extended, through code, by implementing `INavigationProvider` and registering it in the extending module (or theme) `Startup.cs` file.
 
@@ -503,16 +516,14 @@ public sealed class MainMenu : INavigationProvider
 }
 ```  
 
-### Implementing `INavigationProvider` to Add Menu Items
+### Implementing `INavigationProvider` to add menu items
 
 As mentioned about, you can implement the `INavigationProvider` interface to add menu items to any menu in your application. Below are specific implementations to guide you:
 
-| **Class Name**            | **Description**                                                                    |
+| **Class name**            | **Description**                                                                    |
 |---------------------------|------------------------------------------------------------------------------------|
 | `NamedNavigationProvider` | Inherit from this class to add menu items to a menu with a specific name.          |
 | `AdminNavigationProvider` | Inherit from this class to add menu items that will only appear in the admin menu. |
-
-
 
 This provider will be called as long as the site is using a theme that includes a line similar to the following, which causes the navigation menu to be rendered by your theme at the location specified:
 `@await DisplayAsync(await New.Navigation(MenuName: "main", RouteData: @ViewContext.RouteData))`
@@ -524,52 +535,60 @@ Examples of extending the admin navigation can be found in various OrchardCore m
 
 At this time, the Admin Menu is the only navigation with code dynamically adding items in the OrchardCore git repository. However, as the example above shows, the pattern can be used to control any named navigation.
 
-## Pager Code examples
+## Pager code examples
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% assign previousText = "← Newer Posts" | t %}
-    {% assign nextText = "Older Posts →" | t %}
-    {% assign previousClass = "previous" | t %}
-    {% assign nextClass = "next" | t %}
-    {% assign itemClasses = "itemclass1 itemclass2" | split: " " %}
+:::tab[Liquid]
 
-    {% shape_pager Model.Pager previous_text: previousText, next_text: nextText,
-        previous_class: previousClass, next_class: nextClass, tag_name: "div", item_tag_name: "div", attributes: "{\"key1\": \"value1\",\"key2\":\"value2\"}", item_attributes: "{\"key1\": \"value1\",\"key2\":\"value2\"}", classes: "class1 class2", item_classes: itemClasses %}
+```liquid
+{% assign previousText = "← Newer Posts" | t %}
+{% assign nextText = "Older Posts →" | t %}
+{% assign previousClass = "previous" | t %}
+{% assign nextClass = "next" | t %}
+{% assign itemClasses = "itemclass1 itemclass2" | split: " " %}
 
-    {{ Model.Pager | shape_render }}
-    ```
+{% shape_pager Model.Pager previous_text: previousText, next_text: nextText,
+    previous_class: previousClass, next_class: nextClass, tag_name: "div", item_tag_name: "div", attributes: "{\"key1\": \"value1\",\"key2\":\"value2\"}", item_attributes: "{\"key1\": \"value1\",\"key2\":\"value2\"}", classes: "class1 class2", item_classes: itemClasses %}
 
-=== "C#"
+{{ Model.Pager | shape_render }}
+```
 
-    ``` html
-    public async Task<IActionResult> List(MyViewModel viewModel, PagerParameters pagerParameters)
-    {
-        var siteSettings = await _siteService.GetSiteSettingsAsync();
-        var pager = new Pager(pagerParameters, siteSettings.PageSize);
-        var query = _session.Query<ContentItem, ContentItemIndex>();
-        var maxPagedCount = siteSettings.MaxPagedCount;
-        
-        if (maxPagedCount > 0 && pager.PageSize > maxPagedCount)
-            pager.PageSize = maxPagedCount;
-                    
-        var pagerShape = (await New.Pager(pager)).TotalItemCount(maxPagedCount > 0 ? maxPagedCount : await query.CountAsync()).RouteData(routeData).TagName("div").ItemTagName("div").Classes("class1 class2").ItemClasses(new List<string>(){ "itemclass1", "itemclass2" }).Attributes(new Dictionary<string, string>() { { "attribute", "value" } }).ItemAttributes(new Dictionary<string, string>() { { "itemattribute", "value" } });
+:::
 
-        // Or you can also set the Shape base properties this way too :
-        pagerShape.Id = "myid";
-        pagerShape.TagName = "span";
-        pagerShape.Attributes.Add("myattribute", "value");
-        pagerShape.Classes.Add("myclassname");
+:::tab[C#]
 
-        model.Pager = pagerShape;
-        return View(viewModel);
-    }
-    ```
+```html
+public async Task<IActionResult> List(MyViewModel viewModel, PagerParameters pagerParameters)
+{
+    var siteSettings = await _siteService.GetSiteSettingsAsync();
+    var pager = new Pager(pagerParameters, siteSettings.PageSize);
+    var query = _session.Query<ContentItem, ContentItemIndex>();
+    var maxPagedCount = siteSettings.MaxPagedCount;
+
+    if (maxPagedCount > 0 && pager.PageSize > maxPagedCount)
+        pager.PageSize = maxPagedCount;
+
+    var pagerShape = (await New.Pager(pager)).TotalItemCount(maxPagedCount > 0 ? maxPagedCount : await query.CountAsync()).RouteData(routeData).TagName("div").ItemTagName("div").Classes("class1 class2").ItemClasses(new List<string>(){ "itemclass1", "itemclass2" }).Attributes(new Dictionary<string, string>() { { "attribute", "value" } }).ItemAttributes(new Dictionary<string, string>() { { "itemattribute", "value" } });
+
+    // Or you can also set the Shape base properties this way too :
+    pagerShape.Id = "myid";
+    pagerShape.TagName = "span";
+    pagerShape.Attributes.Add("myattribute", "value");
+    pagerShape.Classes.Add("myclassname");
+
+    model.Pager = pagerShape;
+    return View(viewModel);
+}
+```
+
+:::
+
+::::
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/3w68lDwUzFQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/3w68lDwUzFQ" title="Adding an admin menu from code in Orchard Core - Dojo Course 3 (37)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video compares the starter recipes you can choose from when you set up a site.
 

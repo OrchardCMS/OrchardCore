@@ -1,4 +1,4 @@
-# Temporary File Storage
+# Temporary file storage
 
 When Orchard Core needs to write a file temporarily — an in-progress chunked or resumable (TUS) upload, an extracted deployment/recipe archive, or a recipe written to disk before setup — it goes through the `ITempDirectoryProvider` abstraction (`OrchardCore.FileStorage`) instead of writing directly to the operating system temporary directory.
 
@@ -38,41 +38,57 @@ The sticky bit does **not** prevent another user from creating a predictable dir
 
 This one setting applies to every temporary file consumer: media chunked uploads, TUS uploads, deployment and recipe imports/exports, and tenant recipe uploads.
 
-!!! note
-    Resumable (TUS) partial uploads are stored in a `TusUploads` sub-directory of this location, so they follow `OrchardCore:TempDirectory:Path` like every other temporary file.
+:::note
+
+Resumable (TUS) partial uploads are stored in a `TusUploads` sub-directory of this location, so they follow `OrchardCore:TempDirectory:Path` like every other temporary file.
+
+:::
 
 ## Using a mounted file share (Azure Files, AWS EFS/FSx)
 
 Because `DefaultTempDirectoryProvider` uses plain `System.IO` operations, **any storage that presents itself as a mounted filesystem path works with no code changes** — local disk, a SAN/NAS volume, an SMB share (Azure Files), or an NFS share (AWS EFS/FSx). Mount it at the operating system level, then set `Path` to the mount point.
 
-=== "Linux / containers (SMB)"
+::::tabs
 
-    ```bash
-    sudo mkdir -p /mnt/octemp
-    sudo mount -t cifs //<account>.file.core.windows.net/<share> /mnt/octemp \
-      -o vers=3.0,username=<account>,password=<storage-key>,dir_mode=0777,file_mode=0777,serverino,nosharesock,actimeo=30
-    ```
+:::tab[Linux / containers (SMB)]
 
-    ```json
-    { "OrchardCore": { "TempDirectory": { "Path": "/mnt/octemp" } } }
-    ```
+```bash
+sudo mkdir -p /mnt/octemp
+sudo mount -t cifs //<account>.file.core.windows.net/<share> /mnt/octemp \
+  -o vers=3.0,username=<account>,password=<storage-key>,dir_mode=0777,file_mode=0777,serverino,nosharesock,actimeo=30
+```
 
-=== "Windows"
+```json
+{ "OrchardCore": { "TempDirectory": { "Path": "/mnt/octemp" } } }
+```
 
-    ```powershell
-    New-SmbGlobalMapping -RemotePath "\\<account>.file.core.windows.net\<share>" -Credential $cred -Persistent $true -LocalPath Z:
-    ```
+:::
 
-    ```json
-    { "OrchardCore": { "TempDirectory": { "Path": "Z:\\octemp" } } }
-    ```
+:::tab[Windows]
 
-=== "Azure App Service / Container Apps"
+```powershell
+New-SmbGlobalMapping -RemotePath "\\<account>.file.core.windows.net\<share>" -Credential $cred -Persistent $true -LocalPath Z:
+```
 
-    Use the platform's Azure Files mount (App Service: **Configuration → Path mappings → Azure Storage Mounts**; Container Apps: an `AzureFile` volume). Then set `Path` to the platform mount path (e.g. `/mounts/octemp`). The platform manages the credentials and reconnection.
+```json
+{ "OrchardCore": { "TempDirectory": { "Path": "Z:\\octemp" } } }
+```
 
-!!! warning
-    Point `Path` at a mounted **file share**, not object storage. The temporary file consumers require real, seekable local files — for example the chunked-upload path does `Seek`/`SetLength` and reopens the same file across requests, and deployment import uses `ZipFile.ExtractToDirectory` and `PhysicalFileProvider`. Azure Files (SMB) and AWS EFS/FSx support this; Azure Blob and AWS S3 object storage do not. Resumable (TUS) uploads are the exception: they can target object storage through the `ITusTempStore` implementations in the `OrchardCore.Media.Azure` and `OrchardCore.Media.AmazonS3` features.
+:::
+
+:::tab[Azure App Service / Container Apps]
+
+Use the platform's Azure Files mount (App Service: **Configuration → Path mappings → Azure Storage Mounts**; Container Apps: an `AzureFile` volume). Then set `Path` to the platform mount path (e.g. `/mounts/octemp`). The platform manages the credentials and reconnection.
+
+:::
+
+::::
+
+:::warning
+
+Point `Path` at a mounted **file share**, not object storage. The temporary file consumers require real, seekable local files — for example the chunked-upload path does `Seek`/`SetLength` and reopens the same file across requests, and deployment import uses `ZipFile.ExtractToDirectory` and `PhysicalFileProvider`. Azure Files (SMB) and AWS EFS/FSx support this; Azure Blob and AWS S3 object storage do not. Resumable (TUS) uploads are the exception: they can target object storage through the `ITusTempStore` implementations in the `OrchardCore.Media.Azure` and `OrchardCore.Media.AmazonS3` features.
+
+:::
 
 Operational notes: make sure the mount is writable by the identity the application runs as; keep the share in the same region to limit latency; and note that existing cleanup (such as the media `TemporaryFileLifetime` purge) now runs against the configured path.
 
@@ -126,8 +142,11 @@ public sealed class MyImportService
 
 The store hands out paths only; you remain responsible for creating, writing, and cleaning up the files themselves. Delete temporary files when you are done with them — the store does not track or expire them on your behalf.
 
-!!! warning
-    `ITempDirectoryProvider` is for *temporary* storage, and it does not scan uploads. When the temporary file comes from a user upload, still run it through [`FileCreationService`](file-upload-security.md) before you store it permanently.
+:::warning
+
+`ITempDirectoryProvider` is for *temporary* storage, and it does not scan uploads. When the temporary file comes from a user upload, still run it through [`FileCreationService`](file-upload-security.md) before you store it permanently.
+
+:::
 
 ## Replacing the implementation
 

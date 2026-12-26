@@ -1,17 +1,19 @@
 name: Validating Building the Documentation
 
 on:
-  # Run it on main and release pushes too, in case we merge from a branch that's not up-to-date with the target branch
-  # and breaks something after merge (or if we push to main).
+  # Run it on release pushes too, in case we merge from a branch that's not up-to-date with the target branch and breaks
+  # something after merge. publish_docs.yml builds the docs of main.
   push:
     paths:
-      - 'mkdocs.yml'
       - 'src/docs/**'
-    branches: [ main, release/** ]
+      - 'src/docs-site/**'
+      - '.github/workflows/docs_validation.yml'
+    branches: [ release/** ]
   pull_request:
     paths:
-      - 'mkdocs.yml'
       - 'src/docs/**'
+      - 'src/docs-site/**'
+      - '.github/workflows/docs_validation.yml'
 
 concurrency:
   group: ${{ github.head_ref || github.run_id }}-docs_validation
@@ -27,12 +29,14 @@ jobs:
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        # Necessary to avoid mkdocs-git-revision-date-localized-plugin warnings.
+        # The authors and the last update of each page come from the Git history.
         fetch-depth: 0
 
-    - name: Install Dependencies
-      run: |
-        pip install -r src/docs/requirements.txt -v
+    - uses: ./.github/actions/setup-dotnet
 
+    # Fails on broken links and anchors, and on pages that are missing from the navigation.
     - name: Build Documentation
-      run: python -m mkdocs build --strict
+      run: |
+        dotnet tool restore
+        dotnet douze build -s .. -w douze.yml --plain
+      working-directory: src/docs-site

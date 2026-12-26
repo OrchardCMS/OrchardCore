@@ -1,4 +1,10 @@
-# Notifications (`OrchardCore.Notifications`)
+---
+features:
+  OrchardCore.Notifications: Notifications
+  OrchardCore.Notifications.Email: Email Notifications
+---
+
+# Notifications
 
 The `Notifications` module offers a comprehensive infrastructure for managing notifications effectively. It includes a centralized notification center and streamlined mechanisms for dispatching notifications to users within the application.
 
@@ -6,7 +12,7 @@ Orchard Core also provides `INotifier` for transient UI notifications rendered b
 
 This video shows the notification bell, the notification center, the notification preferences, a workflow that sends notifications, and how a module uses the notification center as its inbox.
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/oSrCqT6fLVg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/oSrCqT6fLVg" title="Orchard Core Notifications: the notification center, preferences, workflows and module inboxes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Configurations
 
@@ -36,28 +42,37 @@ Available Options and Their Definitions:
 | `AbsoluteCacheExpirationSeconds`       | Specifies the absolute maximum duration, in seconds, for which the top unread user notifications are cached when caching is enabled. A value of 0 does not disable caching but indicates that there is no fixed expiration time for the cache. You can set this value to define a maximum lifespan for the cached data before it is invalidated. |
 | `SlidingCacheExpirationSeconds`        | Gets or sets how long a cache entry can be inactive (e.g. not accessed) before it will be removed. This will not extend the entry lifetime beyond the absolute expiration (if set). To disable sliding expiration, you can set this value to 0.                                                                                                  |
 
-## Notification Methods
+## Notification methods
 
 There are many methods to send notifications to a user (e.g., Email, Web Push, Mobile Push, SMS, etc.). Any notification sent will be centralized in the notification center before being dispatched to users according to their specified preferences.
 
-!!! info
+:::info
+
 When multiple notification methods are enabled, the user can opt in/out of any method they wish to receive by editing their profile.
 
-### Email Notifications
+:::
+
+### Email notifications
 
 The `Email Notifications` feature offers a means to inform users by dispatching notifications through email.
 
-!!! note
-When using `Email Notifications` feature, you must also configure the [Email Service](../Email/README.md).
+:::note
 
-### SMS Notifications
+When using `Email Notifications` feature, you must also configure the [Email service](../Email/README.md).
+
+:::
+
+### SMS notifications
 
 The `SMS Notifications` feature offers a means to inform users by dispatching notifications by phone via an SMS provider.
 
-!!! note
-When using `SMS Notifications` feature, you must also configure the [SMS Services](../Sms/README.md).
+:::note
 
-## Adding Custom Notification Provider
+When using `SMS Notifications` feature, you must also configure the [SMS services](../Sms/README.md).
+
+:::
+
+## Adding custom notification provider
 
 To add a new notification method like `Web Push`, `Mobile Push`, or `SMS`, you can simply implement the `INotificationMethodProvider` interface. Then, register your new implementation. For example, in the `Email Notifications` feature, we register the email notification provider like this:
 
@@ -332,8 +347,11 @@ When a handler throws an exception, it is called again with smaller groups of th
 
 When a handler is registered, the unread count of the navbar is computed by evaluating the most recent unread notifications, up to `MaxEvaluatedUnreadNotifications` (100 by default). When the user has more, the count of those that are not hidden is followed by a plus sign, for example `100+`. Older notifications are not evaluated, so the navbar shows no unread notification when the most recent ones are all hidden. When a handler failed, the navbar is cached for one minute at most, so that the notifications it hid are shown soon after it recovers. In the notification center, the hidden notifications are removed from the shown page, and its total count only excludes the hidden notifications of that page.
 
-!!! tip
-    A handler is a safety net that runs on every display. When the change is known, for example when a user leaves a team, also delete or update their notifications with `INotificationManager`, so they are not loaded only to be hidden. The navbar is cached per user: `INotificationManager` refreshes it, while a visibility change alone is only reflected when the cache entry expires.
+:::tip
+
+A handler is a safety net that runs on every display. When the change is known, for example when a user leaves a team, also delete or update their notifications with `INotificationManager`, so they are not loaded only to be hidden. The navbar is cached per user: `INotificationManager` refreshes it, while a visibility change alone is only reflected when the cache entry expires.
+
+:::
 
 ### Notification preferences per type
 
@@ -595,56 +613,66 @@ To fully switch back to inline alert-style messages instead of toasts, override 
 
 This shape renders a single notification entry.
 
-=== "Razor"
+::::tabs
 
-    Create `Views/Message.cshtml` in your theme or admin theme:
+:::tab[Razor]
 
-    ```cshtml
-    @{
-        string type = Model.Type.ToString().ToLowerInvariant();
-        var bsClassName = type switch
-        {
-            "information" => "info",
-            "error" => "danger",
-            _ => type,
-        };
-    }
+Create `Views/Message.cshtml` in your theme or admin theme:
 
-    <div class="alert alert-@bsClassName alert-dismissible fade show message-@type" role="alert">
-        @Model.Message
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-    ```
+```cshtml
+@{
+    string type = Model.Type.ToString().ToLowerInvariant();
+    var bsClassName = type switch
+    {
+        "information" => "info",
+        "error" => "danger",
+        _ => type,
+    };
+}
 
-=== "Liquid"
+<div class="alert alert-@bsClassName alert-dismissible fade show message-@type" role="alert">
+    @Model.Message
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+```
 
-    Create `Views/Message.liquid` in your theme:
+:::
 
-    ```liquid
-    {% assign type = Model.Type | downcase %}
-    {% assign bs_class = type %}
-    {% if type == "information" %}
-      {% assign bs_class = "info" %}
-    {% elsif type == "error" %}
-      {% assign bs_class = "danger" %}
-    {% endif %}
+:::tab[Liquid]
 
-    <div class="alert alert-{{ bs_class }} alert-dismissible fade show message-{{ type }}" role="alert">
-        {{ Model.Message | raw }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-    ```
+Create `Views/Message.liquid` in your theme:
 
-=== "Admin Templates UI"
+```liquid
+{% assign type = Model.Type | downcase %}
+{% assign bs_class = type %}
+{% if type == "information" %}
+  {% assign bs_class = "info" %}
+{% elsif type == "error" %}
+  {% assign bs_class = "danger" %}
+{% endif %}
 
-    To customize the admin toast item from the dashboard:
+<div class="alert alert-{{ bs_class }} alert-dismissible fade show message-{{ type }}" role="alert">
+    {{ Model.Message | raw }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+```
 
-    1. Enable the `OrchardCore.AdminTemplates` feature.
-    2. Go to **Design → Admin templates**.
-    3. Create or edit the `Message` template.
-    4. Paste the Liquid template shown above and save it.
+:::
 
-    This overrides the admin `Message` shape without changing your front-end theme.
+:::tab[Admin templates UI]
+
+To customize the admin toast item from the dashboard:
+
+1. Enable the `OrchardCore.AdminTemplates` feature.
+2. Go to **Design → Admin templates**.
+3. Create or edit the `Message` template.
+4. Paste the Liquid template shown above and save it.
+
+This overrides the admin `Message` shape without changing your front-end theme.
+
+:::
+
+::::
 
 ```liquid
     {% assign type = Model.Type | downcase %}
@@ -665,30 +693,38 @@ This shape renders a single notification entry.
 
 This shape renders the collection of notification entries. The default implementation adds the toast container and JavaScript that shows each Bootstrap toast. Replace it if you want inline messages in the normal `Messages` zone.
 
-=== "Razor"
+::::tabs
 
-    Create `Views/NotifyMessages.cshtml` in your theme or admin theme:
+:::tab[Razor]
 
-    ```cshtml
-    @using OrchardCore.DisplayManagement.Notify
+Create `Views/NotifyMessages.cshtml` in your theme or admin theme:
 
-    @foreach (var entry in (IEnumerable<NotifyEntry>)Model.Entries)
-    {
-        @await DisplayAsync(await New.Message(Type: entry.Type, Message: entry.Message, Milliseconds: entry.Milliseconds))
-    }
-    ```
+```cshtml
+@using OrchardCore.DisplayManagement.Notify
 
-=== "Liquid"
+@foreach (var entry in (IEnumerable<NotifyEntry>)Model.Entries)
+{
+    @await DisplayAsync(await New.Message(Type: entry.Type, Message: entry.Message, Milliseconds: entry.Milliseconds))
+}
+```
 
-    Create `Views/NotifyMessages.liquid` in your theme:
+:::
 
-    ```liquid
-    {% for entry in Model.Entries %}
-        {% shape "Message", type: entry.Type, message: entry.Message, milliseconds: entry.Milliseconds %}
-    {% endfor %}
-    ```
+:::tab[Liquid]
 
-### Admin Templates UI
+Create `Views/NotifyMessages.liquid` in your theme:
+
+```liquid
+{% for entry in Model.Entries %}
+    {% shape "Message", type: entry.Type, message: entry.Message, milliseconds: entry.Milliseconds %}
+{% endfor %}
+```
+
+:::
+
+::::
+
+### Admin templates UI
 
 If you want to customize the full admin notification rendering from the dashboard instead of from a theme:
 
@@ -700,7 +736,7 @@ If you want to customize the full admin notification rendering from the dashboar
 
 Admin Templates affect only the admin UI. For the front-end, override the same shapes from your site theme.
 
-## Workflow Activities
+## Workflow activities
 
 When `OrchardCore.Workflows` feature is enabled, you'll see new activities that would allow you to notify users using workflows. Here are some of the available workflow tasks
 
@@ -711,15 +747,15 @@ Besides the subject, summary and bodies, both tasks have an optional **URL**, th
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/HMXPzkWE0ww" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/HMXPzkWE0ww" title="User Notifications Improvements - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Lj2g-bBy-I0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Lj2g-bBy-I0" title="Notifications Feature - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/_3pTgV4oTxU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/_3pTgV4oTxU" title="User Notifications - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lGEsdPzHcog" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lGEsdPzHcog" title="Dependency injection and basic services of Orchard Core - Dojo Course 3 (26)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/b-lHY0NxZNI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/b-lHY0NxZNI" title="Event handlers in Orchard Core - Dojo Course 3 (34)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 This video compares the starter recipes you can choose from when you set up a site.
 

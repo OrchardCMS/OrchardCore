@@ -14,10 +14,10 @@ This is a technical area. An administrator can do everything below in the admin,
 
 | Screen | Menu | Permission | Feature |
 | --- | --- | --- | --- |
-| Server settings | **Settings → OpenID Connect → Authorization Server** | *View and edit the OpenID Connect server settings.* | **OpenID Connect Authorization Server** (`OrchardCore.OpenId.Server`) |
-| Token validation | **Settings → OpenID Connect → Token Validation** | *View and edit the OpenID Connect validation settings.* | **OpenID Connect Token Validation** (`OrchardCore.OpenId.Validation`) |
-| Applications | **Access Control → OpenID Connect → Applications** | *View, add, edit and remove the OpenID Connect applications.* | **OpenID Connect Management UI** (`OrchardCore.OpenId.Management`) |
-| Scopes | **Access Control → OpenID Connect → Scopes** | *View, add, edit and remove the OpenID Connect scopes.* | **OpenID Connect Management UI** (`OrchardCore.OpenId.Management`) |
+| Server settings | **Settings → OpenID Connect → Authorization server** | *View and edit the OpenID Connect server settings.* | **OpenID Connect Authorization Server** (`OrchardCore.OpenId.Server`) |
+| Token validation | **Settings → OpenID Connect → Token validation** | *View and edit the OpenID Connect validation settings.* | **OpenID Connect Token Validation** (`OrchardCore.OpenId.Validation`) |
+| Applications | **Access control → OpenID Connect → Applications** | *View, add, edit and remove the OpenID Connect applications.* | **OpenID Connect Management UI** (`OrchardCore.OpenId.Management`) |
+| Scopes | **Access control → OpenID Connect → Scopes** | *View, add, edit and remove the OpenID Connect scopes.* | **OpenID Connect Management UI** (`OrchardCore.OpenId.Management`) |
 
 Turning on the Authorization Server also turns on the Management UI and **OpenID Connect Core Services** (`OrchardCore.OpenId`). By default only the Administrator role has these permissions.
 
@@ -65,7 +65,7 @@ Tick the flows the server accepts: **Allow authorization code flow**, **Allow im
 - **Require proof key for code exchange** forces PKCE, an extra safety check, for every application, even those that don't have their own **Require proof key for code exchange** box ticked.
 - **Require pushed authorization requests** forces PAR for every application. The pushed authorization endpoint must be on.
 
-### Advanced Options
+### Advanced options
 
 *The following options are optional and intended for advanced use only.*
 
@@ -76,7 +76,7 @@ Tick the flows the server accepts: **Allow authorization code flow**, **Allow im
 | **Signing certificate store location**, **Signing certificate store name**, **Signing certificate** | The same for the certificate that signs tokens. |
 | **Disable rolling refresh tokens** | A refresh token can be reused until it expires, instead of being replaced each time it is used. |
 | **Token format** | **ASP.NET Core data protection** or **JSON web token (JWT)**. Ask the application's developer which one they expect. |
-| **Disable Access Token Encryption (only for JWT tokens)** | JWT access tokens are signed but not encrypted, so other services can read them. Only with the JWT format. |
+| **Disable access token encryption (only for JWT tokens)** | JWT access tokens are signed but not encrypted, so other services can read them. Only with the JWT format. |
 | **Use reference access tokens** | Access tokens are kept in the database and applications receive a short reference instead. Useful when tokens carry many claims. Can't be used when other tenants validate tokens from this server. |
 
 ### Use keys from Secrets
@@ -103,8 +103,8 @@ With the **OpenID Connect Secrets** feature (`OrchardCore.OpenId.Secrets`, which
 | **Require proof key for code exchange** | Forces PKCE for this application. Check that the application supports it first. |
 | **Require pushed authorization requests** | Forces PAR for this application. Check that the application supports it first. |
 | **Consent type** | **Explicit consent** asks the person to approve the request (the recommended option). **Implicit consent** treats the request as approved without a consent page. **External consent** rejects requests unless an approval was already granted by code. |
-| **Allowed Scopes** | Tick the scopes the application may ask for. |
-| **Client Credentials Roles** | Shown with the client credentials flow. The roles the application acts with when it gets a token on its own, which decide what it may do on your site. |
+| **Allowed scopes** | Tick the scopes the application may ask for. |
+| **Client credentials roles** | Shown with the client credentials flow. The roles the application acts with when it gets a token on its own, which decide what it may do on your site. |
 
 The application appears in the list. Use **Search** to find one by name, and **Clear** to show all again.
 

@@ -12,7 +12,7 @@ technical_manual:
 Search engine optimization (SEO) is about helping search engines and social networks show your pages well. Orchard Core gives you three tools:
 
 - The **SEO** part on a content item: its page title, meta description, canonical address, robots instructions, and the title, text and picture used when the page is shared on social networks.
-- **Social Meta Settings**: site-wide defaults used when a content item doesn't fill in its own values.
+- **Social meta settings**: site-wide defaults used when a content item doesn't fill in its own values.
 - The **Robots** settings: the `robots.txt` file that tells search engine robots what they may visit.
 
 | | |
@@ -54,7 +54,7 @@ All five are unticked when you add the part, so editors see only the basic boxes
 | **Custom meta tags** | Extra meta tags. Click **Add a custom meta tag** and fill in **Name**, **Property**, **Content**, **HTTP equiv** or **Charset** as needed. |
 | **Default social image**, **Open graph image**, **Twitter image** | Pictures from the media library used when the page is shared. The default social image is used when the network's own image is empty. |
 
-### Open Graph, Twitter and Google Schema panels
+### Open Graph, Twitter and Google schema panels
 
 These panels appear in the **SEO** tab when the part settings tick them. Every box falls back to a default when empty.
 
@@ -66,7 +66,7 @@ These panels appear in the **SEO** tab when the part settings tick them. Every b
 | **Twitter title** | The **Page title**, then the content item's title. |
 | **Twitter description** | The **Meta description**. |
 | **Twitter card**, **Twitter creator**, **Twitter site** | The matching values of the Social Meta Settings. |
-| **Google schema** | The **Google schema** of the Social Meta Settings. Type structured data (JSON-LD) here; it must be valid JSON, otherwise saving fails with *The google schema is written in an incorrect format.* |
+| **Google schema** | The **Google schema** of the Social Meta Settings. Type structured data (JSON-LD) here; it must be valid JSON, otherwise saving fails with *The Google schema is written in an incorrect format.* |
 
 ## Set site-wide sharing defaults
 
@@ -112,11 +112,17 @@ Search engine robots read `https://your-site/robots.txt` to learn what they may 
 
 The **Preview** card, below the settings, shows the file built from these settings, with what other features add to it, such as the sitemaps. Click **Open robots.txt** to open the file in a new tab. The preview shows the saved settings: click **Save** to see a change in it.
 
-!!! tip
-    A robot follows only the most specific group of rules that names it. If the **Additional rules** start a group of their own for a robot, such as `User-agent: Googlebot`, that robot follows only that group and ignores the rules under `User-agent: *`, including the one that keeps robots out of the admin. Repeat in its group the rules it should still follow.
+:::tip
 
-!!! note
-    If your developer has placed a real `robots.txt` file in the site's web folder, or in the site's own static files with the **Static File Provider** feature, that file is served instead and these settings have no effect. For a file in the site's own static files, the **Preview** card says so and shows the file.
+A robot follows only the most specific group of rules that names it. If the **Additional rules** start a group of their own for a robot, such as `User-agent: Googlebot`, that robot follows only that group and ignores the rules under `User-agent: *`, including the one that keeps robots out of the admin. Repeat in its group the rules it should still follow.
+
+:::
+
+:::note
+
+If your developer has placed a real `robots.txt` file in the site's web folder, or in the site's own static files with the **Static File Provider** feature, that file is served instead and these settings have no effect. For a file in the site's own static files, the **Preview** card says so and shows the file.
+
+:::
 
 Permission: *Manage SEO related settings*.
 

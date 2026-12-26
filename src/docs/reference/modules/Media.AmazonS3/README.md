@@ -1,11 +1,23 @@
-# Amazon S3 Media (`OrchardCore.Media.AmazonS3`)
+---
+features:
+  OrchardCore.Media.AmazonS3: Amazon Media Storage
+  OrchardCore.Media.AmazonS3.ImageCache: Amazon Media Image Cache
+  OrchardCore.Media.AmazonS3.ImageSharpImageCache: Amazon Media Image Cache (Obsolete)
+---
+
+# Amazon S3 media
 
 The Amazon S3 Media module enables support for storing assets in Amazon S3 Buckets.
 
-!!! tip
-    For a scalable Orchard Core setup that is fully deployed on the AWS stack with ECS, you can refer to [the quickstart CloudFormation template](https://github.com/gcl-team/Experiment.OrchardCore.Main/blob/main/Infrastructure.yml).
+:::tip
 
-## Amazon S3 Media Storage (`OrchardCore.Media.AmazonS3`)
+For a scalable Orchard Core setup that is fully deployed on the AWS stack with ECS, you can refer to [the quickstart CloudFormation template](https://github.com/gcl-team/Experiment.OrchardCore.Main/blob/main/Infrastructure.yml).
+
+:::
+
+## Amazon S3 media storage {#amazon-s3-media-storage-orchardcoremediaamazons3}
+
+**Feature ID:** `OrchardCore.Media.AmazonS3`
 
 The feature replaces the default App_Data file-based media store with an Amazon Media Storage Provider.
 
@@ -46,8 +58,8 @@ The following configuration values are used by default and can be customized:
 }
 ```
 
-Refer also to the [Configuration Section](../Configuration/README.md),
-and the [Media Section](../Media/README.md) for other Media related configuration settings.
+Refer also to the [Configuration section](../Configuration/README.md),
+and the [Media section](../Media/README.md) for other Media related configuration settings.
 
 When the configuration is missing or invalid, an error is logged and the tenant keeps using the local file storage.
 
@@ -58,7 +70,7 @@ In case you are hosting Orchard Core outside of AWS, you should fill the `Creden
 
 You can find region endpoints in the [Official AWS S3 Documentation](https://docs.aws.amazon.com/general/latest/gr/s3.html), see Region column. For example for the Frankfurt region you should use `eu-central-1`
 
-### AWS Credentials and its loading order
+### AWS credentials and its loading order
 
 `OrchardCore:Media:AmazonS3` is a subset of `AWSOptions` configuration and should be configured the same as a generic [AWSOptions](https://docs.aws.amazon.com/sdk-for-net/v3/developer-guide/net-dg-config-netcore.html).
 
@@ -75,11 +87,14 @@ You can find region endpoints in the [Official AWS S3 Documentation](https://doc
 7. Environment variables. When the Access Key ID and Secret Access Key environment variables are set.
 8. ECS Task Credentials or EC2 Instance Credentials. When using IAM roles with ECS tasks and ECS instances.
 
-!!! note
-    The AWS team wants to encourage using profiles instead of embedding credentials directly into `appsettings.X.json` files where they would accidentally get checked into source control.
-    If you have an option to use profiles or environment variables - you should use it instead of direct credentials.
+:::note
 
-### AWS S3 Bucket Configuration
+The AWS team wants to encourage using profiles instead of embedding credentials directly into `appsettings.X.json` files where they would accidentally get checked into source control.
+If you have an option to use profiles or environment variables - you should use it instead of direct credentials.
+
+:::
+
+### AWS S3 bucket configuration
 
 If `CreateBucket` was configured as `true` and `BucketName` follows official [Bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html), then a new bucket will be created.
 The new bucket will be created without [Access Control Lists](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html) due to security reasons. If you create the bucket manually then you need to do it with ACLs enabled. When using a previously created bucket, you may need to configure ACLs manually:
@@ -89,7 +104,7 @@ The new bucket will be created without [Access Control Lists](https://docs.aws.a
 3. Edit "Block public access".
 4. Tick "Block all public access".
 
-#### S3 Bucket policies
+#### S3 bucket policies
 
 By default, AWS 3S Bucket has limitations for newly uploaded files. If you want media files to be available from the outside of AWS, you should set up your bucket permissions.
 
@@ -112,7 +127,7 @@ The simplest way of doing it is to add a policy:
 
 After this policy will be added to your bucket permissions all newly added files will have Read permission and will be available from the outside of the Amazon Cloud.
 
-### Templating Configuration
+### Templating configuration
 
 Optionally you may use Liquid templating to further configure Amazon Media Storage, perhaps creating a bucket per tenant,
 or a single bucket with a base path per tenant.
@@ -120,8 +135,11 @@ or a single bucket with a base path per tenant.
 The `ShellSettings` property is made available to the Liquid template.
 The `BucketName` property and the `BasePath` property are the only templatable properties.
 
-!!! note
-    When templating the `BucketName`  using  `{{ ShellSettings.Name }}`, the tenant's name will be automatically lowercased, however, you must also make sure the `BucketName` conforms to other Amazon S3 naming conventions as set out in Amazon's documentation.
+:::note
+
+When templating the `BucketName`  using  `{{ ShellSettings.Name }}`, the tenant's name will be automatically lowercased, however, you must also make sure the `BucketName` conforms to other Amazon S3 naming conventions as set out in Amazon's documentation.
+
+:::
 
 #### Configuring a bucket per tenant
 
@@ -167,7 +185,7 @@ The `BucketName` property and the `BasePath` property are the only templatable p
 }
 ```
 
-## Configuring a Local Emulator
+## Configuring a local emulator
 
 During development, instead of using an online S3 resource, you can use a local storage emulator too. This is especially important for development teams since you don't want to step on each others' feet by using a shared storage.
 
@@ -214,7 +232,7 @@ docker run -p 9444:9090 -t adobe/s3mock:latest
 docker run -d -e MODE=IN_MEMORY -p 9444:80 luofuxiang/local-s3:latest
 ```
 
-### Media Cache
+### Media cache
 
 The Media Cache feature will automatically be enabled when Amazon Media Storage is enabled.
 
@@ -229,21 +247,29 @@ However please bear in mind that your CDN provider will likely have multiple Poi
 
 CDN providers also clear their caches at pre-determined times of their own devising, so while CDNs are a valuable caching and performance asset, it is important that they are always be able to re-fetch the source file, as and when required, which the Media Cache Module will automatically handle.
 
-!!! note
-    The Media Feature is designed to support one storage provider at a time, whether that is
-    local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
+:::note
 
-## Amazon Media Image Cache (`OrchardCore.Media.AmazonS3.ImageCache`)
+The Media Feature is designed to support one storage provider at a time, whether that is
+local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
+
+:::
+
+## Amazon media image cache {#amazon-media-image-cache-orchardcoremediaamazons3imagecache}
+
+**Feature ID:** `OrchardCore.Media.AmazonS3.ImageCache`
 
 The feature replaces the default local filesystem cache that stores resized images in the `App_Data` folder with an Amazon S3 cache. Depending on your use case, this can provide the following advantages:
 
 - Persistent image cache so you don't have to repeatedly resize images, even if the local file system of the web server is ephemeral. This helps if you use containers to host the app, or do clean deployments to the web server that remove all previously existing files.
 - Better performance if disk IO is a bottleneck: The local storage of the web server may be slow or access to it deliberately throttled. Using S3 can alleviate pressure on the local disk, leaving more resources available to serve other requests, as well as offer a higher request per second limit for image requests.
 
-!!! note
-    Cache files are only removed for a tenant when removing the tenant itself if you use a separate bucket for each tenant.
+:::note
 
-### Configuration
+Cache files are only removed for a tenant when removing the tenant itself if you use a separate bucket for each tenant.
+
+:::
+
+### Configuration {#configuration_1}
 
 The following configuration values are used by default and can be customized:
 
@@ -273,8 +299,11 @@ The following configuration values are used by default and can be customized:
 
 The AWS settings such as `Region` are read from the `Media:AmazonS3` section, as well as `Credentials` when the `ImageCache` section doesn't define them. The image cache can be active without the media store, which only becomes active once its own `BucketName` is set.
 
-!!! note
-    Templating the configuration and configuring a bucket per tenant, as well as using a local emulator work the same way as for Amazon S3 Media Storage; follow its documentation above.
+:::note
+
+Templating the configuration and configuring a bucket per tenant, as well as using a local emulator work the same way as for Amazon S3 Media Storage; follow its documentation above.
+
+:::
 
 ## Video
 

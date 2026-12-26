@@ -19,8 +19,11 @@ Scheduling lets the site publish a content item for you at a set date and time, 
 
 ![A content editor, with the Publish Later box and the buttons at the bottom](images/editor-buttons.webp)
 
-!!! tip "Don't see the boxes?"
-    The boxes appear only on content types that have the **PublishLater** or **ArchiveLater** part, and only for people allowed to publish the item. A site builder adds the parts to a content type, see [Set up scheduling](#set-up-scheduling-site-builders).
+:::tip[Don't see the boxes?]
+
+The boxes appear only on content types that have the **PublishLater** or **ArchiveLater** part, and only for people allowed to publish the item. A site builder adds the parts to a content type, see [Set up scheduling](#set-up-scheduling-site-builders).
+
+:::
 
 ## Publish a content item later
 
@@ -32,8 +35,11 @@ The item is saved as a draft, with the message *Your ... draft has been saved.* 
 
 When the item is already published and you schedule changes, the current version stays on the site until the scheduled time, then your new version replaces it.
 
-!!! note
-    Saving the item in any way while the date box is filled in keeps or sets the schedule, for example with **Save draft**. If you click **Publish**, the item goes live at once and the schedule no longer applies; clear the date first to avoid confusion.
+:::note
+
+Saving the item in any way while the date box is filled in keeps or sets the schedule, for example with **Save draft**. If you click **Publish**, the item goes live at once and the schedule no longer applies; clear the date first to avoid confusion.
+
+:::
 
 ## Change or cancel a scheduled publication
 
@@ -50,15 +56,21 @@ Archiving here means unpublishing: the item disappears from the site but stays i
 2. At the bottom of the editor, in the date and time box next to **Archive Later**, choose when the item should leave the site.
 3. Click **Archive later**.
 
-!!! warning "Archive Later also publishes"
-    **Archive Later** publishes the item at once, with the changes you made in the editor, then schedules it to be unpublished. Use it on an item that is ready to be seen. The same is true of **Cancel archive later**.
+:::warning[Archive Later also publishes]
+
+**Archive Later** publishes the item at once, with the changes you made in the editor, then schedules it to be unpublished. Use it on an item that is ready to be seen. The same is true of **Cancel archive later**.
+
+:::
 
 The row in the content list shows a box badge with the time left; hover it to see *Scheduled to be archived on* and the date. When the time comes, the site unpublishes the item.
 
 To change the time, choose another date and click **Archive later** again. To cancel, click **Cancel archive later**, or clear the box and publish.
 
-!!! note
-    If the item has unpublished changes (a draft) when the time comes, it isn't taken off the site. It is unpublished at the next check after the draft is published or discarded.
+:::note
+
+If the item has unpublished changes (a draft) when the time comes, it isn't taken off the site. It is unpublished at the next check after the draft is published or discarded.
+
+:::
 
 ## Publish and archive on a schedule
 
@@ -100,8 +112,11 @@ A scheduled publication works like a click on **Publish**: workflows, notificati
 
 The parts have no settings. See [Content types](content-types.md).
 
-!!! example "See it in practice"
-    [Build a blog](../use-cases/build-a-blog.md) walks through this step by step.
+:::info[See it in practice]
+
+[Build a blog](../use-cases/build-a-blog.md) walks through this step by step.
+
+:::
 
 ## Video
 

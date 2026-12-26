@@ -145,7 +145,8 @@ OrchardCore/
 │   ├── OrchardCore.Modules/            # Built-in modules
 │   ├── OrchardCore.Themes/             # Built-in themes
 │   ├── OrchardCore.Cms.Web/            # Main CMS web application
-│   └── docs/                           # Documentation source
+│   ├── docs/                           # Documentation pages
+│   └── docs-site/                      # Documentation site (Douze)
 ├── test/                               # Test projects
 └── .scripts/                           # Build and asset scripts
 ```
@@ -326,14 +327,15 @@ The documentation site has two manuals, and both must stay accurate as the code 
 | Technical Manual | every other folder under `src/docs/` | Developers and IT teams | Configuration, recipes and recipe steps, APIs, extension points, stereotypes, services, deployment and hosting |
 
 - **Keep it honest.** Write only what the code does. Take menu paths from `AdminMenu.cs`, labels from the Razor views (`T["..."]`, copied exactly), permission descriptions from the permission provider, and feature names and ids from `Manifest.cs`. Check defaults, required fields and behavior in drivers, controllers and settings classes, and on a running site when in doubt. Never describe a screen from memory or from older docs.
-- **When a screen, label, menu, setting, permission or feature changes**, search `src/docs/user-manual/` for the old menu path, label and feature name, and fix every page that mentions it. When a feature is added, give it a row in `user-manual/getting-started/features.md` and document its admin screens on the matching User Manual page, adding a page and a `nav` entry in `mkdocs.yml` when no page fits.
+- **When a screen, label, menu, setting, permission or feature changes**, search `src/docs/user-manual/` for the old menu path, label and feature name, and fix every page that mentions it. When a feature is added, give it a row in `user-manual/getting-started/features.md` and document its admin screens on the matching User Manual page, adding a page and an entry in `src/docs-site/_data/sidebars/latest-user.yml` when no page fits.
 - **User Manual pages** follow the template in `src/docs/contributing/contributing-documentation.md`: front matter with `title`, `description` and `technical_manual` (the related Technical Manual pages, relative to `src/docs/`), a title equal to `title`, a **Menu / Permission / Feature** table, task headings in sentence case, and numbered steps with one action each and the exact labels in bold. No code, JSON, `appsettings.json` or recipes: when a task needs a developer, say so and list the technical page in `technical_manual`.
-- **Don't hand-write the links between the manuals.** The build hook `.scripts/docs/manuals.py` reads `technical_manual` and adds the boxes that link the two manuals.
-- **Don't move or rename existing pages.** Their URLs are public; add a `redirect_maps` entry in `mkdocs.yml` when a move can't be avoided.
+- **Don't hand-write the links between the manuals.** The layout of the site (`src/docs-site/_includes/doc.html`) reads `technical_manual` and adds the boxes that link the two manuals.
+- **Don't move or rename existing pages.** Their URLs are public; when a move can't be avoided, add the old address to the front matter of the page (`aliases` and `moved_from`, see `src/docs/contributing/contributing-documentation.md`).
 - Describe the current behavior, without "new", "now" or version wording; changes between versions go in the release notes.
-- **Changing the docs theme** (`src/docs/theme/`, `src/docs/assets/`)? Take colors and radii from the tokens in `assets/css/theme.css`, and follow the design rules in the `orchardcore-docs-writer` skill: no thick colored borders for emphasis, no emoji, icons or ALL-CAPS labels on every item, no hover effects that move the layout.
+- **Changing the docs theme** (`src/docs-site/_includes/`, `src/docs-site/static/`)? Take colors and radii from the tokens in `src/docs-site/static/assets/site.css`, and follow the design rules in the `orchardcore-docs-writer` skill: no thick colored borders for emphasis, no emoji, icons or ALL-CAPS labels on every item, no hover effects that move the layout.
 - **Screenshots** follow the specification in [Screenshots](#screenshots): taken by `.scripts/docs/screenshots.cs`, never by hand.
-- Build the docs before pushing (`pip install -r src/docs/requirements.txt`, then `python -m mkdocs build`) and fix every warning: broken links and anchors are reported there.
+- The docs site is built with **Douze**: the pages are in `src/docs`, and the site (configuration, navigation, theme) in `src/docs-site`. Write notes as `:::note` blocks and tabs as `::::tabs` with `:::tab[Label]` blocks, see `src/docs/contributing/contributing-documentation.md`.
+- Build the docs before pushing (in `src/docs-site`: `dotnet tool restore`, then `dotnet douze -s .. -w douze.yml`) and fix every error and warning: broken links and anchors, and pages missing from the navigation, are reported there.
 
 ### Translation Templates
 

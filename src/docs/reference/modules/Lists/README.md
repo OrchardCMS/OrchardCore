@@ -1,4 +1,9 @@
-# Lists (`OrchardCore.Lists`)
+---
+features:
+  OrchardCore.Lists: Lists
+---
+
+# Lists
 
 A ListPart allows you to associate content items to a parent container (Ex: A blog contains a list of blog posts).
 
@@ -8,7 +13,7 @@ A ListPart allows you to associate content items to a parent container (Ex: A bl
 
 These shapes are available for theming when a `ListPart` is attached to a content item.
 
-| Name       | Display Type            | Default Location | Model Type          |
+| Name       | Display type            | Default location | Model type          |
 |------------|-------------------------|------------------|---------------------|
 | `ListPart` | `Detail`, `DetailAdmin` | `Content:10`     | `ListPartViewModel` |
 
@@ -30,8 +35,8 @@ The following properties are available on the `ListPart` class.
 
 | Name          | Type                                   | Description |
 |---------------|----------------------------------------|-------------|
-| `Content`     | The raw content of the part.           |
-| `ContentItem` | The content item containing this part. |
+| `Content`     | `dynamic` | The raw content of the part. |
+| `ContentItem` | `ContentItem` | The content item containing this part. |
 
 ### `ListPartSettings`
 
@@ -39,9 +44,9 @@ The following properties are available on the `ListPartSettings` class.
 
 | Name                    | Type                                                    | Description |
 |-------------------------|---------------------------------------------------------|-------------|
-| `PageSize`              | The number of content items returned per page.          |
-| `EnableOrdering`        | Flag to enable drag and drop ordering of content items. |
-| `ContainedContentTypes` | The content types that may be contained by this part.   |
+| `PageSize`              | `int` | The number of content items returned per page. |
+| `EnableOrdering`        | `bool` | Flag to enable drag and drop ordering of content items. |
+| `ContainedContentTypes` | `string[]` | The content types that may be contained by this part. |
 
 When ordering is enabled, an unfiltered admin list showing the latest versions of more than one item uses
 the `List` layout and hides its layout selector, even when the site's default or the browser's preference is
@@ -69,7 +74,7 @@ For instance, it can be set in a file named `Blog-ListPart.liquid` to override t
 {{ Model.Pager | shape_render }}
 ```
 
-## Orchard Helpers
+## Orchard helpers
 
 ### QueryListItemsCountAsync
 
@@ -79,7 +84,7 @@ Returns the count of `IEnumerable<ContentItem>` satisfying the given predicate.
 
 Returns the `IEnumerable<ContentItem>` satisfying the given predicate.
 
-## Liquid Tags
+## Liquid tags
 
 ### list_count
 
@@ -91,9 +96,9 @@ The `list_items` filter loads published content items for a given `ContentItem` 
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/a3yyR27vdQQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/a3yyR27vdQQ" title="Sorting items with the ListPart - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" title="Listing and querying content items on the UI in Orchard Core - Dojo Course 3 (16)" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video groups content items in a container with the List part.
 
@@ -120,9 +125,9 @@ This video builds a blog with posts, categories, tags and a menu.
 <!-- video:build-a-blog -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Wu3KvCqOhkQ" title="Build a Blog: Posts, Categories, Tags and a Menu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Lucene Indexing
+## Lucene indexing
 
-**Breaking Change**: Every content item that is contained in a list has a `ContainedPart` associated with it.
+**Breaking change**: Every content item that is contained in a list has a `ContainedPart` associated with it.
 The indexed data in Lucene before Orchard Core 1.1 was:
 
 `"Content.ContentItem.ListContentItemId"`

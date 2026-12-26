@@ -1,8 +1,16 @@
-# Workflows (`OrchardCore.Workflows`)
+---
+features:
+  OrchardCore.Workflows: Workflows
+  OrchardCore.Workflows.Http: HTTP Workflows Activities
+  OrchardCore.Workflows.Timers: Timer Workflows Activities
+  OrchardCore.Workflows.Session: Session Workflows Activities
+---
+
+# Workflows
 
 The Workflows module provides a way for users to visually implement business rules using flowchart diagrams.
 
-## General Concepts
+## General concepts
 
 A workflow is a collection of **activities** that are connected to each other. These connections are called **transitions**.  
 Activities and their transitions are stored in a **Workflow Definition**.
@@ -20,11 +28,11 @@ A workflow can have more than one start event. This allows you to trigger (run) 
 Each activity has one or more **outcomes**, which represent a source endpoint from which a connection can be made to the next activity, which are called transitions.  
 By connecting activities, you are effectively creating a program that can be executed by Orchard in response to a multitude of events.
 
-## Workflow Designer
+## Workflow designer
 
 Workflow definitions are edited in the workflow designer: open **Workflows** in the admin menu, then select a workflow. The designer takes the whole page: its toolbar shows the name of the workflow, after a **Workflows** link back to the list.
 
-**Create Workflow** only asks for a name; the other settings have defaults, under **More settings**, and the designer's **Workflow** tab changes them later. A new workflow starts empty, and offers the common events to start it with: a workflow runs when something happens, so its first activity is an event.
+**Create workflow** only asks for a name; the other settings have defaults, under **More settings**, and the designer's **Workflow** tab changes them later. A new workflow starts empty, and offers the common events to start it with: a workflow runs when something happens, so its first activity is an event.
 
 In the list of workflows, **Edit** opens the designer, and each workflow's **Actions** menu can **Clone** it (with a new name and its own settings), **Export** it as a recipe, or **Delete** it. The settings of a workflow, such as its name or whether it is enabled, are edited on the designer's **Workflow** tab.
 
@@ -51,7 +59,7 @@ The activity panel opens over the bottom of the canvas, without moving the workf
 
 The activities pane and the workflow panel can be collapsed to a narrow rail, to give the canvas more room. Hover a rail to open its pane over the canvas, or click it to expand the pane again. The workflow panel's rail shows its tabs, so you can go straight to one of them. The width of the workflow panel, the height of the activity panel, whether it is pinned and whether each pane is collapsed are remembered in your browser.
 
-### Running a Workflow from the Designer
+### Running a workflow from the designer
 
 **Run…** in the designer's toolbar runs the workflow, to try it while you build it. It runs the **published version**: publish your changes first to run them, since an instance runs on a version, so it can wait and resume. Running requires the **Execute workflows** permission, and the workflow must be enabled.
 
@@ -60,13 +68,13 @@ The activities pane and the workflow panel can be collapsed to a narrow rail, to
 
 **Open the instance** opens the page of the instance, to see what each activity did. Workflows that start with another event, such as a content event or a timer, run when what they wait for happens.
 
-### Focusing on Part of a Workflow
+### Focusing on part of a workflow
 
 In a large workflow, you can hide the activities you aren't working on. Right-click an activity (or press Shift+F10 or the Menu key) and choose **Collapse the activities after it** to hide the activities that come after it. An activity that a start activity also reaches without going through the collapsed one (for example a branch that joins back) stays visible, and start activities are never hidden. The collapsed activity looks like a stack and shows how many activities it hides: click that number, or choose **Show the hidden activities after it**, to show them again.
 
 While activities are hidden, a notice at the bottom of the canvas shows how many, with **Show all**. Hidden activities are still part of the workflow: they are saved, published and executed as usual. Selecting one, for example from the **Issues** tab, shows it again. The collapsed activities of each workflow are remembered in your browser.
 
-### Drafts and Publishing
+### Drafts and publishing
 
 The designer saves your changes as you make them, to a **draft** of the workflow. A draft doesn't run: the workflow keeps running its published definition until you publish the draft.
 
@@ -80,7 +88,7 @@ The changes made in an activity editor are applied when you leave a field, and w
 
 **Instances** lists the instances of the workflow, and **Export** downloads its published definition as a recipe.
 
-### Keyboard Shortcuts
+### Keyboard shortcuts
 
 | Keys | Action |
 |------|--------|
@@ -99,17 +107,17 @@ The changes made in an activity editor are applied when you leave a field, and w
 
 Undo covers the changes made on the canvas: adding, moving, connecting and deleting activities. The changes made in an activity editor are applied on the server, so the undo history starts over after them.
 
-### Right-to-Left Languages
+### Right-to-left languages
 
 In right-to-left languages, the activities pane and the workflow panel swap sides, but the canvas isn't mirrored: a workflow looks the same to every user, whatever their language.
 
-### Workflow Instances
+### Workflow instances
 
 The page of a workflow instance shows the version of its workflow that the instance runs on, in a read-only designer, with the activities the instance waits on (its **blocking** activities) highlighted. Select an activity to see its details and outputs in the activity panel. The **Variables** tab of the workflow panel shows the values of the instance's variables, and the activities and connections the instance ran are highlighted (see [Execution Journal](#execution-journal)). Right-click an activity to collapse the activities after it; the blocking activities are never hidden. The **State** tab shows the instance's state as JSON.
 
 ![A workflow instance of Article approval, waiting on the Wait for approval signal.](images/workflow-instance.webp)
 
-### Listing and Operating Instances
+### Listing and operating instances
 
 The designer's **Instances** button lists the instances of a workflow, and the **Instances** button of the workflows list lists those of every workflow, with the workflow of each. Both lists have the same tools:
 
@@ -138,11 +146,11 @@ Each time a workflow is published, its definition is saved as a new **version**,
 
 The list of instances shows the version each instance runs on, and the page of an instance says which version it runs on and whether that is the published version.
 
-### Versions in Recipes and Deployments
+### Versions in recipes and deployments
 
 A `WorkflowType` recipe step that imports a workflow that already exists updates it: the imported definition becomes its next version, its instances are kept and keep running on their versions, and its draft is discarded. Exports and deployment plans contain the published definition, without the version history.
 
-### Keeping Fewer Versions
+### Keeping fewer versions
 
 Every version is kept by default. To keep only the most recent versions of each workflow, set `MaxCount` in the `OrchardCore:Workflows:Versions` configuration, for example in an `appsettings.json` file:
 
@@ -160,13 +168,13 @@ Every version is kept by default. To keep only the most recent versions of each 
 
 When a version is created, the versions older than the most recent `MaxCount` ones are deleted, except those that instances run on. See [Configuration](../Configuration/README.md) for more information on such configuration.
 
-### Versions for Developers
+### Versions for developers
 
 - `IWorkflowTypeStore.SaveAsync` creates the versions: saving a workflow type whose activities, transitions or execution settings changed creates its next `WorkflowTypeVersion` and sets `WorkflowType.VersionId`.
 - `IWorkflowManager.NewWorkflow` stores that version in `Workflow.WorkflowTypeVersionId`, and `ResumeWorkflowAsync` runs it.
 - `IWorkflowTypeVersionStore` lists and loads versions. Its `GetWorkflowTypeAsync(workflowType, versionId)` returns the definition an instance runs; never save the workflow type it returns.
 
-## Execution Journal
+## Execution journal
 
 Workflow instances record each activity they run in a **journal**: the activity, how it ended (completed, waiting on an event, faulted, failed and [retried](#retrying-failed-tasks-automatically), or failed and following its **Failed** outcome), its outcomes, when it started and how long it took, and the error of a fault or of a [script that failed](#script-errors). The journal is saved with the instance, in its own collection, and is deleted with the instance (when it is deleted, trimmed, or when its workflow is deleted).
 
@@ -177,7 +185,7 @@ The page of a workflow instance uses the journal:
 - **Runs tab.** The activity panel lists each time the instance ran the selected activity. Open a run to see what the activity did, when the workflow records it (see below).
 - **Script errors.** An activity whose scripts failed is outlined in amber, with a badge that lists the errors.
 
-### Recording What Each Activity Did
+### Recording what each activity did
 
 With **Record activity data** checked in the workflow's settings, each record of the journal also keeps the data of the activity's execution, which the **Runs** tab shows:
 
@@ -192,11 +200,11 @@ The setting is checked for the workflows created in the admin, and off for the e
 
 The built-in JavaScript, Liquid and Literal syntaxes record their evaluations. A [custom syntax](#adding-a-syntax) records its own with `WorkflowExecutionContext.ReportEvaluation(syntax, expression, result)`, and an activity's outputs are recorded by `SetActivityOutput`.
 
-### Retrying a Faulted Instance
+### Retrying a faulted instance
 
 When an activity fails, for example because a service it calls is down, the instance is **faulted** and stops. After fixing the cause, select an activity of the faulted instance, usually the one that faulted, and choose **Retry from here**. The instance runs again from that activity, with the state it had (its properties, variables and activity states), on the version it runs on. Retrying requires the **Execute workflows** permission.
 
-### Retrying Failed Tasks Automatically
+### Retrying failed tasks automatically
 
 A task can be retried by itself when it fails, for example when a service it calls is down for a moment. Set it in the **When it fails** section of the task's settings:
 
@@ -218,7 +226,7 @@ Events aren't retried: they wait for something to happen rather than doing it. A
 
 The retry policy is kept in the task's properties (`ActivityRetryPolicy`), so it is part of the workflow's [versions](#versions), recipes and deployments.
 
-### Script Errors
+### Script errors
 
 When a JavaScript expression fails, for example because it reads a field of a value that is missing (`input("Order").Total` when there is no `Order`), the error is logged and the expression returns its default value (nothing, `false` or `0`), so the activity goes on with that value. The journal records the error on the activity's record:
 
@@ -229,7 +237,7 @@ To stop at such an error instead, check **Fault the workflow on script errors** 
 
 An expression that is stopped, because it runs too long or the request is canceled, always faults the instance.
 
-### Journal Settings
+### Journal settings
 
 The journal is configured in the `OrchardCore:Workflows:Journal` section, for example in an `appsettings.json` file:
 
@@ -253,7 +261,7 @@ The journal is configured in the `OrchardCore:Workflows:Journal` section, for ex
 
 The journal doesn't record the input or output of the activities.
 
-### Journal for Developers
+### Journal for developers
 
 - `IWorkflowExecutionJournal` lists, saves and deletes the `WorkflowExecutionRecord` documents of an instance.
 - `WorkflowExecutionContext.ExecutedActivities` holds the most recent 100 activities and outcomes the instance ran, and is saved with its state (`WorkflowState.ExecutedActivities`, oldest first).
@@ -272,7 +280,7 @@ A workflow can also follow every transition of an outcome. In its settings, set 
 
 With the default, **Follow the first transition only**, the other transitions of an outcome are ignored, and the designer warns about them. The setting is part of the workflow's [versions](#versions); workflows saved before it existed use the default.
 
-### Modeling a State Machine
+### Modeling a state machine
 
 Approvals and other lifecycles can be modeled as a state machine with a variable and a loop:
 
@@ -283,7 +291,7 @@ Approvals and other lifecycles can be modeled as a state machine with a variable
 
 The [execution journal](#execution-journal) of an instance shows the states it went through, and the work of each state can be a workflow of its own, run with [Execute Workflow](#workflows-as-activities).
 
-## Workflows as Activities
+## Workflows as activities
 
 A workflow can run another workflow as one of its activities, pass it values, and get values back:
 
@@ -307,7 +315,7 @@ The instances link to each other: on the page of the calling instance, each run 
 
 Code can start a workflow as the child of an activity with `IWorkflowManager.StartChildWorkflowAsync`. When the child ends in a later run, the activity that started it is resumed with a `ChildWorkflowResult` input.
 
-### Activity Presets
+### Activity presets
 
 Entries of the activities pane can add an existing activity with preset properties: the workflows usable as an activity are presets of the Execute Workflow task. Modules can add presets with an `IActivityPresetProvider`, from code, configuration or data, like a catalog of HTTP calls:
 
@@ -335,7 +343,7 @@ public sealed class WeatherPresetProvider : IActivityPresetProvider
 
 Register it with `services.AddScoped<IActivityPresetProvider, WeatherPresetProvider>()`. A preset sets the properties of the activity it adds over the activity's defaults; the stored workflow refers to the registered activity, so it keeps working when the preset changes or goes away.
 
-## Real-Time Updates
+## Real-time updates
 
 When [SignalR](../SignalR/README.md) is enabled (the `OrchardCore.SignalR` feature), the designer and the instance pages update live:
 
@@ -369,7 +377,7 @@ Variables belong to the workflow, not to an activity: an activity sets a variabl
 - **Values.** Setting a variable converts the value to its type. When the value doesn't convert, the workflow faults, with a message naming the variable.
 - **Inputs and outputs.** A variable marked as **Input** is set from the input value of the same name the workflow starts with, converted to its type. One marked as **Output** is returned to the workflow that runs this one as an activity. See [Workflows as Activities](#workflows-as-activities).
 
-### Reading and Writing Variables
+### Reading and writing variables
 
 - **JavaScript.** `variable("name")` returns the value of a variable, and `setVariable("name", value)` sets it. In the designer's script editors, typing `variable` or `setVariable` suggests the declared variables. A value that doesn't convert is a script error: it's logged, and the variable doesn't change.
 - **Liquid.** `{{ Workflow.Variables.name }}` returns the value of a variable.
@@ -402,13 +410,13 @@ The **Workflow Variables Samples** recipe adds three sample workflows. Run it fr
 
 The **Variables** tab of an instance's page shows the values its variables have.
 
-### Variables and Properties
+### Variables and properties
 
 A variable is a workflow property with a type: the variable `greeting` is stored as `Properties["greeting"]`. Activities and scripts that use properties (`property("greeting")`, `{{ Workflow.Properties.greeting }}`, Set Property) see variables, and the existing workflows that use properties keep working. Writing a variable as a property doesn't convert the value. Setting an undeclared name with Set Variable or `setVariable()` stores the value as a property, as it is.
 
 The page of a workflow instance lists its variables, with the values the instance has, in the **Variables** tab.
 
-### Variables for Developers
+### Variables for developers
 
 - `WorkflowExecutionContext.Variables` reads and writes the declared variables with their types; a value that doesn't convert throws `WorkflowVariableException`.
 - An activity declares outputs by implementing `IActivityOutputs`, each with a `Name`, a `TypeName`, a `DisplayName` and an optional `Description` (both `LocalizationSource`s), and sets them while it runs with `workflowContext.SetActivityOutput(activityContext, "Result", value)`. The bindings are stored in the activity's `Properties["OutputBindings"]` (see `ActivityOutputBindingExtensions`).
@@ -439,11 +447,11 @@ A variable type isn't a service: `WorkflowVariableTypeOptions` holds one instanc
 
 When working with Orchard Workflows, you will encounter the following terms:
 
-### Workflow Definition
+### Workflow definition
 
 A document (as in a "document-DB" document) that contains all the necessary information about a workflow, such as its name, whether it's enabled or not, its set of activities and their transitions.
 
-### Workflow Instance
+### Workflow instance
 
 A document that represents an "instance" of a workflow definition. A workflow instance contains runtime-state of a workflow.  
 Whenever a workflow is started, a new workflow instance is created of a given workflow definition.
@@ -464,16 +472,16 @@ A specialized type of activity.
 Like tasks, events can perform actions, but typically all they do is halt the workflow, awaiting an event to happen before continuing on to the next activity.  
 When an event is configured as the starting activity of a workflow, that workflow is started when that event is triggered.
 
-### Workflow Designer
+### Workflow designer {#workflow-designer_1}
 
 The editor that allows you to create and manage a workflow definition visually. See [Workflow Designer](#workflow-designer).
 
-### Activity Editor
+### Activity editor
 
 Most activities expose settings that can be configured in the activity editor, on the **Settings** tab of the designer's activity panel.
 To configure an activity, double-click it on the canvas, or select it and press Enter.
 
-### Activities Pane
+### Activities pane
 
 The list of the activities you can add to a workflow, on the left of the designer. Drag an activity onto the canvas, or click it to add it.
 
@@ -490,11 +498,11 @@ When the email was sent successfully, it yields "Done" as the outcome, and "Fail
 
 A transition is the connection between the outcome of one activity to another activity. Transitions are created by dragging from an outcome's port to another activity in the designer, or with the **Connect an outcome to…** action of an activity.
 
-### Workflow Manager
+### Workflow manager
 
 A service class that can execute workflows. When a workflow is executed, it takes care of creating a workflow instance which is then executed.
 
-### Workflow Execution Context
+### Workflow execution context
 
 When the Workflow Manager executes a workflow, it creates an object called the Workflow Execution Context. The Workflow Execution Context is a collection of all information relevant to workflow execution.  
 For example, it contains a reference to the workflow instance, workflow definition, correlation values, input, output and properties.  
@@ -506,7 +514,7 @@ Correlation is the act of associating a workflow instance with one or more *iden
 For example, when a workflow has the *Content Created* event as its starting point, the workflow instance will be associated, or rather *correlated* to the content item ID that was just created.  
 This allows long-running workflow scenarios where only workflow instances associated with a given content item ID are resumed.
 
-### Instances at a Time
+### Instances at a time
 
 The workflow setting **Instances at a time** chooses how many instances of the workflow can run together:
 
@@ -534,11 +542,11 @@ When a workflow executes, each activity can set property values to the workflow 
 Each activity can set and access these properties, allowing a workflow to compute and retrieve information that can then be processed by other activities further down the chain.  
 This is analogous to a function setting local variables.
 
-### Variables
+### Variables {#variables_1}
 
 Variables are typed workflow properties that a workflow declares, with default values. See [Variables](#variables).
 
-## Workflow Execution
+## Workflow execution
 
 When a workflow executes, the **Workflow Manager** creates a **Workflow Instance** and a **Workflow Execution Context**.  
 A workflow instance maintains state about the execution, such as which activity to execute next and state that can be provided by individual activities.  
@@ -554,11 +562,11 @@ When a workflow executes without encountering any **blocking** activities (i.e. 
 When a workflow executes and encounters a blocking activity (such as an event), the workflow manager will *halt* execution and persist the workflow instance to the underlying persistence layer.  
 When the appropriate event is triggered (which could happen seconds, days, weeks or even years from now), the workflow manager will load the workflow instance from storage and resume execution.
 
-## Scripts and Expressions
+## Scripts and expressions
 
 Many activities have settings that are **expressions**, evaluated each time the activity runs. Liquid-enabled fields allow you to enter Liquid markup, enabling access to system-wide variables and filters as well as variables from the **workflow execution context**.
 
-### Available Data
+### Available data
 
 The **Available data** tab of the designer's activity panel, next to the activity's **Settings**, lists what the selected activity's expressions can read. Each group below is a tab of its own, with the number of values it has, and the first group that has values is shown first:
 
@@ -598,7 +606,7 @@ The built-in activities provide the following values:
 
 The [outputs](#reading-and-writing-variables) of activities are listed with the variables they are stored in. An activity whose values depend on how it runs, such as a Script that sets properties, doesn't list them.
 
-### Last Result
+### Last result
 
 The last result (`lastResult()`, `{{ Workflow.LastResult }}`) is the value that the activity which ran just before returned, so its type depends on that activity. When every activity with a connection to the selected one declares its last result, the **Available data** tab shows its type and what it is, and its fields when they all have the same; otherwise it's **Any**.
 
@@ -619,7 +627,7 @@ The last result (`lastResult()`, `{{ Workflow.LastResult }}`) is the value that 
 
 Other activities leave the last result as it was.
 
-### Available Data for Developers
+### Available data for developers
 
 An activity lists the values it provides by implementing `IActivityProvidedValues`. `GetProvidedValues()` can use the activity's properties, for example to provide a property whose name is a setting. The descriptions are `LocalizationSource`s, translated when the designer shows them, so values that don't depend on the activity's properties are created once, in static fields:
 
@@ -683,11 +691,11 @@ public sealed class StoreWorkflowGlobalValueProvider : IWorkflowGlobalValueProvi
 services.AddScoped<IWorkflowGlobalValueProvider, StoreWorkflowGlobalValueProvider>();
 ```
 
-### Choosing the Syntax of an Expression
+### Choosing the syntax of an expression
 
 The expressions of the **Correlate**, **For Each**, **For Loop**, **If / Else**, **Set Output**, **Set Property**, **Set Variable** and **While Loop** activities each have their own syntax, chosen next to the expression:
 
-| Syntax | The expression is | Example (If / Else) |
+| Syntax | The expression is | Example (if / else) |
 |---|---|---|
 | Literal | The value itself, converted to the expected type: text as is, `true` or `false`, numbers in the invariant culture, JSON for objects, and a JSON array or comma-separated values for lists. A value that doesn't convert is an error in the editor. | `true` |
 | Liquid | A Liquid template. | `{{ Workflow.Properties.Count > 0 }}` |
@@ -704,7 +712,7 @@ Activities saved before syntaxes could be chosen for each expression had one syn
 }
 ```
 
-### Adding a Syntax
+### Adding a syntax
 
 A module adds a syntax by implementing `IWorkflowExpressionProvider` and registering it with `services.AddWorkflowExpressionProvider<TProvider>()`. Its name (stored in `WorkflowExpression<T>.Syntax`), its display name and the language of the code editor (a Monaco language such as `plaintext`, `liquid` or `javascript`) are static members of the class, so the expression editors list the syntaxes without creating their providers. Its instance members evaluate an expression to the expected type, and validate the text of an expression in the editor. A provider registered with the name of an existing one replaces it.
 
@@ -732,7 +740,7 @@ services.AddWorkflowExpressionProvider<UpperCaseExpressionProvider>();
 ```csharp
 var condition = await _expressionManager.EvaluateAsync(Condition, workflowContext, defaultSyntax: WorkflowExpressionSyntaxes.JavaScript);
 ```
-### JavaScript Functions
+### JavaScript functions
 
 The following JavaScript functions are available by default to any activity that supports script expressions:
 
@@ -753,7 +761,7 @@ The following JavaScript functions are available by default to any activity that
 | `setCorrelationId` | Set the correlation value of the workflow instance.                                                                                                                                                                                                                                              | `setCorrelationId(id:string): void`                                                      |
 | `signalUrl`        | Returns workflow trigger URL with a protected SAS token into which the specified signal name is encoded. Use this to generate URLs that can be shared with trusted parties to trigger the current workflow if it is blocked on the Signal activity that is configured with the same signal name. | `signalUrl(signal: string): string`                                                      |
 
-#### JavaScript Functions in HTTP activities
+#### JavaScript functions in HTTP activities
 
 The following JavaScript functions are available by default to any HTTP activity that supports script expressions:
 
@@ -767,7 +775,7 @@ The following JavaScript functions are available by default to any HTTP activity
 | `requestForm`            | Returns the value(s) of the form field name passed in as an argument.                                                                                                                                       | `requestForm(): String`<br/>`requestForm(name: String): String` or `Array`                                                          |
 | `deserializeRequestData` | Deserializes the request data automatically for requests that send JSON or form data. Returns the entire request data as a JSON object. For a query string or form data, a field with one value is a string and a field with several values is an array of strings. Replaces deprecated queryStringAsJson and requestFormAsJson methods | `deserializeRequestData(): { "field1": "field1-value", "field2": [ "field2-value1", "field2-value2" ], ... }` |
 
-### Liquid Expressions
+### Liquid expressions
 
 The following Liquid tags, properties and filters are available by default to any activity that supports Liquid expressions:
 
@@ -786,7 +794,7 @@ Instead of using the indexer syntax on the three workflow dictionaries `Input`, 
 {{ Workflow.Input.ContentItem }}
 ```
 
-### Liquid Expressions and ContentItem Events
+### Liquid expressions and ContentItem events
 
 When handling content related events using a workflow, the content item in question is made available to the workflow via the `Input` dictionary.  
 For example, if you have a workflow that starts with the **Content Created Event** activity, you can send an email or make an HTTP request and reference the content item from liquid-enabled fields as follows:
@@ -824,16 +832,16 @@ The following activities are available with any default Orchard installation:
 | Set Property                  | Task  | Evaluate a JavaScript or Liquid expression and store the result into workflow properties. |
 | Set Variable                  | Task  | Evaluate a JavaScript or Liquid expression and store the result into a [workflow variable](#variables). |
 | While Loop                    | Task  | Iterate while a JavaScript or Liquid condition is true.                             |
-| **HTTP Workflow Activities**  | *     | *                                                                                   | * |
+| **HTTP Workflow Activities**  | *     | *                                                                                   |
 | HTTP Redirect                 | Task  | Redirect the user agent to the specified URL (301/302).                             |
 | HTTP Request                  | Task  | Perform a HTTP request to a given URL.                                              |
 | Filter Incoming HTTP Request  | Event | Executes when the specified HTTP request comes in. Similar to an MVC Action Filter. |
 | Signal                        | Event | Executes when a signal is triggered.                                                |
-| **Email**                     | *     | *                                                                                   | * |
+| **Email**                     | *     | *                                                                                   |
 | Send Email                    | Task  | Send an email.                                                                      |
-| **Timer Workflow Activities** | *     | *                                                                                   | * |
+| **Timer Workflow Activities** | *     | *                                                                                   |
 | Timer                         | Event | Executes repeatedly according to a specified cron expression. The timers are evaluated every minute by the **Workflow timers** [job](../Jobs/README.md), on a single server whatever their number. |
-| **Contents**                  | *     | *                                                                                   | * |
+| **Contents**                  | *     | *                                                                                   |
 | Content Created               | Event | Executes when content is created.                                                   |
 | Content Deleted               | Event | Executes when content is deleted.                                                   |
 | Content Published             | Event | Executes when content is published.                                                 |
@@ -843,7 +851,7 @@ The following activities are available with any default Orchard installation:
 | Create Content                | Task  | Create a content item.                                                              |
 | Delete Content                | Task  | Delete a content item.                                                              |
 | Publish Content               | Task  | Publish a content item.                                                             |
-| **User**                      | *     | *                                                                                   | * |
+| **User**                      | *     | *                                                                                   |
 | ValidateUser                  | Task  | Used to check if the user is logged in and has the specified role(s).               |
 
 ### Securing the HTTP Request Task
@@ -857,7 +865,7 @@ The server sends the requests of the **HTTP Request** task, so they can reach ho
 - Restrict the outbound traffic of the server on its network, for defense in depth.
 - Give the **Manage workflows** permission only to trusted users: it lets them send requests from the server.
 
-#### Allowed Hosts of the HTTP Request Task
+#### Allowed hosts of the HTTP Request Task
 
 The `OrchardCore:Workflows:HttpRequestTask` configuration section restricts the hosts that the **HTTP Request** tasks of all the workflows can send requests to, for example in an `appsettings.json` file:
 
@@ -894,7 +902,7 @@ The names are compared, not the addresses they resolve to: only allow names whos
 
 When the hosts are restricted, the task uses the `HttpClient` named `OrchardCore.Workflows.HttpRequestTask` (`HttpRequestTask.HttpClientName`) instead of the default one. A module can configure it, such as with a proxy, with `services.AddHttpClient(HttpRequestTask.HttpClientName)`. Its primary handler must be a `SocketsHttpHandler` or an `HttpClientHandler`. If it needs credentials, set them in a `CredentialCache`, which ties them to their host: any other credentials are also sent to an allowed host that a redirect leads to, when it asks for them.
 
-## Developing Custom Activities
+## Developing custom activities
 
 Orchard is built to be extended, and the `Workflows` module is no different. When creating your own module, you can develop custom workflow activities.  
 Developing custom activities involve the following steps:
@@ -920,7 +928,7 @@ await workflowManager.TriggerEventAsync("CustomTaskActivity", input);
 
 You may passing an instance of a custom object to the workflow's input by adding it to the input collection. Liquid expressions can read the public properties and fields of this object, so don't include any secret in it.
 
-### Activity Display Types
+### Activity display types
 
 An activity has the following display types:
 
@@ -935,7 +943,7 @@ Used for the body of the activity on the designer's canvas.
 
 The designer renders the `Content` zone of these shapes, where `ActivityDisplayDriver` places the `{Name}_Fields_Thumbnail` and `{Name}_Fields_Design` shapes. It draws the card, the node, the icon and the outcome ports itself.
 
-### Activity Icons
+### Activity icons
 
 The designer shows an icon for each activity, on the canvas and in the activities pane. An activity that doesn't declare one gets the icon of its category, or a generic event or task icon. To declare one, set a Font Awesome class when registering the activity:
 
@@ -949,7 +957,7 @@ Each module sets the icons of the categories of its activities in `WorkflowOptio
 services.Configure<WorkflowOptions>(options => options.CategoryIcons[ActivityCategoryLocalizationSources.Messaging.Value] = "fa-solid fa-envelope");
 ```
 
-### Expression Editors in Custom Activities
+### Expression editors in custom activities
 
 A custom activity edits an expression with the `WorkflowExpressionEditor` shape, which shows the syntax select and the expression, and posts both:
 
@@ -982,7 +990,7 @@ activity.Condition = _expressionValidator.Validate<bool>(model.Condition, contex
 
 Set `Multiline` for values that span several lines: they are edited in a code editor whose language follows the syntax.
 
-### Activity Editors in the Designer
+### Activity editors in the designer
 
 The designer loads an activity's editor (the `{Name}_Fields_Edit` shape) into its activity panel without reloading the page. It posts the editor as a form when a field changes, and replaces it when another activity is selected. Editors made of plain form fields need nothing more. An editor that has a script must be safe to inject:
 
@@ -1188,7 +1196,7 @@ Continuing with the `NotifyTask` example, we now need to create the following Ra
 - `NotifyTask.Fields.Thumbnail.cshtml`
 - `NotifyTask.Fields.Edit.cshtml`
 
-## Recipe Configuration
+## Recipe configuration
 
 Workflow trimming settings can be configured using the `Settings` recipe step:
 
@@ -1237,18 +1245,21 @@ By default, the **Workflow trimming** [job](../Jobs/README.md) runs once a day, 
 
 See [Configuration](../Configuration/README.md) for more information on such configuration.
 
-!!! tip
-    If you enable the trimming feature on a site that has tens or even hundreds of thousands of workflow instances already, the initial trimming operation may take weeks to complete. You can expedite this by making the schedule of the **Workflow trimming** job more frequent under **Tools → Jobs → Schedules**, even once a minute temporarily with the `* * * * *` cron expression.
+:::tip
+
+If you enable the trimming feature on a site that has tens or even hundreds of thousands of workflow instances already, the initial trimming operation may take weeks to complete. You can expedite this by making the schedule of the **Workflow trimming** job more frequent under **Tools → Jobs → Schedules**, even once a minute temporarily with the `* * * * *` cron expression.
+
+:::
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/n-O4WO6dVJk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/n-O4WO6dVJk" title="Stripe.js and Workflows - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/IcR-YpxKlGQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/IcR-YpxKlGQ" title="Workflows atomicity - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pi_WiSqp5x4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pi_WiSqp5x4" title="Automating tasks in Orchard Core with Workflows and Liquid markup - Dojo Course 3 (12)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Sd-aYy5DblI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Sd-aYy5DblI" title="Building a form from the admin in Orchard Core (Forms, Workflows, Liquid)  - Dojo Course 3 (13)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video automates tasks with workflows, without writing code.
 

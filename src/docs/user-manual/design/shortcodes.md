@@ -18,8 +18,11 @@ A shortcode is a short word in square brackets, such as `[image]photo.jpg[/image
 
 ![The Shortcodes list](images/shortcodes.webp)
 
-!!! warning
-    *Manage shortcode templates* is marked security critical: a shortcode template runs Liquid on every page that uses it. Give it only to people you trust.
+:::warning
+
+*Manage shortcode templates* is marked security critical: a shortcode template runs Liquid on every page that uses it. Give it only to people you trust.
+
+:::
 
 ## Where shortcodes work
 
@@ -60,7 +63,7 @@ A shortcode template is your own shortcode, written in Liquid. For example, a `[
 | Field | What it does |
 | --- | --- |
 | **Name** | Required. The name editors type in brackets, without the brackets, such as `site_name`. Must be unique and a valid shortcode name: no spaces or brackets. A template with the name of a built-in shortcode replaces it. |
-| **Hint** | A short explanation shown in **Available Shortcodes**. |
+| **Hint** | A short explanation shown in **Available shortcodes**. |
 | **Usage** | An example of how to use it, shown in **Available shortcodes**. Simple HTML is allowed, for example a small table of arguments. |
 | **Categories** | The categories it is listed under in **Available shortcodes**. Pick existing ones, or type a new one in the search box and press Enter (or click **Add the category: ...**). Click a category under the list to remove it. |
 | **Default shortcode value** | The text inserted when an editor clicks **Add**. Leave it empty to insert `[name]`. |

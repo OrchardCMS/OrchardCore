@@ -1,4 +1,9 @@
-# Razor Helpers
+---
+aliases: ../core/Razor/
+moved_from: /reference/core/Razor/
+---
+
+# Razor helpers
 
 Many extensions methods are available in Razor with `@Orchard`.
 
@@ -60,8 +65,11 @@ public MyClass(IOrchardHelper orchard)
 }
 ```
 
-!!! note
-    If the extension method you want to use cannot be found (in a Theme for example), do not forget to reference the corresponding module.
+:::note
+
+If the extension method you want to use cannot be found (in a Theme for example), do not forget to reference the corresponding module.
+
+:::
 
 ## Video
 

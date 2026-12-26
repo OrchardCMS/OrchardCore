@@ -1,14 +1,22 @@
-# Templates (`OrchardCore.Templates`)
+---
+features:
+  OrchardCore.Templates: Templates
+  OrchardCore.AdminTemplates: Admin Templates
+  OrchardCore.Templates.Assisted: Assisted Templates
+  OrchardCore.Templates.ShapeTracing: Shape Tracing
+---
+
+# Templates
 
 The templates module allows editors to create custom Liquid templates.
 
-## Assisted Templates
+## Assisted templates
 
-The **Assisted Templates** feature (`OrchardCore.Templates.Assisted`) adds the tools below to the **Templates** page, and to the **Admin Templates** page when the **Admin Templates** feature is enabled: the **Theme Templates** and **Feature Templates** lists. It is not enabled by default: enable it in **Tools → Features**.
+The **Assisted Templates** feature (`OrchardCore.Templates.Assisted`) adds the tools below to the **Templates** page, and to the **Admin Templates** page when the **Admin Templates** feature is enabled: the **Theme templates** and **Feature templates** lists. It is not enabled by default: enable it in **Tools → Features**.
 
 The **Shape Tracing** feature (`OrchardCore.Templates.ShapeTracing`) adds the tools that need the content items, and depends on the **Contents** and **Content Fields** features: the [alternates](#alternates) suggested for the content types, parts and fields of the site, and [Inspect Content](#inspect-content). It is not enabled by default either.
 
-## Theme Templates
+## Theme templates
 
 The **Theme templates** button of the **Design → Templates** page lists the templates of the site themes, and the same button of the **Design → Admin templates** page those of the admin themes. A dropdown selects the theme whose templates are listed, the active theme by default; the templates of a theme include those of the themes it is based on. Each template is shown with the file it comes from, e.g. `TheBlogTheme` `Views/Content-BlogPost.liquid`, and the name of the template that overrides it, e.g. `Content__BlogPost`.
 
@@ -40,7 +48,7 @@ The list can be filtered by these statuses, and by language with the **Liquid** 
 
 Local templates are not tied to a theme: when the active theme changes, the templates cloned from the previous theme keep overriding the shapes of the new one. They are shown as **Cloned from** the previous theme.
 
-## Feature Templates
+## Feature templates
 
 The **Feature templates** button, next to **Theme templates**, lists the templates of the enabled features, all of them by default, or those of the feature selected in the dropdown. They are almost all Razor templates, so they can be viewed as a reference to write a Liquid template with the same name, with the **Create override** button, which shows the name of each shape to override.
 
@@ -56,7 +64,7 @@ Each alternate shows whether a local template has its name, and whether the them
 
 Modules can suggest the alternates of other shapes by registering an `ITemplateAlternatesProvider`.
 
-## Inspect Content
+## Inspect content
 
 The **Inspect content** button of the **Templates** and **Admin templates** pages, and the **Inspect templates** action of the content items of the **Content Items** list, show the shapes a content item renders in a display type: each shape, indented under the shape rendering it, with the template that renders it and all its alternates, the most specific first, including those of this content item only, e.g. `Content__Alias__[Alias]` or `Content__Slug__[Slug]`. The alternate the template is bound to is checked, and each alternate opens the editor of the local template with its name.
 
@@ -128,14 +136,14 @@ It uses the internal name of a template and also the filename in case it's provi
 
 This template is called when displaying a content item with the `Detail` display type, for instance when accessed from its own URL.
 
-#### Content Examples
+#### Content examples
 
 | Template            | Filename                  |
 |---------------------|---------------------------|
 | `Content__BlogPost` | `Content-BlogPost.cshtml` |
 | `Content__Article`  | `Content-Article.cshtml`  |
 
-#### Content Available properties
+#### Content available properties
 
 | Property                    | Description                                                                            |
 |-----------------------------|----------------------------------------------------------------------------------------|
@@ -148,7 +156,7 @@ This template is called when displaying a content item with the `Detail` display
 This template is called when displaying a content item with a specific display type.
 For instance, when a content item is displayed in a list, the `Summary` display type is commonly used.
 
-#### Content with Display Type Examples
+#### Content with display type examples
 
 | Template                    | Filename                          |
 |-----------------------------|-----------------------------------|
@@ -159,14 +167,14 @@ For instance, when a content item is displayed in a list, the `Summary` display 
 
 This template is called when displaying a content item with a specific alias. It needs to have the `AliasPart` attached to it.
 
-#### Content with Alias Examples
+#### Content with alias examples
 
 | Template                   | Filename                       |
 |----------------------------|--------------------------------|
 | `Content__Alias__example`  | `Content-Alias-example.cshtml` |
 | `Content__Alias__my__page` | `Content-Alias-my-page.cshtml` |
 
-#### Content with Alias and Display Type Examples
+#### Content with alias and display type examples
 
 | Template                           | Filename                               |
 |------------------------------------|----------------------------------------|
@@ -177,14 +185,14 @@ This template is called when displaying a content item with a specific alias. It
 
 This template is called when displaying a content item with a specific slug (i.e., a path is assigned to the item). It needs to have the `AutoroutePart` attached to it.
 
-#### Content with Slug Examples
+#### Content with slug examples
 
 | Template                        | Filename                           |
 |---------------------------------|------------------------------------|
 | `Content__Slug__example`        | `Content-Slug-example.cshtml`      |
 | `Content__Slug__blog__my__post` | `Content-Slug-blog-my-post.cshtml` |
 
-#### Content with Slug and Display Type Examples
+#### Content with slug and display type examples
 
 | Template                                | Filename                                   |
 |-----------------------------------------|--------------------------------------------|
@@ -197,14 +205,14 @@ This template is called when displaying a content item with a specific slug (i.e
 
 This template is called when a widget is rendered on a page.
 
-#### Widget Examples
+#### Widget examples
 
 | Template             | Filename                   |
 |----------------------|----------------------------|
 | `Widget__Paragraph`  | `Widget-Paragraph.cshtml`  |
 | `Widget__Blockquote` | `Widget-Blockquote.cshtml` |
 
-#### Widget Available properties
+#### Widget available properties
 
 | Property                    | Description                                                                           |
 |-----------------------------|---------------------------------------------------------------------------------------|
@@ -217,14 +225,14 @@ This template is called when a widget is rendered on a page.
 
 This template is called when displaying a widget content item with a specific alias. It needs to have the `AliasPart` attached to it.
 
-#### Widget with Alias Examples
+#### Widget with alias examples
 
 | Template                  | Filename                      |
 |---------------------------|-------------------------------|
 | `Widget__Alias__example`  | `Widget-Alias-example.cshtml` |
 | `Widget__Alias__my__page` | `Widget-Alias-my-page.cshtml` |
 
-#### Widget with Alias and Display Type Examples
+#### Widget with alias and display type examples
 
 | Template                          | Filename                              |
 |-----------------------------------|---------------------------------------|
@@ -235,21 +243,21 @@ This template is called when displaying a widget content item with a specific al
 
 This template is called when displaying a widget content item with a specific slug (i.e., a path is assigned to the item). It needs to have the `AutoroutePart` attached to it.
 
-#### Widget with Slug Examples
+#### Widget with slug examples
 
 | Template                       | Filename                          |
 |--------------------------------|-----------------------------------|
 | `Widget__Slug__example`        | `Widget-Slug-example.cshtml`      |
 | `Widget__Slug__blog__my__post` | `Widget-Slug-blog-my-post.cshtml` |
 
-#### Widget with Slug and Display Type Examples
+#### Widget with slug and display type examples
 
 | Template                               | Filename                                  |
 |----------------------------------------|-------------------------------------------|
 | `Widget_Summary__Slug__example`        | `Widget-Slug-example.Summary.cshtml`      |
 | `Widget_Summary__Slug__blog__my__post` | `Widget-Slug-blog-my-post.Summary.cshtml` |
 
-## Content Part templates
+## Content part templates
 
 Each driver is free to return a shape type of its choosing, but the usage is
 to render a content part using a shape with a name that matches the type name.
@@ -269,7 +277,7 @@ part. Please refer to the documentation for each content part.
 
 This template is called when a Content Part is rendered.
 
-#### Shape Examples
+#### Shape examples
 
 | Template       | Filename              |
 |----------------|-----------------------|
@@ -280,7 +288,7 @@ This template is called when a Content Part is rendered.
 
 This template is called when a Content Part shape type is rendered in a specific display type.
 
-#### Shape with Display Type Examples
+#### Shape with display type examples
 
 | Template               | Filename                      |
 |------------------------|-------------------------------|
@@ -290,7 +298,7 @@ This template is called when a Content Part shape type is rendered in a specific
 
 This template is called when a content part type is rendered for a given content type, with or without a given display type.
 
-#### Content with Part Type Examples
+#### Content with part type examples
 
 | Template                       | Filename                             |
 |--------------------------------|--------------------------------------|
@@ -303,7 +311,7 @@ This template is called when a content part type is rendered for a given content
 
 This template is called when a content part name is rendered for a given content type, with or without a given display type.
 
-#### Content with Part name Examples
+#### Content with part name examples
 
 | Template                        | Filename                              |
 |---------------------------------|---------------------------------------|
@@ -314,7 +322,7 @@ This template is called when a content part name is rendered for a given content
 
 This template is called when a shape type is rendered in a given content part type for a given content type, with or without a given display type.
 
-#### Content with Part Type and Shape Examples
+#### Content with part type and shape examples
 
 | Template                               | Filename                                    |
 |----------------------------------------|---------------------------------------------|
@@ -325,14 +333,14 @@ This template is called when a shape type is rendered in a given content part ty
 
 This template is called when a shape type is rendered in a given content part name for a given content type, with or without a given display type.
 
-#### Content with Part Name and Custom Shape Examples
+#### Content with part name and custom shape examples
 
 | Template                                     | Filename                                          |
 |----------------------------------------------|---------------------------------------------------|
 | `LandingPage__Services__CustomShape`         | `LandingPage-Services-CustomShape.cshtml`         |
 | `LandingPage_Summary__Services__CustomShape` | `LandingPage-Services-CustomShape.Summary.cshtml` |
 
-### Content Parts Display Mode
+### Content parts display mode
 
 Content parts that supports different display modes, also provides following display mode alternates.
 
@@ -340,7 +348,7 @@ Content parts that supports different display modes, also provides following dis
 
 This template is called when a content part is rendered for a given content part type, with given display mode, with a display type.
 
-#### Display mode with Shape type Examples
+#### Display mode with shape type examples
 
 | Template                                | Filename                                      |
 |-----------------------------------------|-----------------------------------------------|
@@ -350,7 +358,7 @@ This template is called when a content part is rendered for a given content part
 
 This template is called when a content part is rendered for a given content type, with given display mode, without a display type.
 
-#### Display mode with Part type without Display type Examples
+#### Display mode with part type without display type examples
 
 | Template                                     | Filename                                          |
 |----------------------------------------------|---------------------------------------------------|
@@ -360,7 +368,7 @@ This template is called when a content part is rendered for a given content type
 
 This template is called when a content part is rendered for a given content type, with given display mode, with a display type.
 
-#### Display mode with Part type with Display type Examples
+#### Display mode with part type with display type examples
 
 | Template                                             | Filename                                                  |
 |------------------------------------------------------|-----------------------------------------------------------|
@@ -370,7 +378,7 @@ This template is called when a content part is rendered for a given content type
 
 This template is called when a content part name is rendered for a given content type, for given display mode, without a given display type.
 
-#### Display mode with Part name without Display type Examples
+#### Display mode with part name without display type examples
 
 | Template                                    | Filename                                         |
 |---------------------------------------------|--------------------------------------------------|
@@ -380,7 +388,7 @@ This template is called when a content part name is rendered for a given content
 
 This template is called when a content part name is rendered for a given content type, for given display mode, with a given display type.
 
-#### Display mode with Part name with Display type Examples
+#### Display mode with part name with display type examples
 
 | Template                                            | Filename                                                 |
 |-----------------------------------------------------|----------------------------------------------------------|
@@ -390,7 +398,7 @@ This template is called when a content part name is rendered for a given content
 
 This template is called when a shape type is rendered in a given content part type for a given content type, for given display mode without a given display type.
 
-#### Display mode with Part Type and Shape without Display type Examples
+#### Display mode with part type and shape without display type examples
 
 | Template                                           | Filename                                               |
 |----------------------------------------------------|--------------------------------------------------------|
@@ -400,7 +408,7 @@ This template is called when a shape type is rendered in a given content part ty
 
 This template is called when a shape type is rendered in a given content part type for a given content type, for given display mode with a given display type.
 
-#### Display mode with Part Type and Shape with Display type Examples
+#### Display mode with part type and shape with display type examples
 
 | Template                                                   | Filename                                                       |
 |------------------------------------------------------------|----------------------------------------------------------------|
@@ -410,7 +418,7 @@ This template is called when a shape type is rendered in a given content part ty
 
 This template is called when a shape type is rendered in a given content part name for a given content type, without a given display type.
 
-#### Display mode with Part Name and Custom Shape without Display type Examples
+#### Display mode with part name and custom shape without display type examples
 
 | Template                                           | Filename                                               |
 |----------------------------------------------------|--------------------------------------------------------|
@@ -420,13 +428,13 @@ This template is called when a shape type is rendered in a given content part na
 
 This template is called when a shape type is rendered in a given content part name for a given content type, with a given display type.
 
-#### Display mode with Part Name and Custom Shape with Display type Examples
+#### Display mode with part name and custom shape with display type examples
 
 | Template                                                   | Filename                                                       |
 |------------------------------------------------------------|----------------------------------------------------------------|
 | `Blog_Summary__Services__ListPartFeed__CustomMode_Display` | `Blog-Services-ListPartFeed-CustomMode.Display.Summary.cshtml` |
 
-### Widget parts / Stereotype parts
+### Widget parts / stereotype parts {#widget-parts-stereotype-parts}
 
 Content Part attached to Content type of the stereotype (e.g. `Widget`, `Menu`) also has following alternates. This applies to any stereotype other than `Content`.
 
@@ -434,7 +442,7 @@ Content Part attached to Content type of the stereotype (e.g. `Widget`, `Menu`) 
 
 This template is called when a content part is rendered for a given stereo type, with or without a given display type.
 
-#### Stereotype with Part Name Examples
+#### Stereotype with part name examples
 
 | Template                       | Filename                             |
 |--------------------------------|--------------------------------------|
@@ -445,7 +453,7 @@ This template is called when a content part is rendered for a given stereo type,
 
 This template is called when a content part is a reusable named part and rendered for a given stereotype, with or without a given display type.
 
-#### Stereotype with Part Type Examples
+#### Stereotype with part type examples
 
 | Template                                | Filename                                     |
 |-----------------------------------------|----------------------------------------------|
@@ -456,7 +464,7 @@ This template is called when a content part is a reusable named part and rendere
 
 This template is called when a custom shape type is rendered for a given stereotype type, with or without a given display type.
 
-#### Stereotype with Part Name and Shape Examples
+#### Stereotype with part name and shape examples
 
 | Template                                 | Filename                                      |
 |------------------------------------------|-----------------------------------------------|
@@ -467,7 +475,7 @@ This template is called when a custom shape type is rendered for a given stereot
 
 This template is called for a reusable named content part with a custom shape type and rendered for a given stereotype type, with or without a given display type.
 
-#### Stereotype with Part Name and Custom Shape Examples
+#### Stereotype with part name and custom shape examples
 
 | Template                                             | Filename                                                 |
 |------------------------------------------------------|----------------------------------------------------------|
@@ -480,7 +488,7 @@ Following alternates are available to Content parts that supports different disp
 
 This template is called when a content part is rendered for a given stereo type, with given display mode, without a display type.
 
-#### Display mode with Part type without Display type Examples
+#### Display mode with part type without display type examples {#display-mode-with-part-type-without-display-type-examples_1}
 
 | Template                                | Filename                                     |
 |-----------------------------------------|----------------------------------------------|
@@ -490,7 +498,7 @@ This template is called when a content part is rendered for a given stereo type,
 
 This template is called when a content part is rendered for a given stereo type, with given display mode, with a display type.
 
-#### Display mode with Stereotype with Display type Examples
+#### Display mode with stereotype with display type examples
 
 | Template                                        | Filename                                             |
 |-------------------------------------------------|------------------------------------------------------|
@@ -500,7 +508,7 @@ This template is called when a content part is rendered for a given stereo type,
 
 This template is called when a content part name is rendered for a given stereotype, for given display mode, without a given display type.
 
-#### Display mode with Part name without Display type Examples
+#### Display mode with part name without display type examples {#display-mode-with-part-name-without-display-type-examples_1}
 
 | Template                                            | Filename                                                |
 |-----------------------------------------------------|---------------------------------------------------------|
@@ -510,7 +518,7 @@ This template is called when a content part name is rendered for a given stereot
 
 This template is called when a content part name is rendered for a given stereotype, for given display mode, with a given display type.
 
-#### Display mode with Part name with Display type Examples
+#### Display mode with part name with display type examples {#display-mode-with-part-name-with-display-type-examples_1}
 
 | Template                                                    | Filename                                                        |
 |-------------------------------------------------------------|-----------------------------------------------------------------|
@@ -520,7 +528,7 @@ This template is called when a content part name is rendered for a given stereot
 
 This template is called when a shape type is rendered in a given content part type for a given stereotype, for given display mode without a given display type.
 
-#### Display mode with Part Type and Shape without Display type Examples
+#### Display mode with part type and shape without display type examples {#display-mode-with-part-type-and-shape-without-display-type-examples_1}
 
 | Template                                             | Filename                                                 |
 |------------------------------------------------------|----------------------------------------------------------|
@@ -530,7 +538,7 @@ This template is called when a shape type is rendered in a given content part ty
 
 This template is called when a shape type is rendered in a given content part type for a given stereotype, for given display mode with a given display type.
 
-#### Display mode with Part Type and Shape with Display type Examples
+#### Display mode with part type and shape with display type examples {#display-mode-with-part-type-and-shape-with-display-type-examples_1}
 
 | Template                                                     | Filename                                                         |
 |--------------------------------------------------------------|------------------------------------------------------------------|
@@ -540,7 +548,7 @@ This template is called when a shape type is rendered in a given content part ty
 
 This template is called when a shape type is rendered in a given content part name for a given stereotype, without a given display type.
 
-#### Display mode with Part Name and Custom Shape without Display type Examples
+#### Display mode with part name and custom shape without display type examples {#display-mode-with-part-name-and-custom-shape-without-display-type-examples_1}
 
 | Template                                                       | Filename                                                          |
 |----------------------------------------------------------------|-------------------------------------------------------------------|
@@ -550,29 +558,29 @@ This template is called when a shape type is rendered in a given content part na
 
 This template is called when a shape type is rendered in a given content part name for a given stereotype, with a given display type.
 
-#### Display mode with Part Name and Custom Shape with Display type Examples
+#### Display mode with part name and custom shape with display type examples {#display-mode-with-part-name-and-custom-shape-with-display-type-examples_1}
 
 | Template                                                               | Filename                                                                  |
 |------------------------------------------------------------------------|---------------------------------------------------------------------------|
 | `Widget_Summary__ListPart__Services__ListPartFeed__CustomMode_Display` | `Widget-ListPart-Services-ListPartFeed-CustomMode.Display.Summary.cshtml` |
 
-## Content Field templates
+## Content field templates
 
 Each driver is free to return a shape type of its choosing but the usage is
 to render a content field using a shape with the same type name.
 For instance the `TextField` content field will return a single shape of type `TextField`,
 but other fields might return many shapes.
 
-### Shape Properties
+### Shape properties
 
 The properties available on a shape rendered for a content field are unique for each content
 field. Please refer to each content field documentation.
 
-### `[ShapeType]_[DisplayType]` Field
+### `[ShapeType]_[DisplayType]` field
 
 This template is called when a content field type is rendered in a given display type.
 
-#### Field And Display Type Examples
+#### Field and display type examples
 
 | Template            | Filename                   |
 |---------------------|----------------------------|
@@ -582,7 +590,7 @@ This template is called when a content field type is rendered in a given display
 
 This template is called when a content field name is rendered for a given content part type when the shape type matches the field type, with or without a given display type.
 
-#### Part Type and Field Examples
+#### Part type and field examples
 
 | Template                            | Filename                                  |
 |-------------------------------------|-------------------------------------------|
@@ -593,7 +601,7 @@ This template is called when a content field name is rendered for a given conten
 
 This template is called when a content field name is rendered for a given content type and content part name when the shape type matches the field type, with or without a given display type.
 
-#### Content Type, Part Name and Field Name Examples
+#### Content type, part name and field name examples
 
 | Template                                  | Filename                                       |
 |-------------------------------------------|------------------------------------------------|
@@ -606,7 +614,7 @@ This template is called when a content field name is rendered for a given conten
 
 This template is called when a content field type is rendered for a given content type when the shape type matches the field type, with or without a given display type.
 
-#### Content Type and Field Type Examples
+#### Content type and field type examples
 
 | Template                 | Filename                       |
 |--------------------------|--------------------------------|
@@ -617,7 +625,7 @@ This template is called when a content field type is rendered for a given conten
 
 This template is called when a content field shape type is rendered for a given content field type, with or without a given display type.
 
-#### Field Type and Shape Type Examples
+#### Field type and shape type examples
 
 | Template                                  | Filename                                        |
 |-------------------------------------------|-------------------------------------------------|
@@ -628,7 +636,7 @@ This template is called when a content field shape type is rendered for a given 
 
 This template is called when a content field shape type is rendered for a given content field name in a given content part type, with or without a given display type.
 
-#### Part Type, Field Name and Shape Type Examples
+#### Part type, field name and shape type examples
 
 | Template                                                | Filename                                                       |
 |---------------------------------------------------------|----------------------------------------------------------------|
@@ -639,7 +647,7 @@ This template is called when a content field shape type is rendered for a given 
 
 This template is called when a content field shape type is rendered for a given content field name in a given content part name in a given content type, with or without a given display type.
 
-#### Content Type, Part Name, Field Name and Shape Type Examples
+#### Content type, part name, field name and shape type examples
 
 | Template                                                         | Filename                                                             |
 |------------------------------------------------------------------|----------------------------------------------------------------------|
@@ -652,7 +660,7 @@ This template is called when a content field shape type is rendered for a given 
 
 This template is called when a content field shape type is rendered for a given content field type in a given content type, with or without a given display type.
 
-#### Content Type, Field Type and Shape Type Examples
+#### Content type, field type and shape type examples
 
 | Template                                   | Filename                                        |
 |--------------------------------------------|-------------------------------------------------|
@@ -666,12 +674,12 @@ all the shapes provided by content display drivers, including the ones for conte
 
 Differentiators can be used to configure the placement information (c.f. [Placement documentation page](../../modules/Placement/README.md)), or to access specific shapes in a zone using these template helpers:
 
-### Content Part differentiator
+### Content part differentiator
 
 If the shape type is the same as the content part name, the shape will be named `[PartName]`, e.g. `HtmlBodyPart`, `Services`.  
 If the shape type is different than the content part name, it will be `[PartName]-[ShapeType]`, e.g. `ListPart-ListPartFeed`
 
-### Content Field differentiator
+### Content field differentiator
 
 If the shape type is the same as the content field name, the shape will be named `[PartName]-[FieldName]`, e.g. `HtmlBodyPart-Description`, `Services-Image`.  
 If the shape type is different than the content field name, it will be `[PartName]-[FieldName]-[ShapeType]`, e.g. `HtmlBodyPart-Description-CustomFieldSummary`, `Services-Image-ImageFieldSummary`
@@ -727,7 +735,7 @@ Instead of rendering the shape directly, you can also access its properties. In 
 
 This template is called when displaying a Layout zone.
 
-#### Zone Examples
+#### Zone examples
 
 | Template        | Filename              |
 |-----------------|-----------------------|
@@ -736,10 +744,13 @@ This template is called when displaying a Layout zone.
 
 Which zones are available depends on the current theme.
 
-!!! note
-    The `Zone__Content` alternate is for the Layout zone called "Content", which (depending on the theme) is usually the main content area of the page. It has nothing to do with content item shapes.
+:::note
 
-#### Zone Available properties
+The `Zone__Content` alternate is for the Layout zone called "Content", which (depending on the theme) is usually the main content area of the page. It has nothing to do with content item shapes.
+
+:::
+
+#### Zone available properties
 
 | Property         | Description                                                                                                                                                                                                                               |
 |------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -747,22 +758,30 @@ Which zones are available depends on the current theme.
 | `Model.Parent`   | A zone shape that's the parent of the current zone. For root-level zones this will be the Layout shape.                                                                                                                                   |
 | `Model.ZoneName` | The `string` name of the zone, e.g. "Footer" and "Content".                                                                                                                                                                               |
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% for shape in Model.Items %}
-        {{ shape | shape_render }}
-    {% endfor %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% for shape in Model.Items %}
+    {{ shape | shape_render }}
+{% endfor %}
+```
 
-    ``` csharp
-    @foreach (var shape in Model)
-    {
-        @await DisplayAsync(shape);
-    }
-    ```
+:::
+
+:::tab[Razor]
+
+```csharp
+@foreach (var shape in Model)
+{
+    @await DisplayAsync(shape);
+}
+```
+
+:::
+
+::::
 
 ## User templates
 
@@ -770,47 +789,55 @@ Which zones are available depends on the current theme.
 
 This template is called when displaying a User Name.
 
-#### User Examples
+#### User examples
 
 | Template                                | Filename                                      |
 |-----------------------------------------|-----------------------------------------------|
 | `UserDisplayName_SummaryAdmin__johndoe` | `UserDisplayName-johndoe.SummaryAdmin.cshtml` |
 | `UserDisplayName_SummaryAdmin`          | `UserDisplayName.SummaryAdmin.cshtml`         |
 
-### Customizing User Display in Admin Lists
+### Customizing user display in admin lists
 
 The `UserDisplayName` shape provides a flexible way to display user information throughout OrchardCore, particularly in admin lists. This shape is commonly used when displaying content authors, audit trail users, or any user reference.
 
-#### Creating a UserDisplayName Shape
+#### Creating a UserDisplayName shape
 
-=== "Razor"
+::::tabs
 
-    Use the `<user-display-name>` tag helper to render user information:
+:::tab[Razor]
 
-    ```html
-    <user-display-name 
-        user-name="@(contentItem.Author)" 
-        display-type="SummaryAdmin"
-        cache-id="user-display-name-author" 
-        title="@T["Author"].Value" />
-    ```
+Use the `<user-display-name>` tag helper to render user information:
 
-=== "Liquid"
+```html
+<user-display-name 
+    user-name="@(contentItem.Author)" 
+    display-type="SummaryAdmin"
+    cache-id="user-display-name-author" 
+    title="@T["Author"].Value" />
+```
 
-    Use the `shape_new` filter to create a UserDisplayName shape:
+:::
 
-    ```liquid
-    {% assign user_display_name = "UserDisplayName" | shape_new: user_name: contentItem.Author, display_type: "SummaryAdmin", cache_id: "user-display-name-author", title: "Author" %}
-    {{ user_display_name | shape_render }}
-    ```
+:::tab[Liquid]
 
-    Or create and render in a single line:
+Use the `shape_new` filter to create a UserDisplayName shape:
 
-    ```liquid
-    {{ "UserDisplayName" | shape_new: user_name: contentItem.Author, display_type: "SummaryAdmin" | shape_render }}
-    ```
+```liquid
+{% assign user_display_name = "UserDisplayName" | shape_new: user_name: contentItem.Author, display_type: "SummaryAdmin", cache_id: "user-display-name-author", title: "Author" %}
+{{ user_display_name | shape_render }}
+```
 
-##### Tag Helper Parameters
+Or create and render in a single line:
+
+```liquid
+{{ "UserDisplayName" | shape_new: user_name: contentItem.Author, display_type: "SummaryAdmin" | shape_render }}
+```
+
+:::
+
+::::
+
+##### Tag helper parameters
 
 | Parameter                | Description                                                     | Required                                                                           |
 |--------------------------|-----------------------------------------------------------------|------------------------------------------------------------------------------------|
@@ -823,7 +850,7 @@ The `UserDisplayName` shape provides a flexible way to display user information 
 | `cache-fixed-duration`   | Fixed cache duration (e.g., `"00:05:00"` for 5 minutes)         | No                                                                                 |
 | `cache-sliding-duration` | Sliding cache duration                                          | No                                                                                 |
 
-#### Shape Morphing
+#### Shape morphing
 
 The `UserDisplayName` shape automatically morphs into two sub-shapes:
 
@@ -832,73 +859,105 @@ The `UserDisplayName` shape automatically morphs into two sub-shapes:
 
 This morphing behavior allows you to customize the icon and text independently by creating specific template overrides.
 
-#### Default Templates
+#### Default templates
 
-##### `UserDisplayName.SummaryAdmin.cshtml` / `UserDisplayName.SummaryAdmin.liquid`
+##### `UserDisplayName.SummaryAdmin.cshtml` / `UserDisplayName.SummaryAdmin.liquid` {#userdisplaynamesummaryadmincshtml-userdisplaynamesummaryadminliquid}
 
-=== "Razor"
+::::tabs
 
-    ```cshtml
-    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@Model.Title">
-        @await DisplayAsAsync(Model, "UserDisplayNameIcon")
-        @await DisplayAsAsync(Model, "UserDisplayNameText")
-    </span>
-    ```
+:::tab[Razor]
 
-=== "Liquid"
-
-    ```liquid
-    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="{{ Model.Title }}">
-        {{ "UserDisplayNameIcon" | shape_new | shape_render }}
-        {{ "UserDisplayNameText" | shape_new | shape_render }}
-    </span>
-    ```
-
-##### `UserDisplayNameIcon.cshtml` / `UserDisplayNameIcon.liquid`
-
-=== "Razor"
-
-    ```cshtml
-    <i class="fa-solid fa-user text-secondary" aria-hidden="true"></i>
-    ```
-
-=== "Liquid"
-
-    ```liquid
-    <i class="fa-solid fa-user text-secondary" aria-hidden="true"></i>
-    ```
-
-##### `UserDisplayNameText.cshtml` / `UserDisplayNameText.liquid`
-
-=== "Razor"
-
-    ```cshtml
-    @Model.UserName
-    ```
-
-=== "Liquid"
-
-    ```liquid
-    {{ Model.UserName }}
-    ```
-
-##### `UserDisplayName.cshtml` / `UserDisplayName.liquid` (Base template)
-
-=== "Razor"
-
-    ```cshtml
+```cshtml
+<span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@Model.Title">
     @await DisplayAsAsync(Model, "UserDisplayNameIcon")
     @await DisplayAsAsync(Model, "UserDisplayNameText")
-    ```
+</span>
+```
 
-=== "Liquid"
+:::
 
-    ```liquid
+:::tab[Liquid]
+
+```liquid
+<span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="{{ Model.Title }}">
     {{ "UserDisplayNameIcon" | shape_new | shape_render }}
     {{ "UserDisplayNameText" | shape_new | shape_render }}
-    ```
+</span>
+```
 
-#### Available Shape Properties
+:::
+
+::::
+
+##### `UserDisplayNameIcon.cshtml` / `UserDisplayNameIcon.liquid` {#userdisplaynameiconcshtml-userdisplaynameiconliquid}
+
+::::tabs
+
+:::tab[Razor]
+
+```cshtml
+<i class="fa-solid fa-user text-secondary" aria-hidden="true"></i>
+```
+
+:::
+
+:::tab[Liquid]
+
+```liquid
+<i class="fa-solid fa-user text-secondary" aria-hidden="true"></i>
+```
+
+:::
+
+::::
+
+##### `UserDisplayNameText.cshtml` / `UserDisplayNameText.liquid` {#userdisplaynametextcshtml-userdisplaynametextliquid}
+
+::::tabs
+
+:::tab[Razor]
+
+```cshtml
+@Model.UserName
+```
+
+:::
+
+:::tab[Liquid]
+
+```liquid
+{{ Model.UserName }}
+```
+
+:::
+
+::::
+
+##### `UserDisplayName.cshtml` / `UserDisplayName.liquid` (base template) {#userdisplaynamecshtml-userdisplaynameliquid-base-template}
+
+::::tabs
+
+:::tab[Razor]
+
+```cshtml
+@await DisplayAsAsync(Model, "UserDisplayNameIcon")
+@await DisplayAsAsync(Model, "UserDisplayNameText")
+```
+
+:::
+
+:::tab[Liquid]
+
+```liquid
+{{ "UserDisplayNameIcon" | shape_new | shape_render }}
+{{ "UserDisplayNameText" | shape_new | shape_render }}
+```
+
+:::
+
+::::
+
+#### Available shape properties
 
 The `UserDisplayName` shape exposes the following properties:
 
@@ -907,161 +966,196 @@ The `UserDisplayName` shape exposes the following properties:
 | `Model.UserName` | `string` | The username of the user to display                                   |
 | `Model.Title`    | `string` | The title/tooltip text (typically used in the HTML `title` attribute) |
 
-!!! note
-    The shape uses a dynamic `IShape` type, not a strongly-typed model. Additional properties can be accessed dynamically.
+:::note
 
-#### Customization Examples
+The shape uses a dynamic `IShape` type, not a strongly-typed model. Additional properties can be accessed dynamically.
 
-##### Custom Icon Template
+:::
+
+#### Customization examples
+
+##### Custom icon template
 
 Create `UserDisplayNameIcon.cshtml` or `UserDisplayNameIcon.liquid` in your theme to customize the icon:
 
-=== "Razor"
+::::tabs
 
-    ```cshtml
-    <i class="fa-solid fa-user-circle text-primary" aria-hidden="true"></i>
-    ```
+:::tab[Razor]
 
-=== "Liquid"
+```cshtml
+<i class="fa-solid fa-user-circle text-primary" aria-hidden="true"></i>
+```
 
-    ```liquid
-    <i class="fa-solid fa-user-circle text-primary" aria-hidden="true"></i>
-    ```
+:::
 
-##### Loading User Object to Access Custom Properties
+:::tab[Liquid]
+
+```liquid
+<i class="fa-solid fa-user-circle text-primary" aria-hidden="true"></i>
+```
+
+:::
+
+::::
+
+##### Loading user object to access custom properties
 
 To access the full user object with custom properties and content parts:
 
-=== "Razor"
+::::tabs
 
-    Inject `UserManager<IUser>`:
+:::tab[Razor]
 
-    ```cshtml
-    @using Microsoft.AspNetCore.Identity
-    @using OrchardCore.Users
-    @using OrchardCore.Users.Models
+Inject `UserManager<IUser>`:
 
-    @inject UserManager<IUser> UserManager
+```cshtml
+@using Microsoft.AspNetCore.Identity
+@using OrchardCore.Users
+@using OrchardCore.Users.Models
 
-    @{
-        var user = await UserManager.FindByNameAsync((string)Model.UserName);
-        if (user != null)
-        {
-            // Access standard user properties
-            var email = user.Email;
-            var userId = user.UserId;
-            
-            // Access custom content parts if the user is a content item
-            if (user is User userContent)
-            {
-                // Example: Access a custom ProfilePart with FirstName and LastName fields
-                // Replace ProfilePart with your actual custom part name
-                var firstName = userContent.Content.ProfilePart?.FirstName?.Text;
-                var lastName = userContent.Content.ProfilePart?.LastName?.Text;
-            }
-        }
-    }
-    ```
+@inject UserManager<IUser> UserManager
 
-=== "Liquid"
+@{
+    var user = await UserManager.FindByNameAsync((string)Model.UserName);
+    if (user != null)
+    {
+        // Access standard user properties
+        var email = user.Email;
+        var userId = user.UserId;
 
-    Use the `users_by_name` filter to load the user:
-
-    ```liquid
-    {% assign user = Model.UserName | users_by_name %}
-    {% if user %}
-        {# Access standard user properties #}
-        {{ user.Email }}
-        {{ user.UserId }}
-        
-        {# Access custom content parts if available #}
-        {# Example: Access a custom ProfilePart with FirstName and LastName fields #}
-        {# Replace ProfilePart with your actual custom part name #}
-        {% assign first_name = user.Content.ProfilePart.FirstName.Text %}
-        {% assign last_name = user.Content.ProfilePart.LastName.Text %}
-    {% endif %}
-    ```
-
-##### Displaying Full Name Instead of Username
-
-Create `UserDisplayNameText.cshtml` or `UserDisplayNameText.liquid` to display a full name:
-
-=== "Razor"
-
-    ```cshtml
-    @using Microsoft.AspNetCore.Identity
-    @using OrchardCore.Users
-    @using OrchardCore.Users.Models
-
-    @inject UserManager<IUser> UserManager
-
-    @{
-        var user = await UserManager.FindByNameAsync((string)Model.UserName);
-        var displayName = Model.UserName;
-        
+        // Access custom content parts if the user is a content item
         if (user is User userContent)
         {
             // Example: Access a custom ProfilePart with FirstName and LastName fields
             // Replace ProfilePart with your actual custom part name
             var firstName = userContent.Content.ProfilePart?.FirstName?.Text;
             var lastName = userContent.Content.ProfilePart?.LastName?.Text;
-            
-            if (!string.IsNullOrEmpty(firstName) || !string.IsNullOrEmpty(lastName))
-            {
-                displayName = $"{firstName} {lastName}".Trim();
-            }
         }
     }
-    @displayName
-    ```
+}
+```
 
-=== "Liquid"
+:::
 
-    ```liquid
-    {% assign user = Model.UserName | users_by_name %}
-    {% assign display_name = Model.UserName %}
+:::tab[Liquid]
 
-    {% if user %}
-        {# Example: Access a custom ProfilePart with FirstName and LastName fields #}
-        {# Replace ProfilePart with your actual custom part name #}
-        {% assign first_name = user.Content.ProfilePart.FirstName.Text %}
-        {% assign last_name = user.Content.ProfilePart.LastName.Text %}
-        
-        {% if first_name != blank or last_name != blank %}
-            {% assign display_name = first_name | append: " " | append: last_name | strip %}
-        {% endif %}
+Use the `users_by_name` filter to load the user:
+
+```liquid
+{% assign user = Model.UserName | users_by_name %}
+{% if user %}
+    {# Access standard user properties #}
+    {{ user.Email }}
+    {{ user.UserId }}
+
+    {# Access custom content parts if available #}
+    {# Example: Access a custom ProfilePart with FirstName and LastName fields #}
+    {# Replace ProfilePart with your actual custom part name #}
+    {% assign first_name = user.Content.ProfilePart.FirstName.Text %}
+    {% assign last_name = user.Content.ProfilePart.LastName.Text %}
+{% endif %}
+```
+
+:::
+
+::::
+
+##### Displaying full name instead of username
+
+Create `UserDisplayNameText.cshtml` or `UserDisplayNameText.liquid` to display a full name:
+
+::::tabs
+
+:::tab[Razor]
+
+```cshtml
+@using Microsoft.AspNetCore.Identity
+@using OrchardCore.Users
+@using OrchardCore.Users.Models
+
+@inject UserManager<IUser> UserManager
+
+@{
+    var user = await UserManager.FindByNameAsync((string)Model.UserName);
+    var displayName = Model.UserName;
+
+    if (user is User userContent)
+    {
+        // Example: Access a custom ProfilePart with FirstName and LastName fields
+        // Replace ProfilePart with your actual custom part name
+        var firstName = userContent.Content.ProfilePart?.FirstName?.Text;
+        var lastName = userContent.Content.ProfilePart?.LastName?.Text;
+
+        if (!string.IsNullOrEmpty(firstName) || !string.IsNullOrEmpty(lastName))
+        {
+            displayName = $"{firstName} {lastName}".Trim();
+        }
+    }
+}
+@displayName
+```
+
+:::
+
+:::tab[Liquid]
+
+```liquid
+{% assign user = Model.UserName | users_by_name %}
+{% assign display_name = Model.UserName %}
+
+{% if user %}
+    {# Example: Access a custom ProfilePart with FirstName and LastName fields #}
+    {# Replace ProfilePart with your actual custom part name #}
+    {% assign first_name = user.Content.ProfilePart.FirstName.Text %}
+    {% assign last_name = user.Content.ProfilePart.LastName.Text %}
+
+    {% if first_name != blank or last_name != blank %}
+        {% assign display_name = first_name | append: " " | append: last_name | strip %}
     {% endif %}
+{% endif %}
 
-    {{ display_name }}
-    ```
+{{ display_name }}
+```
 
-##### Per-User Template Override
+:::
+
+::::
+
+##### Per-user template override
 
 Create a user-specific template for a particular username (e.g., for user "admin"):
 
-=== "Razor"
+::::tabs
 
-    **Filename:** `UserDisplayName-admin.SummaryAdmin.cshtml`
+:::tab[Razor]
 
-    ```cshtml
-    <span class="badge ta-badge fw-normal text-danger" data-bs-toggle="tooltip" title="@Model.Title">
-        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-        <strong>@Model.UserName</strong>
-    </span>
-    ```
+**Filename:** `UserDisplayName-admin.SummaryAdmin.cshtml`
 
-=== "Liquid"
+```cshtml
+<span class="badge ta-badge fw-normal text-danger" data-bs-toggle="tooltip" title="@Model.Title">
+    <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+    <strong>@Model.UserName</strong>
+</span>
+```
 
-    **Filename:** `UserDisplayName-admin.SummaryAdmin.liquid`
+:::
 
-    ```liquid
-    <span class="badge ta-badge fw-normal text-danger" data-bs-toggle="tooltip" title="{{ Model.Title }}">
-        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-        <strong>{{ Model.UserName }}</strong>
-    </span>
-    ```
+:::tab[Liquid]
 
-#### Template Priority (Alternates Resolution Order)
+**Filename:** `UserDisplayName-admin.SummaryAdmin.liquid`
+
+```liquid
+<span class="badge ta-badge fw-normal text-danger" data-bs-toggle="tooltip" title="{{ Model.Title }}">
+    <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+    <strong>{{ Model.UserName }}</strong>
+</span>
+```
+
+:::
+
+::::
+
+#### Template priority (alternates resolution order)
 
 Templates are resolved in the following priority order (most specific to least specific):
 
@@ -1078,9 +1172,9 @@ When customizing sub-shapes:
 
 OrchardCore will use the first matching template it finds.
 
-#### Performance Considerations
+#### Performance considerations
 
-##### Caching Behavior
+##### Caching behavior
 
 The `UserDisplayName` tag helper automatically configures caching with:
 
@@ -1095,17 +1189,20 @@ This ensures that:
 
 You can override these defaults or add additional cache configuration via tag helper parameters.
 
-##### Database Query Implications
+##### Database query implications
 
-!!! warning
-    Loading the full user object via `UserManager.FindByNameAsync()` in Razor templates or the `users_by_name` filter in Liquid templates will execute a database query **for each user display**, leading to the N+1 query problem. When displaying lists with many users:
-    
-    - The default templates only use the `UserName` property (no database query)
-    - Custom templates that load the user object should be used carefully to avoid performance degradation
-    - Consider using shape table events or content handlers to pre-load user data in bulk
-    - Rely on caching to minimize repeated queries for the same users
+:::warning
 
-#### Common Use Cases
+Loading the full user object via `UserManager.FindByNameAsync()` in Razor templates or the `users_by_name` filter in Liquid templates will execute a database query **for each user display**, leading to the N+1 query problem. When displaying lists with many users:
+
+- The default templates only use the `UserName` property (no database query)
+- Custom templates that load the user object should be used carefully to avoid performance degradation
+- Consider using shape table events or content handlers to pre-load user data in bulk
+- Rely on caching to minimize repeated queries for the same users
+
+:::
+
+#### Common use cases
 
 1. **Display content author in list views** - Show who created or modified content items
 2. **Audit trail user display** - Display user information in activity logs
@@ -1115,17 +1212,17 @@ You can override these defaults or add additional cache configuration via tag he
 6. **Administrative user highlighting** - Apply special styling for admin or system users
 7. **User reputation or level indicators** - Display user rank, points, or achievements
 
-#### Implementation Details
+#### Implementation details
 
-- **Tag Helper**: `src/OrchardCore/OrchardCore.DisplayManagement/TagHelpers/UserDisplayNameTagHelper.cs`
-- **Shape Table Provider**: `src/OrchardCore/OrchardCore.Users.Core/Services/UserDisplayNameShapeTableProvider.cs`
-- **Default Templates**: `src/OrchardCore.Modules/OrchardCore.Users/Views/UserDisplayName*.cshtml`
+- **Tag helper**: `src/OrchardCore/OrchardCore.DisplayManagement/TagHelpers/UserDisplayNameTagHelper.cs`
+- **Shape table provider**: `src/OrchardCore/OrchardCore.Users.Core/Services/UserDisplayNameShapeTableProvider.cs`
+- **Default templates**: `src/OrchardCore.Modules/OrchardCore.Users/Views/UserDisplayName*.cshtml`
 
-## Overriding Views
+## Overriding views
 
 Some modules (namely the OrchardCore.Users module) allow you to override some of its views in your Theme. Since these views are not shapes, the way to override them is a little different than mentioned above.
 
-### View Resolution paths
+### View resolution paths
 
 The `ThemeViewLocationExpanderProvider.cs` file defines the search paths used by the RazorViewEngine.
 
@@ -1139,7 +1236,7 @@ Views/Shared/{0}.cshtml
 - 1 = controller
 - 0 = action
 
-### Overriding Login view
+### Overriding login view
 
 For example, if you want to override the `OrchardCore.Users\Views\Account\Login.cshtml` view you would need to create a file in your theme and place it under `YourTheme\Views\OrchardCore.Users\Account\Login.cshtml`.  
 For this particular file, you would also need to select the `Use site theme for login page`
@@ -1147,11 +1244,11 @@ option under the **Settings → Security → User login** page in the admin.
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8Hm9HeZMsDA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8Hm9HeZMsDA" title="Overriding the Layout shape and localizing templates in Orchard Core - Dojo Course 3 (21)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bwFH-C18rrA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bwFH-C18rrA" title="Overriding content part shape templates in Orchard Core - Dojo Course 3 (22)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pfPkPH7PN5w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pfPkPH7PN5w" title="Modularizing your layout with ad-hoc Orchard Core shapes - Dojo Course 3 (23)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video changes how a shape renders by writing a Liquid template in the admin.
 

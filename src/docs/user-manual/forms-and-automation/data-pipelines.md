@@ -35,14 +35,17 @@ Some steps are available only when another feature is on:
 | **Media** | **Read a media file**, **Save to the media library** |
 | **Email** | **Send by email**, **Share a download link** |
 | **Contents** | **Save content items** |
-| **Data pipelines - FTP** | **Upload to an FTP server** |
-| **Data pipelines - SFTP** | **Upload to an SFTP server** |
+| **Data Pipelines - FTP** | **Upload to an FTP server** |
+| **Data Pipelines - SFTP** | **Upload to an SFTP server** |
 | **Workflows** | The **Run Data Pipeline Task** and **Data Pipeline Run Completed Event** activities, see [Run a pipeline from a workflow](#run-a-pipeline-from-a-workflow) |
 
 What a pipeline can read depends on the data sources of the site; see [Data sources](data-sources.md).
 
-!!! warning "Publishing vouches for a pipeline"
-    A published pipeline runs with the access of the user who published it: it reads and writes what that user may read and write. That is why *Manage data pipelines* is a security critical permission. Give it only to people you trust with that access.
+:::warning[Publishing vouches for a pipeline]
+
+A published pipeline runs with the access of the user who published it: it reads and writes what that user may read and write. That is why *Manage data pipelines* is a security critical permission. Give it only to people you trust with that access.
+
+:::
 
 ## Find a pipeline
 
@@ -265,7 +268,7 @@ To give these to other roles, see [Roles](../users/roles.md).
 
 ## Ask IT to change the limits
 
-The size of previews, how many runs execute at once, how long runs are kept, and the memory a step may use are set in the site configuration, and the list of file extensions the media library accepts too. Your developer or IT team sets these up; see the Technical Manual.
+The size of previews, how many runs execute at once, how long runs are kept, and the memory a step may use are set in the site configuration, and the list of file extensions the media library accepts too. Your developer or IT team sets these up; see the technical manual.
 
 ## Videos
 

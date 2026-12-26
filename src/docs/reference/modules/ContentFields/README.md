@@ -1,15 +1,25 @@
-# Content Fields (`OrchardCore.ContentFields`)
+---
+features:
+  OrchardCore.ContentFields: Content Fields
+  OrchardCore.ContentFields.Indexing.SQL: Content Fields Indexing (SQL)
+  OrchardCore.ContentFields.Indexing.SQL.UserPicker: Content Fields Indexing (SQL) - User Picker
+---
+
+# Content fields
 
 This module provides common content fields for capturing data in Orchard Core. Fields are typically added to a content part, which is then added to a content type. 
 
-!!! note
-    While the UI allows adding fields directly to content types, behind the scenes it creates a content part with the same name as the content type and attaches the fields to it.
+:::note
+
+While the UI allows adding fields directly to content types, behind the scenes it creates a content part with the same name as the content type and attaches the fields to it.
+
+:::
 
 Fields support multiple editors — different UIs for data input. For example, a TextField can have editors like `Email`, `TextArea`, or `Tel`. Editors can be configured in the field settings.
 
-## Available Fields
+## Available fields
 
-| Name                                | Properties                                                     | Available Editors                                                                                                                  |
+| Name                                | Properties                                                     | Available editors                                                                                                                  |
 |-------------------------------------|----------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
 | `BooleanField`                      | `bool Value`                                                   | (Standard "empty"), `Switch`                                                                                                       |
 | `ContentPickerField`                | `string[] ContentItemIds`                                      | (Standard "empty")                                                                                                                 |
@@ -30,38 +40,52 @@ Fields support multiple editors — different UIs for data input. For example, a
 | `UserPickerField`                   | `string[] UserIds`                                             | (Standard "empty"), `UserNames`                                                                                                    |
 | `YoutubeField`                      | `string EmbeddedAddress, string RawAddress`                    | (Standard "empty")                                                                                                                 |
 
-!!! note
-    Each field is rendered by a corresponding `Shape Type` that uses its own Display view model.  
-    Example: `BooleanField` uses shape type `BooleanField` with `DisplayBooleanFieldViewModel`.
+:::note
 
-## Editors and Display Modes
+Each field is rendered by a corresponding `Shape Type` that uses its own Display view model.  
+Example: `BooleanField` uses shape type `BooleanField` with `DisplayBooleanFieldViewModel`.
+
+:::
+
+## Editors and display modes
 
 Fields support different editors for input and display modes for output:
 
 - **Editors**: Control how data is entered (e.g., WYSIWYG for HTML, DatePicker for dates)
-- **Display Modes**: Control how data is rendered (e.g., different formatting for dates)
+- **Display modes**: Control how data is rendered (e.g., different formatting for dates)
 
 You can create custom editors and display modes by following the patterns in the "Creating Custom Fields" section.
 
-!!! note
-    The `MediaField`'s `Attached` editor is documented in the [Media module](../Media/README.md). It stores files under `mediafields/` and requires the `ManageAttachedMediaFieldsFolder` permission.
+:::note
+
+The `MediaField`'s `Attached` editor is documented in the [Media module](../Media/README.md). It stores files under `mediafields/` and requires the `ManageAttachedMediaFieldsFolder` permission.
+
+:::
 
 ## Usage
 
 From a `Content` template, you can reference a field's value like this
 (if the content type is `Article` and has a Text Field named `MyField`):
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {{ Model.ContentItem.Content.Article.MyField.Text }}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{{ Model.ContentItem.Content.Article.MyField.Text }}
+```
 
-    ``` html
-    var fieldValue = Model.ContentItem.Content.Article.MyField.Text;
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+var fieldValue = Model.ContentItem.Content.Article.MyField.Text;
+```
+
+:::
+
+::::
 
 From a field shape (see Shape Type in the table listing all the fields) you can also access properties specific to each view model.
 
@@ -71,7 +95,7 @@ The default template of each field renders the display name of the field next to
 
 - On the front end, the `{FieldType}.cshtml` template, e.g. `TextField.cshtml`, renders the name in a `<span class="name">` element and the value in a `value` element:
 
-    ``` html
+    ```html
     <div class="field field-type-textfield field-name-lead-rating">
         <span class="name">Rating</span>
         <span class="value">Hot</span>
@@ -104,15 +128,15 @@ Some view models have special properties that are computed from the actual field
 |----------|---------------------------------------------------------------|
 | `Html`   | The rendered HTML after shortcodes and optional sanitization.  |
 
-#### Html Field Example
+#### HTML field example
 
-``` liquid
+```liquid
 {{ Model.Html }}
 ```
 
 or, to display the exact authored source:
 
-``` liquid
+```liquid
 {{ Model.Field.Html }}
 ```
 
@@ -126,15 +150,15 @@ Liquid syntax in `HtmlField` is not executed. Use `LiquidField` when templating 
 |-----------------|---------------------------------------------|
 | `LocalDateTime` | The date time in the time zone of the site. |
 
-#### DateTime Field Example
+#### DateTime field example
 
-``` liquid
+```liquid
 {{ Model.LocalDateTime }}
 ```
 
 or, to display the UTC value before it is converted:
 
-``` liquid
+```liquid
 {{ Model.Value }}
 ```
 
@@ -153,7 +177,7 @@ or, to display the UTC value before it is converted:
 | `Hint`                   | The hint text to display below the field on the editor.                                                                                        |
 | `TitlePattern`           | A Liquid pattern used to render the title of each item in the picker. Defaults to `{{ Model.ContentItem \| display_text }}`.                   |
 
-#### Displaying Localized Content Items
+#### Displaying localized content items
 
 When the content type uses `LocalizationPart`, you can display the culture code alongside the display text in the picker by setting the `TitlePattern` to:
 
@@ -163,45 +187,62 @@ When the content type uses `LocalizationPart`, you can display the culture code 
 
 This renders the display text of the content item followed by its culture code in parentheses, for example `My Article (en)`.
 
-#### ContentPicker Field Example
+#### ContentPicker field example
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% assign contentItems = Model.ContentItemIds | content_item_id %}
-    {% for contentItem in contentItems %}
-        {{ contentItem.DisplayText }}
-    {% endfor %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% assign contentItems = Model.ContentItemIds | content_item_id %}
+{% for contentItem in contentItems %}
+    {{ contentItem.DisplayText }}
+{% endfor %}
+```
 
-    ```html
-    @foreach (var contentItem in await Orchard.GetContentItemsByIdAsync(Model.ContentItemIds))
-    {
-        @contentItem.DisplayText
-    }
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+@foreach (var contentItem in await Orchard.GetContentItemsByIdAsync(Model.ContentItemIds))
+{
+    @contentItem.DisplayText
+}
+```
+
+:::
+
+::::
 
 Or to render the referenced content item:
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% assign contentItems = Model.ContentItemIds | content_item_id %}
-    {% for contentItem in contentItems %}
-        {{ contentItem | shape_build_display: "Detail" | shape_render }}
-    {% endfor %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% assign contentItems = Model.ContentItemIds | content_item_id %}
+{% for contentItem in contentItems %}
+    {{ contentItem | shape_build_display: "Detail" | shape_render }}
+{% endfor %}
+```
 
-    ``` html
-    @foreach (var contentItem in await Orchard.GetContentItemsByIdAsync(Model.ContentItemIds))
-    {
-        @await Orchard.DisplayAsync(contentItem, "Detail")
-    }
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+@foreach (var contentItem in await Orchard.GetContentItemsByIdAsync(Model.ContentItemIds))
+{
+    @await Orchard.DisplayAsync(contentItem, "Detail")
+}
+```
+
+:::
+
+::::
+
 ### `LinkField`
 
 Field used to display a link.
@@ -214,17 +255,33 @@ Field used to display a link.
 | Text     | The text to display                                                                                                   |
 | Target   | The target attribute for the anchor tag, [Target](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target) |
 
-!!! Note: By default the http and https are the only URIs permitted. In order to use other URIs like mailto and tel you must configure the [HTML Sanitizer](../Sanitizer/README.md). 
+:::note
 
-#### Link Field Example 
+By default the http and https are the only URIs permitted. In order to use other URIs like mailto and tel you must configure the [HTML sanitizer](../Sanitizer/README.md). 
 
-=== "Liquid"
+:::
 
-``` liquid
+#### Link field example 
+
+::::tabs
+
+:::tab[Liquid]
+
+:::
+
+::::
+
+```liquid
 <a href='{{Model.Url}}' Target={{Model.Target}}>{{Model.Text}}</a>
 ```
 
-=== "Razor"
+::::tabs
+
+:::tab[Razor]
+
+:::
+
+::::
 
 ```html
 <a href="@Model.Url" target="@Model.Target">@Model.Text</a>
@@ -238,38 +295,46 @@ This simplifies getting a content item of the correct culture on the frontend.
 The following example uses the `localization_set` liquid filter which returns a single ContentItem
 per set based on the request culture, if no culture is specified.
 
-#### LocalizationSet ContentPicker Field Example
+#### LocalizationSet ContentPicker field example
 
-=== "Liquid"
+::::tabs
 
-    ```liquid
-    {% assign contentItems = Model.LocalizationSets | localization_set %}
-    {% for contentItem in contentItems %}
-        {{ contentItem.DisplayText }}
-    {% endfor %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% assign contentItems = Model.LocalizationSets | localization_set %}
+{% for contentItem in contentItems %}
+    {{ contentItem.DisplayText }}
+{% endfor %}
+```
 
-    ``` html
-    @model OrchardCore.ContentFields.ViewModels.DisplayLocalizationSetContentPickerFieldViewModel
-    @using Microsoft.AspNetCore.Localization
+:::
 
-    @inject OrchardCore.ContentLocalization.IContentLocalizationManager ContentLocalizationManager;
+:::tab[Razor]
 
-    @{
-        var currentCulture = Context.Features.Get<IRequestCultureFeature>().RequestCulture.Culture.Name;
-        var contentItems = await ContentLocalizationManager.GetItemsForSetsAsync(Model.LocalizationSets, currentCulture);
-    }
-    foreach (var contentItem in contentItems)
+```html
+@model OrchardCore.ContentFields.ViewModels.DisplayLocalizationSetContentPickerFieldViewModel
+@using Microsoft.AspNetCore.Localization
+
+@inject OrchardCore.ContentLocalization.IContentLocalizationManager ContentLocalizationManager;
+
+@{
+    var currentCulture = Context.Features.Get<IRequestCultureFeature>().RequestCulture.Culture.Name;
+    var contentItems = await ContentLocalizationManager.GetItemsForSetsAsync(Model.LocalizationSets, currentCulture);
+}
+foreach (var contentItem in contentItems)
+{
+    <span class="value">@contentItem.DisplayText</span>
+    if (contentItem != contentItems.Last())
     {
-        <span class="value">@contentItem.DisplayText</span>
-        if (contentItem != contentItems.Last())
-        {
-            <span>,</span>
-        }
+        <span>,</span>
     }
-    ```
+}
+```
+
+:::
+
+::::
 
 ### `UserPickerField`
 
@@ -280,60 +345,68 @@ When adding the field to a content type, use the settings to specify whether to
 - List all users,
 - List users from specific roles.
 
-#### UserPicker Field Example
+#### UserPicker field example
 
-=== "Liquid"
+::::tabs
 
-    ```liquid
-    {% assign users = Model.UserIds | users_by_id %}
-    {% for user in users %}
-        {{ user.UserName }} - {{ user.Email }}
-    {% endfor %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% assign users = Model.UserIds | users_by_id %}
+{% for user in users %}
+    {{ user.UserName }} - {{ user.Email }}
+{% endfor %}
+```
 
-    ``` html
-    @model OrchardCore.ContentFields.ViewModels.DisplayUserPickerFieldViewModel
-    @using OrchardCore.Mvc.Utilities
+:::
 
-    @{
-        var name = (Model.PartFieldDefinition.PartDefinition.Name + "-" + Model.PartFieldDefinition.Name).HtmlClassify();
-        var users = await @Orchard.GetUsersByIdsAsync(Model.UserIds);
-    }
+:::tab[Razor]
 
-    <div class="field field-type-userpickerfield field-name-@name">
-        <span class="name">@Model.PartFieldDefinition.DisplayName()</span>
-        @if (users.Any())
+```html
+@model OrchardCore.ContentFields.ViewModels.DisplayUserPickerFieldViewModel
+@using OrchardCore.Mvc.Utilities
+
+@{
+    var name = (Model.PartFieldDefinition.PartDefinition.Name + "-" + Model.PartFieldDefinition.Name).HtmlClassify();
+    var users = await @Orchard.GetUsersByIdsAsync(Model.UserIds);
+}
+
+<div class="field field-type-userpickerfield field-name-@name">
+    <span class="name">@Model.PartFieldDefinition.DisplayName()</span>
+    @if (users.Any())
+    {
+        foreach (var user in users)
         {
-            foreach (var user in users)
+            <span class="value">@user.UserName</span>
+            if (user != users.Last())
             {
-                <span class="value">@user.UserName</span>
-                if (user != users.Last())
-                {
-                    <span>,</span>
-                }
+                <span>,</span>
             }
         }
-        else
-        {
-            <span class="value">@T["No users."]</span>
-        }
-    </div>
+    }
+    else
+    {
+        <span class="value">@T["No users."]</span>
+    }
+</div>
 
-    ```
+```
+
+:::
+
+::::
 
 #### Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/vqXwK69vtMw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/vqXwK69vtMw" title="User Picker Field - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ### `MultiText Field`
 
-#### Video
+#### Video {#video_1}
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WfP_rXz1id0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WfP_rXz1id0" title="Multi Text Field - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Creating Custom Fields
+## Creating custom fields
 
 ### What to extend
 
@@ -345,7 +418,7 @@ be used to edit a field differently, for instance the WYSIWYG HTML editor is a c
 field. Formatters are alternate shapes that can be used to render a field on the front end, for instance
 a `Link` field could be rendered as a Youtube video player.
 
-### Model Class
+### Model class
 
 Create a class inheriting from `ContentField` that will represent the state of your field.
 Its content will be serialized as part of the content item.
@@ -366,7 +439,7 @@ This class needs to be registered in the DI like this:
 services.AddContentField<TextField>();
 ```
 
-### Display Driver
+### Display driver
 
 The display driver is the component that drives how the field is displayed on the front end, edited on
 the admin, updated and validated.
@@ -383,7 +456,7 @@ services.AddContentField<TextField>()
 
 This will register the display driver for use with all display modes and editors.
 
-## Creating Custom Display Modes
+## Creating custom display modes
 
 For each field, the convention is to create an alternate that can target different display modes. To provide
 a new choice in the list of available editors for a field, create a new shape template that matches this
@@ -393,7 +466,7 @@ This shape type will match a template file named `{FIELDTYPE}-{DISPLAYMODE}.Disp
 
 This template will need to render an `<option>` tag. Here is an example for a Header display mode options on the Text Field:
 
-``` html
+```html
 @{
     string currentDisplayMode = Model.DisplayMode;
 }
@@ -405,7 +478,7 @@ represented by a template file named `{FIELDTYPE}-{DISPLAYMODE}.Display.cshtml`.
 
 For instance, the filename for the Header Display Mode on the Text Field is named `TextField-Header.Display.cshtml`.
 
-## Creating Custom Editors
+## Creating custom editors
 
 For each field, the convention is to create an alternate that can target different editors. To provide
 a new choice in the list of available editors for a field, create a new shape template that matches this
@@ -414,7 +487,7 @@ This shape type will match a template file named `{FIELDTYPE}-{EDITORNAME}.Optio
 
 This template will need to render an `<option>` tag. Here is an example for a Wysiwyg options on the Html Field:
 
-``` html
+```html
 @{
     string currentEditor = Model.Editor;
 }
@@ -426,7 +499,7 @@ represented by a template file named `{FIELDTYPE}-{EDITORNAME}.Edit.cshtml`.
 
 For instance the filename for the WYSIWYG editor on the Html Field is named `HtmlField-Wysiwyg.Edit.cshtml`.
 
-### Customising Display Driver Registration
+### Customising display driver registration
 
 For both Display Modes and Editors you can customise the Display Driver that will be resolved for the particular mode.
 
@@ -476,11 +549,14 @@ services.AddContentField<TextField>()
 This example will alter the registration for the `TextFieldDisplayDriver` to resolve for all editors except the custom editor,
 and register `MyCustomTextFieldDisplayDriver` to resolve for only the custom editor.
 
-!!! note
-    When an existing driver also matches your custom display mode or editor, you must alter its registration.
-    Your module must declare a dependency in `Manifest.cs` on the feature that provides the field
-    (`OrchardCore.Taxonomies` in the Taxonomy example). This makes your module's `Startup.cs` run after the provider's
-    startup and allows your registration to override the original predicate.
+:::note
+
+When an existing driver also matches your custom display mode or editor, you must alter its registration.
+Your module must declare a dependency in `Manifest.cs` on the feature that provides the field
+(`OrchardCore.Taxonomies` in the Taxonomy example). This makes your module's `Startup.cs` run after the provider's
+startup and allows your registration to override the original predicate.
+
+:::
 
 ## Recipes
 
@@ -860,9 +936,9 @@ Example recipe snippet for creating fields:
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NDUjn5_KdEM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NDUjn5_KdEM" title="Orchard Core's content model: content types, parts, and fields - Dojo Course 3 (03)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bayT58i7DVY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bayT58i7DVY" title="Developing the basics of an Orchard Core content part and content type  - Dojo Course 3 (28)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 This video covers the text, number, date and yes-or-no fields.
 

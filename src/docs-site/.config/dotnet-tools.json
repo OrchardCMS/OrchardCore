@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "douze": {
+      "version": "0.6.1",
+      "commands": [
+        "douze"
+      ],
+      "rollForward": false
+    }
+  }
+}

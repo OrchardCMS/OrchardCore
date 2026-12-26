@@ -12,7 +12,7 @@ You will build a custom theme which uses `TheAdmin` as a base theme.
 
 - An existing Orchard Core website that has already been set up.
 
-## Creating an Orchard Core Theme
+## Creating an Orchard Core theme
 
 Create an Orchard Core Theme following the [Create a theme](../../getting-started/theme.md) guide.
 
@@ -53,8 +53,11 @@ From the root of the folder containing both projects, run this command:
 
 `dotnet run --project .\MySite\MySite.csproj`
 
-!!! note
+:::note
+
 If you are using the development branch of the templates, run `dotnet restore .\MySite\MySite.csproj --source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json` before running the application
+
+:::
 
 Your application should now be running and contain the open ports:
 

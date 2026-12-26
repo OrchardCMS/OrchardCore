@@ -1,4 +1,10 @@
-# Indexing (`OrchardCore.Indexing`)
+---
+features:
+  OrchardCore.Indexing: Indexing
+  OrchardCore.Indexing.Worker: Indexing Worker
+---
+
+# Indexing
 
 The `Indexing` module provides a flexible and extensible infrastructure for indexing any kind of data in Orchard Core. It supports multiple index providers—including Lucene, Elasticsearch, and Azure AI Search—and is designed to be fully agnostic of specific data types.
 
@@ -6,8 +12,11 @@ At its core, the module maintains an **append-only log of indexing tasks**, wher
 
 Although often used to index content items, the system is **not limited to content**—you can index any kind of document, such as user records, products, or data from external APIs.
 
-!!! note
-    Content item indexing is implemented as a consumer of the core `Indexing` infrastructure. It is optional and does not constrain the indexing module to Orchard Core content items.
+:::note
+
+Content item indexing is implemented as a consumer of the core `Indexing` infrastructure. It is optional and does not constrain the indexing module to Orchard Core content items.
+
+:::
 
 ## Indexing UI
 
@@ -18,7 +27,7 @@ Starting with Orchard Core version 3, the module provides a unified user interfa
 * View provider-specific options
 * Configure which data types to index (for example, content types, if applicable)
 
-## Indexing Content Items
+## Indexing content items
 
 While the infrastructure is generic, the module includes built-in support for Orchard Core content items via the `Content` category.
 
@@ -30,7 +39,7 @@ When enabled, content item indexing uses the append-only task log to track chang
 
 This event-log-style system encourages loose coupling between the indexing infrastructure and content consumers.
 
-### Keeping the Indexes up to Date on Several Servers
+### Keeping the indexes up to date on several servers
 
 The **Indexing Worker** feature keeps the content indexes up to date with its **Indexes Content Updater** background task, which runs every minute on each server. What it does depends on where the provider of an index keeps it:
 
@@ -50,7 +59,7 @@ services.Configure<IndexingOptions>(options =>
 
 The indexes of a provider that doesn't are considered shared.
 
-## Indexing Other Data (Custom Sources)
+## Indexing other data (custom sources)
 
 The indexing system supports **custom data sources** out of the box. You can index data from:
 
@@ -84,7 +93,7 @@ If you need UI integration, you can:
 
 ## Recipe steps
 
-### Create Index Profile step
+### Create index profile step
 
 Index profile can be created during recipe execution using the `IndexProfile` step.
 
@@ -116,10 +125,13 @@ Here is a sample step:
 }
 ```
 
-!!! note
-    To index Orchard Core content items, use the built-in `Content` category. This ensures full compatibility with the content indexing UI and configuration experience.
+:::note
 
-### Reset Index Profile Step
+To index Orchard Core content items, use the built-in `Content` category. This ensures full compatibility with the content indexing UI and configuration experience.
+
+:::
+
+### Reset index profile step
 
 Restarts the indexing process from the beginning to update current content items.
 
@@ -152,8 +164,7 @@ To reset all indices:
 }
 ```
 
-
-### rebuild Index Step
+### rebuild index step
 
 Rebuilds the indexing process from the beginning to update current content items.
 

@@ -1,4 +1,4 @@
-# Adding a Menu Item to the Admin Navigation from a Module
+# Adding a menu item to the admin navigation from a module
 
 The `INavigationProvider` interface is the entry point to every task related to handling admin navigation menu items.  
 In order to add menu items from your module you just need to create a class that implements that interface.
@@ -21,8 +21,12 @@ You can install the latest released templates using this command:
 
 ```dotnet new install OrchardCore.ProjectTemplates@3.0.1-*```
 
-!!! note
-    To use the development branch of the template add `--nuget-source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json`
+:::note
+
+To use the development branch of the template add `--nuget-source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json`
+
+:::
+
 
 Create an empty folder that will contain your site. Open a terminal, navigate to that folder and run this:
 
@@ -42,8 +46,12 @@ We also need a reference to the `OrchardCore.Admin` package in order to be able 
 
 ```dotnet add .\MyModule\MyModule.csproj package OrchardCore.Admin --version 3.0.1-*```
 
-!!! note
-    To use the development branch of the template add ` --source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json --version 3.0.1-*`
+:::note
+
+To use the development branch of the template add ` --source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json --version 3.0.1-*`
+
+:::
+
 
 ## Adding our controller and views
 
@@ -79,9 +87,12 @@ public sealed class DemoNavController : Controller
 }
 ```
 
-!!! tip
-   The `[Admin]` attribute ensures the controller is using the Admin theme and users have the permission to access it.  
-   Another way to have this behavior would have been to name this class `AdminController`.
+:::tip
+
+The `[Admin]` attribute ensures the controller is using the Admin theme and users have the permission to access it.  
+Another way to have this behavior would have been to name this class `AdminController`.
+
+:::
 
 ### Adding the views
 
@@ -145,8 +156,11 @@ public sealed class AdminMenu : INavigationProvider
 }
 ```
 
-!!! note
-    We suggest to use the `PrefixPosition` extension method for the second parameter (`position`) if you want to keep an alphabetical sort when the strings will be translated in other languages.
+:::note
+
+We suggest to use the `PrefixPosition` extension method for the second parameter (`position`) if you want to keep an alphabetical sort when the strings will be translated in other languages.
+
+:::
 
 ### Positioning menu items
 
@@ -161,11 +175,17 @@ start  <  before  <  numbers  <  after  <  free-text (PrefixPosition)  <  end
 - **`PrefixPosition()`** produces a **non-numeric** value that alphabetizes an item against its siblings (surviving translation). Because it is not a number, it sorts **after `after`**. This is exactly what you want for leaf items in a shared submenu (they line up alphabetically after any pinned, numbered items), which is why the guide uses it above.
 - **`start` / `end`** are true terminals: `start` sorts before *everything* (including `before`), and `end` sorts after *everything* (including `PrefixPosition()` values). They also support sub-ordering (`"end.50"` before `"end.100"`).
 
-!!! warning "`after` is not the last position; `end` is"
-    Because `PrefixPosition()` values sort after `after`, an item positioned with `"after"` (or `"after.100"`) is **not** guaranteed to be last — any sibling using `PrefixPosition()` will come after it. If you need an item to be genuinely first or last regardless of its siblings, use `start` / `end` instead of `before` / `after`. For this reason the built-in **Settings** and **Tools** top-level menus use `"end.100"` and `"end.50"`, so custom top-level items added with `PrefixPosition()` appear *before* them.
+:::warning[after is not the last position; end is]
 
-!!! tip
-    For a **top-level** menu item you almost always want a deterministic slot, so prefer a numeric or `end`/`start` position over `PrefixPosition()`. Reserve `PrefixPosition()` for the leaf items inside a submenu, where alphabetical ordering is the goal.
+Because `PrefixPosition()` values sort after `after`, an item positioned with `"after"` (or `"after.100"`) is **not** guaranteed to be last — any sibling using `PrefixPosition()` will come after it. If you need an item to be genuinely first or last regardless of its siblings, use `start` / `end` instead of `before` / `after`. For this reason the built-in **Settings** and **Tools** top-level menus use `"end.100"` and `"end.50"`, so custom top-level items added with `PrefixPosition()` appear *before* them.
+
+:::
+
+:::tip
+
+For a **top-level** menu item you almost always want a deterministic slot, so prefer a numeric or `end`/`start` position over `PrefixPosition()`. Reserve `PrefixPosition()` for the leaf items inside a submenu, where alphabetical ordering is the goal.
+
+:::
 
 Then you have to register this service in the `Startup.cs` file of the module.
 
@@ -187,8 +207,11 @@ From the root of the folder containing both projects, run this command:
 
 `dotnet run --project .\MySite\MySite.csproj`
 
-!!! note
-    If you are using the development branch of the templates, run `dotnet restore .\MySite\MySite.csproj --source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json` before running the application
+:::note
+
+If you are using the development branch of the templates, run `dotnet restore .\MySite\MySite.csproj --source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json` before running the application
+
+:::
 
 Your application should now be running and contain the open ports:
 

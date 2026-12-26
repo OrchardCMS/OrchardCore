@@ -23,7 +23,7 @@ A string that is a whole sentence (a hint, a description, a message) ends with a
 
 Keep the casing of acronyms, product names and technical terms in both casings: `URL`, `API`, `HTML`, `JSON`, `SQL`, `HTTP`, `ID`, `SMS`, `OpenID Connect`, `Azure AI Search`, `Elasticsearch`, `Lucene`, `GraphQL`, `JavaScript`, `GitHub`, `Liquid`, `Razor`, `Orchard Core`.
 
-- Write **API key**, **Link URL** and **Client ID**, never *Api key*, *Link Url* or *Client Id*.
+- Write **API key**, **Link URL** and **Client ID**, never *API key*, *Link URL* or *Client ID*.
 - Write **JavaScript**, never *Javascript*.
 - Write "and", never an ampersand (`&`, `&amp;`): `Save and configure`, not `Save & Configure`. A product or proper name that contains one is the only exception.
 - Leave placeholders (`{0}`), HTML and format strings as they are. In a Title Case string, a placeholder keeps its position: `Set {0} Property`.

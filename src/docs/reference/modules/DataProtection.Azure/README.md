@@ -1,4 +1,9 @@
-# Data Protection (Azure Storage) (`OrchardCore.DataProtection.Azure`)
+---
+features:
+  OrchardCore.DataProtection.Azure: Distributed Data Protection (Azure Storage)
+---
+
+# Data protection (Azure Storage)
 
 ## Purpose
 
@@ -27,7 +32,7 @@ These settings need to be available to the `IShellConfiguration` implementation.
 }
 ```
 
-### Configuration Options
+### Configuration options
 
 - **ConnectionString**: The Azure Storage account connection string (required)
 - **ContainerName**: The name of the Azure Blob container (defaults to "dataprotection"). It must be a valid DNS name and conform to Azure container naming rules, e.g. lowercase only.
@@ -42,15 +47,18 @@ dataprotection/Sites/tenant_name/DataProtectionKeys.xml
 
 During `Startup` if `CreateContainer` is set to `true`, Data Protection will check if the container exists and create it if it doesn't. Set `CreateContainer` to `false` to disable this check if your container already exists.
 
-## Advanced Configuration with Liquid Templating
+## Advanced configuration with Liquid templating
 
 Optionally you may use Liquid templating to further configure Data Protection.
 The `ShellSettings` property is made available to the Liquid template.
 The `ContainerName` property and the `BlobName` property are the only templatable properties.
 If not supplied the `BlobName` will automatically default to a folder per tenant configuration, i.e. `Sites/tenant_name/DataProtectionKeys.xml`
 
-!!! note
-    When templating the `ContainerName` using `{{ ShellSettings.Name }}`, the tenant's name will be automatically lowercased. However, you must also make sure the `ContainerName` conforms to other Azure Blob naming conventions as set out in Azure's documentation.
+:::note
+
+When templating the `ContainerName` using `{{ ShellSettings.Name }}`, the tenant's name will be automatically lowercased. However, you must also make sure the `ContainerName` conforms to other Azure Blob naming conventions as set out in Azure's documentation.
+
+:::
 
 ### Configuring a container per tenant
 
@@ -71,10 +79,13 @@ For more granular isolation, you can configure a separate container for each ten
 }
 ```
 
-!!! note
-    Only the default Liquid filters and tags are available during parsing of the Liquid template. Extra filters like `slugify` will not be available.
+:::note
 
-Refer also to the [Configuration Section](../Configuration/README.md).
+Only the default Liquid filters and tags are available during parsing of the Liquid template. Extra filters like `slugify` will not be available.
+
+:::
+
+Refer also to the [Configuration section](../Configuration/README.md).
 
 ## Video
 

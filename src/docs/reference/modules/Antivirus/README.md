@@ -1,8 +1,15 @@
-# Antivirus (`OrchardCore.Antivirus`)
+---
+features:
+  OrchardCore.Antivirus.ClamAV: ClamAV Antivirus Scanner
+---
+
+# Antivirus
 
 The Antivirus module provides features that inspect uploaded files before Orchard Core stores or imports them permanently.
 
-## ClamAV feature (`OrchardCore.Antivirus.ClamAV`)
+## ClamAV feature {#clamav-feature-orchardcoreantivirusclamav}
+
+**Feature ID:** `OrchardCore.Antivirus.ClamAV`
 
 The ClamAV feature scans files with a `clamd` service before Orchard Core stores or imports them.
 
@@ -52,7 +59,7 @@ If the feature is enabled without a valid ClamAV connection, uploads are rejecte
 
 This feature integrates with the shared file upload security pipeline through `IFileEventHandler`, so uploads can be rejected before Orchard Core stores them permanently.
 
-See [File Upload Security](../../core/file-upload-security.md) for the canonical guidance on invoking `FileCreationService` in custom upload flows and aborting rejected files before they are stored.
+See [File upload security](../../core/file-upload-security.md) for the canonical guidance on invoking `FileCreationService` in custom upload flows and aborting rejected files before they are stored.
 
 ### Notes
 

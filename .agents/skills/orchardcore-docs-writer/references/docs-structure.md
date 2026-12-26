@@ -2,27 +2,18 @@
 
 ## Toolchain
 
-- **MkDocs** with **Material for MkDocs** (`mkdocs-material`).
-- Config: `mkdocs.yml` at repo root (`site` settings, `theme`, `markdown_extensions`, `plugins`, `nav`).
-- `docs_dir: src/docs`. Custom theme overrides in `src/docs/theme`.
-- Dependencies: `src/docs/requirements.txt`:
+- **Douze**, in `src/docs-site`. The pages are outside of it, in `src/docs`.
+- `douze.yml`: the steps of the build.
+- `_data/sidebars/`: the navigation, with a file per manual. `_data/versions.yml`: the versions and their addresses. `_data/redirects.yml`: the old addresses that no page can list. `_data/theme.yml`: the settings of the theme.
+- `_includes/`, `static/assets/`: what differs from the docs theme of Douze. `_includes/doc.html` adds the feature IDs, the links between the manuals and the authors.
+- `src/docs/**/_folder.yml`: the front matter shared by the pages of a folder, such as their menu.
 
-```
-mkdocs>=1.6.1
-mkdocs-material>=9.7.6
-mkdocs-git-authors-plugin>=0.10.0
-mkdocs-git-revision-date-localized-plugin>=1.5.3
-pymdown-extensions>=10.21.3
-mkdocs-exclude>=1.0.2
-mkdocs-redirects>=1.2.1
-```
-
-Commands (Python 3.11+):
+Commands, in `src/docs-site`, with the .NET SDK of `global.json`:
 
 ```bash
-pip install -r src/docs/requirements.txt
-python -m mkdocs serve   # local preview at http://127.0.0.1:8000
-python -m mkdocs build   # static output
+dotnet tool restore                      # once, installs Douze
+dotnet douze serve -s .. -w douze.yml    # preview on http://localhost:8080/en/latest/, updated as you save
+dotnet douze -s .. -w douze.yml          # static site in _site, as the pull request check does
 ```
 
 ## Directory map (`src/docs/`)
@@ -30,7 +21,6 @@ python -m mkdocs build   # static output
 | Folder | Contents |
 |--------|----------|
 | `README.md` | home / "About Orchard Core" |
-| `assets/` | images, logos |
 | `community/` | contributors, owners |
 | `contributing/` | contributing-code.md, contributing-documentation.md, code review, issues |
 | `getting-started/` | install, CMS setup, theme, dev tools |
@@ -40,90 +30,58 @@ python -m mkdocs build   # static output
 | `reference/glossary/`, `branding/`, `libraries/` | supporting reference |
 | `releases/` | per-version release notes |
 | `topics/` | deep-dive topics (content management, security, workflows, …) |
-| `theme/` | Material theme customizations |
 
-## Nav anatomy
+## Navigation
 
-`nav:` in `mkdocs.yml` is an explicit tree; each leaf is `Title: path`. Excerpt:
+The files of `src/docs-site/_data/sidebars` are explicit trees:
 
 ```yaml
-nav:
-  - About Orchard Core: README.md
-  - Getting started:
-      - Development Tools: getting-started/development-tools.md
-      - Create a CMS Web application: getting-started/README.md
-  - Guides:
-      - Follow the Guides: guides/README.md
-  - Key Topics:
-      - Manage your Content: topics/content-management/README.md
-  - Reference:
-      - Modules:
-          - Overview: reference/README.md
-          - CMS Modules:
-              - Content Types: reference/modules/ContentTypes/README.md
-              - Content Parts:
-                  - Title: reference/modules/Title/README.md
-          - Core Modules:
-              - Display Management: reference/modules/DisplayManagement/README.md
+- label: Getting started
+  link: /en/latest/user-manual/getting-started/ # its landing page, optional
+  icon: rocket
+  items:
+    - { label: Title, link: /en/latest/reference/modules/Title/ }
+    - { label: Commerce, link: "https://commerce.orchardcore.net/en/latest" } # another site
 ```
 
-Add a page by inserting `- Page Title: relative/path.md` under the correct parent. Pages absent from nav build with a warning and aren't reachable via the menu.
+Only the top-level entries have an `icon`. The name is a [Lucide](https://lucide.dev) icon in `src/docs-site/static/assets/icons`; to add one, copy its SVG there and add its `.oc-menu-icon--<name>` rule to `static/assets/site.css`.
 
-## Markdown extensions in use
-
-| Extension | Syntax |
-|-----------|--------|
-| Admonition | `!!! note` / `!!! warning` / `!!! tip` + indented body |
-| Superfences | language-tagged code fences |
-| Tabbed (alternate style) | `=== "Tab title"` then indented block |
-| Snippets | embed file fragments |
-| Tasklist | `- [ ]` / `- [x]` |
-| TOC | auto headings with anchor permalinks |
-
-Admonition example:
-
-```markdown
-!!! info
-    Looking for code contribution info? See contributing-code.md.
-```
-
-Tabbed example (blank line after the marker, 4-space indent):
-
-```markdown
-=== "App.razor.css"
-
-    ```css
-    html, body { font-family: Helvetica, Arial, sans-serif; }
-    ```
-```
+The build fails for a page that isn't in them, unless its front matter has `unlisted: true`.
 
 ## Module header convention
 
 ```markdown
-# <Display Name> (`OrchardCore.<Id>`)
+---
+features:
+  OrchardCore.<Id>: <Feature name in Manifest.cs>
+---
+
+# <Display Name>
 ```
 
-Examples: `# Title (`OrchardCore.Title`)`, `# Content Types (`OrchardCore.ContentTypes`)`, `# Audit Trail (`OrchardCore.AuditTrail`)`.
+The site shows the IDs under the title. List every feature of the module, with the ID and name in its `Manifest.cs`. A page about a library lists its NuGet packages under `packages` instead. IDs are never part of a title or a heading.
 
 ## Adding a new module's docs
 
 1. `src/docs/reference/modules/<Name>/README.md` — header + features, configuration, recipe steps, placement, migrations, demo videos as relevant.
 2. Link from `reference/modules/README.md`.
-3. `nav:` entry under the appropriate category in `mkdocs.yml`.
+3. Item under the appropriate category in `src/docs-site/_data/sidebars/latest-technical.yml`.
 4. Content part? also link from `reference/modules/ContentParts/README.md`.
 
 No manifest auto-linking — all references are manual.
 
 ## Redirects
 
-When moving/renaming a page, preserve inbound links via the `redirects` plugin in `mkdocs.yml`:
+When moving/renaming a page, preserve inbound links with its old address in its front matter. `aliases` starts from the folder that holds the page, `moved_from` from the root of the docs:
 
 ```yaml
-plugins:
-  - redirects:
-      redirect_maps:
-        'old/path/README.md': 'new/path/README.md'
+---
+aliases: ../old-folder/old-name/
+moved_from: /old-folder/old-name/
+---
 ```
+
+`src/docs-site/_data/redirects.yml` is for the pages that were removed.
 
 ## Contributing notes
 

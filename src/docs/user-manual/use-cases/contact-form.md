@@ -30,7 +30,7 @@ When it's done:
 | The feature **Email** (`OrchardCore.Email`) and an email provider feature: **SMTP Email Provider** (`OrchardCore.Email.Smtp`) or **Azure Communication Services Email** (`OrchardCore.Email.Azure`) | An administrator, in **Tools → Features** |
 | The details of your mail server (host, port, user name, password) or Azure Communication Services account | Your IT team or email provider |
 | A content type with a **Flow** part, such as **Page** in the Blog recipe | Already there with the Blog recipe; otherwise see [Content types](../content/content-types.md) |
-| The permissions *Manage Email Settings*, *Manage workflows*, and permission to create and publish pages | Your administrator; see [Roles and permissions](../getting-started/roles-and-permissions.md) |
+| The permissions *Manage email settings*, *Manage workflows*, and permission to create and publish pages | Your administrator; see [Roles and permissions](../getting-started/roles-and-permissions.md) |
 
 ## Set up email
 
@@ -60,7 +60,7 @@ The **Providers** tab lists a provider only once it's enabled and saved. Then se
 
 ## Build the contact page
 
-1. Open **Content → Content Items**.
+1. Open **Content → Content items**.
 2. Click **New**.
 3. Choose **Page**.
 4. Type **Contact** in **Title**.
@@ -138,7 +138,7 @@ A workflow runs only once it's published. See [Workflows](../forms-and-automatio
 
 ## Connect the form to the workflow
 
-1. Open the **Contact** page again (**Content → Content Items**, **Edit**).
+1. Open the **Contact** page again (**Content → Content items**, **Edit**).
 2. In the form widget, paste the workflow URL you copied into **Action**.
 3. Click **Publish**.
 

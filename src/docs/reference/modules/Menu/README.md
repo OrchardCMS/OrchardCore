@@ -1,14 +1,19 @@
-# Menu (`OrchardCore.Menu`)
+---
+features:
+  OrchardCore.Menu: Menu
+---
+
+# Menu
 
 The **Menus** admin navigation item is available to users who can list `Menu` content items. The `Edit_Menu` content-type permission also grants `ManageMenu`, allowing users who can edit menus to manage their menu items.
 
-## Rendering Menus
+## Rendering menus
 
 Menus can be rendered in your theme using either Razor tag helpers or Liquid. This section describes how to render a menu on the frontend of your site.
 
 Link menu items and HTML menu items validate their URLs when rendered, including items created through APIs or imported from older content. Unsafe URLs, such as `javascript:` links, are replaced with an empty URL on a rendering-only copy; the stored content item is not changed.
 
-### Razor Tag Helper
+### Razor tag helper
 
 In Razor views, you can use the `<menu>` tag helper to render a menu:
 
@@ -16,7 +21,7 @@ In Razor views, you can use the `<menu>` tag helper to render a menu:
 <menu alias="alias:main-menu" cache-id="main-menu" cache-fixed-duration="00:05:00" cache-tag="alias:main-menu" />
 ```
 
-#### Tag Helper Attributes
+#### Tag helper attributes
 
 | Attribute                | Description                                                                  |
 |--------------------------|------------------------------------------------------------------------------|
@@ -27,7 +32,7 @@ In Razor views, you can use the `<menu>` tag helper to render a menu:
 | `cache-fixed-duration`   | Optional. Fixed duration for caching (e.g., `00:05:00` for 5 minutes).       |
 | `cache-sliding-duration` | Optional. Sliding expiration duration for caching.                           |
 
-#### Example with Cache Context
+#### Example with cache context
 
 ```html
 <menu alias="alias:main-menu" cache-id="main-menu" cache-fixed-duration="00:05:00" cache-tag="alias:main-menu" cache-context="user.roles" />
@@ -43,7 +48,7 @@ In Liquid templates, you can use the `shape` tag to render a menu:
 {% shape "menu", alias: "alias:main-menu", cache_id: "main-menu", cache_fixed_duration: "00:05:00", cache_tag: "alias:main-menu" %}
 ```
 
-#### Liquid Parameters
+#### Liquid parameters
 
 | Parameter                | Description                                                                  |
 |--------------------------|------------------------------------------------------------------------------|
@@ -54,7 +59,7 @@ In Liquid templates, you can use the `shape` tag to render a menu:
 | `cache_fixed_duration`   | Optional. Fixed duration for caching (e.g., `00:05:00` for 5 minutes).       |
 | `cache_sliding_duration` | Optional. Sliding expiration duration for caching.                           |
 
-#### Example with Cache Context
+#### Example with cache context {#example-with-cache-context_1}
 
 ```liquid
 {% shape "menu", alias: "alias:main-menu", cache_id: "main-menu", cache_fixed_duration: "00:05:00", cache_tag: "alias:main-menu", cache_context: "user.roles" %}
@@ -74,41 +79,49 @@ The `Menu` shape is used to render a Menu.
 | `Model.Items`          | The list of menu items shapes for the menu. These are shapes of type `MenuItem`.      |
 | `Model.Differentiator` | If defined, contains the formatted name of the menu (title). For instance `MainMenu`. |
 
-#### Menu Alternates
+#### Menu alternates
 
 | Definition               | Template         | Filename               |
 |--------------------------|------------------|------------------------|
 | `Menu__[Differentiator]` | `Menu__MainMenu` | `Menu-MainMenu.cshtml` |
 
-#### Menu Example
+#### Menu example
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    <nav>
-        <ul class="nav navbar-nav {{ Model.Classes | join: " " }}">
-            {% for item in Model.Items %}
-                {{ item | shape_render }}
-            {% endfor %}
-        </ul>
-    </nav>
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+<nav>
+    <ul class="nav navbar-nav {{ Model.Classes | join: " " }}">
+        {% for item in Model.Items %}
+            {{ item | shape_render }}
+        {% endfor %}
+    </ul>
+</nav>
+```
 
-    ``` html
-    @{
-        TagBuilder tag = Tag(Model, "ul");
-        tag.AddCssClass("nav navbar-nav");
+:::
 
-        foreach (var item in Model.Items)
-        {
-            tag.InnerHtml.AppendHtml(await DisplayAsync(item));
-        }
+:::tab[Razor]
+
+```html
+@{
+    TagBuilder tag = Tag(Model, "ul");
+    tag.AddCssClass("nav navbar-nav");
+
+    foreach (var item in Model.Items)
+    {
+        tag.InnerHtml.AppendHtml(await DisplayAsync(item));
     }
+}
 
-    @tag
-    ```
+@tag
+```
+
+:::
+
+::::
 
 ### `MenuItem`
 
@@ -122,7 +135,7 @@ The `MenuItem` shape is used to render a menu item.
 | `Model.Items`          | The list of sub menu items shapes. These are shapes of type `MenuItem`.       |
 | `Model.Differentiator` | If defined, contains the formatted name of the menu. For instance `MainMenu`. |
 
-#### MenuItem Alternates
+#### MenuItem alternates
 
 | Definition                                            | Template                                     | Filename                                        |
 |-------------------------------------------------------|----------------------------------------------|-------------------------------------------------|
@@ -134,59 +147,67 @@ The `MenuItem` shape is used to render a menu item.
 | `MenuItem__[MenuName]__[ContentType]`                 | `MenuItem__MainMenu__HtmlMenuItem`           | `MenuItem-MainMenu-HtmlMenuItem.cshtml`         |
 | `MenuItem__[MenuName]__[ContentType]__level__[level]` | `MenuItem__MainMenu__HtmlMenuItem__level__2` | `MenuItem-MainMenu-HtmlMenuItem-level-2.cshtml` |
 
-#### MenuItem Example
+#### MenuItem example
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    <li class="nav-item{% if Model.HasItems %} dropdown{% endif %}">
-        {% shape_clear_alternates Model %}
-        {% shape_type Model "MenuItemLink" %}
-        {{ Model | shape_render }}
-        {% if Model.HasItems %}
-        <div class="dropdown-menu">
-            {% for item in Model.Items %}
-            {{ item | shape_render }}
-            {% endfor %}
-        </div>
-        {% endif %}
-    </li>
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+<li class="nav-item{% if Model.HasItems %} dropdown{% endif %}">
+    {% shape_clear_alternates Model %}
+    {% shape_type Model "MenuItemLink" %}
+    {{ Model | shape_render }}
+    {% if Model.HasItems %}
+    <div class="dropdown-menu">
+        {% for item in Model.Items %}
+        {{ item | shape_render }}
+        {% endfor %}
+    </div>
+    {% endif %}
+</li>
+```
 
-    ``` html
-    @{
-        TagBuilder tag = Tag(Model, "li");
+:::
 
-        if ((bool)Model.HasItems)
-        {
-            tag.AddCssClass("dropdown");
-        }
+:::tab[Razor]
 
-        // Morphing the shape to keep Model untouched
-        Model.Metadata.Alternates.Clear();
-        Model.Metadata.Type = "MenuItemLink";
+```html
+@{
+    TagBuilder tag = Tag(Model, "li");
 
-        tag.InnerHtml.AppendHtml(await DisplayAsync(Model));
-
-        if ((bool)(Model.HasItems))
-        {
-            TagBuilder parentTag = Tag(Model, "div");
-            parentTag.AddCssClass("dropdown-menu");
-
-            foreach (var item in Model.Items)
-            {
-                item.ParentTag = parentTag;
-                parentTag.InnerHtml.AppendHtml(await DisplayAsync(item));
-            }
-
-            tag.InnerHtml.AppendHtml(parentTag);
-        }
+    if ((bool)Model.HasItems)
+    {
+        tag.AddCssClass("dropdown");
     }
 
-    @tag
-    ```
+    // Morphing the shape to keep Model untouched
+    Model.Metadata.Alternates.Clear();
+    Model.Metadata.Type = "MenuItemLink";
+
+    tag.InnerHtml.AppendHtml(await DisplayAsync(Model));
+
+    if ((bool)(Model.HasItems))
+    {
+        TagBuilder parentTag = Tag(Model, "div");
+        parentTag.AddCssClass("dropdown-menu");
+
+        foreach (var item in Model.Items)
+        {
+            item.ParentTag = parentTag;
+            parentTag.InnerHtml.AppendHtml(await DisplayAsync(item));
+        }
+
+        tag.InnerHtml.AppendHtml(parentTag);
+    }
+}
+
+@tag
+```
+
+:::
+
+::::
 
 ### `MenuItemLink`
 
@@ -202,7 +223,7 @@ available on the `MenuItem` shape are still available.
 | `Model.Items`          | The list of sub menu items shapes. These are shapes of type `MenuItem`.       |
 | `Model.Differentiator` | If defined, contains the formatted name of the menu. For instance `MainMenu`. |
 
-#### `MenuItemLink` Alternates
+#### `MenuItemLink` alternates
 
 | Definition                                                | Template                                         | Filename                                            |
 |-----------------------------------------------------------|--------------------------------------------------|-----------------------------------------------------|
@@ -214,39 +235,47 @@ available on the `MenuItem` shape are still available.
 | `MenuItemLink__[MenuName]__[ContentType]`                 | `MenuItemLink__MainMenu__HtmlMenuItem`           | `MenuItemLink-MainMenu-HtmlMenuItem.cshtml`         |
 | `MenuItemLink__[MenuName]__[ContentType]__level__[level]` | `MenuItemLink__MainMenu__HtmlMenuItem__level__2` | `MenuItemLink-MainMenu-HtmlMenuItem-level-2.cshtml` |
 
-#### `MenuItemLink` Example
+#### `MenuItemLink` example
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% assign link = Model.ContentItem.Content.LinkMenuItemPart %}
+:::tab[Liquid]
 
-    {% if Model.HasItems %}
-        <a href="{{ link.Url | href }}" class="nav-link dropdown-toggle">{{ link.Name }}<b class="caret"></b></a>
-    {% else %}
-        <a href="{{ link.Url | href }}" class="nav-link">{{ link.Name }}</a>
-    {% endif %}
-    ```
+```liquid
+{% assign link = Model.ContentItem.Content.LinkMenuItemPart %}
 
-=== "Razor"
+{% if Model.HasItems %}
+    <a href="{{ link.Url | href }}" class="nav-link dropdown-toggle">{{ link.Name }}<b class="caret"></b></a>
+{% else %}
+    <a href="{{ link.Url | href }}" class="nav-link">{{ link.Name }}</a>
+{% endif %}
+```
 
-    ``` html
-    @using OrchardCore.ContentManagement
+:::
 
-    @{
-        ContentItem contentItem = Model.ContentItem;
-        var link = contentItem.Content["LinkMenuItemPart"];
-    }
+:::tab[Razor]
 
-    if ((bool)(Model.HasItems))
-    {
-        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="@Url.Content((string)link.Url)">@link.Name<b class="caret"></b></a>
-    }
-    else
-    {
-        <a class="nav-link" href="@Url.Content((string)link.Url)">@link.Name</a>
-    }
-    ```
+```html
+@using OrchardCore.ContentManagement
+
+@{
+    ContentItem contentItem = Model.ContentItem;
+    var link = contentItem.Content["LinkMenuItemPart"];
+}
+
+if ((bool)(Model.HasItems))
+{
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="@Url.Content((string)link.Url)">@link.Name<b class="caret"></b></a>
+}
+else
+{
+    <a class="nav-link" href="@Url.Content((string)link.Url)">@link.Name</a>
+}
+```
+
+:::
+
+::::
 
 ## Editing menu items
 
@@ -263,7 +292,7 @@ The menu editor finds a menu item by its `ContentItemId`, so every menu item nee
 Some times you need to set a menu item as active if it is the currently displayed one.
 Because menus are cached, this must be done from javascript. OrchardCore.Menu module provides a script to help you with that.
 
-``` javascript
+```javascript
 function activateLinks(options,cb)
 ```
 
@@ -274,33 +303,16 @@ function activateLinks(options,cb)
 
 ### `activateLinks` usage in `Layout` file
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    ...
-    {% script at:"Foot", src:"~/OrchardCore.Menu/Scripts/activate-links.min.js", debug_src:"~/OrchardCore.Menu/Scripts/activate-links.js" %}
-    ...
-        <resources type="Footer" />
-    ...
-        <script>
-            (function ($) {
-                $('#mainNav').activateLinks({ selector: 'a', traverse: 2 }, function (items) {
-                    var parents = $(items).closest(".has-treeview")
-                    parents.addClass('menu-open');
-                });
-            })(jQuery);
-        </script>
-    ...
-    ```
+:::tab[Liquid]
 
-=== "Razor"
-
-    ``` html
-    ...
-    <script at="Foot" asp-src="~/OrchardCore.Menu/Scripts/activate-links.min.js" debug-src="~/OrchardCore.Menu/Scripts/activate-links.js"></script>
-    ...
+```liquid
+...
+{% script at:"Foot", src:"~/OrchardCore.Menu/Scripts/activate-links.min.js", debug_src:"~/OrchardCore.Menu/Scripts/activate-links.js" %}
+...
     <resources type="Footer" />
-    ...
+...
     <script>
         (function ($) {
             $('#mainNav').activateLinks({ selector: 'a', traverse: 2 }, function (items) {
@@ -309,8 +321,33 @@ function activateLinks(options,cb)
             });
         })(jQuery);
     </script>
-    ...
-    ```
+...
+```
+
+:::
+
+:::tab[Razor]
+
+```html
+...
+<script at="Foot" asp-src="~/OrchardCore.Menu/Scripts/activate-links.min.js" debug-src="~/OrchardCore.Menu/Scripts/activate-links.js"></script>
+...
+<resources type="Footer" />
+...
+<script>
+    (function ($) {
+        $('#mainNav').activateLinks({ selector: 'a', traverse: 2 }, function (items) {
+            var parents = $(items).closest(".has-treeview")
+            parents.addClass('menu-open');
+        });
+    })(jQuery);
+</script>
+...
+```
+
+:::
+
+::::
 
 ## CREDITS
 
@@ -321,9 +358,9 @@ License: MIT
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/mOhbqHKd_CI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/mOhbqHKd_CI" title="Content Picker Menu Item - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/R_Z6gPoAfHE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/R_Z6gPoAfHE" title="Menus and navigation in Orchard Core - Dojo Course 3 (09)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video builds the navigation of a site with menus.
 

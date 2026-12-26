@@ -18,7 +18,7 @@ The principles are the same, but in prior versions, the attribute constructors w
 
 We also had a requirement that our assembly versions, in particular, are bumped during the build targets, so we wanted that to happen before being relayed into the _Orchard Core_ targets. Consult with the [Microsoft `MSBuild` documentation](https://docs.microsoft.com/en-us/visualstudio/msbuild) for broader details concerning the build properties that are available.
 
-## MSBuild Item Lists
+## MSBuild item lists
 
 There are several items you may be interested in, depending on your projects, i.e. whether _Module_, _Theme_, and/or any _Features_. There are also a couple of properties that we use during the _Orchard Core_ targets. Obviously, one would not specify all of these in the same project, but for documentation brevity, are enumerated here. There are [some caveats](#some-caveats) to mention, but overall, these are the attributes of interest.
 
@@ -83,9 +83,9 @@ With all _properties_ described as follows.
 | `Version`                 | `string`              | Optional, recommended, semantic versioning text, defaults to `"0.0"`.                                                                                         |
 | `Dependencies`            | `list`                | Optional, semi-colon delimited list of _Module Identifier_ dependencies. <sup>3</sup>                                                                         |
 | `Tags`                    | `list`                | Optional, semi-colon delimited list of tags. <sup>3</sup>                                                                                                     |
-| `DefaultTenant`           | `bool` <sup>1</sup>   | Optional, Boolean, `true                                                                                                                                      |false`, defaults to`false`.|
-| `AlwaysEnabled`           | `bool` <sup>1</sup>   | Optional, Boolean, `true                                                                                                                                      |false`, defaults to`false`.|
-| `EnabledByDependencyOnly` | `bool` <sup>1</sup>   | Optional, Boolean, `true                                                                                                                                      |false`, defaults to`false`.|
+| `DefaultTenant`           | `bool` <sup>1</sup>   | Optional, Boolean, `true\|false`, defaults to `false`.|
+| `AlwaysEnabled`           | `bool` <sup>1</sup>   | Optional, Boolean, `true\|false`, defaults to `false`.|
+| `EnabledByDependencyOnly` | `bool` <sup>1</sup>   | Optional, Boolean, `true\|false`, defaults to `false`.|
 
 <sup>[1] `MSBuild` relays all meta data as `string`, leaving authors to contend with either `string` or `object` type conversions i.e. either `int` or `bool`, which is fine for our purposes.</sup>
 <br/><sup>[2] Depending on the `Attribute` context, `ModuleAttribute` yields `"Module"`, `ThemeAttribute` yields `"Theme"` by default.</sup>
@@ -132,7 +132,7 @@ Per assembly, the following heuristics are detected by the _Orchard Core_ build 
 * A _Module_ and a _Theme_ may not both be defined
 * Any number of purely _Feature_ (i.e. non-_Module_ nor _Theme_) attributes may be defined
 
-## Drop the Manifest CSharp file
+## Drop the manifest CSharp file
 
 When you are happy with your `CSPROJ` item lists, then you may comment out the contents of the `Manifest.cs` file, or delete it altogether from your project, at your discretion.
 

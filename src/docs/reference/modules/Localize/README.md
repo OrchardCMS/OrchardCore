@@ -1,4 +1,11 @@
-# Localization (`OrchardCore.Localization`)
+---
+features:
+  OrchardCore.Localization: Localization
+  OrchardCore.Localization.ContentLanguageHeader: Content Language Header
+  OrchardCore.Localization.AdminCulturePicker: Admin Culture Picker
+---
+
+# Localization
 
 This module provides the infrastructure necessary to support the PO (Portable Object) localization file format.  
 It also supports plural forms.
@@ -97,10 +104,13 @@ PO files are found at these locations:
 It is suggested to put your localization files in the `/Localization/` folder if you are using Docker.
 Especially if mounting a volume at `/App_Data/`, as mounting hides pre-existing files.
 
-!!! note
-    If you edit a .po file, you need to restart the application to make your change effective.
+:::note
 
-### Publishing Localization files
+If you edit a .po file, you need to restart the application to make your change effective.
+
+:::
+
+### Publishing localization files
 
 The PO files need to be included in the publish output directory.
 Add the following configurations to your `[Web Project].csproj` file to include them as Content.
@@ -113,10 +123,13 @@ Add the following configurations to your `[Web Project].csproj` file to include 
   </ItemGroup>
 ```
 
-!!! note
-    Translation files can be provided by a module, in that case they are embedded automatically in the module assembly unless Visual Studio added some bad item groups in the project file.
+:::note
 
-## Recipe Step
+Translation files can be provided by a module, in that case they are embedded automatically in the module assembly unless Visual Studio added some bad item groups in the project file.
+
+:::
+
+## Recipe step
 
 Cultures can be added during recipes using the settings step. Here is a sample step:
 
@@ -148,7 +161,7 @@ To prevent entries in different PO files from overriding each other, they define
 For instance two views could use the string named `Hello` but they might have different translation. It's then necessary to
 provide two entries and specify which _context_ is associated with each translation. In this case each view name is a context.
 
-### From a View
+### From a view
 
 The context string must match the view location up to the module folder.
 
@@ -156,7 +169,7 @@ The context string must match the view location up to the module folder.
 
 Assuming the view's path is `TheAdmin\Views\Layout.cshtml`.
 
-#### PO File
+#### PO file
 
 ```
 msgctxt "TheAdmin.Views.Layout"
@@ -164,7 +177,7 @@ msgid "Hello"
 msgstr "Bonjour"
 ```
 
-### From a Service
+### From a service
 
 The context string must match the full name of the type the localizer is injecting in.
 
@@ -190,7 +203,7 @@ namespace MyNamespace
 }
 ```
 
-#### PO file
+#### PO file {#po-file_1}
 
 ```
 msgctxt "MyNamespace.MyService"
@@ -232,7 +245,7 @@ public void DoSomething()
 
 Here, `S` uses `MyNamespace.MyService` as above, while `_sharedLocalizer` uses the following PO entry for the same message:
 
-```po
+```text
 msgctxt "MySharedContext"
 msgid "Hello"
 msgstr "Salut"
@@ -254,7 +267,7 @@ Prefer `LocalizationSource.Create<T>(value)` when the source type can be a gener
 
 `Value` is the original text, used as the PO `msgid`. `Type` supplies the localizer's context, just as with `IStringLocalizer<MyPermissions>` or `IHtmlLocalizer<MyPermissions>`. For example:
 
-```po
+```text
 msgctxt "MyModule.MyPermissions"
 msgid "Manage widgets"
 msgstr "Gérer les widgets"
@@ -281,8 +294,11 @@ var translated = htmlLocalizerFactory.Localize(welcome, userName);
 
 With string localization, no formatting is applied when no arguments are supplied. HTML localization follows `LocalizedHtmlString`'s composite formatting rules when rendered: supply arguments for placeholders and escape literal braces as `{{` and `}}`. A source constructed without a type, for example `LocalizationSource.Create("Hello")`, has no PO context: the factory extensions return the original value, with any supplied arguments applied. A null source produces a null result.
 
-!!! warning
-    Use HTML localization only for trusted translation markup. It does not encode the translation itself. For plain labels, permission descriptions, attributes, and other text, use string localization and retain the rendering layer's encoding.
+:::warning
+
+Use HTML localization only for trusted translation markup. It does not encode the translation itself. For plain labels, permission descriptions, attributes, and other text, use string localization and retain the rendering layer's encoding.
+
+:::
 
 A `LocalizationSource` is a static declaration owned by code, not data, so it is never serialized or deserialized: its source type can't be serialized, and creating a type from a name read from a document isn't safe. The serializers of Orchard Core enforce this in the JSON contract: the documents saved by YesSql, `JOptions`, MVC and SignalR remove every property that holds a `LocalizationSource`, or an array, a collection or a dictionary of sources, with `LocalizationSourceJsonModifier` of `OrchardCore.Json.Serialization`, so it is neither written nor read, even from a document that still has the value. Add the same exclusion to your own `JsonSerializerOptions` with `options.IgnoreLocalizationSources()` from `OrchardCore.Json.Extensions`. Also mark every instance property of this type with `[JsonIgnore]`, for example on a descriptor, a deployment step or a model, so it stays out of any other serializer. `System.Text.Json` doesn't apply the attribute of a base property to an override, so repeat `[JsonIgnore]` on each override. Static properties are not serialized and don't need it. Read the source from code instead of persisting it.
 
@@ -305,7 +321,7 @@ internal static class MyModuleLocalizationSources
 }
 ```
 
-```po
+```text
 msgctxt "OrchardCore.Localization.CommonLocalizationSources"
 msgid "Content Management"
 msgstr "Gestion du contenu"
@@ -341,7 +357,7 @@ Use the feature's own source for similar wording with a feature-specific meaning
 
 For example, the search command uses a different PO entry from the search category:
 
-```po
+```text
 msgctxt "OrchardCore.Localization.CommonLocalizationSources.Commands"
 msgid "Search"
 msgstr ""
@@ -357,8 +373,11 @@ Resolve sources at display time with the current tenant's `IStringLocalizerFacto
 <button type="submit">@Localize(CommonLocalizationSources.Save)</button>
 ```
 
-!!! warning
-    Replacing a view- or class-local string with a shared source changes its PO context. Copy existing translations to the appropriate shared context and regenerate the affected POT templates. Keeping the English text unchanged does not preserve its old translation identity.
+:::warning
+
+Replacing a view- or class-local string with a shared source changes its PO context. Copy existing translations to the appropriate shared context and regenerate the affected POT templates. Keeping the English text unchanged does not preserve its old translation identity.
+
+:::
 
 ### Analyzer rules
 
@@ -384,7 +403,7 @@ It is necessary to reference the `OrchardCore.Localization.Abstractions` package
 
 The translations of a PO file select their plural form with the `Plural-Forms` header of the file, when it has one:
 
-```po
+```text
 msgid ""
 msgstr ""
 "Language: cs\n"
@@ -445,8 +464,11 @@ CLDR's [component-specific parent locales](https://unicode.org/reports/tr35/tr35
 
 #### Migrating plural catalogs
 
-!!! warning
-    PO catalogs with a valid `Plural-Forms` header keep selecting their translations with their own rule, whatever the rules of the provider. Review the catalogs without a header, as the provider selects their `msgstr[index]` translations. When adopting the rules of the provider in a catalog, update both the `Plural-Forms` header and every affected entry's `msgstr[index]` translations. Missing indexes throw `PluralFormNotFoundException`; a complete but differently ordered catalog can silently select the wrong translation. Do not automatically reorder translations or invent translations for new categories. Additional or legacy rules can be supplied through `IPluralRuleProvider`.
+:::warning
+
+PO catalogs with a valid `Plural-Forms` header keep selecting their translations with their own rule, whatever the rules of the provider. Review the catalogs without a header, as the provider selects their `msgstr[index]` translations. When adopting the rules of the provider in a catalog, update both the `Plural-Forms` header and every affected entry's `msgstr[index]` translations. Missing indexes throw `PluralFormNotFoundException`; a complete but differently ordered catalog can silently select the wrong translation. Do not automatically reorder translations or invent translations for new categories. Additional or legacy rules can be supplied through `IPluralRuleProvider`.
+
+:::
 
 In particular, for catalogs using the rules of the provider:
 
@@ -459,12 +481,12 @@ In particular, for catalogs using the rules of the provider:
 
 For nonnegative integer counts, matching PO headers are:
 
-```po
+```text
 # fr, pt, pt-BR, and Portuguese locales other than pt-PT
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : (n != 0 && n % 1000000 == 0) ? 2 : 1;\n"
 ```
 
-```po
+```text
 # ca, es, gl, it, lld, scn, vec, and pt-PT
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : (n != 0 && n % 1000000 == 0) ? 2 : 1;\n"
 ```
@@ -744,9 +766,11 @@ In this example
 * `"{0} books"` is the plural form
 * `count` will determine if the singular or plural form is used and will replace the {0} placeholder
 
-!!! warning
-    You should not hardcode a number in the singular or plural forms because different languages have different rules about when each form is used.
+:::warning
 
+You should not hardcode a number in the singular or plural forms because different languages have different rules about when each form is used.
+
+:::
 
 ### Pluralizing a deferred `LocalizationSource`
 
@@ -797,7 +821,7 @@ In Liquid, the `t` filter accepts named arguments, which are passed as format ar
 
 Both examples produce the same template entry, besides its context:
 
-```po
+```text
 #. Relative date shown for future dates.
 #. Format arguments: {0}: years
 #, csharp-format
@@ -832,7 +856,7 @@ return H.Plural(Arg("hours", time.Hours, 0, 23), "1 hour ago", "{0} hours ago");
 var text = stringLocalizerFactory.Plural(Arg("days", days, 1, 7), DaysSource, "{0} days");
 ```
 
-```po
+```text
 #. Format arguments: {0}: hours
 #, csharp-format, range: 0..23
 msgctxt "OrchardCore.DisplayManagement.Shapes.DateTimeShapes"
@@ -936,8 +960,11 @@ public LocalizedString Forward(IStringLocalizer localizer, string name)
 
 Apply the attribute to a class or method to exclude localization calls and extraction diagnostics inside that declaration, including nested declarations and lambdas. A marked partial class is excluded across all its parts. The attribute is not inherited by derived classes or overriding methods. Calls from unmarked application code to marked helper methods are still extracted. Only mark infrastructure that forwards caller-supplied keys; dynamic keys in application code continue to produce diagnostics.
 
-!!! note
-    Templates are source templates, not translated PO files. They do not change runtime translation lookup. Dynamic keys or unresolved contexts produce diagnostics rather than guessed entries. Direct JavaScript extraction and runtime translation overrides are not included.
+:::note
+
+Templates are source templates, not translated PO files. They do not change runtime translation lookup. Dynamic keys or unresolved contexts produce diagnostics rather than guessed entries. Direct JavaScript extraction and runtime translation overrides are not included.
+
+:::
 
 ### Export translation templates for localization platforms
 
@@ -964,17 +991,17 @@ For Crowdin or a similar service:
 3. Configure the platform to export translated PO files for each culture.
 4. Download the PO files into one of the [PO files locations](#po-files-locations) supported by Orchard Core and deploy them with the application.
 
-## JavaScript Localization
+## JavaScript localization
 
-See [JavaScript Localization (`IJSLocalizer`)](javascript-localization.md) for guidance on exposing PO-file-backed translations to JavaScript / TypeScript assets.
+See [JavaScript localization (`IJSLocalizer`)](javascript-localization.md) for guidance on exposing PO-file-backed translations to JavaScript / TypeScript assets.
 
 ## Liquid filters
 
-For more information on using locaization filters in Liquid templates, see the [Liquid Localization filters documentation](../Liquid/README.md#localization-filters).
+For more information on using locaization filters in Liquid templates, see the [Liquid localization filters documentation](../Liquid/README.md#localization-filters).
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="Creating a multi-language Orchard Core site with Content Localization - Dojo Course 3 (18)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video takes a tour of the admin: its menu, its search and its main screens.
 
@@ -1016,7 +1043,7 @@ This video builds a multilingual site with cultures, translations and a culture 
 <!-- video:build-a-multilingual-site -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MSiqqhyG7sw" title="Build a Multilingual Site: Cultures, Translations and a Picker" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Recipe Configuration
+## Recipe configuration
 
 Localization settings can be configured using the `Settings` recipe step:
 

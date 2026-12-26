@@ -1,8 +1,13 @@
-# Email (`OrchardCore.Email.Smtp`)
+---
+features:
+  OrchardCore.Email.Smtp: SMTP Email Provider
+---
+
+# SMTP email
 
 This module provides an Email provider for sending emails through the Simple Mail Transfer Protocol (SMTP).
 
-## Simple Mail Transfer Protocol (SMTP) Settings
+## Simple mail transfer protocol (SMTP) settings
 
 To enable the `SMTP` provider, navigate to **Settings → Communication → Email**. Click on the `SMTP` tab, click the Enable checkbox, and provide your SMTP configuration. Then in the `Providers` tab, select SMTP as your default provider.
 
@@ -25,10 +30,13 @@ Here are the available SMTP settings
 | `ProxyHost`               | The proxy server.                                                                                                                   |
 | `ProxyPort`               | The proxy port number.                                                                                                              |
 
-!!! note
-    You must configure `ProxyHost` and `ProxyPort` if the SMTP server runs through a proxy server.
+:::note
 
-## Default Simple Mail Transfer Protocol (SMTP) Configuration
+You must configure `ProxyHost` and `ProxyPort` if the SMTP server runs through a proxy server.
+
+:::
+
+## Default simple mail transfer protocol (SMTP) configuration
 
 You may configure the Default SMTP provider by the configuration provider using the following settings:
 
@@ -92,17 +100,25 @@ To move the pickup directory outside the default tenant folder, set `PickupDirec
 
 For more information about configurations, please refer to [Configuration](../../modules/Configuration/README.md).
 
-!!! note
-    Configuration of the Default SMTP provider is not possible through Admin Settings. Utilize the configuration provider for the necessary setup. The provider will appear only if the configuration exists.
+:::note
 
-!!! tip
-    By default, `PickupDirectoryLocationBase` resolves from `{{ AppData }}\Sites\{{ ShellSettings.Name }}\Emails`. `{{ AppData }}` expands to the configured application data folder and `{{ ShellSettings.Name }}` expands to the current tenant name.
+Configuration of the Default SMTP provider is not possible through Admin Settings. Utilize the configuration provider for the necessary setup. The provider will appear only if the configuration exists.
 
-!!! warning
-    `PickupDirectoryLocation` is now restricted to `/` or subpaths under `PickupDirectoryLocationBase`. Invalid path characters, absolute paths, and navigation segments are not supported. If you previously used `PickupDirectoryLocation: "C:\\Emails"`, move that value to `PickupDirectoryLocationBase` and use `PickupDirectoryLocation: "/"` or a subfolder such as `"/Outbound"`.
+:::
 
+:::tip
 
-## Recipe Configuration
+By default, `PickupDirectoryLocationBase` resolves from `{{ AppData }}\Sites\{{ ShellSettings.Name }}\Emails`. `{{ AppData }}` expands to the configured application data folder and `{{ ShellSettings.Name }}` expands to the current tenant name.
+
+:::
+
+:::warning
+
+`PickupDirectoryLocation` is now restricted to `/` or subpaths under `PickupDirectoryLocationBase`. Invalid path characters, absolute paths, and navigation segments are not supported. If you previously used `PickupDirectoryLocation: "C:\\Emails"`, move that value to `PickupDirectoryLocationBase` and use `PickupDirectoryLocation: "/"` or a subfolder such as `"/Outbound"`.
+
+:::
+
+## Recipe configuration
 
 SMTP email settings can be configured using the `Settings` recipe step:
 

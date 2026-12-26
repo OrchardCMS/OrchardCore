@@ -1,4 +1,4 @@
-# Assets Manager
+# Assets manager
 
 Based on [Concurrently](https://github.com/open-cli-tools/concurrently) the Orchard Core assets management tool is used for building, watching, hosting assets. It allows to use bundlers as [Parcel](https://parceljs.org/) [Vite](https://vite.dev/) and [Webpack](https://webpack.js.org/). This is a non-opiniated tool which allows to be extended for any asset compiler/bundler that someone may require in the future. Everything is written as ES6 modules (.mjs files).
 
@@ -25,23 +25,29 @@ Parcel is the easiest way to build assets so far as it doesn't require any confi
 
     Options 3-4 will automatically install the chosen version manager (if not already present), install the required Node.js version, enable corepack, and restart the build.
 
-    !!! warning "Windows - Terminal Restart Required"
-        On Windows, when installing **fnm** or **Volta** for the first time, their executable shims may not be immediately available on the PATH in your current terminal session. If you encounter this issue, you will see one of these messages:
-        
-        - `fnm was just installed but its shims are not yet on PATH in this terminal session.`
-        - `Volta was just installed but its shims are not yet on PATH in this terminal session.`
-        
-        **If you see this message, please restart your terminal** (close and reopen it), then run your command again (e.g., `yarn build`). This is a Windows-specific limitation and necessary only when first installing a version manager.
+    :::warning[Windows - Terminal restart required]
+
+    On Windows, when installing **fnm** or **Volta** for the first time, their executable shims may not be immediately available on the PATH in your current terminal session. If you encounter this issue, you will see one of these messages:
+
+    - `fnm was just installed but its shims are not yet on PATH in this terminal session.`
+    - `Volta was just installed but its shims are not yet on PATH in this terminal session.`
+
+    **If you see this message, please restart your terminal** (close and reopen it), then run your command again (e.g., `yarn build`). This is a Windows-specific limitation and necessary only when first installing a version manager.
+
+    :::
 
 2. From the root of the repository, run the following commands. Be sure to indeed run **exactly** these, and verify that the Yarn version matches the `packageManager` value in the root `package.json` (currently v4.13.x).
-    ```cmd
+    ```batch
     REM On Windows may require to run command shell with administrator privileges.
     corepack enable 
     yarn
     ```
 
-!!! danger
-    Some third-party distributors may not include Corepack by default, in particular if you install Node.js from your system package manager. If that happens, running `npm install -g corepack` before `corepack enable` should do the trick.
+:::danger
+
+Some third-party distributors may not include Corepack by default, in particular if you install Node.js from your system package manager. If that happens, running `npm install -g corepack` before `corepack enable` should do the trick.
+
+:::
 
 ## Building assets if you change an SCSS, JS, or TS/TSX file
 
@@ -68,7 +74,7 @@ Alternatively, if you make a lot of changes during development that you want to 
 - Concurrently will retry building up to 3 times making CI build less prone to fail.
 - All tasks can be run from within Visual Studio with the [Task Runner Explorer extension](https://marketplace.visualstudio.com/items?itemName=MadsKristensen.TaskRunnerExplorer).
 
-## Random Notes
+## Random notes
 
 - The copy task does not watch for file changes and the watch commands do not copy files. The build command will copy files.
 - Use dry-run to see a log of which files are being copied and which asset files we have in the solution.
@@ -94,7 +100,6 @@ Runs the Parcel bundler.
 ]
 ```
 
-
 The `source` property must be the entry point passed to the parcel bundler.
 
 The `dest` property must be a folder. This is because parcel will usually output multiple files.
@@ -103,7 +108,7 @@ The `tags` property can be a string or an array of strings.
 
 You can also pass an `options` object that override parcel options.  
 
-### Parcel Bundling
+### Parcel bundling
 
 It is possible to bundle apps together when using Parcel by using the "bundleEntrypoint" param in the Assets.json file. This allows to bundle different apps together in your app even though they are not standing in the same directory. These files will be compiled in the folder set in your build.config.mjs file standing at the root of the solution. When using bundleEntrypoint parameter there is no need to set the `dest` param.
 
@@ -133,7 +138,7 @@ Parcel bundleEntrypoint parameter:
 
 For javascript files Parcel will create a .min.js file for you along with a .map file. The .min.js is created for use in production as it doesn't reference the .map file. Using the ResourceManagementOptionsConfiguration you will want to set it this way:
 
-```C#
+```csharp
     _manifest
         .DefineScript("admin")
         .SetDependencies("bootstrap", "admin-main", "theme-manager", "jQuery", "Sortable")
@@ -160,19 +165,19 @@ Example of Assets.json config file:
 
 The source property must be the root folder of your Vite app where your vite.config.ts or .js file stands.
 
-#### Getting Started with Vite
+#### Getting started with Vite
 
 Create a new module or theme in Orchard Core. This module or theme needs to have a /Assets folder.
 In this /Assets folder we will create a boilerplate Vue app using this command:
 
-```cmd
+```batch
 cd src/OrchardCore.Modules/path-to-your-module/Assets
 yarn create vite
 ```
 
 Here is an example of a Vue app using Typescript:
 
-```cmd
+```batch
 ➤ YN0000: · Yarn 4.13.0
 ➤ YN0000: · Yarn 4.13.0
 ➤ YN0000: ┌ Resolution step
@@ -252,17 +257,17 @@ yarn host -n my-vue-app
 
 Alternatively, execute Vite watcher:
 
-```cmd
+```batch
 yarn watch -n my-vue-app
 ```
 
 Or simply build that Vite app:
 
-```cmd
+```batch
 yarn build -n my-vue-app
 ```
 
-#### Minification and Source Maps
+#### Minification and source maps
 
 The asset manager automatically applies the `orchard-minify` Vite plugin during `build` and `watch` commands. This plugin runs after Vite writes the bundle and produces output files that follow the Orchard Core asset convention:
 
@@ -346,7 +351,7 @@ The scripts keys must match the command used to start the pipeline. If you start
 
 Allows to copy files.
 
-#### Single Source (String)
+#### Single source (string)
 ```json
 [
   {
@@ -365,7 +370,7 @@ Allows to copy files.
 ]
 ```
 
-#### Multiple Sources (Array)
+#### Multiple sources (array)
 
 Consolidate multiple copy operations into a single entry:
 
@@ -400,9 +405,9 @@ Consolidate multiple copy operations into a single entry:
 - The `dest` should always be a folder (we do not support renaming files)
 - You can use the `dry-run` task to preview where files will be copied
 
-#### Important Notes
+#### Important notes
 
-##### Base Folder Detection
+##### Base folder detection
 
 When using `**` in a source pattern, the base folder is auto-detected:
 
@@ -416,7 +421,7 @@ When using `**` in a source pattern, the base folder is auto-detected:
 - Files are copied relative to this base folder
 - Example: `dist/css/bootstrap.css` → `{dest}/css/bootstrap.css`
 
-##### Mixing Patterns
+##### Mixing patterns
 
 You can mix different pattern types in the same array:
 
@@ -430,7 +435,7 @@ You can mix different pattern types in the same array:
 }
 ```
 
-##### Default Destination
+##### Default destination
 
 If `dest` is not specified, the default destination is determined from tags and file extension of the **first source**:
 
@@ -519,11 +524,11 @@ The source field must be an array of files.
 
 The destination should always be a folder as we do not support renaming files.
 
-#### Important: Concat Action and Node Modules
+#### Important: Concat action and node modules
 
 **The `concat` action physically concatenates files** - it does **not** use a bundler or module resolver. This has important implications for how it handles `node_modules` dependencies:
 
-##### How Node Modules Resolution Works
+##### How node modules resolution works
 
 When a source path starts with `node_modules/`, the concat action resolves it from the **workspace root** `node_modules/` directory (where Yarn hoists all workspace dependencies):
 
@@ -535,7 +540,7 @@ if (src.startsWith("node_modules")) {
 }
 ```
 
-##### Version Constraint Requirements
+##### Version constraint requirements
 
 **⚠️ Critical Limitation:** The `concat` action resolves dependencies from the **workspace root** `node_modules/` directory. This means all modules/themes using the same dependency with `concat` must coordinate their version requirements.
 
@@ -549,7 +554,7 @@ Since `concat` **always** resolves from the root `node_modules/`, it will:
 - ✅ Work correctly when all versions match (hoisted to root)
 - ❌ **Fail** when different versions are needed (ignores local installs)
 
-**Example Problem:**
+**Example problem:**
 ```
 OrchardCore.Media/Assets/package.json:     "bootstrap": "5.3.8"
 OrchardCore.Resources/Assets/package.json:  "bootstrap": "5.3.8"  
@@ -562,9 +567,9 @@ SomeTheme/Assets/package.json:              "bootstrap": "4.6.1"  ← Different!
 - `bootstrap@4.6.1` → installed in `SomeTheme/Assets/node_modules/bootstrap/`
 - ❌ `concat` action will **always use 5.3.8** from root, even for SomeTheme
 
-##### Solutions for Multiple Versions
+##### Solutions for multiple versions
 
-**Recommended: Use NPM Package Aliasing**
+**Recommended: Use NPM package aliasing**
 
 The recommended approach to handle multiple versions is **NPM package aliasing**. This allows you to install different versions of the same package under unique names in the root `node_modules/`:
 
@@ -617,11 +622,11 @@ Now you can reference either version in your `Assets.json`:
 - ✅ Version updates are tracked in `package.json`
 - ✅ No Git bloat from vendored files
 
-See the [Managing Multiple Package Versions](#managing-multiple-package-versions) section and [NPM Aliasing Guide](./NPM_ALIASING_GUIDE.md) for complete documentation.
+See the [Managing Multiple Package Versions](#managing-multiple-package-versions) section and [NPM aliasing guide](./NPM_ALIASING_GUIDE.md) for complete documentation.
 
-##### Best Practices
+##### Best practices
 
-**1. Coordinate Versions Across Modules When Possible**
+**1. Coordinate versions across modules when possible**
 If all modules can use the same version, keep it simple:
 
 ```json
@@ -634,7 +639,7 @@ If all modules can use the same version, keep it simple:
 }
 ```
 
-**2. Use Root Resolutions for Consistency**
+**2. Use root resolutions for consistency**
 Add a `resolutions` field in the root `package.json` to enforce version consistency when using a single version:
 
 ```json
@@ -647,13 +652,13 @@ Add a `resolutions` field in the root `package.json` to enforce version consiste
 }
 ```
 
-**3. Use NPM Aliasing for Different Versions**
+**3. Use NPM aliasing for different versions**
 When different modules genuinely need different versions, use NPM package aliasing as shown above. This is the recommended approach for maintaining multiple versions while keeping them manageable through package managers.
 
-**4. Alternative: Use a Bundler**
+**4. Alternative: Use a bundler**
 If you need complex dependency resolution or module bundling, consider using a bundler action (`parcel`, `webpack`, or `vite`) instead of `concat`. Bundlers properly resolve `node_modules` and handle version differences automatically.
 
-**5. Last Resort: Local Assets Folder**
+**5. Last resort: Local assets folder**
 Only if NPM aliasing doesn't meet your needs, copy the required library files directly into your module's `Assets/` folder:
 
 ```json
@@ -727,7 +732,7 @@ You can also specify the glob pattern used to harvest the `Assets.json` files in
 export const assetsLookupGlob = "src/{OrchardCore.Modules,OrchardCore.Themes}/*/Assets.json";
 ```
 
-## ECMAScript vs CommonJS (Bundlers)
+## ECMAScript vs CommonJS (bundlers)
 
 The ECMAScript module (ESM) format is the standardized way of loading JavaScript packages. CommonJS is a legacy implementation of modules that is not standardized. ESM is asynchronously loaded, while CommonJS is synchronous. We should favorize building as ESM modules. 
 
@@ -778,11 +783,11 @@ Parcel allows ES6 builds by setting the `"type": "module"` parameter in the pack
 ESM compiled scripts will load fine in a script tag without the `type="module"` attribute. However, you should try to avoid this. 
 For more details, see: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules#applying_the_module_to_your_html
 
-## Managing Multiple Package Versions
+## Managing multiple package versions
 
-We use **NPM package aliasing** to manage multiple versions of the same package without manual copying. See the [NPM Aliasing Guide](./NPM_ALIASING_GUIDE.md) for complete documentation.
+We use **NPM package aliasing** to manage multiple versions of the same package without manual copying. See the [NPM aliasing guide](./NPM_ALIASING_GUIDE.md) for complete documentation.
 
-**Quick Example:**
+**Quick example:**
 ```json
 // Assets/package.json
 {
@@ -804,15 +809,15 @@ For detailed instructions, migration guides, and best practices, see [NPM_ALIASI
 
 ---
 
-## Advanced: Architecture and Package Management
+## Advanced: Architecture and package management
 
 The following section describes the internal architecture of the asset management system. This is useful for advanced users who want to understand how the system works or need to manage dependencies.
 
-### Package Structure Overview
+### Package structure overview
 
 The OrchardCore asset management system uses a **three-tier package structure** designed to separate concerns and minimize version conflicts:
 
-#### 1. Root `package.json` - Workspace Orchestrator
+#### 1. Root `package.json` - Workspace orchestrator {#1-root-packagejson-workspace-orchestrator}
 **Location:** Root of the repository  
 **Purpose:** 
 
@@ -828,7 +833,7 @@ The OrchardCore asset management system uses a **three-tier package structure** 
 - Delegates build tooling to the assets-manager package
 - Avoids dependency duplication across the workspace
 
-#### 2. `.scripts/assets-manager/package.json` - Build Toolchain Package
+#### 2. `.scripts/assets-manager/package.json` - Build toolchain package {#2-scriptsassets-managerpackagejson-build-toolchain-package}
 **Location:** `.scripts/assets-manager/`  
 **Purpose:**
 
@@ -845,7 +850,7 @@ The OrchardCore asset management system uses a **three-tier package structure** 
 - Yarn workspaces automatically hoists these to the root `node_modules`
 - Clear separation: "What builds the assets" vs "What the workspace needs"
 
-#### 3. Module/Theme `Assets/package.json` Files
+#### 3. Module/theme `Assets/package.json` files
 **Location:** `src/OrchardCore.{Modules,Themes}/*/Assets/`  
 **Purpose:**
 
@@ -859,7 +864,7 @@ The OrchardCore asset management system uses a **three-tier package structure** 
 - Version constraints specific to that module's needs
 - Clear separation: "What I ship" vs "What builds it"
 
-### Dependency Flow
+### Dependency flow
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -887,7 +892,7 @@ The OrchardCore asset management system uses a **three-tier package structure** 
 └─────────────────────────────────────────────────────────┘
 ```
 
-### Benefits of This Architecture
+### Benefits of this architecture
 
 1. **Clear Separation:** Build tools vs workspace deps vs runtime dependencies are distinct
 2. **No Duplication:** Build tools are defined once in assets-manager package
@@ -895,7 +900,7 @@ The OrchardCore asset management system uses a **three-tier package structure** 
 4. **Easy Maintenance:** Update build tools in one place (assets-manager package)
 5. **Workspace Efficiency:** Yarn hoisting optimizes disk usage and installation time
 
-### How It Works
+### How it works
 
 When you run `yarn build`:
 
@@ -905,9 +910,9 @@ When you run `yarn build`:
 4. For each module, it processes the `Assets.json` and bundles the runtime dependencies
 5. Output goes to the module's `wwwroot` folder
 
-### Managing Dependencies
+### Managing dependencies
 
-#### Adding Build Tool Dependencies
+#### Adding build tool dependencies
 To add or update a build tool (e.g., upgrading Parcel, adding a new PostCSS plugin):
 
 1. Add/update it in the **`.scripts/assets-manager/package.json`** under `dependencies`
@@ -933,7 +938,7 @@ To add or update a build tool (e.g., upgrading Parcel, adding a new PostCSS plug
 }
 ```
 
-#### Adding Module/Theme Runtime Dependencies
+#### Adding module/theme runtime dependencies
 To add a library that your module needs at runtime (e.g., a Vue component library):
 
 1. Navigate to your module's Assets folder: `cd src/OrchardCore.Modules/YourModule/Assets`
@@ -947,7 +952,7 @@ cd src/OrchardCore.Modules/OrchardCore.Media/Assets
 yarn add blueimp-file-upload@10.32.0
 ```
 
-#### Preventing Version Conflicts
+#### Preventing version conflicts
 The root `package.json` can include a `resolutions` field to enforce specific versions:
 
 ```json

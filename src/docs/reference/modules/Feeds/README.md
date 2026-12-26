@@ -1,4 +1,9 @@
-# Feeds (`OrchardCore.Feeds`)
+---
+features:
+  OrchardCore.Feeds: Feeds
+---
+
+# Feeds
 
 The `OrchardCore.Feeds` module provides an extensible infrastructure for exposing content as syndication feeds, such as RSS. It does not expose any feed on its own: other modules plug into it to describe **what** to syndicate, while this module handles **how** the feed document is built and served.
 

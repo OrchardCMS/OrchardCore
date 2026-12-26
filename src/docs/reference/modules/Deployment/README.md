@@ -1,4 +1,9 @@
-# Deployment (`OrchardCore.Deployment`)
+---
+features:
+  OrchardCore.Deployment: Deployment
+---
+
+# Deployment
 
 The Deployment module provides a way to build, export, and import packages that move content and configuration between Orchard Core sites. A deployment package contains a `Recipe.json` file and can contain additional files required by its recipe steps.
 
@@ -25,8 +30,11 @@ The Deployment module provides these general-purpose steps:
 | Recipe File | Sets the recipe metadata, such as its name, version, categories, and whether it is a setup recipe. |
 | Deployment Plans | Exports deployment plan definitions so they can be recreated on another site. |
 
-!!! note
-    A deployment step is available only when the feature that provides it is enabled. If an imported plan contains an unknown step type, enable the related feature before importing the plan again.
+:::note
+
+A deployment step is available only when the feature that provides it is enabled. If an imported plan contains an unknown step type, enable the related feature before importing the plan again.
+
+:::
 
 ## Import a package
 
@@ -39,8 +47,11 @@ Importing a package executes its recipe immediately. The steps run in the order 
 
 When the [Jobs](../Jobs/README.md) feature is enabled, **Package import** and **JSON import** import the package in the background, as a run of the **Deployment package import** job, so a large package doesn't make the request wait. The page links to the run, which tells how the import went. The run executes on the server that received the package, as the user who imported it.
 
-!!! warning
-    Import only packages and JSON from trusted sources. Recipe steps can change site configuration, features, content definitions, and content. The **Import data** permission is security-critical and should be granted only to trusted roles.
+:::warning
+
+Import only packages and JSON from trusted sources. Recipe steps can change site configuration, features, content definitions, and content. The **Import data** permission is security-critical and should be granted only to trusted roles.
+
+:::
 
 ## Create deployment plans from a recipe
 
@@ -130,13 +141,13 @@ The members are static, so the steps can be listed and grouped without creating 
 
 The source processes the configured step and adds recipe steps or files to the `DeploymentPlanResult`. Register a custom execution destination by implementing `IDeploymentTargetProvider`.
 
-To send packages directly to another Orchard Core site, see [Remote Deployment](../Deployment.Remote/README.md).
+To send packages directly to another Orchard Core site, see [Remote deployment](../Deployment.Remote/README.md).
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wBWa28iHWHI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wBWa28iHWHI" title="Generic Site Settings Deployment Step - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2c5pbXuJJb0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2c5pbXuJJb0" title="Moving content and config between Orchard Core sites with Deployment/recipes - Dojo Course 3 (15)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video moves configuration and content between sites with deployment.
 

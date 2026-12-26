@@ -1,7 +1,7 @@
-# Lucene Query Syntax
+# Lucene query syntax
 The search form in Orchard Core uses Lucene's query syntax, which allows you to search for specific terms, perform wildcard searches, approximate searches, proximity searches, range searches, and combine conditions using Boolean operators.
 
-## Boolean Operators
+## Boolean operators
 Boolean operators allow you to combine query terms using logical operators. These Boolean operators are compatible.
 
 
@@ -15,7 +15,7 @@ To search for documents containing both "lorem" and "man", use the following que
 ![The search page with the results of lorem and man.](images/operator-and.webp)
 
 
-### +
+### + {#_1}
 The *+* operator requires that the term following the "+" symbol exists somewhere in a single document's field. To search for documents that must contain "Man" and may contain "explore", use the following query:
 
 `+Man explore`
@@ -50,7 +50,7 @@ The expression * *:* * is a search query that returns all documents in the index
 ![The search page with the results of *:*, every document of the index.](images/match-all.webp)
 
 
-## Fuzzy Searches
+## Fuzzy searches
 The *~* operator performs a fuzzy search that matches similar terms, including misspelled words.
 
 To search for terms that match the word "Lucen", use the approximate search:
@@ -72,7 +72,7 @@ To search, type the field name (e.g., Subtitle) followed by a colon ":".
 ![The search page with the results of Subtitle:What is Lorem Ipsum?.](images/text-field.webp)
 
 
-## Wildcard Searches
+## Wildcard searches
 It allows you to search for terms using patterns or wildcard characters (*, ?) in any position.
 
 - The symbol `*` performs a search that represents multiple characters.
@@ -90,7 +90,7 @@ The multi-character wildcard search "*" looks for terms that match any character
 ![The search page with the results of Lucene*.](images/multi-character-wildcard.webp)
 
 
-## Range Searches
+## Range searches
 They allow you to search for documents within a range of field values ​​that fall between the lower and upper limits specified by the query.
 
 The search will find documents whose titles are greater than "A" and less than "P":

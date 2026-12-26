@@ -1,4 +1,11 @@
-# Azure Key Vault (`OrchardCore.Azure.KeyVault`)
+---
+packages:
+  - OrchardCore.Configuration.KeyVault
+aliases: ../core/KeyVault.Azure/
+moved_from: /reference/core/KeyVault.Azure/
+---
+
+# Azure Key Vault
 
 The Azure Key Vault configuration provider adds app configuration values from the Azure Key Vault in order to safeguard your cryptographic keys and secrets used by your app. It also contains a custom override of the DefaultKeyVaultManager class that retrieves secrets from Azure Key Vault and translates --- to an underscore (_) and -- to a colon (:). Both underscores and colons are illegal characters in Azure Key Vault.
 

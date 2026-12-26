@@ -1,10 +1,10 @@
-# NPM Package Aliasing Guide
+# NPM package aliasing guide
 
 ## Overview
 
 OrchardCore's asset management system now uses **NPM package aliasing** to manage multiple versions of the same package without manual copying. This eliminates the need for manually vendored packages in the `Assets/Vendor/` folder, if an NPM package is available.
 
-## What is NPM Package Aliasing?
+## What is NPM package aliasing?
 
 NPM package aliasing allows you to install multiple versions of the same package under different names. For example:
 
@@ -29,7 +29,7 @@ This installs both versions into `node_modules/`:
 ✅ **No Git bloat** - Vendor files excluded from source control  
 ✅ **Consistent builds** - Same versions across all environments  
 
-## How to Add a New Versioned Package
+## How to add a new versioned package
 
 ### 1. Add the alias to package.json
 
@@ -75,7 +75,7 @@ yarn build
 
 ## Examples
 
-### Multiple Vue Versions
+### Multiple Vue versions
 
 ```json
 {
@@ -104,7 +104,7 @@ Assets.json:
 ]
 ```
 
-### Multiple jQuery Versions
+### Multiple jQuery versions
 
 ```json
 {
@@ -116,7 +116,7 @@ Assets.json:
 }
 ```
 
-### Multiple Font Awesome Versions
+### Multiple Font Awesome versions
 
 ```json
 {
@@ -128,11 +128,11 @@ Assets.json:
 }
 ```
 
-## Migration from Manual Vendor Files
+## Migration from manual vendor files
 
 If you have existing manually vendored packages:
 
-### Before (Manual Vendor)
+### Before (manual vendor)
 
 ```
 src/OrchardCore.Modules/YourModule/
@@ -153,7 +153,7 @@ Assets.json:
 }
 ```
 
-### After (NPM Aliasing)
+### After (NPM aliasing)
 
 ```
 src/OrchardCore.Modules/YourModule/
@@ -181,7 +181,7 @@ Assets.json:
 }
 ```
 
-### Migration Steps
+### Migration steps
 
 1. **Add aliases to package.json**
    ```bash
@@ -212,7 +212,7 @@ Assets.json:
 
 ## Troubleshooting
 
-### Package Not Found
+### Package not found
 
 **Error:** `ENOENT: no such file or directory, stat 'node_modules/package-name'`
 
@@ -222,7 +222,7 @@ cd src
 yarn install
 ```
 
-### Wrong Version Copied
+### Wrong version copied
 
 **Problem:** The build copies the wrong version of a package.
 
@@ -235,7 +235,7 @@ yarn install
 "source": "node_modules/vue-2.7.16/dist/*.js"
 ```
 
-### Workspace Dependency Conflicts
+### Workspace dependency conflicts
 
 **Problem:** Different modules need different versions of the same package.
 
@@ -259,9 +259,9 @@ yarn install
 
 Both versions will be installed and available.
 
-## Best Practices
+## Best practices
 
-### 1. Use Semantic Alias Names
+### 1. Use semantic alias names
 
 Include the version number in the alias name for clarity:
 ```json
@@ -269,7 +269,7 @@ Include the version number in the alias name for clarity:
 "vue2": "npm:vue@2.7.16"        // ⚠️ Less clear
 ```
 
-### 2. Document Required Versions
+### 2. Document required versions
 
 Add comments in package.json to explain why legacy versions are needed:
 ```json
@@ -282,11 +282,11 @@ Add comments in package.json to explain why legacy versions are needed:
 }
 ```
 
-### 3. Keep Aliases in Resources Module
+### 3. Keep aliases in resources module
 
 For shared libraries used across multiple modules, define the alias in `OrchardCore.Resources/Assets/package.json` so all modules can reference the same version.
 
-### 4. Clean Builds
+### 4. Clean builds
 
 When changing versions, do a clean build:
 ```bash
@@ -295,7 +295,7 @@ yarn install
 yarn build
 ```
 
-## Advanced: Version Constraints
+## Advanced: Version constraints
 
 You can use version ranges in aliases:
 ```json
@@ -315,8 +315,8 @@ You can use version ranges in aliases:
 
 **Recommendation:** Use exact versions for predictable builds.
 
-## See Also
+## See also
 
 - [NPM Documentation on Package Aliasing](https://docs.npmjs.com/cli/v9/configuring-npm/package-json#dependencies)
-- [Assets Manager Documentation](./README.md)
+- [Assets manager documentation](./README.md)
 - [Yarn Workspaces](https://yarnpkg.com/features/workspaces)

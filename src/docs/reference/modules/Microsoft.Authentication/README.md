@@ -1,4 +1,10 @@
-# Microsoft Authentication (`OrchardCore.Microsoft.Authentication`)
+---
+features:
+  OrchardCore.Microsoft.Authentication.MicrosoftAccount: Microsoft Account Authentication
+  OrchardCore.Microsoft.Authentication.AzureAD: Microsoft Entra ID (Azure Active Directory) Authentication
+---
+
+# Microsoft authentication
 
 This module configures Orchard to support Microsoft Account and/or Microsoft Entra ID (Azure Active Directory) accounts.
 
@@ -8,8 +14,11 @@ Authenticates users with their Microsoft Account.
 If the site allows to register new users, a local user is created and the Microsoft Account is linked.
 If a local user with the same email is found, then the external login is linked to that account, after authenticating.
 
-!!! note
-    If you want to allow users to authenticate with their Microsoft account, but also with work or school accounts, use multi-tenant Entra ID authentication described below instead.
+:::note
+
+If you want to allow users to authenticate with their Microsoft account, but also with work or school accounts, use multi-tenant Entra ID authentication described below instead.
+
+:::
 
 You should create an app in the [Application Registration Portal](https://apps.dev.microsoft.com) and add the web platform.
 
@@ -28,9 +37,12 @@ If no value is provided, setup Microsoft Account app to use the default path /si
 
 Authenticates users with their Microsoft Entra ID Account, including Microsoft work, school, and personal accounts (such as Skype, Xbox, Outlook.com). If the site allows to register new users, a local user is created and the Microsoft Entra ID account is linked. If a local user with the same email is found, then the external login is linked to that account, after authenticating.
 
-!!! note
-    If you only want to allow Microsoft Accounts, use the Microsoft Account feature described above.
-  
+:::note
+
+If you only want to allow Microsoft Accounts, use the Microsoft Account feature described above.
+
+:::
+
 First, you need to create an Microsoft Entra ID app on the [Azure Portal](https://portal.azure.com) for your Microsoft Entra ID tenant.
 
 1. Go to the "Azure Active Directory" menu, which will open your organization's Active Directory settings.
@@ -47,7 +59,7 @@ First, you need to create an Microsoft Entra ID app on the [Azure Portal](https:
 
 You are now ready to configure Microsoft Entra ID login in Orchard too. After enabling the "Microsoft Entra ID (Azure Active Directory) Authentication" feature, you will see the "Settings" → "Security" → "Authentication" → "Microsoft Entra ID" menu in the admin. We recommend to configure at least the following settings:
 
-- Display Name: The text that will be displayed on the Orchard login screen. We recommend something like "My Company Microsoft account".
+- Display name: The text that will be displayed on the Orchard login screen. We recommend something like "My Company Microsoft account".
 - AppId: Use the above-mentioned "Application (client) ID" from the Azure Portal.
 - TenantId: Use the above-mentioned "Directory (tenant) ID" from the Azure Portal. For multi-tenant applications, use 'common' or 'organizations' as noted below.
 - CallbackPath: We recommend not changing this unless you want to handle the login callback from your custom code, or if the `/signin-oidc` path is used by something else. This is the path within the application's base path where the user-agent will be returned after login. The middleware will process this request when it arrives. If no value is provided, the default `/signin-oidc` is used, which requires no further setup. If you change this, you will also need to use it under "Redirect URIs" of the app in the Azure Portal.
@@ -58,7 +70,7 @@ Now, the login screen will display a button for Microsoft Entra ID login:
 
 Existing users who have the same e-mail address in Orchard and in Microsoft Entra ID will be able to log in and attach their two accounts. New users will be able to register if registration is otherwise enabled and set up, see below.
 
-### Multi-tenant App registrations
+### Multi-tenant app registrations
 
 This feature supports either single-tenant or multi-tenant app registrations. Be aware of the audiences allowed to authenticate.
 
@@ -73,10 +85,13 @@ When you register and configure an application, you can configure it to be singl
 | Accounts in any Microsoft Entra directory                                                                    | Multi-tenant        | `organizations`                                        | All users and guests with a work or school account from Microsoft can authenticate. This includes schools and businesses that use Microsoft 365. Use this option if your target audience is business or educational customers.                                                                    |
 | Accounts in any Microsoft Entra directory and personal Microsoft accounts (such as Skype, Xbox, Outlook.com) | Multi-tenant        | `common`                                               | All users with a work or school, or personal Microsoft account can authenticate. It includes schools and businesses that use Microsoft 365 as well as personal accounts that are used to sign in to services like Xbox and Skype. Use this option to target the widest set of Microsoft accounts. |
 
-!!! warning
-    When configuring your application for multitenancy, it's crucial to be aware of the security implications. Allowing users from any Microsoft Entra directory and personal Microsoft accounts to authenticate can significantly broaden the potential user base. 
+:::warning
 
-### Recipe Step
+When configuring your application for multitenancy, it's crucial to be aware of the security implications. Allowing users from any Microsoft Entra directory and personal Microsoft accounts to authenticate can significantly broaden the potential user base. 
+
+:::
+
+### Recipe step
 
 The Microsoft Entra ID can be set during recipes using the settings step. Here is a sample step:
 
@@ -112,13 +127,13 @@ In the same way, the `MicrosoftAccountSettings` recipe step reads the `AppId`, `
 
 Both steps keep the current value of `SaveTokens` when it's omitted, and the `MicrosoftAccountSettings` step does the same for `AppSecretSecretName`. To stop using a secret of the Secrets module and use `AppSecret` instead, set `AppSecretSecretName` to an empty string.
 
-## User Registration
+## User registration
 
 - Enable the `OrchardCore.Users.Registration` feature when you want local site registration in addition to Microsoft Account or Microsoft Entra ID authentication.
 - New external-user creation and profile generation are controlled from the Users module's [`ExternalRegistrationSettings`](../Users/README.md#external-authentication-settings).
 - Apart from during login, existing users can link their account to their Microsoft Account and/or Microsoft Entra ID login through the External Logins link from User menu.
 
-### Settings Recipe Step
+### Settings recipe step
 
 Both Microsoft Account and Microsoft Entra ID settings can also be configured using the generic `Settings` recipe step:
 
@@ -145,7 +160,7 @@ Both Microsoft Account and Microsoft Entra ID settings can also be configured us
 }
 ```
 
-#### Microsoft Account Settings
+#### Microsoft Account settings
 
 | Property       | Type    | Description                                                                  |
 |----------------|---------|------------------------------------------------------------------------------|
@@ -154,7 +169,7 @@ Both Microsoft Account and Microsoft Entra ID settings can also be configured us
 | `CallbackPath` | String  | The request path where the user-agent will be returned after authentication. |
 | `SaveTokens`   | Boolean | Whether to save the access and refresh tokens.                               |
 
-#### Microsoft Entra ID Settings
+#### Microsoft Entra ID settings
 
 | Property       | Type    | Description                                                                                |
 |----------------|---------|--------------------------------------------------------------------------------------------|
@@ -164,7 +179,7 @@ Both Microsoft Account and Microsoft Entra ID settings can also be configured us
 | `CallbackPath` | String  | The request path where the user-agent will be returned after authentication.               |
 | `SaveTokens`   | Boolean | Whether to save the access and refresh tokens.                                             |
 
-## Microsoft Account & Microsoft Entra ID (Azure Active Directory) Settings Configuration
+## Microsoft Account & Microsoft Entra ID (Azure Active Directory) settings configuration {#microsoft-account-microsoft-entra-id-azure-active-directory-settings-configuration}
 
 The `OrchardCore.Microsoft.Authentication` module allows the user to use configuration values to override the settings configured from the admin area by calling the `ConfigureMicrosoftAccountSettings()` or `ConfigureAzureADSettings()` extension methods on `OrchardCoreBuilder` when initializing the app.
 

@@ -1,4 +1,9 @@
-# Admin (`OrchardCore.Admin`)
+---
+features:
+  OrchardCore.Admin: Admin
+---
+
+# Admin
 
 The Admin module provides an admin dashboard for your site.
 
@@ -34,7 +39,7 @@ services.AddShapeTableProvider<AdminDashboardShapeTableProvider>();
 
 The `MyAdminDashboardContent` shape is rendered using its matching shape template. Contributions are ordered by the position passed to `AddAsync()`.
 
-## Custom Admin prefix
+## Custom admin prefix
 
 If you want to specify another prefix in the URLs to access the admin section, you can change it by using this option in the `appsettings.json`:
 
@@ -48,7 +53,7 @@ If you want to specify another prefix in the URLs to access the admin section, y
 }
 ```
 
-## Customize Admin branding
+## Customize admin branding
 
 By default, OrchardCore logo and site name are displayed in the top navbar.
 
@@ -57,40 +62,48 @@ You can also use this shape to define admin favicon.
 
 Here are samples using logo and favicon from media module.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% assign favicon_url = 'favicon.ico' | asset_url %}
-    {% zone "HeadMeta" %}
-        {% link rel:'shortcut icon', type:'image/x-icon', src:favicon_url %}
-    {% endzone %}
-    {% a area: 'OrchardCore.Admin', controller: 'Admin' , action: 'Index', class: 'ta-navbar-brand' %}
-        <div class="d-flex align-items-center">
-            <img src="{{ 'logo.png' | asset_url }}" alt="{{ Site.SiteName }}" class="pe-2" />
-            <span>{{ Site.SiteName }}</span>
-        </div>
-    {% enda %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% assign favicon_url = 'favicon.ico' | asset_url %}
+{% zone "HeadMeta" %}
+    {% link rel:'shortcut icon', type:'image/x-icon', src:favicon_url %}
+{% endzone %}
+{% a area: 'OrchardCore.Admin', controller: 'Admin' , action: 'Index', class: 'ta-navbar-brand' %}
+    <div class="d-flex align-items-center">
+        <img src="{{ 'logo.png' | asset_url }}" alt="{{ Site.SiteName }}" class="pe-2" />
+        <span>{{ Site.SiteName }}</span>
+    </div>
+{% enda %}
+```
 
-    ``` html
-    <zone name="HeadMeta">
-        <link asp-src="~/media/favicon.ico" type="image/x-icon" rel="shortcut icon" />
-    </zone>
-    <a class="ta-navbar-brand" asp-route-area="OrchardCore.Admin" asp-controller="Admin" asp-action="Index">
-        <div class="d-flex align-items-center">
-            <img src=@Url.Content("~/media/logo.png") alt="@Site.SiteName" class="pe-2" />
-            <span>@Site.SiteName</span>
-        </div>
-    </a>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<zone name="HeadMeta">
+    <link asp-src="~/media/favicon.ico" type="image/x-icon" rel="shortcut icon" />
+</zone>
+<a class="ta-navbar-brand" asp-route-area="OrchardCore.Admin" asp-controller="Admin" asp-action="Index">
+    <div class="d-flex align-items-center">
+        <img src=@Url.Content("~/media/logo.png") alt="@Site.SiteName" class="pe-2" />
+        <span>@Site.SiteName</span>
+    </div>
+</a>
+```
+
+:::
+
+::::
 
 ## Quick navigation
 
 The `OrchardCore.Admin` module provides a quick navigation palette to jump to an admin page from the keyboard. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>Cmd</kbd>+<kbd>K</kbd> on macOS) anywhere in the admin, or click the magnifier icon in the top navbar to open it. Typing filters navigation destinations; matching is case- and accent-insensitive and includes the parent names displayed as a breadcrumb under each result. Use the arrow keys to move the highlight, <kbd>Enter</kbd> to open the highlighted page, and <kbd>Esc</kbd> to close the palette. Quick navigation is not a full-text content search.
 
-The built-in `AdminMenuItemNavigationSource` supplies admin menu destinations using `INavigationManager`, independently of the sidebar markup. It preserves menu ordering, breadcrumbs, link targets, authorization, localization, and tenant/admin URL prefixes. It builds its entries on demand because menu providers can depend on the current request. Only admin menu items are included by default. Enable the optional [Content Quick Navigation feature](../Contents/README.md#content-quick-navigation) to include the 50 most recently updated content items that you can edit; its count is configurable in Admin settings. The shortcut is not intercepted while the focus is inside a rich text or code editor that uses <kbd>Ctrl</kbd>+<kbd>K</kbd> for its own commands.
+The built-in `AdminMenuItemNavigationSource` supplies admin menu destinations using `INavigationManager`, independently of the sidebar markup. It preserves menu ordering, breadcrumbs, link targets, authorization, localization, and tenant/admin URL prefixes. It builds its entries on demand because menu providers can depend on the current request. Only admin menu items are included by default. Enable the optional [Content quick navigation feature](../Contents/README.md#content-quick-navigation) to include the 50 most recently updated content items that you can edit; its count is configurable in Admin settings. The shortcut is not intercepted while the focus is inside a rich text or code editor that uses <kbd>Ctrl</kbd>+<kbd>K</kbd> for its own commands.
 
 The palette is enabled by default and can be turned off from **Settings → Admin** (**Enable quick navigation**) or with the `DisplayQuickNavigation` admin setting (see [Recipe Configuration](#recipe-configuration)).
 
@@ -157,33 +170,41 @@ index.Replace("MyNavigationSource", destinationIds);
 
 The endpoint combines stored and request-specific identifiers, deduplicates them within each source, and calls the registered originating source's `DisplayAsync` for each identifier. Disabled/unregistered sources are never rendered. Store identifiers, not localized labels, user-specific URLs, or pre-authorized results: the same indexed identifier can then be rendered in different languages, including data-localized labels, without reindexing it. Always authorize again at display time and generate links using the current request's routing context.
 
-## Navbar Shape
+## Navbar shape
 
 The navigation bar shape is available in two display types: `Detail` for the frontend and `DetailAdmin` for the backend admin. The `Navbar` shape is composed and used by the `TheAdmin` and `TheTheme` themes. If you wish to compose and use the `Navbar` shape in other themes, you may create it using two steps
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    // Construct the shape at the beginning of the layout.liquid file to enable navbar items to potentially contribute to the resources output as necessary.
-    {% assign navbar = Navbar() | shape_render %}
+:::tab[Liquid]
 
-    // Subsequently in the layout.liquid file, invoke the shape at the location where you want to display it.
-    {{ navbar }}
-    ```
+```liquid
+// Construct the shape at the beginning of the layout.liquid file to enable navbar items to potentially contribute to the resources output as necessary.
+{% assign navbar = Navbar() | shape_render %}
 
-=== "Razor"
+// Subsequently in the layout.liquid file, invoke the shape at the location where you want to display it.
+{{ navbar }}
+```
 
-    ``` html
-    @inject IDisplayManager<Navbar> DisplayManager
-    @inject IUpdateModelAccessor UpdateModelAccessor
-    @{
-        // Construct the shape at the beginning of the layout.cshtml file to enable navbar items to potentially contribute to the resources output as necessary.
-        var navbar = await DisplayAsync(await DisplayManager.BuildDisplayAsync(UpdateModelAccessor.ModelUpdater, "Detail"));
-    }
+:::
 
-    // Subsequently in the layout.cshtml file, invoke the shape at the location where you want to display it.
-    @navbar
-    ```
+:::tab[Razor]
+
+```html
+@inject IDisplayManager<Navbar> DisplayManager
+@inject IUpdateModelAccessor UpdateModelAccessor
+@{
+    // Construct the shape at the beginning of the layout.cshtml file to enable navbar items to potentially contribute to the resources output as necessary.
+    var navbar = await DisplayAsync(await DisplayManager.BuildDisplayAsync(UpdateModelAccessor.ModelUpdater, "Detail"));
+}
+
+// Subsequently in the layout.cshtml file, invoke the shape at the location where you want to display it.
+@navbar
+```
+
+:::
+
+::::
 
 If you wish to add a menu item to the navbar, simply create a display driver for `Navbar`.
 
@@ -202,27 +223,35 @@ public class VisitSiteNavbarDisplayDriver : DisplayDriver<Navbar>
 
 You can change it by overriding 'VisitSiteNavbarItem' shape, either from a [custom admin theme](../../../guides/create-admin-theme/README.md) or using the Admin Templates feature.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    <li class="nav-item">
-        <a href="{{ '~' | absolute_url }}" class="nav-link" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{{ "Visit Site" | t }}" role="button">
-            <i class="fa-solid fa-external-link" aria-hidden="true"></i>
-        </a>
-    </li>
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+<li class="nav-item">
+    <a href="{{ '~' | absolute_url }}" class="nav-link" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{{ "Visit Site" | t }}" role="button">
+        <i class="fa-solid fa-external-link" aria-hidden="true"></i>
+    </a>
+</li>
+```
 
-    ``` html
-    <li class="nav-item">
-        <a href="@Url.Content("~/")" class="nav-link" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@T["Visit Site"]" role="button">
-            <i class="fa-solid fa-external-link" aria-hidden="true"></i>
-        </a>
-    </li>
-    ```
+:::
 
-## Cron Expressions
+:::tab[Razor]
+
+```html
+<li class="nav-item">
+    <a href="@Url.Content("~/")" class="nav-link" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@T["Visit Site"]" role="button">
+        <i class="fa-solid fa-external-link" aria-hidden="true"></i>
+    </a>
+</li>
+```
+
+:::
+
+::::
+
+## Cron expressions
 
 The admin displays and edits [cron expressions](https://en.wikipedia.org/wiki/Cron#Cron_expression) the same way wherever a schedule is one: the schedule of a [background task](../BackgroundTasks/README.md), of a [job](../Jobs/README.md), or of the Timer event of a [workflow](../Workflows/README.md). The expressions have five fields: minute, hour, day of the month, month and day of the week.
 
@@ -275,12 +304,15 @@ The `cron-expression-editor` tag renders the text box of an expression, and help
 
 The other attributes of the tag, such as `autofocus`, are added to the text box. The editor doesn't replace the validation of the expression when the form is submitted.
 
-!!! note
-    The descriptions are written by the [Cron Expression Descriptor](https://github.com/bradymholt/cron-expression-descriptor) library, in the language of the admin when the library is translated to it, and in English otherwise. They are not part of the translations of Orchard Core.
+:::note
+
+The descriptions are written by the [Cron Expression Descriptor](https://github.com/bradymholt/cron-expression-descriptor) library, in the language of the admin when the library is translated to it, and in English otherwise. They are not part of the translations of Orchard Core.
+
+:::
 
 The tags render the `CronExpression` and `CronExpressionEditor` shapes, whose templates a theme can override.
 
-## Admin List Layouts
+## Admin list layouts
 
 Admin lists such as the content items list are rendered by the `AdminList` shape, which supports exactly two layouts, defined by the `AdminListLayout` enum:
 
@@ -834,7 +866,7 @@ The columns of a list are declared in its rendering view.
 
 A few admin pages are deliberately not lists and have no name: the media library, the widgets by zone of the layers page, the admin menu node tree, the dashboard, the CORS policies, the data localization table, the media cache and the themes gallery. They are edited or arranged rather than listed, so they keep their own presentation.
 
-## Admin Routes
+## Admin routes
 
 The `[Admin]` attribute has optional parameters for a custom route template and route name. It works just like the `[Route(template, name)]` attribute, except it prepends the configured admin prefix. You can apply it to the controller or the action; if both are specified then the action's template takes precedence. The route name can contain `{area}`, `{controller}`, and `{action}`, which are substituted during mapping so the names can be unique for each action. This means you don't have to define these admin routes in your module's `Startup` class anymore, but that option is still available and supported. Take a look at this example:
 
@@ -880,7 +912,7 @@ The success notifications displayed after an action, e.g. "Your content has been
 
 This only applies to the success notifications that don't set their own delay: a call like `await _notifier.SuccessAsync(message, 3000)` keeps its 3 seconds. The information, warning and error notifications are never closed automatically unless their caller sets a delay.
 
-## Recipe Configuration
+## Recipe configuration
 
 The admin settings can be configured using the `Settings` recipe step:
 

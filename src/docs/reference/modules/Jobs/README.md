@@ -1,10 +1,15 @@
-# Jobs (`OrchardCore.Jobs`)
+---
+features:
+  OrchardCore.Jobs: Jobs
+---
+
+# Jobs
 
 A job is work that runs in the background **once, whatever the number of servers** running the application. Each run of a job is recorded with its status, the server that executed it, its progress, its log and its result, and the admin lists the runs, as a CI system lists its builds.
 
 A run is queued at once, at a later date, or by a schedule. Modules provide the jobs: trimming the audit trail, publishing a content item at its scheduled date, running a data pipeline, importing a deployment package, and so on.
 
-## Jobs and Background Tasks
+## Jobs and background tasks
 
 [Background tasks](../BackgroundTasks/README.md) and jobs both run in the background, for different work:
 
@@ -18,9 +23,9 @@ A run is queued at once, at a later date, or by a schedule. Modules provide the 
 
 The Jobs feature itself uses a background task: every minute, each server offers to execute the runs that are due. This task is [required](../BackgroundTasks/README.md#requiring-a-task), so it can't be disabled or rescheduled.
 
-## Managing Jobs
+## Managing jobs
 
-After enabling the **Jobs** feature, the admin has three pages under **Tools → Jobs**. Viewing them requires the **View jobs** permission, and changing anything the **Manage jobs** permission. A job can ask for a permission of its own as well, to run it, and to manage its schedules and its runs, see [Writing a Job](#writing-a-job). The user a run executes as, such as the one who imports a package, can open the page of that run without any of them.
+After enabling the **Jobs** feature, the admin has three pages under **Tools → Jobs**. Viewing them requires the **View jobs** permission, and changing anything the **Manage jobs** permission. A job can ask for a permission of its own as well, to run it, and to manage its schedules and its runs, see [Writing a job](#writing-a-job). The user a run executes as, such as the one who imports a package, can open the page of that run without any of them.
 
 ### Runs
 
@@ -63,7 +68,7 @@ A schedule is shown with a description of when it occurs, such as "At 03:00 AM".
 
 A job can declare a schedule, shown as **Built-in**. Such a schedule can be changed and disabled, but not deleted. The schedule of a job that is not available, such as when its feature is disabled, can only be disabled or deleted.
 
-#### Time Zone of a Schedule
+#### Time zone of a schedule
 
 The cron expression of a schedule is stored as it is typed, and applies to the **time zone** of the schedule:
 
@@ -72,7 +77,7 @@ The cron expression of a schedule is stored as it is typed, and applies to the *
 
 The tooltip of a cron expression tells the time zone it applies to, and the description of a schedule with a selected time zone ends with its abbreviation, such as "At 03:00 AM (CET)".
 
-## How Runs Execute
+## How runs execute
 
 - **A single server executes a run.** A server takes a run by changing it from queued to running in the database, which only succeeds if no other server changed it in between. No distributed lock is needed.
 - **A run starts quickly.** The server that queues a run executes it as soon as its request ends. The other servers find the runs that are due every minute. A tenant only executes runs on the servers where it handled a request, unless the `ShellWarmup` option of the [background service](../BackgroundTasks/README.md#configuration) is enabled.
@@ -82,8 +87,11 @@ The tooltip of a cron expression tells the time zone it applies to, and the desc
 - **A run that fails is tried again** when its job allows several attempts, after a delay that doubles for each attempt.
 - **A cancellation reaches any server.** A run that didn't start is canceled at once. A running run stops at the next report of its server, or at once when it is the server that handled the request.
 
-!!! note
-    A job runs **at least once** when it allows several attempts: an attempt that fails or whose server stops is followed by another one, so such a job must be able to run again from the start. By default a job makes a single attempt, so a run that didn't complete is reported as failed and is not executed again.
+:::note
+
+A job runs **at least once** when it allows several attempts: an attempt that fails or whose server stops is followed by another one, so such a job must be able to run again from the start. By default a job makes a single attempt, so a run that didn't complete is reported as failed and is not executed again.
+
+:::
 
 ## Configuration
 
@@ -111,7 +119,7 @@ The following configuration values can be customized, for all tenants or per ten
 | `AbandonedAfterMinutes` | `5` | The time after which a running run that stopped reporting is considered abandoned by its server. |
 | `RunRetentionDays` | `30` | The number of days the runs that ended are kept. `0` keeps them. |
 
-### Server Identity
+### Server identity
 
 Each run records the server that executes it. A server is identified by its machine name followed by its process identifier, which can be replaced in the application configuration. The identifier must be unique among the running instances of the application:
 
@@ -125,7 +133,7 @@ Each run records the server that executes it. A server is identified by its mach
 }
 ```
 
-## Writing a Job
+## Writing a job
 
 A job implements `IJob`, from the `OrchardCore.Jobs.Abstractions` package. It is created for each run, in the service scope of that run, so its constructor takes any service of the tenant:
 
@@ -193,7 +201,7 @@ The job is not added to the service container, and keeps no state between runs. 
 | `Permission` | `null` | The permission a user needs, in addition to **Manage jobs**, to run the job from the admin, manage its schedules and its runs, and read the parameters, the result and the log of its runs, such as **Execute workflows** for the **Run workflow** job. |
 | `KeepSucceededRuns` | `true` | Whether the runs that succeeded are kept. Turn it off for a job that runs very often, to only keep its failures. |
 
-## Queuing Runs
+## Queuing runs
 
 `IJobManager` queues the runs. A run is saved with the current database session, so it is only queued if the current request completes:
 
@@ -222,7 +230,7 @@ var run = await _jobManager.EnqueueAsync<SendNewsletterJob>(
 
 `IJobManager` also finds a run (`GetAsync`, `FindActiveAsync`, `FindLastAsync`), cancels it (`CancelAsync`), queues it again (`RerunAsync`), for a job that can be run from the admin, and deletes it (`DeleteAsync`).
 
-### Replacing the Runs in Progress
+### Replacing the runs in progress
 
 By default, a run waits for the runs with the same `ConcurrencyKey` to end. When a more recent request makes the work of the previous ones useless, such as generating again a file that is being generated, set `CancelInProgress` as well:
 
@@ -241,7 +249,7 @@ await _jobManager.EnqueueAsync<GenerateCatalogJob>(parameters, request =>
 
 A run that was replaced is shown as canceled, with an error telling it was superseded by a more recent run, and its `Superseded` property is `true`.
 
-### Splitting Work in Child Runs
+### Splitting work in child runs
 
 A job that has much work to do can split it in batches, each one a child run that any server executes. The run then waits for its child runs, and succeeds when they all succeeded:
 
@@ -263,11 +271,11 @@ public async Task ExecuteAsync(JobExecutionContext context, CancellationToken ca
 
 The child runs are listed on the page of their parent run. Canceling a run cancels its child runs. When an attempt of a run fails, or its server stops, the child runs it already queued are canceled, and the next attempt queues its own: only the child runs of the last attempt tell whether the run succeeded.
 
-### Finding the Work That Is Due
+### Finding the work that is due
 
 When the work to do is found by looking at the data, such as the content items whose publish date passed, keep the search in a background task, which only reads, and queue a run for each item found, with the identifier of the item as its `DeduplicationKey` and its `ConcurrencyKey`. The servers that find an item at the same time then execute a single run, as a run queued twice is removed when a server takes it, and two runs for the same item never execute at the same time. This is how the scheduled publishing and archiving of content items work.
 
-### Handling the End of a Run
+### Handling the end of a run
 
 Implement `IJobRunHandler` to do something when a run of any job ends, and register it as a scoped service:
 
@@ -296,7 +304,7 @@ With the [Workflows](../Workflows/README.md) feature:
 - The **Job Run Completed** event starts or resumes a workflow when a run ends, for one job or for all of them, and for the runs that succeeded or failed. A run that a more recent run replaced is not a failed run for this event. It resumes the instances that wait for it whatever their correlation identifier, and a workflow isn't started by the runs it queues itself.
 - The **Run workflow** job starts an instance of a workflow. Its parameters are the `WorkflowTypeId` of the workflow, and optionally the `Inputs` of its input variables and a `CorrelationId`. Schedule it to run a workflow at the occurrences of a cron expression on a single server. A workflow that runs one instance at a time, or one per correlation identifier, isn't started while its instance waits, which the log of the run tells.
 
-## Jobs of the Built-in Features
+## Jobs of the built-in features
 
 | Job | Feature | Queued by |
 | --- | --- | --- |

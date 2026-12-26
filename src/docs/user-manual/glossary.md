@@ -3,6 +3,7 @@ title: Glossary
 description: Plain-language definitions of the words used in the Orchard Core admin and in this manual, from activity to zone, each with a link to the page that explains it.
 technical_manual:
   - reference/glossary/README.md
+backlink: false
 ---
 
 # Glossary

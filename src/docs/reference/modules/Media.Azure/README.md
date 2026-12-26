@@ -1,8 +1,17 @@
-# Azure Media (`OrchardCore.Media.Azure`)
+---
+features:
+  OrchardCore.Media.Azure.Storage: Azure Media Storage
+  OrchardCore.Media.Azure.ImageCache: Azure Media Image Cache
+  OrchardCore.Media.Azure.ImageSharpImageCache: Azure Media Image Cache (Obsolete)
+---
+
+# Azure media
 
 The Azure Media module enables support for storing assets in Microsoft Azure Blob Storage.
 
-## Azure Media Storage (`OrchardCore.Media.Azure.Storage`)
+## Azure media storage {#azure-media-storage-orchardcoremediaazurestorage}
+
+**Feature ID:** `OrchardCore.Media.Azure.Storage`
 
 The feature replaces the default `App_Data` file based media store with an Azure Media Storage Provider.
 
@@ -42,8 +51,8 @@ The following configuration values are used by default and can be customized:
 }
 ```
 
-Refer also to the [Configuration Section](../Configuration/README.md),
-and the [Media Section](../Media/README.md) for other Media related configuration settings.
+Refer also to the [Configuration section](../Configuration/README.md),
+and the [Media section](../Media/README.md) for other Media related configuration settings.
 
 If the `CreateContainer` option is set to `true` an activating event will check on `Startup` for a
 valid connection string, and test that the container exists, creating if it does not.
@@ -51,7 +60,7 @@ Set `CreateContainer` to `false` to disable this check if your container already
 
 If these are not present in `appSettings.json`, it will not enable the feature, and report an error message in the log file.
 
-#### Hierarchical Namespace (ADLS Gen2) Support
+#### Hierarchical namespace (ADLS Gen2) support
 
 Azure Media Storage supports Azure Storage accounts with Hierarchical Namespace (HNS), also known as
 Azure Data Lake Storage Gen2, in addition to standard flat-namespace (Gen1) accounts.
@@ -68,7 +77,7 @@ Gen2 account or `false` for a Gen1 account so the configured behavior is used wh
 The Data Lake SDK derives the account's DFS endpoint from the configured connection string, so no
 separate DFS endpoint setting is required.
 
-### Templating Configuration
+### Templating configuration
 
 Optionally you may use liquid templating to further configure Azure Media Storage, perhaps creating a container per tenant,
 or a single container with a base path per tenant.
@@ -76,8 +85,11 @@ or a single container with a base path per tenant.
 The `ShellSettings` property is made available to the liquid template.
 The `ContainerName` property and the `BasePath` property are the only templatable properties.
 
-!!! note
-    When templating the `ContainerName`  using  `{{ ShellSettings.Name }}`, the tenant's name will be automatically lowercased, however, you must also make sure the `ContainerName` conforms to other Azure Blob naming conventions as set out in Azure's documentation.
+:::note
+
+When templating the `ContainerName`  using  `{{ ShellSettings.Name }}`, the tenant's name will be automatically lowercased, however, you must also make sure the `ContainerName` conforms to other Azure Blob naming conventions as set out in Azure's documentation.
+
+:::
 
 #### Configuring a container per tenant
 
@@ -119,11 +131,14 @@ The `ContainerName` property and the `BasePath` property are the only templatabl
 }
 ```
 
-!!! note
-    Only the default Liquid filters and tags are available during parsing of the Liquid template.
-    Extra filters like `slugify` will not be available.
+:::note
 
-### Media Cache
+Only the default Liquid filters and tags are available during parsing of the Liquid template.
+Extra filters like `slugify` will not be available.
+
+:::
+
+### Media cache
 
 The Media Cache feature will automatically be enabled when Azure Media Storage is enabled.
 
@@ -144,21 +159,29 @@ CDN providers also clear their caches at pre-determined times of their own devis
 are a valuable caching and performance asset, it is important that they are always be able to
 re-fetch the source file, as and when required, which the Media Cache Module will automatically handle.
 
-!!! note
-    The Media Feature is designed to support one storage provider at a time, whether that is
-    local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
+:::note
 
-## Azure Media Image Cache (`OrchardCore.Media.Azure.ImageCache`)
+The Media Feature is designed to support one storage provider at a time, whether that is
+local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
+
+:::
+
+## Azure media image cache {#azure-media-image-cache-orchardcoremediaazureimagecache}
+
+**Feature ID:** `OrchardCore.Media.Azure.ImageCache`
 
 The feature replaces the default local filesystem cache that stores resized images in the `App_Data` folder with an Azure Blob Storage cache. Depending on your use case, this can provide the following advantages:
 
 - Persistent image cache so you don't have to repeatedly resize images, even if the local file system of the web server is ephemeral. This helps if you use containers to host the app, or do clean deployments to the web server that remove all previously existing files.
 - Better performance if disk IO is a bottleneck: The local storage of the web server may be slow or access to it deliberately throttled, like it is the case with Azure App Services. Using Blob Storage can alleviate pressure on the local disk, leaving more resources available to serve other requests, as well as offer a higher request per second limit for image requests.
 
-!!! note
-    Cache files are only removed for a tenant when removing the tenant itself if you use a separate container for each tenant.
+:::note
 
-### Configuration
+Cache files are only removed for a tenant when removing the tenant itself if you use a separate container for each tenant.
+
+:::
+
+### Configuration {#configuration_1}
 
 The following configuration values are used by default and can be customized:
 
@@ -187,8 +210,11 @@ The following configuration values are used by default and can be customized:
 }
 ```
 
-!!! note
-    Templating the configuration and configuring a container per tenant work the same way as for Azure Media Storage; follow its documentation above.
+:::note
+
+Templating the configuration and configuring a container per tenant work the same way as for Azure Media Storage; follow its documentation above.
+
+:::
 
 ## Video
 

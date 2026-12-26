@@ -1,0 +1,5 @@
+{%- comment -%} Search engines show the page of the docs in development, which has every page, rather than the one of a release. {%- endcomment -%}
+{%- assign canonical = page_url -%}
+{%- for link in page_versions[url].links -%}{%- if link.version.name == "latest" and link.exact -%}{%- assign canonical = link.url -%}{%- endif -%}{%- endfor -%}
+<link rel="canonical" href="{{ canonical | absolute_url }}">
+  <meta property="og:url" content="{{ canonical | absolute_url }}">

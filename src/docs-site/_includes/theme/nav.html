@@ -1,0 +1,14 @@
+{%- comment -%} The manuals of the version of the page, then `nav` of _data/theme.yml. {%- endcomment -%}
+{%- assign prefix = page_versions[url].prefix | default: "/en/latest" -%}
+{%- assign user_manual = prefix | append: "/user-manual/" -%}
+{%- assign technical_manual_home = prefix | append: "/technical-manual/" -%}
+{%- unless collections.urls[technical_manual_home] -%}{%- assign technical_manual_home = prefix | append: "/" -%}{%- endunless -%}
+<ul>
+  {%- if collections.urls[user_manual] %}
+  <li><a href="{{ user_manual }}"{% if manual == "user" %} aria-current="true"{% endif %}>User manual</a></li>
+  {%- endif %}
+  <li><a href="{{ technical_manual_home }}"{% if manual == "technical" and sidebar %} aria-current="true"{% endif %}>Technical manual</a></li>
+  {%- for item in theme.nav %}
+  <li><a href="{{ item | nav_link }}">{{ item | nav_label }}</a></li>
+  {%- endfor %}
+</ul>

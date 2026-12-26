@@ -1,0 +1,69 @@
+---
+layout: theme/doc.html
+---
+{%- comment -%}
+  What the docs add to a page of the theme: the IDs of the features it describes, the boxes that link the user manual and
+  the technical manual, and its authors. It also checks what Douze doesn't, for the docs in development.
+{%- endcomment -%}
+{%- assign version = page_versions[url] -%}
+{%- if version.version.name == "latest" -%}
+  {%- assign trail = sidebars[sidebar] | nav_breadcrumbs: url -%}
+  {%- if sidebar and unlisted != true and trail.size == 0 -%}{% error "this page is not in the navigation: add it to a file of src/docs-site/_data/sidebars" %}{%- endif -%}
+  {%- if page.heading contains "OrchardCore." -%}{% error "the title has a technical name: list it under 'features' or 'packages' in the front matter" %}{%- endif -%}
+  {%- if content contains "<p>!!! " or content contains "<p>??? " or content contains "<p>=== &quot;" or content contains " markdown>" -%}{% error "this page has MkDocs syntax: write ':::note' for notes and '::::tabs' for tabs, see src/docs/contributing/contributing-documentation.md" %}{%- endif -%}
+  {%- if content contains 'title="YouTube video player"' -%}{% error "a video has no title: say what it shows in the 'title' of its embed code" %}{%- endif -%}
+{%- endif -%}
+{%- if content contains "</h1>" -%}
+  {%- assign text = content | split: "</h1>" -%}
+  {%- assign heading = text[0] | append: "</h1>" -%}
+  {%- assign text = content | remove_first: heading -%}
+{%- else -%}
+  {%- assign text = content -%}
+{%- endif -%}
+{{ heading | raw }}
+{%- if features.size == 1 %}
+<p class="ids"><b>Feature ID</b> {% for feature in features %}<code>{{ feature[0] }}</code>{% endfor %}</p>
+{%- elsif features.size > 1 %}
+<div class="ids"><p><b>Feature IDs</b></p><dl>
+{%- for feature in features %}
+{%- if features.size > 8 and forloop.index == 5 %}</dl><details><summary>{{ features.size | minus: 4 }} more feature IDs</summary><dl>{% endif %}
+<div><dt>{{ feature[1] }}</dt><dd><code>{{ feature[0] }}</code></dd></div>
+{%- endfor %}</dl>{% if features.size > 8 %}</details>{% endif %}</div>
+{%- endif %}
+{%- if packages %}
+<p class="ids"><b>NuGet package{% if packages.size > 1 %}s{% endif %}</b> {% for package in packages %}<code>{{ package }}</code> {% endfor %}</p>
+{%- endif %}
+{%- if manual == "technical" %}
+{%- assign source = titles.urls[version.url].inputPath | split: "/docs/" | last %}
+{%- capture guides %}
+{%- for guide in titles["user-manual"] %}
+{%- if guide.data.technical_manual contains source and guide.data.backlink != false and page_versions[guide.url].version.name == version.version.name %}
+<a href="{{ guide.url | replace: 'index.html', '' }}">{{ guide.data.title }}</a>, {%- endif %}
+{%- endfor %}
+{%- endcapture %}
+{%- if guides != blank %}
+<aside class="aside aside--tip" data-search-ignore><p class="aside__title">Using this from the admin screens?</p><p>The user manual explains it step by step, without code: {{ guides | strip | append: "." | replace: ",.", "." | raw }}</p></aside>
+{%- endif %}
+{%- endif %}
+{%- if manual == "user" and text contains "<strong>Permission</strong>" and unlisted != true %}
+{%- capture note %}</table>
+<p class="access-note" data-search-ignore>Missing a menu or a button? It depends on the features turned on for your site and on your role's permissions: see <a href="{{ version.prefix }}/user-manual/getting-started/roles-and-permissions/">Roles and permissions</a>.</p>{% endcapture %}
+{%- assign text = text | replace_first: "</table>", note %}
+{%- endif %}
+<!-- text -->
+{{ text | replace: "<iframe ", '<iframe loading="lazy" ' | raw }}
+{%- if technical_manual %}
+<aside class="aside aside--info" data-search-ignore><p class="aside__title">For developers and IT</p><p>The technical manual explains how to install, configure and extend what this page describes:</p><ul>
+{%- for path in technical_manual %}
+{%- assign link = path | replace: "README.md", "" | replace: "index.md", "" | replace: ".md", "/" | prepend: "/" | prepend: version.prefix %}
+{%- assign target = titles.urls[link] %}
+{%- unless target %}{% error "'technical_manual' lists a page that doesn't exist: " | append: path %}{% endunless %}
+<li><a href="{{ link }}">{{ target.data.page.heading }}</a>
+{%- if path contains "reference/modules/" %} (module reference){% elsif path contains "reference/" %} (reference){% elsif path contains "guides/" %} (guide){% elsif path contains "topics/" %} (topic){% elsif path contains "getting-started/" %} (getting started){% endif %}</li>
+{%- endfor %}
+</ul></aside>
+{%- endif %}
+{%- assign names = page.authors | map: "name" | default: authors %}
+{%- if names.size > 0 %}
+<p class="authors" data-search-ignore>Authors: {{ names | join: ", " }}</p>
+{%- endif %}

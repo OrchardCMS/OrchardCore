@@ -27,7 +27,7 @@ assignees: ''
       - Prerequisites for running the new version.
       - Upgrade steps.
       - A What's Changed section that simply lists all commits (PRs). You can generate this by adding a temporary tag (e.g., `2.1.1-temp`;  **don't** prefix it with `v` since that can cause a NuGet publish to trigger) to the latest commit in the release branch (e.g., `release/2.1`), then generating release notes for [a draft release](https://github.com/OrchardCMS/OrchardCore/releases/new). Be sure to remove the tag immediately after this.
-  - **Update Documentation Navigation**: Add the release notes page to the `mkdocs.yml` navigation and remove it from `not_in_nav`.
+  - **Update Documentation Navigation**: Add the release notes page to `src/docs-site/_data/sidebars/latest-technical.yml`, and remove `unlisted: true` from its front matter.
   - **Version Mentions**: Update all references to the new version throughout the documentation, including:
     - [Status in the root README](https://docs.orchardcore.net/en/latest/#status)
     - CLI templates and commands.

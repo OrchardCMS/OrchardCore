@@ -1,4 +1,10 @@
-# OrchardCore.DisplayManagement
+---
+packages:
+  - OrchardCore.DisplayManagement
+aliases: ../core/DisplayManagement/
+---
+
+# Display management
 
 ## Shapes
 
@@ -15,47 +21,63 @@ These videos will provide valuable insights and a clear explanation of various s
 
 You can use the `<shape>` tag helper to render any shape, even pass properties.
 
-=== "Razor"
+::::tabs
 
-    ``` html
-    @{
-        var intValue = 1;
-        var stringValue = "a";
-    }
+:::tab[Razor]
 
-    @await DisplayAsync(await New.MyShape(Foo: 1, Bar: "a"))
+```html
+@{
+    var intValue = 1;
+    var stringValue = "a";
+}
 
-    <shape type="MyShape" foo="1" bar="a" />
+@await DisplayAsync(await New.MyShape(Foo: 1, Bar: "a"))
 
-    <shape type="MyShape" prop-foo="1" bar="a" />
+<shape type="MyShape" foo="1" bar="a" />
 
-    <shape type="MyShape" prop-foo="@intValue" prop-bar="@stringValue" />
-    ```
+<shape type="MyShape" prop-foo="1" bar="a" />
 
-=== "Liquid"
+<shape type="MyShape" prop-foo="@intValue" prop-bar="@stringValue" />
+```
 
-    ``` liquid
-    {% assign customShape = "MyShape" | shape_new %}
-    {% shape_add_properties customShape my_string: "String Test 3", my_int: 1 %}
-    {{ customShape | shape_render }}
+:::
 
-    {% "MyShape" | shape_new | shape_properties: my_int: 3, my_string: "String Test 3" | shape_render %}
-    ```
+:::tab[Liquid]
+
+```liquid
+{% assign customShape = "MyShape" | shape_new %}
+{% shape_add_properties customShape my_string: "String Test 3", my_int: 1 %}
+{{ customShape | shape_render }}
+
+{% "MyShape" | shape_new | shape_properties: my_int: 3, my_string: "String Test 3" | shape_render %}
+```
+
+:::
+
+::::
 
 For rendering content items, you could also use the following tag helper.
 Note: you need to add `@addTagHelper *, OrchardCore.Contents.TagHelpers` to your `_ViewImports.cshtml` file to load this tag helper. Ensure your project file also has a reference to OrchardCore.Contents.TagHelpers.
 
-=== "Razor"
+::::tabs
 
-    ``` html
-    <contentitem alias="alias:main-menu" display-type="Detail" />
-    ```
+:::tab[Razor]
 
-=== "Liquid"
+```html
+<contentitem alias="alias:main-menu" display-type="Detail" />
+```
 
-    ``` liquid
-    {% contentitem alias: "alias:main-menu", display_type: "Detail" %}
-    ```
+:::
+
+:::tab[Liquid]
+
+```liquid
+{% contentitem alias: "alias:main-menu", display_type: "Detail" %}
+```
+
+:::
+
+::::
 
 #### Linking to a content item
 
@@ -69,17 +91,25 @@ In Razor, add the tag helpers to your `_ViewImports.cshtml` file:
 
 The project file must also have a direct reference to `OrchardCore.Contents.TagHelpers`.
 
-=== "Razor"
+::::tabs
 
-    ``` html
-    <a display-for="@Model.ContentItem">View content</a>
-    ```
+:::tab[Razor]
 
-=== "Liquid"
+```html
+<a display-for="@Model.ContentItem">View content</a>
+```
 
-    ``` liquid
-    {% a display_for: Model.ContentItem %}View content{% enda %}
-    ```
+:::
+
+:::tab[Liquid]
+
+```liquid
+{% a display_for: Model.ContentItem %}View content{% enda %}
+```
+
+:::
+
+::::
 
 The `edit-for`, `admin-for`, `remove-for` and `create-for` attributes (`edit_for`, `admin_for`, `remove_for` and `create_for` in Liquid) link to the matching admin pages of the content item.
 
@@ -173,7 +203,7 @@ Or to watch the number of rendered shapes and the slowest shape types of a runni
 dotnet-counters monitor --name OrchardCore.Cms.Web --counters OrchardCore.DisplayManagement
 ```
 
-### Date Time shapes
+### Date time shapes
 
 #### `DateTime`
 
@@ -256,7 +286,7 @@ Tag helper example:
 <duration timeSpan="@TimeSpan.FromSeconds(5)" />
 ```
 
-### Related Articles
+### Related articles
 - [Placement](../Placement/README.md)
 
 ## Videos

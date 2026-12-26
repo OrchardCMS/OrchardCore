@@ -120,8 +120,11 @@ Removing a tenant deletes it for good: its settings, its database tables, and it
 
 You see *The tenant '...' was removed, see the log file for more info.* If something can't be deleted, the message names the problem.
 
-!!! warning
-    There is no undo. Export the content you want to keep first, see [Import and export](import-and-export.md).
+:::warning
+
+There is no undo. Export the content you want to keep first, see [Import and export](import-and-export.md).
+
+:::
 
 ## Limit the features of a tenant
 
@@ -170,7 +173,7 @@ Add the **All feature profiles** step to a deployment plan, see [Import and expo
 
 ## Run tenants on several servers
 
-**Distributed Tenants** (`OrchardCore.Tenants.Distributed`) keeps tenants in sync when the site runs on several servers: when a tenant is added, changed or reloaded on one server, the others follow. It needs a shared cache, such as Redis, and other hosting set-up by your IT team. See the Technical Manual.
+**Distributed Tenants** (`OrchardCore.Tenants.Distributed`) keeps tenants in sync when the site runs on several servers: when a tenant is added, changed or reloaded on one server, the others follow. It needs a shared cache, such as Redis, and other hosting set-up by your IT team. See the technical manual.
 
 ## Automate tenants
 

@@ -8,7 +8,7 @@ By default, only administrators create accounts. To let visitors sign up themsel
 
 When external login providers are enabled (see [Login](login.md)), separate [external registration settings](../../reference/modules/Users/README.md#external-authentication-settings) control whether an account is created automatically for users who authenticate with an external provider, and which information (username, email, password) is asked for or generated.
 
-Registration settings can also be applied from a recipe: see the [Registration Settings recipe step](../../reference/modules/Users/README.md#registration-settings).
+Registration settings can also be applied from a recipe: see the [Registration settings recipe step](../../reference/modules/Users/README.md#registration-settings).
 
 ## Video
 

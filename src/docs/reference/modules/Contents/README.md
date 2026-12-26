@@ -1,8 +1,19 @@
-# Contents (`OrchardCore.Contents`)
+---
+features:
+  OrchardCore.Contents: Contents
+  OrchardCore.Contents.QuickNavigation: Content Quick Navigation
+  OrchardCore.Contents.VersionPruning: Content Version Pruning
+  OrchardCore.Contents.FileContentDefinition: File Content Definition
+  OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget: Export Content To Deployment Target
+  OrchardCore.Contents.Deployment.AddToDeploymentPlan: Add Content To Deployment Plan
+  OrchardCore.Contents.Deployment.Download: View Or Download Content As JSON
+---
+
+# Contents
 
 This module provides Content Management services.
 
-## Content Quick Navigation
+## Content quick navigation
 
 Enable **Content Quick Navigation** (`OrchardCore.Contents.QuickNavigation`) from **Tools → Features** to add recently updated content items to the [admin quick navigation palette](../Admin/README.md#quick-navigation). This feature is opt-in and depends on `OrchardCore.Contents` and `OrchardCore.Admin`.
 
@@ -25,21 +36,24 @@ The count can also be configured through a `settings` recipe step:
 }
 ```
 
-## Content Life Cycle
+## Content life cycle
 
 The content life cycle is managed through different content item versions. In Orchard Core, the content item could be:
 
 - **Draft**: A version that is being worked on but has not yet been published or saved as the latest version.
 - **Published**: The version that is currently live on the website and visible to visitors.
 - **Unpublished**: A version that has been removed from public view but is still stored in the system (`Draft`).
-- **Removed**: A version that has been marked for removal from the system. It is invisible to both visitors and administrators but still exists in the database. Can be accessed and restored via the [Audit Trail module](../AuditTrail/README.md).
+- **Removed**: A version that has been marked for removal from the system. It is invisible to both visitors and administrators but still exists in the database. Can be accessed and restored via the [Audit trail module](../AuditTrail/README.md).
 - **Cloned**: A copy of an existing content item that can be modified independently (`Draft`).
-- **Scheduled**: A version that is set to be archived or published at a future date and time. For more information refer to [Archive Later Module](../ArchiveLater/README.md) and [Publish Later Module](../PublishLater/README.md).
+- **Scheduled**: A version that is set to be archived or published at a future date and time. For more information refer to [Archive later module](../ArchiveLater/README.md) and [Publish later module](../PublishLater/README.md).
 
 The `Latest` version refers to the most recent version of the content item, which may include unpublished changes.
 
-!!! note
-    `IContentManager.PublishAsync()` only raises the publishing events if the content item is a draft.
+:::note
+
+`IContentManager.PublishAsync()` only raises the publishing events if the content item is a draft.
+
+:::
 
 ## CommonPart
 
@@ -129,11 +143,14 @@ Well known properties include
 - Shapes (from the `Model.Content` property)
 - Objects that can serialize to json.
 
-!!! note
-    To log shapes call `{{ Model.Content | console_log }}` after calling `{{ Model.Content | shape_render }}`
-    This will allow the shape to execute, and populate the alternates for any child shapes.
+:::note
 
-## Razor Helper
+To log shapes call `{{ Model.Content | console_log }}` after calling `{{ Model.Content | shape_render }}`
+This will allow the shape to execute, and populate the alternates for any child shapes.
+
+:::
+
+## Razor helper
 
 The following methods are available from the Razor helper.
 
@@ -164,11 +181,14 @@ Well known properties include
 - Shapes (from the `Model.Content` property)
 - Objects that can serialize to json.
 
-!!! note
-    To log shapes call `@Orchard.ConsoleLog(Model.Content as object)` after calling `@await DisplayAsync(Model.Content)`
-    This will allow the shape to execute, and populate the alternates for any child shapes.
+:::note
 
-## Contents Module RESTful Web API
+To log shapes call `@Orchard.ConsoleLog(Model.Content as object)` after calling `@await DisplayAsync(Model.Content)`
+This will allow the shape to execute, and populate the alternates for any child shapes.
+
+:::
+
+## Contents module RESTful web API
 
 The `OrchardCore.Contents` module provides RESTful API endpoints via [`minimal API`](https://github.com/OrchardCMS/OrchardCore/tree/main/src/OrchardCore.Modules/OrchardCore.Contents/Endpoints/Api) featuring endpoints to manage _content items_. These endpoints allow for operations such as retrieving, creating, updating, and deleting single content item instances. Access to these endpoints requires authentication and appropriate user role permissions.
 
@@ -178,7 +198,7 @@ The `OrchardCore.Contents` module provides RESTful API endpoints via [`minimal A
 - There's a [Swagger module](https://github.com/OrchardCoreContrib/OrchardCoreContrib.Modules/blob/main/src/OrchardCoreContrib.Apis.Swagger/README.md) made by the community, that allows you to create APIs documentation using Swagger.
 - Lombiq provide a [client library](https://github.com/Lombiq/Orchard-Core-API-Client) for communicating with the Orchard Core web APIs.
 
-### Activating the "OpenId Authorization Server" and "OpenId Token Validation" Features, and setting User Roles
+### Activating the "OpenId Authorization Server" and "OpenId Token Validation" features, and setting user roles
 
 To utilize the Orchard Core Contents API endpoints, user accounts must authenticate using the OAuth 2 standard by activating and configuring the "OpenId Authorization Server" and "OpenId Token Validation" features. Detailed configuration steps can be found in the [OpenId Authorization Server documentation](https://docs.orchardcore.net/en/main/docs/reference/modules/OpenId/#authorization-server) and the [OpenId Token Validation documentation](https://docs.orchardcore.net/en/main/docs/reference/modules/OpenId/#token-validation).
 
@@ -190,9 +210,9 @@ It is usually better to **create a dedicated user for performing API calls**, ma
 - View, add, edit, and remove the OpenID Connect applications
 - View, add, edit, and remove the OpenID Connect scopes
 
-### Contents API Controller Endpoints
+### Contents API controller endpoints
 
-#### GET /api/content/{contentItemId}
+#### GET /api/content/{contentItemId} {#get-apicontentcontentitemid}
 
 ##### Parameters
 
@@ -214,7 +234,7 @@ Creates a content item, or updates the content item with the same `contentItemId
 
 Creating a content item requires the permissions to edit and to publish it. Updating a content item requires the permission to edit it, the permission to publish it unless `draft` is `true`, and the permission to edit its owner when the payload changes the `owner`. A payload without an `owner` keeps the current one.
 
-##### Parameters
+##### Parameters {#parameters_1}
 
 | Name  | Located in | Description                                                         | Required | Schema  |
 |-------|------------|---------------------------------------------------------------------|----------|---------|
@@ -243,7 +263,7 @@ Creating a content item requires the permissions to edit and to publish it. Upda
 
 > This payload example model was obtained using the GraphiQL panel available in the Admin: **Tools → GraphiQL**. In this [video](https://www.youtube.com/watch?v=8SbW3TLNhF0) you can find an overview of how to use GraphiQL. 
 
-##### Responses
+##### Responses {#responses_1}
 
 | Code | Description |
 |------|-------------|
@@ -251,15 +271,15 @@ Creating a content item requires the permissions to edit and to publish it. Upda
 
 ***
 
-#### DELETE /api/content/{contentItemId}
+#### DELETE /api/content/{contentItemId} {#delete-apicontentcontentitemid}
 
-##### Parameters
+##### Parameters {#parameters_2}
 
 | Name          | Located in | Description                               | Required | Schema |
 |---------------|------------|-------------------------------------------|----------|--------|
 | contentItemId | path       | The ID of the Content Item to be deleted. | Yes      | string |
 
-##### Responses
+##### Responses {#responses_2}
 
 | Code | Description |
 |------|-------------|
@@ -270,7 +290,7 @@ Creating a content item requires the permissions to edit and to publish it. Upda
 The contents module provides a feature to provide GraphQL queries for content items.
 For more information about how to send GraphQL queries, please refer to [this section](../Apis.GraphQL/README.md).
 
-### Content Type Queries
+### Content type queries
 
 You can use content queries to fetch either a single content item, or a list of content items for a certain content type.
 
@@ -375,7 +395,7 @@ It's also not currently possible to order responses by their parts or custom fie
 When querying all content items of a type you can supply different parameters to the where argument to constrain the data in the response according to your requirements.
 The available options depend on the scalar and part fields defined on the type in question.
 
-##### Single Filters
+##### Single filters
 
 If you supply exactly one parameter to the `where` argument, the query response will only contain content items that adhere to this constraint.  
 Multiple filters can be combined using `AND` and/or `OR`, see [below](#arbitrary-combination-of-filters-with-and-or-and-not) for more details.
@@ -442,7 +462,7 @@ query {
 }
 ```
 
-##### Content Part Filters
+##### Content part filters
 
 For content parts, you can define conditions on the part by nesting the according argument in `where`.
 
@@ -462,7 +482,7 @@ query {
 }
 ```
 
-##### Combining Multiple Filters
+##### Combining multiple filters
 
 You can use the filter combinators `OR`, `AND` and `NOT` to create an arbitrary logical combination of filter conditions:
 
@@ -559,13 +579,13 @@ query {
 }
 ```
 
-## List Content Types by Stereotype
+## List content types by stereotype
 
 Starting with version 1.7, the Contents admin UI provides a way to manage content items of content types that share the same Stereotype.
 
 For example, lets say we want list all content items of a content types that use `Test` stereotype. To do that, add an admin menu item that directs the user to `/Admin/Contents/ContentItems?stereotype=Test`. Adding `stereotype=Test` to the URL will render the UI using any content type that has `Test` as it's stereotype.
 
-## Full-Text Search for Admin UI
+## Full-text search for admin UI
 
 Starting with version 1.7, a new options have been introduced to enable control over the behavior of the full-text search in the administration user interface for content items.
 
@@ -610,7 +630,7 @@ Now, when a user searches for a product's serial number in the administration UI
 
 The `UseExactMatch` option in the `ContentsAdminListFilterOptions` class modifies the default search behavior by enclosing searched terms within quotation marks, creating an exact match search by default, this unless if the search text explicitly uses 'OR' or 'AND' operators.
 
-## Filters and Duplicate Items in the Admin UI
+## Filters and duplicate items in the admin UI
 
 `ContentItemIndex` has a single record per content item version, which its index provider declares with YesSql's `SingleRecordPerDocument()`. A query that only joins indexes declaring it doesn't need to remove the content items it would return several times, so it doesn't group its matches by document. The content items admin list, sorted by modified date as it is by default, then reads the matches in the order of the `IDX_ContentItemIndex_ModifiedUtc` or `IDX_ContentItemIndex_ContentType_ModifiedUtc` index, and stops as soon as the page is full. `ContainedPartIndex` and `LocalizedContentItemIndex` have the same declaration, so filtering the list on a list or a culture keeps it.
 
@@ -637,7 +657,7 @@ public sealed class ProductIndexProvider : IndexProvider<ContentItem>
 
 Saving a document whose map returns several records then throws. `ExclusiveToDocumentType()` declares that only content items have records in the index, so that the count of the list reads the index tables without joining the `Document` table. Both declarations change every query on the index, not only the admin list, and YesSql can't verify the records that are already in the table. See the YesSql documentation of these methods before adding them to an existing index.
 
-## Documenting Filters in the Admin UI
+## Documenting filters in the admin UI
 
 The content items admin list has a **Filters** dropdown next to the search box. Its **Filter syntax** entry opens the **Available filters** dialog, which lists every filter a user can type into the search box (`text:`, `type:`, `status:`, `sort:`, …) as a compact grid of cards.
 
@@ -695,7 +715,7 @@ The capability icons next to the title summarize what the filter accepts. Use th
 
 The same pattern is used by the [users admin list](../Users/README.md#documenting-filters-in-the-admin-ui) (`UserIndexOptions`) and the audit trail admin list (`AuditTrailIndexOptions`); provide a `DisplayDriver<UserIndexOptions>` or `DisplayDriver<AuditTrailIndexOptions>` and matching `UsersAdminFilters-*.Thumbnail.cshtml` / `AuditTrailAdminFilters-*.Thumbnail.cshtml` views to extend those dialogs.
 
-## Content Version Pruning
+## Content version pruning
 
 The `Content Version Pruning` feature (`OrchardCore.Contents.VersionPruning`) provides a [job](../Jobs/README.md) that periodically deletes old **archived** content item versions — versions that are neither the *latest* nor the *published* one. On sites that are edited often, every save or publish leaves the previous version behind in the database. Over time, these accumulate, growing the storage footprint and slowing version-history queries. Pruning keeps that history bounded.
 
@@ -722,14 +742,17 @@ The *Content version pruning* job has a daily schedule (`0 0 * * *`), and runs o
 
 Deletions are flushed in batches to keep the unit of work bounded, and a failure to delete one version is logged and skipped without aborting the run.
 
-!!! warning
-    Pruned versions are permanently removed from the database and cannot be restored. Choose a retention period and version-keep count that match your audit and rollback needs before enabling the schedule.
+:::warning
+
+Pruned versions are permanently removed from the database and cannot be restored. Choose a retention period and version-keep count that match your audit and rollback needs before enabling the schedule.
+
+:::
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/j6xuupq9FYY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/j6xuupq9FYY" title="Click to deploy - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wbTEUl_N0Lk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wbTEUl_N0Lk" title="Click to deploy improvements - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video takes a tour of the admin: its menu, its search and its main screens.
 
