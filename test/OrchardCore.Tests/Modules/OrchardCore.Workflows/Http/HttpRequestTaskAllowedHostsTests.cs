@@ -433,9 +433,12 @@ public class HttpRequestTaskAllowedHostsTests
         services.AddLogging();
         services.AddSingleton<RecordingLoggerProvider>();
         services.AddSingleton<ILoggerProvider>(serviceProvider => serviceProvider.GetRequiredService<RecordingLoggerProvider>());
-        services.AddSingleton<IShellConfiguration>(new ShellConfiguration(configuration));
+        var shellConfiguration = new ShellConfiguration(configuration);
+        services.AddSingleton<IShellConfiguration>(shellConfiguration);
 
-        new global::OrchardCore.Workflows.Http.Startup().ConfigureServices(services);
+        // The hosts are also restricted when the 'OrchardCore.Workflows.Http' feature is disabled, for the activities of other
+        // features that derive from the task.
+        new global::OrchardCore.Workflows.Startup(shellConfiguration).ConfigureServices(services);
 
         if (primaryHandler is not null)
         {
