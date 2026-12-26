@@ -12,8 +12,8 @@ namespace OrchardCore.Scripting.JavaScript;
 /// <para>
 /// An engine is handed back to the pool only after its global bindings have been returned to the state they
 /// were captured in right after construction, through Jint's <c>GlobalSnapshot</c>. That reverts the
-/// variables and functions the evaluation declared, the eagerly installed per-scope methods, the top-level
-/// <c>let</c>/<c>const</c>/<c>class</c> declarations, and the interop wrapper caches, and it puts the
+/// variables and functions the evaluation declared, the methods declared for that scope only, the
+/// top-level <c>let</c>/<c>const</c>/<c>class</c> declarations, and the interop wrapper caches, and it puts the
 /// registered globals back in their not-yet-created state so that the next evaluation builds them from its
 /// own services. What it deliberately does not revert is anything a script did to the built-in prototypes,
 /// or to an object graph reachable from a global it did not replace. Reuse is therefore confined to one
