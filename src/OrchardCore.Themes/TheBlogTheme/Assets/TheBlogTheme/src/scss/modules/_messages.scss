@@ -8,8 +8,19 @@
     @include border-radius($alert-border-radius);
   }
 
-@each $color, $value in $theme-colors {
-    .message-#{$color} {
-        @include alert-variant(shift-color($value, $alert-bg-scale), shift-color($value, $alert-border-scale), shift-color($value, $alert-color-scale));
+// The notifications use the names of their types, which differ from two color names of Bootstrap.
+$message-colors: map-merge($theme-colors, ("information": $info, "error": $danger));
+
+@each $type, $value in $message-colors {
+    $message-background: shift-color($value, $alert-bg-scale);
+    $message-color: shift-color($value, $alert-color-scale);
+
+    // Same rule as the alerts of Bootstrap, with the contrast ratio of WCAG AA.
+    @if (contrast-ratio($message-background, $message-color) < 4.5) {
+        $message-color: mix($value, color-contrast($message-background), abs($alert-color-scale));
+    }
+
+    .message-#{$type} {
+        @include alert-variant($message-background, shift-color($value, $alert-border-scale), $message-color);
     }
   }
