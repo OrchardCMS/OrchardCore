@@ -86,6 +86,7 @@
     <PackageVersion Include="Testcontainers.Azurite" Version="4.17.0" />
     <PackageVersion Include="Testcontainers.LocalStack" Version="4.17.0" />
     <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.4" />
+    <PackageVersion Include="Yarp.ReverseProxy" Version="2.3.0" />
     <PackageVersion Include="YesSql" Version="6.3.0" />
     <PackageVersion Include="YesSql.Abstractions" Version="6.3.0" />
     <PackageVersion Include="YesSql.Core" Version="6.3.0" />
