@@ -8,6 +8,8 @@ Integrates Redis into Orchard Core. Provides the following features:
 - Redis Lock: Distributed Lock using Redis.
 - Redis DataProtection: [Distributed Data Protection using Redis](#data-protection).
 
+To try these features locally, see how to [add Redis to the Aspire host](../../../getting-started/aspire-host.md#example-add-redis).
+
 ## Health Checks
 
 This module provides a health check to report the status for the Redis server. Refer also to the [Health Checks Section](../HealthChecks/README.md).
