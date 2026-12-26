@@ -1,0 +1,22 @@
+@{
+    var verified = (bool?)Model.Verified;
+}
+
+<div class="phone-input">
+    <input type="tel"
+           id="@Model.InputId"
+           name="@Model.InputName"
+           value="@Model.Value"
+           class="form-control"
+           placeholder="@Model.Placeholder"
+           disabled="@((bool?)Model.Disabled ?? false)"
+           data-phone-input
+           data-phone-verified="@(verified?.ToString().ToLowerInvariant())"
+           data-verified-text="@T["Verified"]"
+           data-unverified-text="@T["Unverified"]"
+           data-valid-text="@T["Valid"]"
+           data-invalid-text="@T["Invalid"]" />
+</div>
+
+<style asp-name="phone-input"></style>
+<script asp-name="phone-input" at="Foot" type="module"></script>

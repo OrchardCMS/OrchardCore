@@ -36,7 +36,9 @@ public sealed class Startup : StartupBase
 
         // Text Field
         services.AddContentField<TextField>()
-            .UseDisplayDriver<TextFieldDisplayDriver>()
+            .ForDisplayMode<TextFieldDisplayDriver>()
+            .ForEditor<TextFieldDisplayDriver>(d => !string.Equals(d, "PhoneNumber", StringComparison.OrdinalIgnoreCase))
+            .ForEditor<TextFieldPhoneNumberDisplayDriver>(d => string.Equals(d, "PhoneNumber", StringComparison.OrdinalIgnoreCase))
             .AddHandler<TextFieldHandler>();
         services.AddScoped<IContentPartFieldDefinitionDisplayDriver, TextFieldSettingsDriver>();
         services.AddScoped<IContentFieldIndexHandler, TextFieldIndexHandler>();

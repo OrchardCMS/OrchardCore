@@ -13,6 +13,7 @@
     "bootstrap-4.6.1": "npm:bootstrap@4.6.1",
     "codemirror": "5.65.7",
     "fontawesome-iconpicker": "3.2.0",
+    "intl-tel-input": "25.15.1",
     "jquery": "3.7.1",
     "jquery-3.5.1": "npm:jquery@3.5.1",
     "jquery-3.6.0": "npm:jquery@3.6.0",

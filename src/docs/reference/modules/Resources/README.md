@@ -275,6 +275,29 @@ Use `data-list-filter-mode="exclude"` to hide matching items instead of keeping 
 - Dispatch `listmanagement:update` on the root element to re-run the current search and filter state.
 - Listen for `listmanagement:updated` to react after the visible result set changes.
   
+## Shapes
+
+### `PhoneInput`
+
+Renders an editor for a phone number, with a list of countries. The number is submitted in E.164 format, e.g. `+14155552671`. No country is selected by default, and a number typed without one is submitted as is, so validate it with the `ValidateWithCurrentRegion()` extension method of `IPhoneFormatValidator`, see [Phone Number](../Users/README.md#phone-number-orchardcoreusersphone).
+
+| Parameter                | Type     | Description                                                                                                   |
+|--------------------------|----------|---------------------------------------------------------------------------------------------------------------|
+| `InputId`                | `string` | The id of the input, for its label.                                                                           |
+| `InputName`              | `string` | The name of the model property to bind the phone number to.                                                   |
+| `Value`                  | `string` | The phone number.                                                                                             |
+| `Placeholder` (optional) | `string` | The placeholder. By default, an example number of the selected country.                                      |
+| `Disabled` (optional)    | `bool`   | Whether the input is disabled.                                                                                |
+| `Verified` (optional)    | `bool`   | Whether the number is verified, shown by an icon. When not set, the icon only shows whether the number is valid. |
+
+```html
+<label asp-for="PhoneNumber" class="ocat-label">@T["Phone number"]</label>
+<div class="ocat-end">
+    @await DisplayAsync(await New.PhoneInput(InputId: Html.IdFor(m => m.PhoneNumber), InputName: Html.NameFor(m => m.PhoneNumber), Value: Html.ValueFor(m => m.PhoneNumber)))
+    <span asp-validation-for="PhoneNumber"></span>
+</div>
+```
+
 ## Usage
 
 There are two ways to invoke a resource: either by using the `IResourceManager` API or a Tag Helper.  

@@ -2910,6 +2910,7 @@ __metadata:
     bootstrap-4.6.1: "npm:bootstrap@4.6.1"
     codemirror: "npm:5.65.7"
     fontawesome-iconpicker: "npm:3.2.0"
+    intl-tel-input: "npm:25.15.1"
     jquery: "npm:3.7.1"
     jquery-3.5.1: "npm:jquery@3.5.1"
     jquery-3.6.0: "npm:jquery@3.6.0"
@@ -9896,6 +9897,13 @@ __metadata:
   version: 3.1.1
   resolution: "interpret@npm:3.1.1"
   checksum: 10/bc9e11126949c4e6ff49b0b819e923a9adc8e8bf3f9d4f2d782de6d5f592774f6fee4457c10bd08c6a2146b4baee460ccb242c99e5397defa9c846af0d00505a
+  languageName: node
+  linkType: hard
+
+"intl-tel-input@npm:25.15.1":
+  version: 25.15.1
+  resolution: "intl-tel-input@npm:25.15.1"
+  checksum: 10/36ee36c4373c85a7b16b15fa3eaaacb6c479f7820c1b44c3df0f1e209d27c492c0905bafbcc1438c8c7f4e9202eaedab7694d8f2d55fb3127efcc1a5bebd87cf
   languageName: node
   linkType: hard
 

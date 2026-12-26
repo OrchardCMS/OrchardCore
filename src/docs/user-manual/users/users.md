@@ -54,7 +54,7 @@ The list opens with *User created successfully.*
 | --- | --- |
 | **User name** | Required. The name the person signs in with. It must be unique. Which characters are allowed is set by your IT team; by default only letters, digits and the symbols `-`, `.`, `_` and `+` are allowed. |
 | **Email** | Required. Must be unique on the site. |
-| **Phone number** | Optional. Include the country code, for example *+1* for the United States. |
+| **Phone number** | Optional. Pick the country and type the number, or type the number with its country code, for example *+1* for the United States. Without a country, the number is read as one of the country of your admin language. Shown with the **Users Phone Number** feature. |
 | **Password** | Required, typed twice (the second box is the confirmation). The eye button shows what you typed. **Generate password** fills both boxes with a password that follows the site's password rules, and **Copy password** copies it so you can pass it on. |
 | **Roles** | Tick the roles the person needs. You only see the roles you are allowed to assign. |
 | **Default user culture** | The language of the admin for this person. Shown with the **User Localization** feature. |
