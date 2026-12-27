@@ -8,6 +8,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using OpenIddict.Abstractions;
+using OpenIddict.Server;
 using OpenIddict.Validation;
 using OpenIddict.Validation.AspNetCore;
 using OpenIddict.Validation.DataProtection;
@@ -139,18 +140,17 @@ public sealed class OpenIdValidationConfiguration : IConfigureOptions<Authentica
 
             options.Issuer = configuration.Authority;
 
+            // The server options also contain the keys that are not managed by the server service, such as the ones selected from secrets.
+            var serverOptions = scope.ServiceProvider.GetRequiredService<IOptionsMonitor<OpenIddictServerOptions>>().CurrentValue;
+
             // Import the signing keys from the OpenID server configuration.
-            foreach (var key in await service.GetSigningKeysAsync())
+            foreach (var credentials in serverOptions.SigningCredentials)
             {
-                options.Configuration.SigningKeys.Add(key);
+                options.Configuration.SigningKeys.Add(credentials.Key);
             }
 
             // Register the encryption keys used by the OpenID Connect server.
-            foreach (var key in await service.GetEncryptionKeysAsync())
-            {
-                options.EncryptionCredentials.Add(new EncryptingCredentials(key,
-                    SecurityAlgorithms.RsaOAEP, SecurityAlgorithms.Aes256CbcHmacSha512));
-            }
+            options.EncryptionCredentials.AddRange(serverOptions.EncryptionCredentials);
 
             // When the server is another tenant, don't allow the current tenant
             // to choose the valid audiences, as this would otherwise allow it
