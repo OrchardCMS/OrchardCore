@@ -21,7 +21,7 @@
     <PackageVersion Include="Azure.Storage.Files.DataLake" Version="12.28.1" />
     <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
     <PackageVersion Include="Castle.Core" Version="5.2.1" />
-    <PackageVersion Include="CronExpressionDescriptor" Version="2.51.0" />
+    <PackageVersion Include="CronExpressionDescriptor" Version="2.53.0" />
     <PackageVersion Include="Cyqwel" Version="0.5.0" />
     <PackageVersion Include="DocumentFormat.OpenXml" Version="3.5.1" />
     <PackageVersion Include="Elastic.Clients.Elasticsearch" Version="8.19.30" />
@@ -149,7 +149,7 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Transitive Packages -->
-    <PackageVersion Include="MessagePack" Version="4.0.0" />
+    <PackageVersion Include="MessagePack" Version="4.1.1" />
     <!-- Pinned to versions that are not affected by known vulnerabilities (NU1902, NU1903). -->
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
