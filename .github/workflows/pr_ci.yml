@@ -20,7 +20,7 @@ jobs:
       shell: pwsh
       run: ./.github/scripts/tests/TranslationsPackage.Tests.ps1
   build_windows:
-    runs-on: windows-2022
+    runs-on: windows-2025
     name: Build (windows-2022)
     steps: &build_steps
     - &checkout
@@ -76,7 +76,7 @@ jobs:
     name: Build (ubuntu-24.04)
     steps: *build_steps
   unit_test_windows:
-    runs-on: windows-2022
+    runs-on: windows-2025
     name: Unit Tests (windows-2022, ${{ matrix.part }} of 2)
     strategy: &unit_test_strategy
       fail-fast: false
