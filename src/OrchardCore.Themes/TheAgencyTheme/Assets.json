@@ -26,5 +26,39 @@
     "source": "Assets/TheAgencyTheme/dist/js/scripts.js",
     "dest": "wwwroot/js/",
     "tags": ["theme", "js"]
+  },
+  {
+    "action": "copy",
+    "name": "theme-theagencytheme-fonts",
+    "source": [
+      "node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff2",
+      "node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2",
+      "node_modules/@fontsource/montserrat/files/montserrat-latin-ext-400-normal.woff2",
+      "node_modules/@fontsource/montserrat/files/montserrat-latin-ext-700-normal.woff2",
+      "node_modules/@fontsource/roboto-slab/files/roboto-slab-latin-300-normal.woff2",
+      "node_modules/@fontsource/roboto-slab/files/roboto-slab-latin-400-normal.woff2",
+      "node_modules/@fontsource/roboto-slab/files/roboto-slab-latin-700-normal.woff2",
+      "node_modules/@fontsource/roboto-slab/files/roboto-slab-latin-ext-300-normal.woff2",
+      "node_modules/@fontsource/roboto-slab/files/roboto-slab-latin-ext-400-normal.woff2",
+      "node_modules/@fontsource/roboto-slab/files/roboto-slab-latin-ext-700-normal.woff2"
+    ],
+    "dest": "wwwroot/fonts/",
+    "tags": ["theme", "fonts"]
+  },
+  {
+    "action": "copy",
+    "name": "theme-theagencytheme-montserrat-license",
+    "source": "node_modules/@fontsource/montserrat/LICENSE",
+    "dest": "wwwroot/fonts/",
+    "fileName": "montserrat-LICENSE.txt",
+    "tags": ["theme", "fonts"]
+  },
+  {
+    "action": "copy",
+    "name": "theme-theagencytheme-roboto-slab-license",
+    "source": "node_modules/@fontsource/roboto-slab/LICENSE",
+    "dest": "wwwroot/fonts/",
+    "fileName": "roboto-slab-LICENSE.txt",
+    "tags": ["theme", "fonts"]
   }
 ]

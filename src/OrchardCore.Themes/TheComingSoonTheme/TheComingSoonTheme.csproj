@@ -7,7 +7,15 @@
 
     The Coming Soon Theme with Landing page for a project that is under construction</Description>
     <PackageTags>$(PackageTags) OrchardCoreCMS Theme</PackageTags>
+
+    <!-- The theme ships Tinos and DM Sans under the SIL Open Font License 1.1 (wwwroot/fonts/), on top of the code
+         under BSD-3-Clause. THIRD-PARTY-NOTICES.txt credits them. -->
+    <PackageLicenseExpression>BSD-3-Clause AND OFL-1.1</PackageLicenseExpression>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />

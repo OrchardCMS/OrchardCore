@@ -26,5 +26,57 @@
     "source": "Assets/TheBlogTheme/dist/js/scripts.js",
     "dest": "wwwroot/js/",
     "tags": ["theme", "js"]
+  },
+  {
+    "action": "copy",
+    "name": "theme-theblogtheme-fonts",
+    "source": [
+      "node_modules/@fontsource/lora/files/lora-latin-400-normal.woff2",
+      "node_modules/@fontsource/lora/files/lora-latin-400-italic.woff2",
+      "node_modules/@fontsource/lora/files/lora-latin-700-normal.woff2",
+      "node_modules/@fontsource/lora/files/lora-latin-700-italic.woff2",
+      "node_modules/@fontsource/lora/files/lora-latin-ext-400-normal.woff2",
+      "node_modules/@fontsource/lora/files/lora-latin-ext-400-italic.woff2",
+      "node_modules/@fontsource/lora/files/lora-latin-ext-700-normal.woff2",
+      "node_modules/@fontsource/lora/files/lora-latin-ext-700-italic.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-300-normal.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-300-italic.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-400-normal.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-400-italic.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-600-normal.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-600-italic.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-700-normal.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-700-italic.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-800-normal.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-800-italic.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-ext-300-normal.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-ext-300-italic.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-ext-400-normal.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-ext-400-italic.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-ext-600-normal.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-ext-600-italic.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-ext-700-normal.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-ext-700-italic.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-ext-800-normal.woff2",
+      "node_modules/@fontsource/open-sans/files/open-sans-latin-ext-800-italic.woff2"
+    ],
+    "dest": "wwwroot/fonts/",
+    "tags": ["theme", "fonts"]
+  },
+  {
+    "action": "copy",
+    "name": "theme-theblogtheme-lora-license",
+    "source": "node_modules/@fontsource/lora/LICENSE",
+    "dest": "wwwroot/fonts/",
+    "fileName": "lora-LICENSE.txt",
+    "tags": ["theme", "fonts"]
+  },
+  {
+    "action": "copy",
+    "name": "theme-theblogtheme-open-sans-license",
+    "source": "node_modules/@fontsource/open-sans/LICENSE",
+    "dest": "wwwroot/fonts/",
+    "fileName": "open-sans-LICENSE.txt",
+    "tags": ["theme", "fonts"]
   }
 ]

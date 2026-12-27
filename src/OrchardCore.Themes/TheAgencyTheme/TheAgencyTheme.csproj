@@ -7,7 +7,15 @@
 
     Orchard Core CMS theme adapted for agency websites.</Description>
     <PackageTags>$(PackageTags) OrchardCoreCMS Theme</PackageTags>
+
+    <!-- The theme ships Montserrat (OFL-1.1) and Roboto Slab (Apache-2.0) under wwwroot/fonts/, on top of the code
+         under BSD-3-Clause. THIRD-PARTY-NOTICES.txt credits them. -->
+    <PackageLicenseExpression>BSD-3-Clause AND OFL-1.1 AND Apache-2.0</PackageLicenseExpression>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\OrchardCore\OrchardCore.ResourceManagement.Abstractions\OrchardCore.ResourceManagement.Abstractions.csproj" />

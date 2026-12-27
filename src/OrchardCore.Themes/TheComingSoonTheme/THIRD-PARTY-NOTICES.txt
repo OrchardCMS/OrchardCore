@@ -1,0 +1,36 @@
+The Coming Soon theme (TheComingSoonTheme) of Orchard Core
+Third-party notices
+
+The Coming Soon theme is licensed under the BSD 3-Clause License, as the rest of Orchard Core
+(https://github.com/OrchardCMS/OrchardCore/blob/main/LICENSE). It includes the works below, which keep their own
+copyright and license terms.
+
+===============================================================================
+Tinos
+===============================================================================
+
+Files:   wwwroot/fonts/tinos-*.woff2, served at ~/TheComingSoonTheme/fonts/
+         (the Latin and Latin Extended subsets, as distributed by the @fontsource/tinos npm package)
+License: SIL Open Font License, Version 1.1 (OFL-1.1)
+
+Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos).
+Licensed under the SIL Open Font License, Version 1.1.
+
+The full copyright notices and the text of the license are in wwwroot/fonts/tinos-LICENSE.txt, served at
+~/TheComingSoonTheme/fonts/tinos-LICENSE.txt, and are embedded in the metadata of each font file. The fonts are
+licensed under the SIL Open Font License only: the BSD 3-Clause License of the theme does not apply to them.
+
+===============================================================================
+DM Sans
+===============================================================================
+
+Files:   wwwroot/fonts/dm-sans-*.woff2, served at ~/TheComingSoonTheme/fonts/
+         (the Latin and Latin Extended subsets, as distributed by the @fontsource/dm-sans npm package)
+License: SIL Open Font License, Version 1.1 (OFL-1.1)
+
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts).
+Licensed under the SIL Open Font License, Version 1.1.
+
+The full copyright notices and the text of the license are in wwwroot/fonts/dm-sans-LICENSE.txt, served at
+~/TheComingSoonTheme/fonts/dm-sans-LICENSE.txt, and are embedded in the metadata of each font file. The fonts are
+licensed under the SIL Open Font License only: the BSD 3-Clause License of the theme does not apply to them.
