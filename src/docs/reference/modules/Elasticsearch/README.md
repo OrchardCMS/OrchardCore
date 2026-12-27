@@ -259,6 +259,9 @@ Verbs: `POST` and `GET`
 The Elasticsearch module provides a management UI and APIs for querying Elasticsearch data using Elasticsearch Queries.
 See: <https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html>
 
+!!! note
+    When a query has `ReturnContentItems` enabled on an index without source data (`StoreSourceData` disabled, or when `_source` is omitted from the query), Orchard Core falls back to the document `_id` (`ContentItemId`) and loads the current `Published` version (or `Latest` version when **Index latest version** is enabled on the index profile). Between a content update and the next indexing run, the returned version may differ from the exact indexed version.
+
 ## Elasticsearch configuration
 
 ### Connection configuration

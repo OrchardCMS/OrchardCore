@@ -7,6 +7,7 @@ using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Entities;
 using OrchardCore.Indexing;
+using OrchardCore.Indexing.Core.Models;
 using OrchardCore.Liquid;
 using OrchardCore.Queries;
 using OrchardCore.Elasticsearch.Models;
@@ -77,35 +78,75 @@ public sealed class ElasticsearchQuerySource : IQuerySource
 
         if (query.ReturnContentItems)
         {
-            // Load corresponding content item versions.
             var topDocs = docs.TopDocs.Where(x => x != null).ToList();
 
             if (topDocs.Count > 0)
             {
-                var indexedContentItemVersionIds = new List<string>();
+                var hitIdentifiers = new List<(bool IsVersionId, string Id)>(topDocs.Count);
+                var versionIds = new HashSet<string>();
+                var contentItemIds = new HashSet<string>();
 
                 foreach (var topDoc in topDocs)
                 {
-                    if (!topDoc.Value.TryGetPropertyValue(nameof(ContentItem.ContentItemVersionId), out var versionId))
+                    if (topDoc.Value.TryGetPropertyValue(nameof(ContentItem.ContentItemVersionId), out var versionIdNode) &&
+                        versionIdNode is JsonValue versionIdValue &&
+                        versionIdValue.TryGetValue<string>(out var versionId) &&
+                        !string.IsNullOrEmpty(versionId))
                     {
-                        continue;
+                        hitIdentifiers.Add((true, versionId));
+                        versionIds.Add(versionId);
+                    }
+                    else if (topDoc.Value.TryGetPropertyValue(nameof(ContentItem.ContentItemId), out var contentItemIdNode) &&
+                        contentItemIdNode is JsonValue contentItemIdValue &&
+                        contentItemIdValue.TryGetValue<string>(out var contentItemId) &&
+                        !string.IsNullOrEmpty(contentItemId))
+                    {
+                        // When _source is disabled or omits ContentItemVersionId, fall back to ContentItemId (_id).
+                        hitIdentifiers.Add((false, contentItemId));
+                        contentItemIds.Add(contentItemId);
+                    }
+                }
+
+                Dictionary<string, ContentItem> itemsByVersionId = null;
+                if (versionIds.Count > 0)
+                {
+                    var versionItems = await _session.Query<ContentItem, ContentItemIndex>(x => x.ContentItemVersionId.IsIn(versionIds)).ListAsync();
+                    if (versionItems.Count > 0)
+                    {
+                        itemsByVersionId = versionItems.DistinctBy(x => x.ContentItemVersionId).ToDictionary(x => x.ContentItemVersionId);
+                    }
+                }
+
+                Dictionary<string, ContentItem> itemsByContentItemId = null;
+                if (contentItemIds.Count > 0)
+                {
+                    var indexLatest = index.TryGet<ContentIndexMetadata>(out var contentIndexMetadata) && contentIndexMetadata.IndexLatest;
+                    var fallbackItems = indexLatest
+                        ? await _session.Query<ContentItem, ContentItemIndex>(x => x.Latest && x.ContentItemId.IsIn(contentItemIds)).ListAsync()
+                        : await _session.Query<ContentItem, ContentItemIndex>(x => x.Published && x.ContentItemId.IsIn(contentItemIds)).ListAsync();
+                    if (fallbackItems.Count > 0)
+                    {
+                        itemsByContentItemId = fallbackItems.DistinctBy(x => x.ContentItemId).ToDictionary(x => x.ContentItemId);
+                    }
+                }
+
+                if (itemsByVersionId is not null || itemsByContentItemId is not null)
+                {
+                    var orderedItems = new List<ContentItem>(hitIdentifiers.Count);
+
+                    // Reorder the result to preserve the order from the Elasticsearch query.
+                    foreach (var (isVersionId, id) in hitIdentifiers)
+                    {
+                        var lookup = isVersionId ? itemsByVersionId : itemsByContentItemId;
+                        if (lookup is not null && lookup.TryGetValue(id, out var item))
+                        {
+                            orderedItems.Add(item);
+                        }
                     }
 
-                    indexedContentItemVersionIds.Add(versionId.GetValue<string>());
-                }
-
-                var dbContentItems = await _session.Query<ContentItem, ContentItemIndex>(x => x.ContentItemVersionId.IsIn(indexedContentItemVersionIds)).ListAsync();
-
-                // Reorder the result to preserve the one from the Elasticsearch query.
-                if (dbContentItems.Count > 0)
-                {
-                    var dbContentItemVersionIds = dbContentItems.ToDictionary(x => x.ContentItemVersionId, x => x);
-                    var indexedAndInDB = indexedContentItemVersionIds.Where(dbContentItemVersionIds.ContainsKey);
-                    elasticQueryResults.Items = indexedAndInDB.Select(x => dbContentItemVersionIds[x]).ToArray();
+                    elasticQueryResults.Items = orderedItems.ToArray();
                 }
             }
-
-            // TODO : get ContentItemVersionId from docs.Fields
         }
         else
         {
