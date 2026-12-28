@@ -2,12 +2,15 @@ using System.Security.Claims;
 using System.Xml.Linq;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Contents;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.FileStorage;
 using OrchardCore.Lists.Indexes;
 using OrchardCore.Lists.Models;
@@ -29,11 +32,19 @@ public class MetaWeblogHandler : IXmlRpcHandler
     private readonly IContentDefinitionManager _contentDefinitionManager;
     private readonly IAuthorizationService _authorizationService;
     private readonly IMediaFileStore _mediaFileStore;
+    private readonly MediaOptions _mediaOptions;
     private readonly IMembershipService _membershipService;
+    private readonly IUserService _userService;
     private readonly IEnumerable<IMetaWeblogDriver> _metaWeblogDrivers;
     private readonly ISession _session;
     protected readonly IStringLocalizer S;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MetaWeblogHandler"/> class.
+    /// </summary>
+    /// <remarks>
+    /// Kept for compatibility with 3.0.1. The missing services are resolved from the current shell scope.
+    /// </remarks>
     public MetaWeblogHandler(
         IContentManager contentManager,
         IAuthorizationService authorizationService,
@@ -43,6 +54,32 @@ public class MetaWeblogHandler : IXmlRpcHandler
         IMediaFileStore mediaFileStore,
         IEnumerable<IMetaWeblogDriver> metaWeblogDrivers,
         IStringLocalizer<MetaWeblogHandler> localizer)
+        : this(
+            contentManager,
+            authorizationService,
+            membershipService,
+            ShellScope.Services?.GetRequiredService<IUserService>(),
+            session,
+            contentDefinitionManager,
+            mediaFileStore,
+            ShellScope.Services?.GetRequiredService<IOptions<MediaOptions>>(),
+            metaWeblogDrivers,
+            localizer)
+    {
+    }
+
+    [ActivatorUtilitiesConstructor]
+    public MetaWeblogHandler(
+        IContentManager contentManager,
+        IAuthorizationService authorizationService,
+        IMembershipService membershipService,
+        IUserService userService,
+        ISession session,
+        IContentDefinitionManager contentDefinitionManager,
+        IMediaFileStore mediaFileStore,
+        IOptions<MediaOptions> mediaOptions,
+        IEnumerable<IMetaWeblogDriver> metaWeblogDrivers,
+        IStringLocalizer<MetaWeblogHandler> localizer)
     {
         _contentManager = contentManager;
         _contentDefinitionManager = contentDefinitionManager;
@@ -50,7 +87,9 @@ public class MetaWeblogHandler : IXmlRpcHandler
         _metaWeblogDrivers = metaWeblogDrivers;
         _session = session;
         _mediaFileStore = mediaFileStore;
+        _mediaOptions = mediaOptions?.Value;
         _membershipService = membershipService;
+        _userService = userService;
         S = localizer;
     }
 
@@ -146,13 +185,32 @@ public class MetaWeblogHandler : IXmlRpcHandler
 
     private async Task<XRpcStruct> MetaWeblogNewMediaObjectAsync(string userName, string password, XRpcStruct file)
     {
-        _ = await ValidateUserAsync(userName, password);
+        var user = await ValidateUserAsync(userName, password);
 
         var name = file.Optional<string>("name");
         var bits = file.Optional<byte[]>("bits");
 
-        var directoryName = Path.GetDirectoryName(name);
-        var filePath = _mediaFileStore.Combine(directoryName, Path.GetFileName(name));
+        var pathSegments = _mediaFileStore.NormalizePath(name)?.Split('/', StringSplitOptions.RemoveEmptyEntries) ?? [];
+        if (pathSegments.Length == 0 || pathSegments.Any(segment => string.IsNullOrWhiteSpace(segment) || segment is "." or ".."))
+        {
+            throw new InvalidOperationException(S["The media path is invalid."].Value);
+        }
+
+        var directoryName = string.Join('/', pathSegments[..^1]);
+        var filePath = _mediaFileStore.Combine(directoryName, pathSegments[^1]);
+
+        if (!await _authorizationService.AuthorizeAsync(user, MediaPermissions.ManageMedia) ||
+            !await _authorizationService.AuthorizeAsync(user, MediaPermissions.ManageMediaFolder, (object)directoryName))
+        {
+            throw new InvalidOperationException(S["Not authorized to upload media."].Value);
+        }
+
+        var extension = Path.GetExtension(filePath);
+        if (!_mediaOptions.AllowedFileExtensions.Contains(extension))
+        {
+            throw new InvalidOperationException(S["This file extension is not allowed: {0}", extension].Value);
+        }
+
         Stream stream = null;
         try
         {
@@ -422,19 +480,15 @@ public class MetaWeblogHandler : IXmlRpcHandler
 
     private async Task<ClaimsPrincipal> ValidateUserAsync(string userName, string password)
     {
-        if (!await _membershipService.CheckPasswordAsync(userName, password))
+        // Checks the password, and whether the user can log in: enabled, not locked out and local login allowed.
+        var user = await _userService.AuthenticateAsync(userName, password, (_, _) => { });
+
+        if (user == null)
         {
             throw new InvalidOperationException(S["The username or e-mail or password provided is incorrect."].Value);
         }
 
-        var storeUser = await _membershipService.GetUserAsync(userName);
-
-        if (storeUser == null)
-        {
-            return null;
-        }
-
-        return await _membershipService.CreateClaimsPrincipal(storeUser);
+        return await _membershipService.CreateClaimsPrincipal(user);
     }
 
     private async Task<XRpcStruct> CreateBlogStructAsync(XmlRpcContext context, ContentItem contentItem)
