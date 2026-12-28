@@ -121,6 +121,28 @@ internal static class JobRunStore
     }
 
     /// <summary>
+    /// Gets when a run that waited for its child runs ends: at <paramref name="now"/>, or when the last of them ended if
+    /// that is later. A child run can end after <paramref name="now"/> was read, or on a server whose clock is ahead,
+    /// and a run never ends before its child runs.
+    /// </summary>
+    /// <param name="now">The current time.</param>
+    /// <param name="children">The child runs the run waited for.</param>
+    public static DateTime GetCompletedUtc(DateTime now, IEnumerable<JobRun> children)
+    {
+        var completedUtc = now;
+
+        foreach (var child in children)
+        {
+            if (child.CompletedUtc > completedUtc)
+            {
+                completedUtc = child.CompletedUtc.Value;
+            }
+        }
+
+        return completedUtc;
+    }
+
+    /// <summary>
     /// Lists the runs a run queued, and the ones they queued in turn, with a session. Each level is read in batches.
     /// </summary>
     public static async Task<IReadOnlyList<JobRun>> QueryDescendantsAsync(ISession session, string runId)

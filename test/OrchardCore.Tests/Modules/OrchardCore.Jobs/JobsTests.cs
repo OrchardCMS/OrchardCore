@@ -10,6 +10,7 @@ using OrchardCore.Jobs.Services;
 using OrchardCore.Modules;
 using OrchardCore.Settings;
 using OrchardCore.Tests.Apis.Context;
+using OrchardCore.Tests.BackgroundTasks;
 using OrchardCore.Tests.Modules.OrchardCore.DataPipelines;
 using OrchardCore.Users;
 using OrchardCore.Users.Models;
@@ -550,6 +551,59 @@ public sealed class JobsTests
             Assert.Equal(JobTriggers.Parent, child.Trigger);
             Assert.True(child.CompletedUtc <= run.CompletedUtc);
         });
+    }
+
+    [Fact]
+    public async Task TryCompleteParent_ChildEndedAfterClockWasRead_CompletesParentAfterItsChildren()
+    {
+        // Arrange: the clock is behind the end of the child runs, as when one of them ended after the clock was read,
+        // or on a server whose clock is ahead.
+        using var context = await CreateContextAsync();
+
+        // In whole seconds, the precision of the dates of a saved run.
+        var now = DateTime.UtcNow;
+        now = now.AddTicks(-(now.Ticks % TimeSpan.TicksPerSecond));
+        var lastChildCompletedUtc = now.AddSeconds(2);
+
+        var parentId = await CreateRunAsync(context, new TestJobParameters { Key = NewKey() }, run =>
+        {
+            run.Status = JobRunStatus.Waiting;
+            run.Attempt = 1;
+        });
+
+        foreach (var completedUtc in new[] { now.AddSeconds(1), lastChildCompletedUtc })
+        {
+            await CreateRunAsync(context, new TestJobParameters { Key = NewKey() }, run =>
+            {
+                run.ParentRunId = parentId;
+                run.ParentAttempt = 1;
+                run.Trigger = JobTriggers.Parent;
+                run.Status = JobRunStatus.Succeeded;
+                run.CompletedUtc = completedUtc;
+            });
+        }
+
+        // Act
+        await context.UsingTenantScopeAsync(scope =>
+        {
+            var services = scope.ServiceProvider;
+            var coordinator = new JobRunCoordinator(
+                services.GetRequiredService<JobRunDispatcher>(),
+                services.GetRequiredService<JobRunTracker>(),
+                services.GetRequiredService<IOptions<JobOptions>>(),
+                new FakeClock(now),
+                NullLogger<JobRunCoordinator>.Instance);
+
+            return coordinator.TryCompleteParentAsync(parentId);
+        });
+
+        // Assert
+        var parent = await GetRunAsync(context, parentId);
+
+        Assert.True(parent.Status == JobRunStatus.Succeeded, parent.Error);
+        Assert.Equal(lastChildCompletedUtc, parent.CompletedUtc);
+        Assert.Equal(lastChildCompletedUtc, parent.HeartbeatUtc);
+        Assert.All(await ListChildrenAsync(context, parentId), child => Assert.True(child.CompletedUtc <= parent.CompletedUtc));
     }
 
     [Fact]

@@ -193,8 +193,6 @@ public sealed class JobRunCoordinator
     /// <returns>A task that completes when the run was checked.</returns>
     public async Task TryCompleteParentAsync(string parentRunId)
     {
-        var now = _clock.UtcNow;
-
         var (parent, outcome) = await JobRunStore.UpdateAsync(parentRunId, async (session, run) =>
         {
             if (run.Status != JobRunStatus.Waiting)
@@ -213,6 +211,9 @@ public sealed class JobRunCoordinator
             }
 
             var failed = children.Count(child => child.Status != JobRunStatus.Succeeded);
+
+            // Read after the child runs: one of them can end after another one began to complete the run.
+            var now = JobRunStore.GetCompletedUtc(_clock.UtcNow, children);
 
             run.CompletedUtc = now;
             run.HeartbeatUtc = now;
