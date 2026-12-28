@@ -2,10 +2,10 @@
     {{ item | shape_build_display: "Summary" | shape_render }}
 {% endfor %}
 
-{% assign previousText = "← Newer Posts" | t %}
-{% assign nextText = "Older Posts →" | t %}
-{% assign previousClass = "previous" | t %}
-{% assign nextClass = "next" | t %}
+{% assign previousText = "← Newer posts" | t %}
+{% assign nextText = "Older posts →" | t %}
+{% assign previousClass = "previous" | t: note: "CSS class of the pager link to the newer posts, not displayed." %}
+{% assign nextClass = "next" | t: note: "CSS class of the pager link to the older posts, not displayed." %}
 
 {% shape_pager Model.Pager previous_text: previousText, next_text: nextText,
     previous_class: previousClass, next_class: nextClass %}

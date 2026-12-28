@@ -40,7 +40,7 @@ public sealed class FacebookLoginSettingsDisplayDriver : SiteDisplayDriver<Faceb
         {
             model.CallbackPath = settings.CallbackPath.Value;
             model.SaveTokens = settings.SaveTokens;
-        }).Location("Content:5")
+        }).Location(l => l.Zone("Content", "5").Card(FacebookLocalizationSources.Login, "10"))
         .OnGroup(SettingsGroupId);
     }
 

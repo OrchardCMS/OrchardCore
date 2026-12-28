@@ -162,7 +162,7 @@ public sealed class AdminController : Controller
 
         await _siteThemeService.SetSiteThemeAsync("");
 
-        await _notifier.SuccessAsync(H["The Site theme was reset."]);
+        await _notifier.SuccessAsync(H["The site theme was reset."]);
 
         return RedirectToAction(nameof(Index));
     }
@@ -177,7 +177,7 @@ public sealed class AdminController : Controller
 
         await _adminThemeService.SetAdminThemeAsync("");
 
-        await _notifier.SuccessAsync(H["The Admin theme was reset."]);
+        await _notifier.SuccessAsync(H["The admin theme was reset."]);
 
         return RedirectToAction(nameof(Index));
     }

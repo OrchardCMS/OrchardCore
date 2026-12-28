@@ -41,7 +41,7 @@ public sealed class ContentVersionPruningSettingsDisplayDriver : SiteDisplayDriv
             model.VersionsToKeep = settings.VersionsToKeep;
             model.Disabled = settings.Disabled;
             model.ContentTypes = settings.ContentTypes;
-        }).Location("Content:5")
+        }).Location(l => l.Zone("Content", "5").Card(ContentsLocalizationSources.Pruning, "10"))
         .OnGroup(GroupId);
     }
 

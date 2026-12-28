@@ -2,6 +2,7 @@ using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Menu.Models;
 using OrchardCore.Menu.ViewModels;
 
@@ -16,7 +17,7 @@ public sealed class HtmlMenuItemPartSettingsDisplayDriver : ContentTypePartDefin
             var settings = contentTypePartDefinition.GetSettings<HtmlMenuItemPartSettings>();
 
             model.SanitizeHtml = settings.SanitizeHtml;
-        }).Location("Content:20");
+        }).Location(l => l.Zone("Content", "20").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

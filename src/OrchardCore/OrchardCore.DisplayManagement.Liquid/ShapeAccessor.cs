@@ -23,7 +23,7 @@ internal sealed class ShapeAccessor : DelegateAccessor<object, object>
                 nameof(Shape.Metadata) => shape.Metadata,
                 nameof(Shape.Items) => shape.Items,
                 nameof(Shape.Properties) => shape.Properties,
-                _ => null
+                _ => null,
             };
 
             if (obj != null)

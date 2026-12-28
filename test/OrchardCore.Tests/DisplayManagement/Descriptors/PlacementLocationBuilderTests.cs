@@ -1,4 +1,6 @@
+using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Descriptors;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Tests.DisplayManagement.Descriptors;
 
@@ -115,7 +117,7 @@ public class PlacementLocationBuilderTests
     public void Build_NullTab_ThrowsArgumentException()
     {
         Assert.ThrowsAny<ArgumentException>(() =>
-            new PlacementLocationBuilder().Zone("Content").Tab(null));
+            new PlacementLocationBuilder().Zone("Content").Tab((string)null));
     }
 
     #endregion
@@ -170,7 +172,7 @@ public class PlacementLocationBuilderTests
     public void Build_NullCard_ThrowsArgumentException()
     {
         Assert.ThrowsAny<ArgumentException>(() =>
-            new PlacementLocationBuilder().Zone("Content").Card(null));
+            new PlacementLocationBuilder().Zone("Content").Card((string)null));
     }
 
     #endregion
@@ -909,6 +911,124 @@ public class PlacementLocationBuilderTests
         var builder = new PlacementLocationBuilder();
         var result = builder.Zone("Content").AsLayoutZone();
         Assert.Same(builder, result);
+    }
+
+    #endregion
+
+    #region Localized Name Tests
+
+    private static readonly LocalizationSource s_settingsTab = LocalizationSource.Create<PlacementLocationBuilderTests>("Settings");
+    private static readonly LocalizationSource s_detailsCard = LocalizationSource.Create<PlacementLocationBuilderTests>("Details");
+
+    [Fact]
+    public void Build_TabAndCardNamedBySources_UseTheirValuesAsNamesAndKeepTheSources()
+    {
+        var placement = new PlacementLocationBuilder()
+            .Zone("Content", "5")
+            .Tab(s_settingsTab, "1")
+            .Card(s_detailsCard, "2")
+            .Build();
+
+        Assert.Equal("Settings", placement.Tab.Name);
+        Assert.Equal("1", placement.Tab.Position);
+        Assert.Same(s_settingsTab, placement.Tab.DisplayName);
+        Assert.Equal("Details", placement.Card.Name);
+        Assert.Same(s_detailsCard, placement.Card.DisplayName);
+        Assert.False(placement.Tab.IsDataOwned);
+
+        // The location string, which placement rules use, keeps the names only.
+        Assert.Equal("Content:5#Settings;1%Details;2", placement.Location);
+    }
+
+    [Fact]
+    public void Build_TabNamedAgainWithAString_ClearsTheSource()
+    {
+        var placement = new PlacementLocationBuilder()
+            .Zone("Content")
+            .Tab(s_settingsTab)
+            .Tab("Advanced")
+            .Build();
+
+        Assert.Equal("Advanced", placement.Tab.Name);
+        Assert.Null(placement.Tab.DisplayName);
+    }
+
+    [Fact]
+    public void Build_AsDataOwned_MarksTheTabAndCardOnly()
+    {
+        var placement = new PlacementLocationBuilder()
+            .Zone("Content")
+            .Tab("Profile")
+            .Card("Address")
+            .Column("Left")
+            .AsDataOwned()
+            .Build();
+
+        Assert.True(placement.Tab.IsDataOwned);
+        Assert.True(placement.Card.IsDataOwned);
+        Assert.False(placement.Column.IsDataOwned);
+        Assert.Equal("Content#Profile%Address|Left", placement.Location);
+    }
+
+    [Theory]
+    [InlineData(nameof(PlacementLocationBuilder.Tab))]
+    [InlineData(nameof(PlacementLocationBuilder.Card))]
+    public void LocalizedStringOverloads_AreObsoleteErrors(string methodName)
+    {
+        // A LocalizedString converts to its translation implicitly, so without these overloads S["..."] would compile
+        // against the string overload and name the group with its translation.
+        var method = typeof(PlacementLocationBuilder).GetMethod(methodName, [typeof(LocalizedString), typeof(string)]);
+
+        var obsolete = Assert.IsType<ObsoleteAttribute>(Attribute.GetCustomAttribute(method, typeof(ObsoleteAttribute)));
+        Assert.True(obsolete.IsError);
+    }
+
+    [Fact]
+    public void PlacementInfo_DataOwnedLocation_MarksItsTabAndCardOnly()
+    {
+        var placement = new PlacementInfo("Parts:1#SEO;5%Open Graph;2|Left", null, null, null, null, null, isDataOwned: true);
+
+        Assert.True(placement.Tab.IsDataOwned);
+        Assert.True(placement.Card.IsDataOwned);
+        Assert.Equal("SEO", placement.Tab.Name);
+        Assert.Equal("5", placement.Tab.Position);
+        Assert.False(placement.Column.IsDataOwned);
+        Assert.Equal("Parts:1#SEO;5%Open Graph;2|Left", placement.Location);
+    }
+
+    [Fact]
+    public void PlacementInfo_LocationNotDataOwned_DoesNotMarkItsTab()
+    {
+        var placement = new PlacementInfo("Parts:1#SEO;5");
+
+        Assert.Equal("SEO", placement.Tab.Name);
+        Assert.False(placement.Tab.IsDataOwned);
+    }
+
+    [Fact]
+    public void WithDefaults_InheritedDriverLocation_KeepsTheSources()
+    {
+        PlacementInfo driverLocation = new PlacementLocationBuilder().Zone("Content", "1").Tab(s_settingsTab).Card(s_detailsCard);
+
+        // A placement rule that only adds an alternate keeps the location of the driver.
+        var placement = new PlacementInfo(location: null, alternates: ["Alternate"]).WithDefaults(driverLocation, defaultPosition: null);
+
+        Assert.Same(s_settingsTab, placement.Tab.DisplayName);
+        Assert.Same(s_detailsCard, placement.Card.DisplayName);
+        Assert.False(placement.Tab.IsDataOwned);
+    }
+
+    [Fact]
+    public void Combine_RuleLocation_KeepsItsDataOwnership()
+    {
+        PlacementInfo driverLocation = new PlacementLocationBuilder().Zone("Content", "1").Tab(s_settingsTab);
+        var rule = new PlacementInfo("Content:2#Settings", null, null, null, null, null, isDataOwned: true);
+
+        var placement = driverLocation.Combine(rule);
+
+        Assert.Equal("Settings", placement.Tab.Name);
+        Assert.True(placement.Tab.IsDataOwned);
+        Assert.Null(placement.Tab.DisplayName);
     }
 
     #endregion

@@ -38,18 +38,24 @@ public sealed class WorkflowTrimmingDisplayDriver : SiteDisplayDriver<WorkflowTr
             return null;
         }
 
-        return Initialize<WorkflowTrimmingViewModel>("WorkflowTrimming_Fields_Edit", async model =>
-        {
-            model.RetentionDays = settings.RetentionDays;
-            model.LastRunUtc = (await _workflowTrimmingStateDocumentManager.GetOrCreateImmutableAsync()).LastRunUtc;
-            model.Disabled = settings.Disabled;
-
-            foreach (var status in settings.Statuses ?? [])
+        return Combine(
+            Initialize<WorkflowTrimmingViewModel>("WorkflowTrimming_Fields_Edit", model =>
             {
-                model.Statuses.Single(statusItem => statusItem.Status == status).IsSelected = true;
-            }
-        }).Location("Content:5")
-        .OnGroup(GroupId);
+                model.RetentionDays = settings.RetentionDays;
+
+                foreach (var status in settings.Statuses ?? [])
+                {
+                    model.Statuses.Single(statusItem => statusItem.Status == status).IsSelected = true;
+                }
+            }).Location(l => l.Zone("Content", "5").Card(WorkflowsLocalizationSources.Retention, "10"))
+            .OnGroup(GroupId),
+            Initialize<WorkflowTrimmingViewModel>("WorkflowTrimmingTask_Fields_Edit", async model =>
+            {
+                model.Disabled = settings.Disabled;
+                model.LastRunUtc = (await _workflowTrimmingStateDocumentManager.GetOrCreateImmutableAsync()).LastRunUtc;
+            }).Location(l => l.Zone("Content", "6").Card(WorkflowsLocalizationSources.BackgroundTask, "20"))
+            .OnGroup(GroupId)
+        );
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ISite site, WorkflowTrimmingSettings settings, UpdateEditorContext context)

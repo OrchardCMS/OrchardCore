@@ -44,7 +44,7 @@ public sealed class DefaultUsersAdminListFilterProvider : IUsersAdminListFilterP
                     {
                         UsersFilter.Enabled => (true, model.Filter.ToString()),
                         UsersFilter.Disabled => (true, model.Filter.ToString()),
-                        _ => (false, string.Empty)
+                        _ => (false, string.Empty),
                     };
                 })
             )

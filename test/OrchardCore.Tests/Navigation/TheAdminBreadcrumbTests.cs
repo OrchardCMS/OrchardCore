@@ -33,13 +33,13 @@ public class TheAdminBreadcrumbTests
         using var document = await GetDocumentAsync(context, "Admin/ContentTypes/Edit/Article");
 
         var title = Assert.Single(document.QuerySelectorAll("h1.oc-breadcrumb-title"));
-        Assert.Equal("Edit Content Type - Article", title.TextContent);
+        Assert.Equal("Edit content type - Article", title.TextContent);
         Assert.NotNull(title.Closest(".ta-navbar-top .brand-wrapper-title"));
 
         var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
         Assert.NotNull(trail.Closest(".ta-content"));
         Assert.Equal(
-            ["Content Types", "Edit Content Type - Article"],
+            ["Content types", "Edit content type - Article"],
             trail.QuerySelectorAll(".breadcrumb-item").Select(node => node.TextContent));
     }
 

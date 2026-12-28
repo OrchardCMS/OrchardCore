@@ -46,6 +46,7 @@ public sealed class RateLimiterOptionsConfigurations : IConfigureOptions<RateLim
     public void Configure(RateLimiterOptions options)
     {
         options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+        options.OnRejected = OnRejectedAsync;
 
         var limiters = new List<PartitionedRateLimiter<HttpContext>>
         {
@@ -108,6 +109,16 @@ public sealed class RateLimiterOptionsConfigurations : IConfigureOptions<RateLim
         return limiters;
     }
 
+    private ValueTask OnRejectedAsync(OnRejectedContext context, CancellationToken cancellationToken)
+    {
+        if (_rateLimitsOptions.TryGetRouteRejectionHandler(GetEndpointRouteName(context.HttpContext), out var onRejected))
+        {
+            return onRejected(context, cancellationToken);
+        }
+
+        return ValueTask.CompletedTask;
+    }
+
     private RouteRateLimit FindRouteRateLimit(HttpContext context)
     {
         var routeName = GetEndpointRouteName(context);
@@ -143,14 +154,27 @@ public sealed class RateLimiterOptionsConfigurations : IConfigureOptions<RateLim
             ?? endpoint?.Metadata.GetMetadata<IEndpointNameMetadata>()?.EndpointName;
     }
 
-    private static bool Matches(RateLimitPolicy policy, HttpContext context)
+    private bool Matches(RateLimitPolicy policy, HttpContext context)
         => policy.Scope switch
         {
-            RateLimitPolicyScope.Global => true,
+            RateLimitPolicyScope.Global => !IsExcludedFromGlobalPolicies(context),
             RateLimitPolicyScope.Endpoint => !string.IsNullOrWhiteSpace(policy.Path) && context.Request.Path.StartsWithSegments(policy.Path, StringComparison.OrdinalIgnoreCase),
             RateLimitPolicyScope.Group => !string.IsNullOrWhiteSpace(policy.GroupName) && EndpointBelongsToGroup(context, policy.GroupName),
             _ => false,
         };
+
+    private bool IsExcludedFromGlobalPolicies(HttpContext context)
+    {
+        foreach (var pathPrefix in _rateLimitsOptions.GlobalPolicyExcludedPaths)
+        {
+            if (context.Request.Path.StartsWithSegments(pathPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     private static bool EndpointBelongsToGroup(HttpContext context, string groupName)
     {

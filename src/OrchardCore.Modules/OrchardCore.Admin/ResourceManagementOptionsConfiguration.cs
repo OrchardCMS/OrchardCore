@@ -18,6 +18,12 @@ public sealed class ResourceManagementOptionsConfiguration : IConfigureOptions<R
             .SetVersion("1.0.0");
 
         s_manifest
+            .DefineScript("admin-list-split-button")
+            .SetDependencies("bootstrap:5")
+            .SetUrl("~/OrchardCore.Admin/Scripts/admin-list-split-button/admin-list-split-button.min.js", "~/OrchardCore.Admin/Scripts/admin-list-split-button/admin-list-split-button.js")
+            .SetVersion("1.0.0");
+
+        s_manifest
             .DefineStyle("admin-quick-navigation")
             .SetDependencies("font-awesome:7")
             .SetUrl("~/OrchardCore.Admin/Styles/quick-navigation.min.css", "~/OrchardCore.Admin/Styles/quick-navigation.css")

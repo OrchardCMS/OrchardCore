@@ -21,7 +21,7 @@ public sealed class AllTemplatesDeploymentStepDriver : DisplayDriver<DeploymentS
         return Initialize<AllTemplatesDeploymentStepViewModel>("AllTemplatesDeploymentStep_Fields_Edit", model =>
         {
             model.ExportAsFiles = step.ExportAsFiles;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(TemplatesLocalizationSources.Templates, "10"));
     }
     public override async Task<IDisplayResult> UpdateAsync(AllTemplatesDeploymentStep step, UpdateEditorContext context)
     {

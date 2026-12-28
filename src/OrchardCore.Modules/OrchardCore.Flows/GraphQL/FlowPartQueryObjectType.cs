@@ -10,7 +10,7 @@ public class FlowPartQueryObjectType : ObjectGraphType<FlowPart>
     public FlowPartQueryObjectType(IStringLocalizer<FlowPartQueryObjectType> S)
     {
         Name = "FlowPart";
-        Description = S["A FlowPart allows to add content items directly within another content item"];
+        Description = S["A FlowPart allows adding content items directly within another content item."];
 
         Field<ListGraphType<ContentItemInterface>>("widgets")
            .Description(S["The widgets."])

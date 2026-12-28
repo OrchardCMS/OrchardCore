@@ -17,6 +17,6 @@ public sealed class AllMediaProfilesDeploymentStepDriver : DisplayDriver<Deploym
 
     public override IDisplayResult Edit(AllMediaProfilesDeploymentStep step, BuildEditorContext context)
     {
-        return View("AllMediaProfilesDeploymentStep_Edit", step).Location("Content");
+        return View("AllMediaProfilesDeploymentStep_Edit", step).Location(l => l.Zone("Content").Card(MediaLocalizationSources.MediaProfiles, "10"));
     }
 }

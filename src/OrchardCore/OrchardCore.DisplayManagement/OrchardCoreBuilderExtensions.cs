@@ -38,14 +38,17 @@ public static class OrchardCoreBuilderExtensions
         builder.AddThemingHost()
             .ConfigureServices(services =>
             {
+                // The filter is resolved from the container instead of being activated by reflection on each request.
+                services.AddTransient<NotifyFilter>();
                 services.Configure<MvcOptions>((options) =>
                 {
                     options.Filters.Add<ModelBinderAccessorFilter>();
-                    options.Filters.Add<NotifyFilter>();
+                    options.Filters.AddService<NotifyFilter>();
                     options.Filters.Add<RazorViewActionFilter>();
                 });
 
                 services.AddTransient<IConfigureOptions<NotifyJsonSerializerOptions>, NotifyJsonSerializerOptionsConfiguration>();
+                services.ConfigureOptions<DisplayManagementCookieOptionsSetup>();
 
                 // Used as a service when we create a fake 'ActionContext'.
                 services.AddScoped<IAsyncViewActionFilter, RazorViewActionFilter>();
@@ -89,8 +92,10 @@ public static class OrchardCoreBuilderExtensions
 
                 services.AddScoped<IShapeFactory, DefaultShapeFactory>();
                 services.AddScoped<IDisplayHelper, DisplayHelper>();
+                services.AddScoped<IShapeHtmlRenderer, ShapeHtmlRenderer>();
 
                 services.AddScoped<INotifier, Notifier>();
+                services.ConfigureOptions<NotifierOptionsSetup>();
 
                 services.AddShapeAttributes<DateTimeShapes>();
                 services.AddShapeAttributes<PageTitleShapes>();

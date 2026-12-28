@@ -78,10 +78,54 @@ public class VectorSearchIndexTests
         var algorithm = Assert.Single(searchIndex.VectorSearch.Algorithms);
         var profile = Assert.Single(searchIndex.VectorSearch.Profiles);
 
-        Assert.IsType<ExhaustiveKnnAlgorithmConfiguration>(algorithm);
+        var exhaustiveKnn = Assert.IsType<ExhaustiveKnnAlgorithmConfiguration>(algorithm);
+        Assert.Equal(VectorSearchAlgorithmMetric.Cosine, exhaustiveKnn.Parameters.Metric);
         Assert.Equal("semantic-algorithm", algorithm.Name);
         Assert.Equal("semantic-profile", profile.Name);
         Assert.Equal("semantic-algorithm", profile.AlgorithmConfigurationName);
+    }
+
+    [Theory]
+    [InlineData("hnsw", null)]
+    [InlineData("hnsw", "")]
+    [InlineData("hnsw", "  ")]
+    [InlineData("exhaustiveKnn", null)]
+    [InlineData("exhaustiveKnn", "")]
+    [InlineData("exhaustiveKnn", "  ")]
+    public void GetSearchIndex_AlgorithmWithoutMetric_LeavesMetricUnset(string kind, string metric)
+    {
+        var indexProfile = CreateIndexProfile();
+        var metadata = indexProfile.GetOrCreate<AzureAISearchIndexMetadata>();
+        metadata.VectorSearchMappings = new VectorSearchMappings();
+        metadata.IndexMappings.Add(new AzureAISearchIndexMap("embedding", DocumentIndex.Types.Vector)
+        {
+            IndexingKey = "embedding",
+            VectorInfo = new AzureAISearchIndexMapVectorInfo { Dimensions = 1536 },
+        });
+        metadata.VectorSearchMappings.Algorithms.Add(new VectorSearchAlgorithmMap
+        {
+            Name = "algorithm",
+            Kind = kind,
+            HnswParametersMap = new HnswParametersMap { Metric = metric },
+            ExhaustiveKnnParametersMap = new ExhaustiveKnnParametersMap { Metric = metric },
+        });
+        metadata.VectorSearchMappings.Profiles.Add(new VectorSearchProfileMap
+        {
+            Name = "profile",
+            AlgorithmConfigurationName = "algorithm",
+        });
+        indexProfile.Put(metadata);
+
+        var algorithm = Assert.Single(GetSearchIndex(indexProfile).VectorSearch.Algorithms);
+
+        if (kind == "hnsw")
+        {
+            Assert.Null(Assert.IsType<HnswAlgorithmConfiguration>(algorithm).Parameters.Metric);
+        }
+        else
+        {
+            Assert.Null(Assert.IsType<ExhaustiveKnnAlgorithmConfiguration>(algorithm).Parameters.Metric);
+        }
     }
 
     [Fact]

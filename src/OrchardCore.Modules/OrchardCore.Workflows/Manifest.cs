@@ -6,6 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "The Workflows module provides tools and APIs to create custom workflows",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/forms-and-automation/workflows/",
     Category = "Workflows"
 )]
 

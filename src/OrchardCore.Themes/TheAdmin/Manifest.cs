@@ -7,9 +7,11 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "The default Admin theme.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/themes/",
     Dependencies =
     [
         "OrchardCore.Themes",
+        "OrchardCore.Recipes.Core",
     ],
     Tags =
     [

@@ -5,6 +5,7 @@ using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Elasticsearch.Core.Models;
+using OrchardCore.Elasticsearch.Core;
 using OrchardCore.Elasticsearch.ViewModels;
 
 namespace OrchardCore.Elasticsearch.Drivers;
@@ -32,7 +33,7 @@ public sealed class ContentPartFieldIndexSettingsDisplayDriver : ContentPartFiel
         return Initialize<ElasticContentIndexSettingsViewModel>("ElasticContentIndexSettings_Edit", model =>
         {
             model.ElasticContentIndexSettings = contentPartFieldDefinition.GetSettings<ElasticContentIndexSettings>();
-        }).Location("Content:10");
+        }).Location(l => l.Zone("Content", "10").Card(ElasticsearchLocalizationSources.Indexing, "40"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition contentPartFieldDefinition, UpdatePartFieldEditorContext context)

@@ -86,7 +86,7 @@ public sealed class AzureAISearchIndexDeploymentSource
 
         result.Steps.Add(new JsonObject
         {
-            ["name"] = step.Name,
+            ["name"] = AzureAISearchIndexDeploymentStep.Name,
             ["Indices"] = data,
         });
     }

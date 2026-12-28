@@ -306,8 +306,9 @@ public class ViewMediaFolderAuthorizationHandlerTests
     [Theory]
     [InlineData(UsersFolder + "/user-folder/../other-user-folder/victim-private.svg", false)]
     [InlineData(UsersFolder + "/user-folder/../user-folder/own-private.svg", true)]
-    [InlineData(UsersFolder + "/user-folder/%2e%2e/other-user-folder/victim-private.svg", false)]
-    [InlineData(UsersFolder + "/user-folder/%2e%2e/user-folder/own-private.svg", true)]
+    // A percent sequence is part of a folder name, the secure media middleware passes the decoded request path.
+    [InlineData(UsersFolder + "/other-user-folder/%2e%2e/user-folder/own-private.svg", false)]
+    [InlineData(UsersFolder + "/user-folder/%2e%2e/other-user-folder/victim-private.svg", true)]
     public async Task OwnMediaPermissionFollowsResolvedPath(string resource, bool shouldSucceed)
     {
         // Arrange

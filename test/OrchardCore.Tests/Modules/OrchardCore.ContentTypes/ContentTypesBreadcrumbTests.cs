@@ -18,12 +18,12 @@ public class ContentTypesBreadcrumbTests
 
         var nodes = await GetTrailAsync(context, "Admin/ContentParts/Article/Fields/Subtitle/Edit", "\"Subtitle\" settings");
 
-        Assert.Equal(["Content Types", "Edit Content Type - Article", "\"Subtitle\" settings"], nodes);
+        Assert.Equal(["Content types", "Edit content type - Article", "\"Subtitle\" settings"], nodes);
     }
 
     [Theory]
     [InlineData($"Admin/ContentParts/{ReusablePartName}/Fields/Text/Edit", "\"Text\" settings")]
-    [InlineData($"Admin/ContentTypes/AddFieldsTo/{ReusablePartName}", $"Add New Field To \"{ReusablePartDisplayName}\"")]
+    [InlineData($"Admin/ContentTypes/AddFieldsTo/{ReusablePartName}", $"Add new field to \"{ReusablePartDisplayName}\"")]
     public async Task FieldPage_ReusablePart_LeadsBackThroughTheContentPart(string path, string title)
     {
         using var context = new SiteContext();
@@ -40,7 +40,7 @@ public class ContentTypesBreadcrumbTests
 
         var nodes = await GetTrailAsync(context, path, title);
 
-        Assert.Equal(["Content Parts", $"Edit Content Part - {ReusablePartDisplayName}", title], nodes);
+        Assert.Equal(["Content parts", $"Edit content part - {ReusablePartDisplayName}", title], nodes);
     }
 
     private static async Task<string[]> GetTrailAsync(SiteContext context, string path, string title)

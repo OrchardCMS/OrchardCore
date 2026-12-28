@@ -15,6 +15,6 @@ public class CustomSettingsStereotypesProvider : IStereotypesProvider
 
     public Task<IEnumerable<StereotypeDescription>> GetStereotypesAsync()
         => Task.FromResult<IEnumerable<StereotypeDescription>>(
-            [new StereotypeDescription { Stereotype = "CustomSettings", DisplayName = S["Custom Settings"] }]);
+            [new StereotypeDescription { Stereotype = "CustomSettings", DisplayName = S["Custom settings"] }]);
 
 }

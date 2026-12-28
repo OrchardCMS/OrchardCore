@@ -10,7 +10,8 @@ public sealed class CustomSettingsDeploymentStepDriver : DisplayDriver<Deploymen
 {
     private readonly CustomSettingsService _customSettingsService;
 
-    public CustomSettingsDeploymentStepDriver(CustomSettingsService customSettingsService)
+    public CustomSettingsDeploymentStepDriver(
+        CustomSettingsService customSettingsService)
     {
         _customSettingsService = customSettingsService;
     }
@@ -31,7 +32,7 @@ public sealed class CustomSettingsDeploymentStepDriver : DisplayDriver<Deploymen
             model.IncludeAll = step.IncludeAll;
             model.SettingsTypeNames = step.SettingsTypeNames;
             model.AllSettingsTypeNames = (await _customSettingsService.GetAllSettingsTypeNamesAsync()).ToArray();
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(CustomSettingsLocalizationSources.CustomSettings, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(CustomSettingsDeploymentStep step, UpdateEditorContext context)

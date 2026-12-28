@@ -214,3 +214,10 @@ Click on the new menu items to render the Views we created earlier.
 ## Summary
 
 You just learned how to add menu items to the Admin Navigation.
+
+## Video
+
+This video adds admin menu entries to your module.
+
+<!-- video:admin-menu-add -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/M-nks_E-LUM" title="Add Admin Menu Entries to Your Module" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

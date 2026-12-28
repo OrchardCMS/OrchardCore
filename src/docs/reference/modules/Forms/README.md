@@ -25,7 +25,7 @@ Creating a form typically involves the following steps:
 
 Once your form's basic structure is in place, you can enhance it with conditional visibility rules. These allow you to hide or show certain fields based on the values of other fields. For example:
 
-1. In the **Form editor**, select the input widget you want to control and expand its **Visibility Settings** pane.  
+1. In the **Form editor**, select the input widget you want to control and expand its **Visibility settings** pane.  
 2. Choose an **Action**:
    - **Always Visible** – the widget is never hidden.  
    - **Conditionally Show** – the widget appears only when your rules evaluate to true; when your rules evaluate to false, the widget is hidden.  
@@ -49,8 +49,8 @@ Using a workflow is convenient because it doesn't require you to create a custom
 Creating a workflow and associating it with a form typically involves the following steps:
 
 1. Make sure the **HTTP Workflows Activities** feature is enabled.
-2. Go to **Design** → **Workflows** and create a new Workflow Type.
-3. Add the **HTTP Request Event** event to the workflow. Make sure the **HTTP Method** field is set to **POST**.
+2. Go to **Design → Workflows** and create a new Workflow Type.
+3. Add the **HTTP Request Event** event to the workflow. Make sure the **HTTP method** field is set to **POST**.
 4. Copy the generated workflow URL to your clipboard.
 5. Click **Save** to save the changes and return to the workflow editor.
 6. Make sure the HTTP Request Event activity is configured as the start activity (on the workflow editor, single-click the activity and click on the on/off icon). The activity will have a green color if it's the starting activity.
@@ -89,7 +89,7 @@ When you have a fresh new installation, the first thing we need to do is enable 
 * HTTP Workflow Activities
 * Email
 
-Next, create a new Page content item and give it a title of *Contact Form*. Click the **Add Widget** button to add the **Form** widget.  
+Next, create a new Page content item and give it a title of *Contact Form*. Click the **Add widget** button to add the **Form** widget.  
 Give the Form a title of *Contact* and leave the Action field empty for now.
 
 Add the following widgets to the Form widget:
@@ -104,30 +104,30 @@ Add the following widgets to the Form widget:
 ### Configuring NoCaptcha
 
 When adding the NoCaptcha widget, a message was displayed that the NoCaptcha settings need to be configured before it will be displayed on the form. Let's do that right away.  
-Click on the **NoCaptcha Settings** link that is displayed within the message. Alternatively, go to *Settings* -> *Security* -> *reCaptcha*.
+Click on the **NoCaptcha Settings** link that is displayed within the message. Alternatively, go to **Settings → Security** -> *reCaptcha*.
 
 The reCaptcha settings show two fields: **SiteKey** and **Site Secret**. You can get these values for free from [https://developers.google.com/recaptcha/](https://developers.google.com/recaptcha/). The widget uses **reCaptcha V2**, so make sure to create Site Key and Site Secret for that version.  
 Once you have generated a Site Key and Site Secret with Google, copy & paste those values in the SiteKey and Site Secret fields, respectively, and click the **Save** button.
 
 The final form configuration should look something like this:
 
-![Contact Form - Expanded](./assets/contact-form-expanded-1.png)
+![The editor of the Contact Form page, with the Form widget and its fields.](images/contact-form-editor.webp)
 
 And on the front-end, it will look like this:
 
-![Contact Form - front-end](./assets/contact-form-front-end-1.png)
+![The contact form on the site, with the Name, Email and Message fields and the Submit! button.](images/contact-form.webp)
 
 ### Create the Contact Form Workflow
 
 In order to validate the form input and send an email, we will create a workflow.
 
-From the admin menu, go to **Design** → **Workflows**. Next, click on **Create Workflow Type**.  
+From the admin menu, go to **Design → Workflows**. Next, click on **Create Workflow Type**.  
 We're now asked to provide a name for the workflow. Enter "Contact Form Workflow", leave the other options as-is, and click **Save**. When you do, you will be redirected to the Workflow Editor, which is where we'll implement the Contact Form submission logic.
 
 ### Adding the Http Request Event
 
 Click on the **Add Event** button and look for the activity named **HTTP Request**.  
-For the Title, enter "Contact Form Submitted", and change the **HTTP Method** selection to **POST**.  
+For the Title, enter "Contact Form Submitted", and change the **HTTP method** selection to **POST**.  
 Copy the generated URL (without the scheme, host name and port number) to the clipboard, because we will need it to update the form we created.  
 Click **Save** to return to the workflow editor.
 
@@ -148,8 +148,8 @@ Connect the **Http Request** activity to the **Fork** activity you just added.
 Next, we will do the following for each of Name, Email and Message:
 
 Add the **Validate Form Field** activity. Enter a title of `"Validate Name"` for the Name field, `"Validate Email"` for the Email field and `"Validate Message"` for the Message field.  
-Enter the appropriate field name for the **Field Name** field ("Name", "Email" and "Message", respectively).  
-In the **Error Message** field, enter `"<field name here> is required"`.
+Enter the appropriate field name for the **Field name** field ("Name", "Email" and "Message", respectively).  
+In the **Error message** field, enter `"<field name here> is required"`.
 
 > The **Validate Form Field** activity in the Beta 2 version of the Forms module only supports checking if the form field is empty or not. The RC version will have support for other kinds of validation, including the ability to provide custom validation.
 
@@ -203,7 +203,7 @@ Click the **Add Task** button and locate the Send Email activity. Enter the foll
 
 #### Configuring SMTP
 
-In order to try out sending emails, you will need to configure the SMTP settings. You can do so via *Settings* -> *Communication* -> *Email* and then select the *SMTP* tab. For development purposes, I am a big fan of [Smtp4Dev](https://github.com/rnwood/smtp4dev), which makes it super easy to try out sending emails *without actually sending them*. It's basically an SMTP host that intercepts emails being sent that you can then inspect.  
+In order to try out sending emails, you will need to configure the SMTP settings. You can do so via **Settings → Communication → Email** and then select the *SMTP* tab. For development purposes, I am a big fan of [Smtp4Dev](https://github.com/rnwood/smtp4dev), which makes it super easy to try out sending emails *without actually sending them*. It's basically an SMTP host that intercepts emails being sent that you can then inspect.  
 When configuring the SMTP settings in Orchard, make sure to provide the **Sender email address**, which will be used by default (remember, we didn't specify a Sender in the Send Email activity). Enter `system@orchardcore.io` or any other valid email address you like.  
 If you're using Smtp4Dev, make sure to enter `localhost` in the Host name field, and the configured port number.
 
@@ -233,8 +233,28 @@ To fix this, we must add the **Bind Form Model State** activity to the workflow,
 
 The final workflow should look like this:
 
-![Contact Form Workflow](./assets/contact-form-workflow-1.png)
+![The Contact Form Workflow in the workflow designer.](images/contact-form-workflow.webp)
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Sd-aYy5DblI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a contact form from widgets.
+
+<!-- video:forms-contact-form -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/5vxo4KyFz7M" title="Forms: Build a Contact Form From Widgets" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video checks what visitors type in a form.
+
+<!-- video:forms-validation -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lPpDrQrfd4Q" title="Forms: Validate What Visitors Type" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video processes each form submission with a workflow.
+
+<!-- video:forms-workflows -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/BC-geQqktG8" title="Forms and Workflows: Process Each Submission" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a company website with the Agency theme.
+
+<!-- video:build-a-company-website -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8z2sq65-xWs" title="Build a Company Website With the Agency Theme" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

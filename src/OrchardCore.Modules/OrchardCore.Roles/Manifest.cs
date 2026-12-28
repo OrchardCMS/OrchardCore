@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Roles",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/roles/",
     Version = ManifestConstants.OrchardCoreVersion,
     Category = "Security"
 )]

@@ -3,13 +3,9 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Sitemaps.Deployment;
 
-public sealed class AllSitemapsDeploymentStep : DeploymentStep
+public sealed class AllSitemapsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<AllSitemapsDeploymentStep>("Content Management");
+    public static string Name => "AllSitemaps";
 
-    public AllSitemapsDeploymentStep()
-    {
-        Name = "AllSitemaps";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 }

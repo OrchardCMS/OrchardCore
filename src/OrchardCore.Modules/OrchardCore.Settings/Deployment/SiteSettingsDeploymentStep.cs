@@ -6,17 +6,13 @@ namespace OrchardCore.Settings.Deployment;
 /// <summary>
 /// Adds the current site settings to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class SiteSettingsDeploymentStep : DeploymentStep
+public class SiteSettingsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<SiteSettingsDeploymentStep>("Configuration");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<SiteSettingsDeploymentStep>("Site Settings");
+    public static string Name => nameof(SiteSettings);
 
-    public SiteSettingsDeploymentStep()
-    {
-        Name = nameof(SiteSettings);
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Configuration;
+
+    public static LocalizationSource Title => SettingsLocalizationSources.SiteSettings;
 
     public string[] Settings { get; set; }
 }

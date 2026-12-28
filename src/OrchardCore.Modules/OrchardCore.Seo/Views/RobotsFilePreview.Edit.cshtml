@@ -1,0 +1,33 @@
+@model OrchardCore.Seo.ViewModels.RobotsFilePreviewViewModel
+
+@if (Model.IsStaticFile)
+{
+    <div class="ocat-wrapper">
+        <div class="ocat-end-offset">
+            <div class="alert alert-warning mb-0" role="alert">
+                @T["The site serves its static <code>robots.txt</code> file, so the settings on this page have no effect until the file is removed."]
+            </div>
+        </div>
+    </div>
+}
+
+<div class="ocat-wrapper">
+    <span class="ocat-label">@T["Content"]</span>
+    <div class="ocat-end">
+        @if (string.IsNullOrWhiteSpace(Model.Content))
+        {
+            <span>@T["The file is empty, so robots may visit every page."]</span>
+        }
+        else
+        {
+            <pre class="border rounded bg-body-tertiary p-2 mb-0"><code>@Model.Content</code></pre>
+        }
+        <span class="hint">@T["The file exactly as <code>/robots.txt</code> serves it."]</span>
+    </div>
+</div>
+
+<div class="ocat-wrapper">
+    <div class="ocat-end-offset">
+        <a href="@Url.Content("~/" + OrchardCore.Seo.SeoConstants.RobotsFileName)" target="_blank" rel="noopener">@T["Open robots.txt"]</a>
+    </div>
+</div>

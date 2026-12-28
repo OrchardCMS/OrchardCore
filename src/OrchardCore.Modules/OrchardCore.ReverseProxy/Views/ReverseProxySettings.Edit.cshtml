@@ -7,9 +7,9 @@
     <div class="ocat-end-offset">
         <div class="form-check">
             <input asp-for="EnableXForwardedFor" class="form-check-input" />
-            <label class="form-check-label" asp-for="EnableXForwardedFor">@T["Enables the forwarding of the HTTP header X-Forwarded-For"]</label>
+            <label class="form-check-label" asp-for="EnableXForwardedFor">@T["Enables the forwarding of the HTTP header X-Forwarded-For."]</label>
         </div>
-        <span class="hint">@T["Enables the forwarding of the HTTP header X-Forwarded-For"]</span>
+        <span class="hint">@T["Enables the forwarding of the HTTP header X-Forwarded-For."]</span>
         <span class="hint">@T["Current request value;"] @await ClientIPAddressAccessor.GetIPAddressAsync()</span>
     </div>
 </div>
@@ -18,9 +18,9 @@
     <div class="ocat-end-offset">
         <div class="form-check">
             <input asp-for="EnableXForwardedProto" class="form-check-input" />
-            <label class="form-check-label" asp-for="EnableXForwardedProto">@T["Enables the forwarding of the HTTP header X-Forwarded-Proto"]</label>
+            <label class="form-check-label" asp-for="EnableXForwardedProto">@T["Enables the forwarding of the HTTP header X-Forwarded-Proto."]</label>
         </div>
-        <span class="hint">@T["Enables the forwarding of the HTTP header X-Forwarded-Proto"]</span>
+        <span class="hint">@T["Enables the forwarding of the HTTP header X-Forwarded-Proto."]</span>
         <span class="hint">@T["Current request value;"] @Context.Request.Scheme</span>
     </div>
 </div>
@@ -29,9 +29,9 @@
     <div class="ocat-end-offset">
         <div class="form-check">
             <input asp-for="EnableXForwardedHost" class="form-check-input" />
-            <label class="form-check-label" asp-for="EnableXForwardedHost">@T["Enables the forwarding of the HTTP header X-Forwarded-Host"]</label>
+            <label class="form-check-label" asp-for="EnableXForwardedHost">@T["Enables the forwarding of the HTTP header X-Forwarded-Host."]</label>
         </div>
-        <span class="hint">@T["Enables the forwarding of the HTTP header X-Forwarded-Host"]</span>
+        <span class="hint">@T["Enables the forwarding of the HTTP header X-Forwarded-Host."]</span>
         <span class="hint">@T["Current request value;"] @Context.Request.Host</span>
     </div>
 </div>

@@ -7,17 +7,13 @@ namespace OrchardCore.Queries.Deployment;
 /// <summary>
 /// Adds all content items from the result of a Query to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class QueryBasedContentDeploymentStep : DeploymentStep
+public class QueryBasedContentDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<QueryBasedContentDeploymentStep>("Content Management");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<QueryBasedContentDeploymentStep>("Queried Content Items");
+    public static string Name => "QueryBasedContentDeploymentStep";
 
-    public QueryBasedContentDeploymentStep()
-    {
-        Name = "QueryBasedContentDeploymentStep";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
+
+    public static LocalizationSource Title => QueriesLocalizationSources.QueriedContentItems;
 
     [Required]
     public string QueryName { get; set; }

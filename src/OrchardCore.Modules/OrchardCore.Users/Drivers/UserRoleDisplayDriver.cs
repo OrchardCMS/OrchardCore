@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Localization;
+using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.DisplayManagement.Views;
@@ -45,24 +46,36 @@ public sealed class UserRoleDisplayDriver : DisplayDriver<User>
     {
         return CombineAsync(
             Initialize<SummaryAdminUserViewModel>("UserRolesMeta", model => model.User = user)
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Description"),
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Roles"),
 
             Initialize<SummaryAdminUserViewModel>("UserRoles", model => model.User = user)
                 .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:10")
         );
     }
 
-    public override IDisplayResult Edit(User user, BuildEditorContext context)
+    public override async Task<IDisplayResult> EditAsync(User user, BuildEditorContext context)
     {
-        // This view is always rendered, however there will be no editable roles if the user does not have permission to edit them.
-        return Initialize<EditUserRoleViewModel>("UserRoleFields_Edit", async model =>
+        if (!await _authorizationService.AuthorizeAsync(_httpContextAccessor.HttpContext.User, UsersPermissions.EditUsers, user))
         {
-            var roles = await _roleService.GetAssignableRolesAsync();
+            return null;
+        }
 
-            // When a user is in a role that the current user cannot manage the role is not shown.
-            var authorizedRoleNames = await GetAccessibleRoleNamesAsync(roles);
-            var userRoleNames = await _userRoleStore.GetRolesAsync(user, default);
+        var roles = await _roleService.GetAssignableRolesAsync();
 
+        // When a user is in a role that the current user cannot manage the role is not shown.
+        var authorizedRoleNames = await GetAccessibleRoleNamesAsync(roles);
+
+        // The roles card is not rendered when the current user cannot assign any role.
+        if (!authorizedRoleNames.Any())
+        {
+            return null;
+        }
+
+        var userRoleNames = await _userRoleStore.GetRolesAsync(user, default);
+
+        return Initialize<EditUserRoleViewModel>("UserRoleFields_Edit", model =>
+        {
             var roleEntries = new List<RoleEntry>();
             foreach (var roleName in authorizedRoleNames)
             {
@@ -77,8 +90,7 @@ public sealed class UserRoleDisplayDriver : DisplayDriver<User>
 
             model.Roles = roleEntries.OrderBy(role => role.Role).ToArray();
         })
-        .Location("Content:1.10")
-        .RenderWhen(() => _authorizationService.AuthorizeAsync(_httpContextAccessor.HttpContext.User, UsersPermissions.EditUsers, user));
+        .Location(l => l.Zone("Content", "1.10").Card(UsersLocalizationSources.Roles, "30"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(User user, UpdateEditorContext context)
@@ -157,7 +169,7 @@ public sealed class UserRoleDisplayDriver : DisplayDriver<User>
             }
         }
 
-        return Edit(user, context);
+        return await EditAsync(user, context);
     }
 
     private async Task<IEnumerable<string>> GetAccessibleRoleNamesAsync(IEnumerable<IRole> roles)

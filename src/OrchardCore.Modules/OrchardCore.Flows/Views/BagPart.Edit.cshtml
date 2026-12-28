@@ -11,7 +11,7 @@
 @{
     var widgetTemplatePlaceholderId = Html.Id("widgetTemplatePlaceholder");
     var htmlFieldPrefix = ViewContext.ViewData.TemplateInfo.HtmlFieldPrefix;
-    var contentTypesStringified = string.Join(";", Model.ContainedContentTypeDefinitions);
+    var contentTypesStringified = string.Join(";", Model.ContainedContentTypeDefinitions.Select(x => x.Name));
     var parentContentType = Model.BagPart.ContentItem.ContentType;
     string partName = ((dynamic)Model).Metadata.Name;
     var totalItems = Model.ContainedContentTypeDefinitions.Count();
@@ -76,7 +76,7 @@
     {
         <div class="btn-group btn-bag-add">
             <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                @T["Add Item"]
+                @T["Add item"]
             </button>
             <div class="dropdown-menu">
                 @foreach (var type in Model.ContainedContentTypeDefinitions)

@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Forms",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/forms-and-automation/forms/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

@@ -5,7 +5,7 @@ namespace OrchardCore.Security;
 
 public sealed class SecurityPermissions : IPermissionProvider
 {
-    public static readonly Permission ManageSecurityHeadersSettings = new("ManageSecurityHeadersSettings", LocalizationSource.Create<SecurityPermissions>("Manage Security Headers Settings"));
+    public static readonly Permission ManageSecurityHeadersSettings = new("ManageSecurityHeadersSettings", LocalizationSource.Create<SecurityPermissions>("Manage security headers settings"));
 
     private readonly IEnumerable<Permission> _allPermissions =
     [

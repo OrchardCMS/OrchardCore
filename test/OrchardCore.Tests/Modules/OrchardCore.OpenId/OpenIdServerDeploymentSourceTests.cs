@@ -15,15 +15,17 @@ public class OpenIdServerDeploymentSourceTests
     public async Task ServerDeploymentSourceIsReadableByRecipe_Default_Succeeds()
     {
         // Arrange
-        var settings = CreateSettings("https://deploy.localhost", OpenIdServerSettings.TokenFormat.JsonWebToken, true);
+        var settings = CreateSettings("https://deploy.localhost/", OpenIdServerSettings.TokenFormat.JsonWebToken, true);
         var openIdServerService = new Mock<IOpenIdServerService>();
         openIdServerService
             .Setup(m => m.GetSettingsAsync())
             .ReturnsAsync(settings);
 
+        // Import into other settings than the exported ones, to ensure that the step reads all the values.
+        var updatedSettings = new OpenIdServerSettings();
         openIdServerService
             .Setup(m => m.LoadSettingsAsync())
-            .ReturnsAsync(settings);
+            .ReturnsAsync(updatedSettings);
 
         var fileBuilder = new MemoryFileBuilder();
         var descriptor = new RecipeDescriptor();
@@ -37,8 +39,7 @@ public class OpenIdServerDeploymentSourceTests
         // Assert
         await ExecuteRecipeAsync(openIdServerService.Object, fileBuilder, descriptor);
 
-        var updatedSettings = await openIdServerService.Object.LoadSettingsAsync();
-        Assert.Equal(settings, updatedSettings);
+        Assert.Equal(JObject.FromObject(settings).ToJsonString(), JObject.FromObject(updatedSettings).ToJsonString());
     }
 
     [Fact]

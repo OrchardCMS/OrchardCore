@@ -1,4 +1,17 @@
+@using System.Globalization
 @model dynamic
+@inject OrchardCore.Modules.ILocalClock LocalClock
+
+@{
+    var enabledUtc = (DateTime?)Model.Value.EnabledUtc;
+}
+
+@if (enabledUtc.HasValue)
+{
+    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@((await LocalClock.ConvertToLocalAsync(enabledUtc.Value)).ToString("g", CultureInfo.CurrentUICulture))">
+        <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> @await DisplayAsync(await New.TimeSpan(Utc: enabledUtc))
+    </span>
+}
 
 @if (!string.IsNullOrEmpty(Model.Value.Author))
 {

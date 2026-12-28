@@ -17,7 +17,7 @@ public class LinkAdminNodeDataLocalizationProvider : AdminNodeDataLocalizationPr
         {
             var context = DataLocalizationContext.AdminMenu(m.Name);
 
-            return m.MenuItems.OfType<LinkAdminNode>()
+            return GetNodes<LinkAdminNode>(m)
                 .Select(n => new DataLocalizedString(context, n.LinkText, string.Empty));
         });
     }

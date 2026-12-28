@@ -42,7 +42,7 @@ public sealed class DebugSettingsDisplayDriver : SiteDisplayDriver<DebugSettings
         return Initialize<DebugSettingsViewModel>("DebugSettings_Edit", model =>
         {
             model.WriteShapeDebugInformation = settings.WriteShapeDebugInformation;
-        }).Location("Content:5")
+        }).Location(l => l.Zone("Content", "5").Card(SettingsLocalizationSources.Shapes, "10"))
         .OnGroup(SettingsGroupId);
     }
 

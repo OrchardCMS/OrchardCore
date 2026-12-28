@@ -33,8 +33,10 @@ public sealed class LuceneQueryDisplayDriver : DisplayDriver<Query>
         }
 
         return Combine(
+            // The source is a badge in the Tags zone of the List layout, and in the 'Source' column of the Grid layout.
             Dynamic("LuceneQuery_SummaryAdmin", static (model, query) => { model.Query = query; }, query)
-                .Location("Content:5"),
+                .Location("Tags:5")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Source:5"),
             Dynamic("LuceneQuery_Buttons_SummaryAdmin", static (model, query) => { model.Query = query; }, query)
                 .Location("Actions:2")
         );
@@ -67,7 +69,7 @@ public sealed class LuceneQueryDisplayDriver : DisplayDriver<Query>
             model.Index = viewModel.Index;
             model.Indexes = (await _indexStore.GetByProviderAsync(LuceneConstants.ProviderName)).Select(x => new SelectListItem(x.Name, x.Name)).ToArray();
             model.ReturnContentItems = query.ReturnContentItems;
-        }).Location("Content:5");
+        }).Location(l => l.Zone("Content", "5").Card(LuceneLocalizationSources.Query, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(Query query, UpdateEditorContext context)
@@ -85,7 +87,7 @@ public sealed class LuceneQueryDisplayDriver : DisplayDriver<Query>
 
         if (string.IsNullOrWhiteSpace(viewModel.Query))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Query), S["The query field is required"]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Query), S["The query field is required."]);
         }
 
         if (string.IsNullOrWhiteSpace(viewModel.Index))

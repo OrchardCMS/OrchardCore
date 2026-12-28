@@ -20,7 +20,7 @@ public class EmailNotificationProvider : INotificationMethodProvider
 
     public string Method { get; } = "Email";
 
-    public LocalizedString Name => S["Email Notifications"];
+    public LocalizedString Name => S["Email notifications"];
 
     /// <summary>
     /// Attempts to send the specified notification message to the recipient through email.

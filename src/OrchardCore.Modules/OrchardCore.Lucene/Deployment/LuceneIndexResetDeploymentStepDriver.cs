@@ -33,7 +33,7 @@ public sealed class LuceneIndexResetDeploymentStepDriver : DisplayDriver<Deploym
             model.IncludeAll = step.IncludeAll;
             model.IndexNames = step.IndexNames;
             model.AllIndexNames = (await _indexStore.GetByProviderAsync(LuceneConstants.ProviderName)).Select(x => x.IndexName).ToArray();
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(LuceneLocalizationSources.Indexes, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(LuceneIndexResetDeploymentStep resetIndexStep, UpdateEditorContext context)

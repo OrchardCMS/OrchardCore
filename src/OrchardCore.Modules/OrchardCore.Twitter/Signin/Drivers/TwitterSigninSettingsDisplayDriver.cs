@@ -44,7 +44,7 @@ public sealed class TwitterSigninSettingsDisplayDriver : SiteDisplayDriver<Twitt
                 model.CallbackPath = settings.CallbackPath;
             }
             model.SaveTokens = settings.SaveTokens;
-        }).Location("Content:5")
+        }).Location(l => l.Zone("Content", "5").Card(TwitterLocalizationSources.SignIn, "10"))
         .OnGroup(SettingsGroupId);
     }
     public override async Task<IDisplayResult> UpdateAsync(ISite site, TwitterSigninSettings settings, UpdateEditorContext context)

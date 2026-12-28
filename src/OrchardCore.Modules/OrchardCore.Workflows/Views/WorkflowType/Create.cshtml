@@ -1,0 +1,19 @@
+@model OrchardCore.Workflows.ViewModels.WorkflowTypePropertiesViewModel
+
+<zone Name="Title">
+    <breadcrumb name="WorkflowTypesCreate" title="@T["Create workflow"]">
+        <breadcrumb-item id="WorkflowTypes" action="Index" controller="WorkflowType" area="OrchardCore.Workflows" permission="@WorkflowsPermissions.ManageWorkflows.Name">@T["Workflows"]</breadcrumb-item>
+    </breadcrumb>
+</zone>
+
+<div asp-validation-summary="ModelOnly"></div>
+<form asp-action="Create" method="post" class="no-multisubmit">
+    <input type="hidden" asp-for="ReturnUrl" />
+
+    @await DisplayAsync(Model.Editor)
+
+    <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel" role="button" href="@Model.ReturnUrl">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button class="btn btn-primary save" type="submit">@T["Create and open the designer"]</button>
+    </div>
+</form>

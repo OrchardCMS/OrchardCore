@@ -1,9 +1,9 @@
-using OrchardCore.Tests.Stubs;
 using System.Net.Mime;
 using AngleSharp;
 using AngleSharp.Dom;
 using AngleSharp.Html.Dom;
 using OrchardCore.ResourceManagement;
+using OrchardCore.Tests.Stubs;
 using ResourceLocation = OrchardCore.ResourceManagement.ResourceLocation;
 
 namespace OrchardCore.Tests.ResourceManagement;
@@ -75,6 +75,29 @@ public class ResourceManagerTests : IDisposable
         Assert.Equal("bar", resourceDefinition.Name);
         Assert.Contains("~/bar3.js", resourceDefinition.Url);
         Assert.Contains("2.0.0", resourceDefinition.Version);
+    }
+
+    [Fact]
+    public void FindResource_NonNumericVersion_DoesNotThrow()
+    {
+        var options = new ResourceManagementOptions();
+        var manifest = new ResourceManifest();
+        manifest.DefineResource("foo", "bar").SetUrl("~/bar.js").SetVersion("1.0.0");
+        options.ResourceManifests.Add(manifest);
+
+        var resourceManager = new ResourceManager(
+            new StaticOptionsMonitor<ResourceManagementOptions>(options),
+            StubFileVersionProvider.Instance
+        );
+
+        var resourceDefinition = resourceManager.FindResource(new RequireSettings
+        {
+            Type = "foo",
+            Name = "bar",
+            Version = "latest",
+        });
+
+        Assert.NotNull(resourceDefinition);
     }
 
     [Fact]

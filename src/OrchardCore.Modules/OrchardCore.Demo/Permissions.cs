@@ -6,7 +6,7 @@ namespace OrchardCore.Demo;
 
 public sealed class Permissions : IPermissionProvider
 {
-    public static readonly Permission DemoAPIAccess = new("DemoAPIAccess", LocalizationSource.Create<Permissions>("Access to Demo API "));
+    public static readonly Permission DemoAPIAccess = new("DemoAPIAccess", LocalizationSource.Create<Permissions>("Access to demo API "));
     public static readonly Permission ManageOwnUserProfile = new("ManageOwnUserProfile", LocalizationSource.Create<Permissions>("Manage own user profile"), new Permission[] { UsersPermissions.ManageUsers });
 
     private static readonly IEnumerable<Permission> s_allPermissions =

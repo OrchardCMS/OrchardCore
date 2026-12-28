@@ -1,6 +1,6 @@
 @model SummaryAdminUserViewModel
 
-<h4>@T["User Info"]</h4>
+<h4>@T["User info"]</h4>
 
 <dl>
     <dt>@T["Username"]</dt>
@@ -11,11 +11,11 @@
 
     @if (!string.IsNullOrWhiteSpace(Model.User.PhoneNumber))
     {
-        <dt>@T["Phone Number"]</dt>
+        <dt>@T["Phone number"]</dt>
         <dd>@Model.User.PhoneNumber</dd>
     }
 
-    <dt>@T["Status"]</dt>
-    <dd>@(Model.User.IsEnabled ? T["Enabled"] : T["Disabled"])</dd>
+    <dt>@Localize(CommonLocalizationSources.Status)</dt>
+    <dd>@(Model.User.IsEnabled ? Localize(CommonLocalizationSources.EnabledState) : Localize(CommonLocalizationSources.DisabledState))</dd>
 
 </dl>

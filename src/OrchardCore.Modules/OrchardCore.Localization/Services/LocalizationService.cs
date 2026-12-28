@@ -22,7 +22,7 @@ public class LocalizationService : ILocalizationService
     private static readonly CultureInfo[] s_cultureAliases =
     [
         CultureInfo.GetCultureInfo("zh-CN"),
-        CultureInfo.GetCultureInfo("zh-TW")
+        CultureInfo.GetCultureInfo("zh-TW"),
     ];
 
     private readonly ISiteService _siteService;

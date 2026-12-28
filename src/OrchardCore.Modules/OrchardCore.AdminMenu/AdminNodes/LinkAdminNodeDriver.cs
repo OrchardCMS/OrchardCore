@@ -53,7 +53,7 @@ public sealed class LinkAdminNodeDriver : DisplayDriver<MenuItem, LinkAdminNode>
                     Name = p.Name,
                     DisplayText = stringLocalizerFactory.Localize(p.Description)?.Value,
                 }).ToArray();
-        }, treeNode, _permissionService, _stringLocalizerFactory).Location("Content");
+        }, treeNode, _permissionService, _stringLocalizerFactory).Location(l => l.Zone("Content").Card(AdminMenuLocalizationSources.Link, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(LinkAdminNode treeNode, UpdateEditorContext context)

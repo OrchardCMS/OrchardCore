@@ -17,6 +17,6 @@ public sealed class AllShortcodeTemplatesDeploymentStepDriver : DisplayDriver<De
 
     public override IDisplayResult Edit(AllShortcodeTemplatesDeploymentStep step, BuildEditorContext context)
     {
-        return View("AllShortcodeTemplatesDeploymentStep_Edit", step).Location("Content");
+        return View("AllShortcodeTemplatesDeploymentStep_Edit", step).Location(l => l.Zone("Content").Card(ShortcodesLocalizationSources.ShortcodeTemplates, "10"));
     }
 }

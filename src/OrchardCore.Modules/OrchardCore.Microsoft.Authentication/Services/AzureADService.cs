@@ -50,17 +50,17 @@ public class AzureADService : IAzureADService
 
         if (string.IsNullOrWhiteSpace(settings.DisplayName))
         {
-            yield return new ValidationResult(S["DisplayName is required"], new string[] { nameof(settings.DisplayName) });
+            yield return new ValidationResult(S["DisplayName is required."], new string[] { nameof(settings.DisplayName) });
         }
 
         if (string.IsNullOrWhiteSpace(settings.AppId))
         {
-            yield return new ValidationResult(S["AppId is required"], new string[] { nameof(settings.AppId) });
+            yield return new ValidationResult(S["AppId is required."], new string[] { nameof(settings.AppId) });
         }
 
         if (string.IsNullOrWhiteSpace(settings.TenantId))
         {
-            yield return new ValidationResult(S["TenantId is required"], new string[] { nameof(settings.TenantId) });
+            yield return new ValidationResult(S["TenantId is required."], new string[] { nameof(settings.TenantId) });
         }
     }
 }

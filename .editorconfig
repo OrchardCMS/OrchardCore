@@ -233,6 +233,7 @@ dotnet_diagnostic.SA1119.severity = none            # Statement should not use u
 dotnet_diagnostic.SA1120.severity = none            # Comments should contain text.
 dotnet_diagnostic.SA1121.severity = none            # Use built-in type alias
 dotnet_diagnostic.SA1122.severity = none            # Use string.Empty for empty strings.
+dotnet_diagnostic.SA1123.severity = none            # Do not place regions within elements.
 dotnet_diagnostic.SA1124.severity = none            # Do not use regions.
 dotnet_diagnostic.SA1125.severity = none            # Use shorthand for nullable types.
 dotnet_diagnostic.SA1126.severity = none            # Prefix calls correctly.
@@ -249,6 +250,9 @@ dotnet_diagnostic.SA1136.severity = none            # Enum values should be on s
 dotnet_diagnostic.SA1137.severity = none            # Elements should have the same indentation.
 dotnet_diagnostic.SA1138.severity = none            # Indent elements correctly.
 dotnet_diagnostic.SA1139.severity = none            # Use literal suffix notation instead of casting.
+dotnet_diagnostic.SA1141.severity = none            # Use tuple syntax.
+dotnet_diagnostic.SA1142.severity = none            # Refer to tuple fields by name.
+dotnet_diagnostic.SA1143.severity = none            # Conditional expressions should be formatted consistently.
 
 # StyleCop: Ordering Rules
 dotnet_diagnostic.SA1200.severity = none            # Using directives should be placed correctly.
@@ -285,6 +289,9 @@ dotnet_diagnostic.SA1311.severity = none            # Static readonly fields sho
 dotnet_diagnostic.SA1312.severity = none            # Variable '_' should begin with lower-case letter.
 dotnet_diagnostic.SA1313.severity = none            # Parameter '_' should begin with lower-case letter.
 dotnet_diagnostic.SA1314.severity = none            # Type parameter names should begin with T.
+dotnet_diagnostic.SA1315.severity = none            # Parameter names should match inherited names.
+dotnet_diagnostic.SA1316.severity = none            # Tuple element names should use correct casing.
+dotnet_diagnostic.SA1317.severity = none            # Identifiers should use basic Latin letters.
 
 # StyleCop: Maintainability Rules
 dotnet_diagnostic.SA1400.severity = none            # Access modifier should be declared.
@@ -301,6 +308,7 @@ dotnet_diagnostic.SA1410.severity = none            # Remove delegate parenthesi
 dotnet_diagnostic.SA1411.severity = none            # Attribute constructor should not use unnecessary parenthesis.
 dotnet_diagnostic.SA1412.severity = none            # Store files as UTF-8 with byte order mark.
 dotnet_diagnostic.SA1413.severity = warning            # Use trailing comma in multi-line initializers.
+dotnet_diagnostic.SA1414.severity = none            # Tuple types in signatures should have element names.
 
 # StyleCop: Layout Rules
 dotnet_diagnostic.SA1500.severity = none            # Braces for multi-line statements should not share line.
@@ -363,7 +371,7 @@ dotnet_diagnostic.SA1633.severity = none            # File should have header.
 dotnet_diagnostic.SA1634.severity = none            # File header should show copyright.
 dotnet_diagnostic.SA1635.severity = none            # File header should have copyright text.
 dotnet_diagnostic.SA1636.severity = none            # File header copyright text should match.
-dotnet_diagnostic.SA1137.severity = none            # File header should contain file name.
+dotnet_diagnostic.SA1637.severity = none            # File header should contain file name.
 dotnet_diagnostic.SA1638.severity = none            # File header file name documentation should match file name.
 dotnet_diagnostic.SA1639.severity = none            # File header should have summary.
 dotnet_diagnostic.SA1640.severity = none            # File header should have valid company text.
@@ -378,3 +386,5 @@ dotnet_diagnostic.SA1648.severity = none            # Inheritdoc should be used 
 dotnet_diagnostic.SA1649.severity = none            # File name should match first type name.
 dotnet_diagnostic.SA1650.severity = none            # Element documentation should be spelled correctly.
 dotnet_diagnostic.SA1651.severity = none            # Do not use placeholder elements.
+dotnet_diagnostic.SA1653.severity = none            # Only one partial declaration should contain summary documentation.
+dotnet_diagnostic.SA1654.severity = none            # Generic type references in cref attributes should use braces.

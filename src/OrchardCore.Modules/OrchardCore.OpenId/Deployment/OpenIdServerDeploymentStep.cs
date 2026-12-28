@@ -6,13 +6,9 @@ namespace OrchardCore.OpenId.Deployment;
 /// <summary>
 /// Adds Open ID settings to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class OpenIdServerDeploymentStep : DeploymentStep
+public class OpenIdServerDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<OpenIdServerDeploymentStep>("OpenID Connect");
+    public static string Name => "OpenID Server";
 
-    public OpenIdServerDeploymentStep()
-    {
-        Name = "OpenID Server";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => OpenIdLocalizationSources.OpenIdConnect;
 }

@@ -17,6 +17,6 @@ public sealed class IsAnonymousConditionDisplayDriver : DisplayDriver<Condition,
 
     public override IDisplayResult Edit(IsAnonymousCondition condition, BuildEditorContext context)
     {
-        return View("IsAnonymousCondition_Fields_Edit", condition).Location("Content");
+        return View("IsAnonymousCondition_Fields_Edit", condition).Location(l => l.Zone("Content").Card(RulesLocalizationSources.IsAnonymous, "10"));
     }
 }

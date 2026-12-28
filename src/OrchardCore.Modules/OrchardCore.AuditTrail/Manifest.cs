@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Audit Trail",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/audit-trail/",
     Version = ManifestConstants.OrchardCoreVersion,
     Category = "Security"
 )]

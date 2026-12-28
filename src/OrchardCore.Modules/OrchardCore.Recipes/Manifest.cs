@@ -3,6 +3,7 @@ using OrchardCore.Modules.Manifest;
 [assembly: Module(
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/administration/recipes/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

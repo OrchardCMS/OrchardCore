@@ -17,6 +17,6 @@ public sealed class PlacementsDeploymentStepDriver : DisplayDriver<DeploymentSte
 
     public override IDisplayResult Edit(PlacementsDeploymentStep step, BuildEditorContext context)
     {
-        return View("PlacementsDeploymentStep_Edit", step).Location("Content");
+        return View("PlacementsDeploymentStep_Edit", step).Location(l => l.Zone("Content").Card(PlacementsLocalizationSources.Placements, "10"));
     }
 }

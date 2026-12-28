@@ -275,9 +275,10 @@ public class SmtpOptionsConfigurationTests
             }),
             shellSettings,
             new EphemeralDataProtectionProvider(),
+            new ServiceCollection().BuildServiceProvider(),
             NullLogger<SmtpOptionsConfiguration>.Instance);
     }
 
     private static string GetRootedPath(params string[] segments)
-        => Path.GetFullPath(Path.Combine(Path.DirectorySeparatorChar.ToString(), Path.Combine(segments)));
+        => Path.GetFullPath(Path.Combine([Path.DirectorySeparatorChar.ToString(), .. segments]));
 }

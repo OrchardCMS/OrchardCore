@@ -6,17 +6,13 @@ namespace OrchardCore.Elasticsearch.Core.Deployment;
 /// <summary>
 /// Adds rebuild Elasticsearch index task to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public sealed class ElasticsearchIndexRebuildDeploymentStep : DeploymentStep
+public sealed class ElasticsearchIndexRebuildDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<ElasticsearchIndexRebuildDeploymentStep>("Search");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<ElasticsearchIndexRebuildDeploymentStep>("Rebuild Elasticsearch Indices");
+    public static string Name => "ElasticIndexRebuild";
 
-    public ElasticsearchIndexRebuildDeploymentStep()
-    {
-        Name = "ElasticIndexRebuild";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Search;
+
+    public static LocalizationSource Title => ElasticsearchLocalizationSources.RebuildElasticsearchIndices;
 
     public bool IncludeAll { get; set; } = true;
 

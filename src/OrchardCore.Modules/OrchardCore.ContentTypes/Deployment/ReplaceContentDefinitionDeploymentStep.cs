@@ -3,17 +3,13 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.ContentTypes.Deployment;
 
-public class ReplaceContentDefinitionDeploymentStep : DeploymentStep
+public class ReplaceContentDefinitionDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<ReplaceContentDefinitionDeploymentStep>("Content Management");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<ReplaceContentDefinitionDeploymentStep>("Replace Content Definitions");
+    public static string Name => "ReplaceContentDefinition";
 
-    public ReplaceContentDefinitionDeploymentStep()
-    {
-        Name = "ReplaceContentDefinition";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
+
+    public static LocalizationSource Title => ContentTypesLocalizationSources.ReplaceContentDefinitions;
 
     public bool IncludeAll { get; set; }
 

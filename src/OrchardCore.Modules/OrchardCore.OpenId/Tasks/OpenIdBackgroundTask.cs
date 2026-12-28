@@ -2,17 +2,19 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using OpenIddict.Abstractions;
 using OrchardCore.BackgroundTasks;
+using OrchardCore.Localization;
 using OrchardCore.OpenId.Abstractions.Managers;
 using OrchardCore.OpenId.Services;
 
 namespace OrchardCore.OpenId.Tasks;
 
 [BackgroundTask(
-    Title = "OpenID Cleaner",
     Schedule = "*/30 * * * *",
     Description = "Performs various cleanup operations for OpenID features.")]
 public sealed class OpenIdBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<OpenIdBackgroundTask>("OpenID Cleaner");
+
     private readonly ILogger _logger;
     private readonly IOpenIdServerService _serverService;
 

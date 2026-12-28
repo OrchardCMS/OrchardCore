@@ -5,6 +5,6 @@ namespace OrchardCore.Roles;
 
 public static class RolesPermissions
 {
-    public static readonly Permission ManageRoles = new("ManageRoles", LocalizationSource.Create("Manage Roles", typeof(RolesPermissions)), isSecurityCritical: true);
-    public static readonly Permission ViewRoles = new("ViewRoles", LocalizationSource.Create("View Roles", typeof(RolesPermissions)), [ManageRoles]);
+    public static readonly Permission ManageRoles = new("ManageRoles", LocalizationSource.Create("Manage roles", typeof(RolesPermissions)), isSecurityCritical: true);
+    public static readonly Permission ViewRoles = new("ViewRoles", LocalizationSource.Create("View roles", typeof(RolesPermissions)), [ManageRoles]);
 }

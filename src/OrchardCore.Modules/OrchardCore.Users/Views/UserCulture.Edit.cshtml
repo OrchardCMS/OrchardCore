@@ -2,7 +2,7 @@
 @model UserLocalizationViewModel
 
 <div class="ocat-wrapper" asp-validation-class-for="SelectedCulture">
-    <label asp-for="SelectedCulture" class="ocat-label">@T["Default User Culture"]</label>
+    <label asp-for="SelectedCulture" class="ocat-label">@T["Default user culture"]</label>
     <div class="ocat-end">
         <select asp-for="SelectedCulture" asp-items="Model.CultureList" class="form-select">
         </select>

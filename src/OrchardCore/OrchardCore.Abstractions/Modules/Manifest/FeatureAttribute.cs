@@ -174,6 +174,15 @@ public class FeatureAttribute : Attribute
     public virtual string Description { get; set; } = "";
 
     /// <summary>
+    /// Gets or sets the absolute URL of a page documenting the feature, linked from the details of the feature in
+    /// the admin.
+    /// </summary>
+    /// <remarks>
+    /// When a feature has none, the URL of its module is used.
+    /// </remarks>
+    public virtual string DocumentationUrl { get; set; } = "";
+
+    /// <summary>
     /// Gets or sets the category used for grouping features in the UI.
     /// </summary>
     /// <remarks>

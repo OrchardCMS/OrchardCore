@@ -1,0 +1,6 @@
+@model NotificationViewModel
+
+@using System.Globalization
+@inject OrchardCore.Modules.ILocalClock LocalClock
+
+<span class="notification-meta-item" title="@((await LocalClock.ConvertToLocalAsync(Model.Notification.CreatedUtc)).ToString("g", CultureInfo.CurrentUICulture))">@await DisplayAsync(await New.TimeSpan(Utc: Model.Notification.CreatedUtc))</span>

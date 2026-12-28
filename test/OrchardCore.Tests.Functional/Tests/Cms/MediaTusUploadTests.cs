@@ -61,7 +61,7 @@ public sealed class MediaTusUploadTests : IAsyncLifetime
         await AuthHelper.LoginAsync(page, $"/{_tenant.Prefix}");
         await MediaHelper.NavigateToMediaAsync(page, $"/{_tenant.Prefix}");
 
-        await ThrottleTusUploadsAsync(page);
+        var uploadGate = await TusUploadGate.HoldAsync(page);
         var filePath = MediaHelper.GenerateTestFile("pause-resume-test.jpg", LargeFileSize);
         await MediaHelper.UploadFileAsync(page, filePath);
 
@@ -83,8 +83,8 @@ public sealed class MediaTusUploadTests : IAsyncLifetime
         await fileRow.Locator("button:has(svg[data-icon=\"play\"])").ClickAsync();
         await Assertions.Expect(fileRow.Locator("svg[data-icon=\"pause\"]")).ToBeVisibleAsync();
 
-        // Remove throttle and verify a fresh upload completes.
-        await page.UnrouteAllAsync(new() { Behavior = UnrouteBehavior.Wait });
+        // Release the held requests and verify a fresh upload completes.
+        await uploadGate.ReleaseAsync();
         await MediaHelper.NavigateToMediaAsync(page, $"/{_tenant.Prefix}");
         var filePath2 = MediaHelper.GenerateTestFile("pause-resume-verify.jpg", SmallFileSize);
         await MediaHelper.UploadFileAsync(page, filePath2);
@@ -100,7 +100,7 @@ public sealed class MediaTusUploadTests : IAsyncLifetime
         await AuthHelper.LoginAsync(page, $"/{_tenant.Prefix}");
         await MediaHelper.NavigateToMediaAsync(page, $"/{_tenant.Prefix}");
 
-        await ThrottleTusUploadsAsync(page);
+        var uploadGate = await TusUploadGate.HoldAsync(page);
         var filePath1 = MediaHelper.GenerateTestFile("multi-pause-1.jpg", LargeFileSize);
         var filePath2 = MediaHelper.GenerateTestFile("multi-pause-2.jpg", LargeFileSize);
 
@@ -126,31 +126,13 @@ public sealed class MediaTusUploadTests : IAsyncLifetime
         await Assertions.Expect(row1.Locator("svg[data-icon=\"pause\"]")).ToBeVisibleAsync();
         await Assertions.Expect(row2.Locator("svg[data-icon=\"pause\"]")).ToBeVisibleAsync();
 
-        // Remove throttle and verify a fresh upload completes.
-        await page.UnrouteAllAsync(new() { Behavior = UnrouteBehavior.Wait });
+        // Release the held requests and verify a fresh upload completes.
+        await uploadGate.ReleaseAsync();
         await MediaHelper.NavigateToMediaAsync(page, $"/{_tenant.Prefix}");
         var verifyFile = MediaHelper.GenerateTestFile("multi-verify.jpg", SmallFileSize);
         await MediaHelper.UploadFileAsync(page, verifyFile);
         await MediaHelper.ExpectFileInLibraryAsync(page, "multi-verify.jpg");
 
         await page.CloseAsync();
-    }
-
-    /// <summary>
-    /// Throttle TUS PATCH responses to keep uploads visibly in-progress.
-    /// Delays the response so the client waits before sending the next chunk.
-    /// </summary>
-    private static async Task ThrottleTusUploadsAsync(IPage page, int delayMs = 3000)
-    {
-        // Intercept all requests; filter for TUS PATCH uploads in the handler.
-        await page.RouteAsync("**/*", async route =>
-        {
-            if (route.Request.Url.Contains("/api/media/tus") && route.Request.Method == "PATCH")
-            {
-                await Task.Delay(delayMs);
-            }
-
-            await route.ContinueAsync();
-        });
     }
 }

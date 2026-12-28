@@ -30,7 +30,7 @@ internal static class WidgetAliasAlternatesFactory
             $"Widget__Alias__{encodedAlias}",
 
             // Widget_[DisplayType]__Alias__[Alias] e.g. Widget-Alias-example.Summary, Widget-Alias-my-page.Summary
-            $"Widget_{key.DisplayType}__Alias__{encodedAlias}"
+            $"Widget_{key.DisplayType}__Alias__{encodedAlias}",
         ];
     }
 

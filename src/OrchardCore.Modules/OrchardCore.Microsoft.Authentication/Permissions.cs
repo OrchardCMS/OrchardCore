@@ -6,7 +6,7 @@ namespace OrchardCore.Microsoft.Authentication;
 public sealed class Permissions : IPermissionProvider
 {
     public static readonly Permission ManageMicrosoftAuthentication
-        = new("ManageMicrosoftAuthentication", LocalizationSource.Create<Permissions>("Manage Microsoft Authentication settings"));
+        = new("ManageMicrosoftAuthentication", LocalizationSource.Create<Permissions>("Manage Microsoft authentication settings"));
 
     private readonly IEnumerable<Permission> _allPermissions =
     [

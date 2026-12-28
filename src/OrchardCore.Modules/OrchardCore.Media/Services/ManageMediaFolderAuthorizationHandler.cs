@@ -59,18 +59,25 @@ public sealed class ManageMediaFolderAuthorizationHandler : AuthorizationHandler
 
         var permission = MediaPermissions.ManageMedia;
 
+        // The reserved folders are matched without regard to case, as a case-insensitive file system resolves a path such as
+        // '_USERS/...' or 'MediaFields/...' to the same folder, while keeping the casing of the request. The own folder of the user
+        // is matched with its exact casing, so that a differently cased path is handled as the folder of another user.
+        var isOwnFolder = IsAuthorizedFolder(userOwnFolder, path, StringComparison.Ordinal) ||
+            IsDescendantOfAuthorizedFolder(userOwnFolder, path, StringComparison.Ordinal);
+
         // Handle attached media field folder.
-        if (IsAuthorizedFolder(_mediaFieldsFolder, path) || IsDescendantOfAuthorizedFolder(_mediaFieldsFolder, path))
+        if (IsAuthorizedFolder(_mediaFieldsFolder, path, StringComparison.OrdinalIgnoreCase) ||
+            IsDescendantOfAuthorizedFolder(_mediaFieldsFolder, path, StringComparison.OrdinalIgnoreCase))
         {
             permission = MediaPermissions.ManageAttachedMediaFieldsFolder;
         }
 
-        if (IsAuthorizedFolder(_usersFolder, path) || IsAuthorizedFolder(userOwnFolder, path) || IsDescendantOfAuthorizedFolder(userOwnFolder, path))
+        if (IsAuthorizedFolder(_usersFolder, path, StringComparison.OrdinalIgnoreCase) || isOwnFolder)
         {
             permission = MediaPermissions.ManageOwnMedia;
         }
 
-        if (IsDescendantOfAuthorizedFolder(_usersFolder, path) && !IsAuthorizedFolder(userOwnFolder, path) && !IsDescendantOfAuthorizedFolder(userOwnFolder, path))
+        if (IsDescendantOfAuthorizedFolder(_usersFolder, path, StringComparison.OrdinalIgnoreCase) && !isOwnFolder)
         {
             permission = MediaPermissions.ManageOthersMedia;
         }
@@ -80,7 +87,8 @@ public sealed class ManageMediaFolderAuthorizationHandler : AuthorizationHandler
 
         if (await authorizationService.AuthorizeAsync(context.User, permission))
         {
-            // Check if viewing is allowed for this folder, if secure media is also enabled.
+            // Check if viewing is allowed for this folder, if secure media is also enabled. The resolved path is passed, so that
+            // the view handler authorizes the same path, and a canonical path isn't resolved against the file store again.
             if (!_serviceProvider.IsSecureMediaEnabled() ||
                 await authorizationService.AuthorizeAsync(context.User, MediaPermissions.ViewMedia, (object)path))
             {
@@ -89,16 +97,18 @@ public sealed class ManageMediaFolderAuthorizationHandler : AuthorizationHandler
         }
     }
 
-    private bool IsAuthorizedFolder(string authorizedFolder, string childPath)
+    private bool IsAuthorizedFolder(string authorizedFolder, string childPath, StringComparison comparison)
     {
         // Ensure end trailing slash.
         childPath = EnsureTrailingSlash(childPath);
 
-        return childPath.Equals(authorizedFolder, StringComparison.Ordinal);
+        return childPath.Equals(authorizedFolder, comparison);
     }
 
-    private bool IsDescendantOfAuthorizedFolder(string authorizedFolder, string childPath)
-        => _fileStore.NormalizePath(childPath).StartsWith(authorizedFolder, StringComparison.Ordinal);
+    private bool IsDescendantOfAuthorizedFolder(string authorizedFolder, string childPath, StringComparison comparison)
+    {
+        return _fileStore.NormalizePath(childPath).StartsWith(authorizedFolder, comparison);
+    }
 
     private string EnsureTrailingSlash(string path)
         => _fileStore.NormalizePath(path) + _pathSeparator;

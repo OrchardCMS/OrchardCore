@@ -1,15 +1,17 @@
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.BackgroundTasks;
+using OrchardCore.Localization;
 using OrchardCore.Sitemaps.Services;
 
 namespace OrchardCore.Sitemaps.Cache;
 
 [BackgroundTask(
-    Title = "Sitemap Cache Cleaner",
     Schedule = "*/5 * * * *",
     Description = "Cleans up sitemap cache files.")]
 public sealed class SitemapCacheBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<SitemapCacheBackgroundTask>("Sitemap Cache Cleaner");
+
     public async Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken)
     {
         var sitemapManager = serviceProvider.GetRequiredService<ISitemapManager>();

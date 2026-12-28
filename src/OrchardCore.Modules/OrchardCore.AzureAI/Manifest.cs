@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Azure AI Search",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/site-search/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

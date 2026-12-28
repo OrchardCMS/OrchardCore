@@ -1,14 +1,19 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using OrchardCore.ContentManagement;
+using OrchardCore.Contents;
 using OrchardCore.Html.Models;
+using OrchardCore.Indexing.Core;
 using OrchardCore.Lucene;
+using OrchardCore.Security.Permissions;
 using OrchardCore.Tests.Apis.Context;
 
 namespace OrchardCore.Tests.Apis.Lucene;
 
 public class LuceneQueryTests
 {
+    private static readonly string s_allArticlesQuery = Uri.EscapeDataString("{ \"query\": { \"term\": { \"Content.ContentItem.ContentType\": \"Article\" } } }");
+
     [Fact]
     public async Task BoostingTitle_Default_HaveTitlesContainingOrchardAppearFirst()
     {
@@ -194,5 +199,92 @@ public class LuceneQueryTests
         var contentItems = queryResults.Items.Select(x => JObject.FromObject(x).Deserialize<ContentItem>());
 
         Assert.Contains("Orchard", contentItems.First().DisplayText, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task Content_WithoutQueryIndexPermission_IsForbidden()
+    {
+        using var context = new LuceneContext()
+            .WithPermissionsContext(CreatePermissionsContext(CommonPermissions.ViewContent));
+        await context.InitializeAsync();
+
+        var response = await context.Client.GetAsync($"api/lucene/content?indexName=ArticleIndex&query={s_allArticlesQuery}", TestContext.Current.CancellationToken);
+
+        Assert.Contains(response.StatusCode, new[] { HttpStatusCode.Unauthorized, HttpStatusCode.Forbidden });
+    }
+
+    [Fact]
+    public async Task Documents_WithoutQueryIndexPermission_IsForbidden()
+    {
+        using var context = new LuceneContext()
+            .WithPermissionsContext(CreatePermissionsContext(CommonPermissions.ViewContent));
+        await context.InitializeAsync();
+
+        var response = await context.Client.GetAsync($"api/lucene/documents?indexName=ArticleIndex&query={s_allArticlesQuery}", TestContext.Current.CancellationToken);
+
+        Assert.Contains(response.StatusCode, new[] { HttpStatusCode.Unauthorized, HttpStatusCode.Forbidden });
+    }
+
+    [Fact]
+    public async Task Content_UnknownIndex_ReturnsNotFound()
+    {
+        using var context = new LuceneContext()
+            .WithPermissionsContext(CreatePermissionsContext(IndexingPermissions.QuerySearchIndex, CommonPermissions.ViewContent));
+        await context.InitializeAsync();
+
+        var response = await context.Client.GetAsync($"api/lucene/content?indexName=UnknownIndex&query={s_allArticlesQuery}", TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Content_WithViewContentPermission_ReturnsContentItems()
+    {
+        using var context = new LuceneContext()
+            .WithPermissionsContext(CreatePermissionsContext(IndexingPermissions.QuerySearchIndex, CommonPermissions.ViewContent));
+        await context.InitializeAsync();
+
+        var response = await context.Client.GetAsync($"api/lucene/content?indexName=ArticleIndex&query={s_allArticlesQuery}", TestContext.Current.CancellationToken);
+        var queryResults = await response.Content.ReadAsAsync<LuceneQueryResults>();
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.NotEmpty(queryResults.Items);
+    }
+
+    [Fact]
+    public async Task Content_WithoutViewContentPermission_FiltersContentItems()
+    {
+        using var context = new LuceneContext()
+            .WithPermissionsContext(CreatePermissionsContext(IndexingPermissions.QuerySearchIndex));
+        await context.InitializeAsync();
+
+        var response = await context.Client.GetAsync($"api/lucene/content?indexName=ArticleIndex&query={s_allArticlesQuery}", TestContext.Current.CancellationToken);
+        var queryResults = await response.Content.ReadAsAsync<LuceneQueryResults>();
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Empty(queryResults.Items);
+    }
+
+    [Fact]
+    public async Task Documents_WithQueryIndexPermission_ReturnsDocuments()
+    {
+        using var context = new LuceneContext()
+            .WithPermissionsContext(CreatePermissionsContext(IndexingPermissions.QuerySearchIndex));
+        await context.InitializeAsync();
+
+        var response = await context.Client.GetAsync($"api/lucene/documents?indexName=ArticleIndex&query={s_allArticlesQuery}", TestContext.Current.CancellationToken);
+        var queryResults = await response.Content.ReadAsAsync<LuceneQueryResults>();
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.NotEmpty(queryResults.Items);
+    }
+
+    private static PermissionsContext CreatePermissionsContext(params Permission[] permissions)
+    {
+        return new PermissionsContext
+        {
+            UsePermissionsContext = true,
+            AuthorizedPermissions = [LuceneSearchPermissions.QueryLuceneApi, .. permissions],
+        };
     }
 }

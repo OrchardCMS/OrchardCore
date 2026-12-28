@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Azure Media",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/media/media-settings/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -13,7 +14,7 @@ using OrchardCore.Modules.Manifest;
     Description = "Enables support for storing media files in Microsoft Azure Blob Storage.",
     Dependencies =
     [
-        "OrchardCore.Media.Cache"
+        "OrchardCore.Media.Cache",
     ],
     Category = "Hosting"
 )]
@@ -24,7 +25,7 @@ using OrchardCore.Modules.Manifest;
     Description = "Enables support for storing cached resized images in Microsoft Azure Blob Storage.",
     Dependencies =
     [
-        "OrchardCore.Media"
+        "OrchardCore.Media",
     ],
     Category = "Hosting"
 )]
@@ -35,7 +36,7 @@ using OrchardCore.Modules.Manifest;
     Description = "Obsolete legacy feature ID kept for backwards compatibility. Enables OrchardCore.Media.Azure.ImageCache automatically.",
     Dependencies =
     [
-        "OrchardCore.Media.Azure.ImageCache"
+        "OrchardCore.Media.Azure.ImageCache",
     ],
     Category = "Hosting"
 )]

@@ -5,6 +5,7 @@ using OrchardCore.Twitter;
     Name = "Twitter",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/analytics-and-social/",
     Version = ManifestConstants.OrchardCoreVersion,
     Category = "X (Twitter)"
 )]
@@ -21,6 +22,7 @@ using OrchardCore.Twitter;
     Name = "Sign in with X (Twitter)",
     Category = "X (Twitter)",
     Description = "Authenticates users with their X (Twitter) Account.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/external-sign-in/",
     Dependencies =
     [
         TwitterConstants.Features.Twitter,

@@ -1,12 +1,18 @@
 <div class="row">
     <div class="col-lg col-12 title d-flex">
         <div class="summary d-flex flex-column flex-md-row">
-            @if (Model.EventTags != null)
+            @if (Model.EventName != null)
             {
-                <div class="eventtags me-1">
-                    @await DisplayAsync(Model.EventTags)
+                <div class="eventname me-1">
+                    @await DisplayAsync(Model.EventName)
                 </div>
-            }            
+            }
+            @if (Model.EventCategory != null)
+            {
+                <div class="eventcategory me-1">
+                    @await DisplayAsync(Model.EventCategory)
+                </div>
+            }
             @if (Model.EventMeta != null)
             {
                 <div class="eventmeta me-1">
@@ -29,9 +35,9 @@
             }
             @if (Model.ActionsMenu != null)
             {
-                <div class="btn-group" title="@T["Actions"]">
+                <div class="btn-group" title="@Localize(CommonLocalizationSources.Actions)">
                     <button type="button" class="btn btn-sm btn-secondary dropdown-toggle actions" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <span>@T["Actions"]</span>
+                        <span>@Localize(CommonLocalizationSources.Actions)</span>
                     </button>
                     <div class="actions-menu dropdown-menu dropdown-menu-end">
                         @await DisplayAsync(Model.ActionsMenu)

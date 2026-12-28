@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Runtime.ExceptionServices;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -10,6 +11,7 @@ using OrchardCore.Modules;
 using OrchardCore.Recipes.Events;
 using OrchardCore.Recipes.Models;
 using OrchardCore.Scripting;
+using OrchardCore.Telemetry;
 
 namespace OrchardCore.Recipes.Services;
 
@@ -39,6 +41,10 @@ public class RecipeExecutor : IRecipeExecutor
 
     public async Task<string> ExecuteAsync(string executionId, RecipeDescriptor recipeDescriptor, IDictionary<string, object> environment, CancellationToken cancellationToken)
     {
+        using var activity = OrchardCoreTelemetry.ActivitySource.StartActivity(GetActivityName("Execute recipe", recipeDescriptor.Name));
+        activity?.SetTag(OrchardCoreTelemetryConstants.Attributes.TenantName, _shellSettings.Name);
+        activity?.SetTag(OrchardCoreTelemetryConstants.Attributes.RecipeName, recipeDescriptor.Name);
+
         await _recipeEventHandlers.InvokeAsync((handler, executionId, recipeDescriptor) => handler.RecipeExecutingAsync(executionId, recipeDescriptor), executionId, recipeDescriptor, _logger);
 
         try
@@ -110,7 +116,7 @@ public class RecipeExecutor : IRecipeExecutor
                             catch (Exception e)
                             {
                                 stepResult.IsSuccessful = false;
-                                stepResult.Errors = [S["Unexpected error occurred while executing the '{0}' step.", stepResult.StepName]];
+                                stepResult.Errors = [S["An unexpected error occurred while executing the '{0}' step.", stepResult.StepName]];
 
                                 // Because we can't do some async processing the in catch or finally
                                 // blocks, we store the exception to throw it later.
@@ -145,8 +151,10 @@ public class RecipeExecutor : IRecipeExecutor
 
             return executionId;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            OrchardCoreTelemetry.RecordException(activity, ex);
+
             await _recipeEventHandlers.InvokeAsync((handler, executionId, recipeDescriptor) => handler.ExecutionFailedAsync(executionId, recipeDescriptor), executionId, recipeDescriptor, _logger);
 
             throw;
@@ -158,6 +166,32 @@ public class RecipeExecutor : IRecipeExecutor
     }
 
     private async Task ExecuteStepAsync(RecipeExecutionContext recipeStep, CancellationToken cancellationToken)
+    {
+        using var activity = OrchardCoreTelemetry.ActivitySource.StartActivity(GetActivityName("Execute recipe step", recipeStep.Name));
+        activity?.SetTag(OrchardCoreTelemetryConstants.Attributes.TenantName, _shellSettings.Name);
+        activity?.SetTag(OrchardCoreTelemetryConstants.Attributes.RecipeName, recipeStep.RecipeDescriptor.Name);
+        activity?.SetTag(OrchardCoreTelemetryConstants.Attributes.RecipeStepName, recipeStep.Name);
+
+        try
+        {
+            await ExecuteStepInternalAsync(recipeStep, cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            OrchardCoreTelemetry.RecordException(activity, ex);
+
+            throw;
+        }
+
+        if (recipeStep.Errors.Count > 0)
+        {
+            // The errors of a step make the recipe fail with this exception once the step is completed.
+            activity?.SetStatus(ActivityStatusCode.Error, string.Join(' ', recipeStep.Errors));
+            activity?.SetTag(OrchardCoreTelemetryConstants.Attributes.ErrorType, typeof(RecipeExecutionException).FullName);
+        }
+    }
+
+    private async Task ExecuteStepInternalAsync(RecipeExecutionContext recipeStep, CancellationToken cancellationToken)
     {
         var shellScope = recipeStep.RecipeDescriptor.RequireNewScope
             ? await _shellHost.GetScopeAsync(_shellSettings)
@@ -183,6 +217,18 @@ public class RecipeExecutor : IRecipeExecutor
                 await recipeStepHandler.ExecuteAsync(recipeStep);
             }
 
+            // A handler that does not target this step returns without marking it handled. The step is skipped
+            // and the recipe still succeeds; the warning is the signal that nothing processed it.
+            if (!recipeStep.IsHandled && _logger.IsEnabled(LogLevel.Warning))
+            {
+                // A deployment import builds the descriptor without a name, so the warning uses the recipe file name.
+                var recipeName = string.IsNullOrWhiteSpace(recipeStep.RecipeDescriptor.Name)
+                    ? recipeStep.RecipeDescriptor.RecipeFileInfo?.Name
+                    : recipeStep.RecipeDescriptor.Name;
+
+                _logger.LogWarning("No recipe step handler processed the '{StepName}' step of recipe '{RecipeName}'. The step was skipped.", recipeStep.Name, recipeName);
+            }
+
             await _recipeEventHandlers.InvokeAsync((handler, recipeStep) => handler.RecipeStepExecutedAsync(recipeStep), recipeStep, _logger);
 
             if (_logger.IsEnabled(LogLevel.Information))
@@ -190,6 +236,11 @@ public class RecipeExecutor : IRecipeExecutor
                 _logger.LogInformation("Finished executing recipe step '{RecipeName}'.", recipeStep.Name);
             }
         });
+    }
+
+    private static string GetActivityName(string operation, string name)
+    {
+        return string.IsNullOrEmpty(name) ? operation : $"{operation} {name}";
     }
 
     /// <summary>

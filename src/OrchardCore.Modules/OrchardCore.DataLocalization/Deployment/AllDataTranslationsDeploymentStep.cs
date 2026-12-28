@@ -3,13 +3,9 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.DataLocalization.Deployment;
 
-public class AllDataTranslationsDeploymentStep : DeploymentStep
+public class AllDataTranslationsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<AllDataTranslationsDeploymentStep>("Internationalization");
+    public static string Name => "AllDataTranslations";
 
-    public AllDataTranslationsDeploymentStep()
-    {
-        Name = "AllDataTranslations";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => DataLocalizationLocalizationSources.Internationalization;
 }

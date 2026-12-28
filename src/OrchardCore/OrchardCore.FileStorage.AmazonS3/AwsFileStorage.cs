@@ -248,12 +248,12 @@ public class AwsFileStore : IFileStore
         }
     }
 
-    public Task<Stream> GetFileStreamAsync(string path)
+    public async Task<Stream> GetFileStreamAsync(string path)
     {
         try
         {
             var transferUtility = new TransferUtility(_amazonS3Client);
-            return transferUtility.OpenStreamAsync(_options.BucketName, this.Combine(_basePrefix, path));
+            return await transferUtility.OpenStreamAsync(_options.BucketName, this.Combine(_basePrefix, path));
         }
         catch (AmazonS3Exception ex) when (ex.StatusCode == HttpStatusCode.NotFound)
         {

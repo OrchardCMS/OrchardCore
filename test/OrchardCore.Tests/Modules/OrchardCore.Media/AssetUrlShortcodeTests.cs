@@ -1,4 +1,3 @@
-using OrchardCore.Tests.Stubs;
 using OrchardCore.FileStorage;
 using OrchardCore.Infrastructure.Html;
 using OrchardCore.Media.Core;
@@ -6,6 +5,7 @@ using OrchardCore.Media.Core.Helpers;
 using OrchardCore.Media.Shortcodes;
 using OrchardCore.ResourceManagement;
 using OrchardCore.Shortcodes.Services;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Media;
 
@@ -68,7 +68,7 @@ public class AssetUrlShortcodeTests
     [InlineData(@"foo <a href=""[asset_url]bàr.jpeg?width=100 onload=""javascript: alert('XSS')""[/asset_url]"">baz</a>", @"foo <a href=""[asset_url]bàr.jpeg?width=100 onload="">baz</a>")]
     public void Sanitize_Unprocessed_Succeeds(string text, string expected)
     {
-        // The html parts santize on save, so do not process the shortcode first.
+        // The html parts sanitize on save, so do not process the shortcode first.
         var sanitizer = new HtmlSanitizerService(Options.Create(new HtmlSanitizerOptions()));
         var sanitized = sanitizer.Sanitize(text);
         Assert.Equal(expected, sanitized);

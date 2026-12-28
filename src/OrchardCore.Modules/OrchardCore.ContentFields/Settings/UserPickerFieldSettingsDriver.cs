@@ -3,6 +3,7 @@ using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Security.Services;
 
 namespace OrchardCore.ContentFields.Settings;
@@ -11,7 +12,8 @@ public sealed class UserPickerFieldSettingsDriver : ContentPartFieldDefinitionDi
 {
     private readonly IRoleService _roleService;
 
-    public UserPickerFieldSettingsDriver(IRoleService roleService)
+    public UserPickerFieldSettingsDriver(
+        IRoleService roleService)
     {
         _roleService = roleService;
     }
@@ -34,7 +36,7 @@ public sealed class UserPickerFieldSettingsDriver : ContentPartFieldDefinitionDi
             model.Roles = roleEntries;
             model.DisplayAllUsers = settings.DisplayAllUsers || !roleEntries.Where(x => x.IsSelected).Any();
             model.Placeholder = settings.Placeholder;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)

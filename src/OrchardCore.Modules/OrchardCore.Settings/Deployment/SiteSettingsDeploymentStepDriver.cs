@@ -21,7 +21,7 @@ public sealed class SiteSettingsDeploymentStepDriver : DisplayDriver<DeploymentS
         return Initialize<SiteSettingsDeploymentStepViewModel>("SiteSettingsDeploymentStep_Fields_Edit", model =>
         {
             model.Settings = step.Settings;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content", "1").Card(SettingsLocalizationSources.SiteSettings, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(SiteSettingsDeploymentStep step, UpdateEditorContext context)

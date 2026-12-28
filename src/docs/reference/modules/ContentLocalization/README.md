@@ -27,6 +27,8 @@ The `ContentCulturePicker` selects the url to redirect using the following rules
 
 By default, the `ContentCulturePicker` sets a cookie for the `CookieRequestCultureProvider`. This can be disabled in the  `Settings/Localization/Content Culture Picker` settings page.
 
+The cookie is `HttpOnly`, as it is only read on the server, and it is marked as `Secure` when the request is served over HTTPS.
+
 The `ContentRequestCultureProvider` can set the cookie based on the ContentItem that matches the current url. This setting can be edited in the  `Settings/Localization/Content Culture` settings page.
 
 #### Recipe Step
@@ -129,6 +131,26 @@ The following configuration is used by default and can be customized:
 }
 ```
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds localized content and Razor Pages to sitemaps.
+
+<!-- video:sitemaps-localized-and-razor-pages -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/1nxII1bpURA" title="Sitemaps for Localized Content and Razor Pages" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video translates your content items.
+
+<!-- video:content-localization -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/PwSZisXmZ18" title="Content Localization: Translate Your Content Items" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video lets visitors switch languages with the content culture picker.
+
+<!-- video:content-culture-picker -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nYACOGIK6Dc" title="Content Culture Picker: Let Visitors Switch Languages" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a multilingual site with cultures, translations and a culture picker.
+
+<!-- video:build-a-multilingual-site -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MSiqqhyG7sw" title="Build a Multilingual Site: Cultures, Translations and a Picker" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

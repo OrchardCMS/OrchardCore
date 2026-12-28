@@ -11,36 +11,6 @@
     </div>
 </div>
 
-<div class="ocat-wrapper" asp-validation-class-for="DisplayMenuFilter">
-    <div class="ocat-end-offset">
-        <div class="form-check">
-            <input asp-for="DisplayMenuFilter" class="form-check-input" type="checkbox" />
-            <label asp-for="DisplayMenuFilter" class="form-check-label">@T["Enable Admin Menu filter"]</label>
-        </div>
-        <span class="hint">@T["Whether a filter input is displayed above the admin menu."]</span>
-    </div>
-</div>
-
-<div class="ocat-wrapper" asp-validation-class-for="DisplayQuickNavigation">
-    <div class="ocat-end-offset">
-        <div class="form-check">
-            <input asp-for="DisplayQuickNavigation" class="form-check-input" type="checkbox" />
-            <label asp-for="DisplayQuickNavigation" class="form-check-label">@T["Enable quick navigation"]</label>
-        </div>
-        <span class="hint">@T["Whether the quick navigation palette (Ctrl+K / Cmd+K) is displayed."]</span>
-    </div>
-</div>
-
-<div class="ocat-wrapper" asp-validation-class-for="DisplayNewMenu">
-    <div class="ocat-end-offset">
-        <div class="form-check">
-            <input asp-for="DisplayNewMenu" class="form-check-input" type="checkbox" />
-            <label asp-for="DisplayNewMenu" class="form-check-label">@T["Display New menu"]</label>
-        </div>
-        <span class="hint">@T["Whether a New menu is displayed in the admin menu."]</span>
-    </div>
-</div>
-
 <div class="ocat-wrapper" asp-validation-class-for="DisplayTitlesInTopbar">
     <div class="ocat-end-offset">
         <div class="form-check">
@@ -51,33 +21,28 @@
     </div>
 </div>
 
-<div class="ocat-wrapper" asp-validation-class-for="ShowBreadcrumb">
-    <div class="ocat-end-offset">
-        <div class="form-check">
-            <input asp-for="ShowBreadcrumb" class="form-check-input" type="checkbox" />
-            <label asp-for="ShowBreadcrumb" class="form-check-label">@T["Show breadcrumb"]</label>
+<div class="ocat-wrapper" asp-validation-class-for="SuccessNotificationDismissalSeconds">
+    <label asp-for="SuccessNotificationDismissalSeconds" class="ocat-label">@T["Success notifications delay"]</label>
+    <div class="ocat-end">
+        <div class="input-group">
+            <input asp-for="SuccessNotificationDismissalSeconds" class="form-control" type="number" min="0" step="1" />
+            <span class="input-group-text">@T["s"]</span>
         </div>
-        <span class="hint">@T["Whether the breadcrumb trail is displayed on admin screens."]</span>
+        <span asp-validation-for="SuccessNotificationDismissalSeconds"></span>
+        <span class="hint">@T["How long a success notification stays displayed before it closes by itself. Use 0 to keep it displayed until the user closes it, so that everyone has the time to read it. Leave empty to inherit from appsettings.json."]</span>
     </div>
 </div>
 
-@{
-    var menuBehaviorId = Html.IdFor(m => m.MenuBehavior);
-}
-
-<div class="ocat-wrapper" asp-validation-class-for="MenuBehavior">
-    <label class="ocat-label">@T["Navigation menu behavior"]</label>
-    <div class="ocat-end" id="@menuBehaviorId">
-        <div class="form-check">
-            <input class="form-check-input" type="radio" asp-for="MenuBehavior" id="@(menuBehaviorId)_Focused" value="@AdminMenuBehavior.Focused" checked="@(Model.MenuBehavior == AdminMenuBehavior.Focused)" />
-            <label for="@(menuBehaviorId)_Focused" class="form-check-label">@T["Focused"]</label>
-            <span class="hint d-block">@T["Only the section of the current page is open, and opening a section closes the others."]</span>
-        </div>
-        <div class="form-check">
-            <input class="form-check-input" type="radio" asp-for="MenuBehavior" id="@(menuBehaviorId)_Persistent" value="@AdminMenuBehavior.Persistent" checked="@(Model.MenuBehavior == AdminMenuBehavior.Persistent)" />
-            <label for="@(menuBehaviorId)_Persistent" class="form-check-label">@T["Persistent"]</label>
-            <span class="hint d-block">@T["Sections stay open until you close them, from page to page, so several can be open at once."]</span>
-        </div>
-        <span class="hint">@T["The section holding the current page is always open, whichever behavior is chosen."]</span>
+<div class="ocat-wrapper" asp-validation-class-for="ActionsLayout">
+    <label asp-for="ActionsLayout" class="ocat-label">@T["Actions layout"]</label>
+    <div class="ocat-end">
+        <select asp-for="ActionsLayout" class="form-select">
+            <option value="">@T["Use configuration default"]</option>
+            <option value="@AdminListActionsLayout.Buttons">@T["Buttons"]</option>
+            <option value="@AdminListActionsLayout.Menu">@T["Menu"]</option>
+            <option value="@AdminListActionsLayout.SplitButton">@T["Split button"]</option>
+        </select>
+        <span asp-validation-for="ActionsLayout"></span>
+        <span class="hint">@T["List rows can show buttons, a compact menu, or a split button with a default action. On edit pages, secondary actions go into a menu when Menu or Split button is selected, or on small screens. Use the configuration default to inherit from appsettings.json."]</span>
     </div>
 </div>

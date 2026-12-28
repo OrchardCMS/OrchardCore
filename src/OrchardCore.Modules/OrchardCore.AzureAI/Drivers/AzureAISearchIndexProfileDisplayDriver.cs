@@ -37,7 +37,7 @@ internal sealed class AzureAISearchIndexProfileDisplayDriver : DisplayDriver<Ind
             }
 
             model.Analyzers = azureAIOptions.Analyzers.Select(x => new SelectListItem(x, x));
-        }).Location("Content:5");
+        }).Location(l => l.Zone("Content", "5").Card(AzureAILocalizationSources.IndexSettings, "30"));
 
         var queryData = Initialize<AzureAISearchDefaultQueryViewModel>("AzureAISearchQuerySettings_Edit", model =>
         {
@@ -64,7 +64,13 @@ internal sealed class AzureAISearchIndexProfileDisplayDriver : DisplayDriver<Ind
                 }).OrderBy(x => x.Text)
                 .ToArray();
             }
-        }).Location("Content:10");
+        }).Location(l => l.Zone("Content", "10").Card(AzureAILocalizationSources.DefaultQuery, "40"));
+
+        // The default query settings are only editable once the index has searchable fields.
+        if (!indexProfile.TryGet<AzureAISearchIndexMetadata>(out var mappingsMetadata) || mappingsMetadata.IndexMappings?.Any(x => x.IsSearchable) != true)
+        {
+            return data;
+        }
 
         return Combine(data, queryData);
     }

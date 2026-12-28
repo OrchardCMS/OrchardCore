@@ -65,7 +65,7 @@ public sealed class AdminMenu : AdminNavigationProvider
         await builder.AddAsync(S["Content"], NavigationConstants.AdminMenuContentPosition, async content =>
         {
             content.AddClass("content").Id("content");
-            await content.AddAsync(S["Content Items"], "before", async contentItems =>
+            await content.AddAsync(S["Content items"], "before", async contentItems =>
             {
                 if (!await _authorizationService.AuthorizeContentTypeDefinitionsAsync(context.User, CommonPermissions.ListContent, listableContentTypes, _contentManager))
                 {
@@ -99,7 +99,7 @@ public sealed class AdminMenu : AdminNavigationProvider
                         {
                             newMenu.Add(new LocalizedString(contentTypeDefinition.DisplayName, contentTypeDefinition.DisplayName), "5", item => item
                                 .Action(cim.CreateRouteValues["Action"] as string, cim.CreateRouteValues["Controller"] as string, cim.CreateRouteValues)
-                                .Permission(ContentTypePermissionsHelper.CreateDynamicPermission(ContentTypePermissionsHelper.PermissionTemplates[CommonPermissions.EditOwnContent.Name], contentTypeDefinition))
+                                .Permission(ContentTypePermissionsHelper.CreateDynamicPermissionOf(CommonPermissions.EditOwnContent, contentTypeDefinition))
                                 );
                         }
                     }

@@ -79,7 +79,7 @@ public sealed class CreateOrUpdateIndexProfileStep : NamedRecipeStepHandler
 
                 if (string.IsNullOrEmpty(providerName))
                 {
-                    context.Errors.Add(S["Could not find provider value. The index will not be imported"]);
+                    context.Errors.Add(S["Could not find provider value. The index will not be imported."]);
 
                     continue;
                 }
@@ -88,7 +88,7 @@ public sealed class CreateOrUpdateIndexProfileStep : NamedRecipeStepHandler
 
                 if (string.IsNullOrEmpty(type))
                 {
-                    context.Errors.Add(S["Could not find type value. The index will not be imported"]);
+                    context.Errors.Add(S["Could not find type value. The index will not be imported."]);
 
                     continue;
                 }

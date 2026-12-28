@@ -5,6 +5,7 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Environment.Cache;
 using OrchardCore.Environment.Options;
+using OrchardCore.Localization;
 using OrchardCore.Mvc.ModelBinding;
 using OrchardCore.Navigation;
 using OrchardCore.ResourceManagement;
@@ -49,13 +50,19 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
 
         var result = Combine(
             Initialize<SiteSettingsViewModel>("Settings_Edit__Site", model => PopulateProperties(site, model))
-                .Location("Content:1#Site;10")
+                .Location(l => l.Zone("Content", "1").Tab(SettingsLocalizationSources.Site, "10").Card(CommonLocalizationSources.General, "10"))
+                .OnGroup(GroupId),
+            Initialize<SiteSettingsViewModel>("Settings_Edit__TimeZone", model => PopulateProperties(site, model))
+                .Location(l => l.Zone("Content", "2").Tab(SettingsLocalizationSources.Site, "10").Card(SettingsLocalizationSources.RegionalSettings, "20"))
+                .OnGroup(GroupId),
+            Initialize<SiteSettingsViewModel>("Settings_Edit__Pagination", model => PopulateProperties(site, model))
+                .Location(l => l.Zone("Content", "3").Tab(SettingsLocalizationSources.Site, "10").Card(SettingsLocalizationSources.Pagination, "30"))
                 .OnGroup(GroupId),
             Initialize<SiteSettingsViewModel>("Settings_Edit__Resources", model => PopulateProperties(site, model))
-                .Location("Content:1#Resources;20")
+                .Location(l => l.Zone("Content", "1").Tab(SettingsLocalizationSources.Resources, "20").Card(SettingsLocalizationSources.ScriptsAndStylesheets, "10"))
                 .OnGroup(GroupId),
             Initialize<SiteSettingsViewModel>("Settings_Edit__Cache", model => PopulateProperties(site, model))
-                .Location("Content:1#Cache;30")
+                .Location(l => l.Zone("Content", "1").Tab(SettingsLocalizationSources.Cache, "30").Card(SettingsLocalizationSources.DynamicCache, "10"))
                 .OnGroup(GroupId)
         );
 
@@ -96,15 +103,32 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
 
         site.SiteName = model.SiteName;
         site.PageTitleFormat = model.PageTitleFormat;
-        site.BaseUrl = model.BaseUrl;
         site.TimeZoneId = model.TimeZone;
         site.PageSize = model.PageSize.Value;
         site.AllowPageSizeSelection = model.AllowPageSizeSelection;
         site.UseCdn = model.UseCdn;
-        site.CdnBaseUrl = model.CdnBaseUrl;
         site.ResourceDebugMode = model.ResourceDebugMode;
         site.AppendVersion = model.AppendVersion;
         site.CacheMode = model.CacheMode;
+
+        if (ValidateUri(model.BaseUrl, restrictScheme: true))
+        {
+            site.BaseUrl = model.BaseUrl;
+        }
+        else if (!string.IsNullOrEmpty(model.BaseUrl))
+        {
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.BaseUrl), S["The base URL must be a fully qualified URL."]);
+        }
+
+        // The site base URL is always HTTP or HTTPS, while the CDN base URL could be something else (like FTP) as well.
+        if (ValidateUri(model.CdnBaseUrl, restrictScheme: false))
+        {
+            site.CdnBaseUrl = model.CdnBaseUrl;
+        }
+        else if (!string.IsNullOrEmpty(model.CdnBaseUrl))
+        {
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.CdnBaseUrl), S["The CDN base URL must be a fully qualified URL."]);
+        }
 
         if (model.PageSize.Value < 1)
         {
@@ -135,11 +159,6 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
             context.Updater.ModelState.AddModelError(Prefix, nameof(model.PageSizeOptions), S["The page size options must be a comma-separated list of positive numbers."]);
         }
 
-        if (!string.IsNullOrEmpty(site.BaseUrl) && !Uri.TryCreate(site.BaseUrl, UriKind.Absolute, out _))
-        {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.BaseUrl), S["The Base url must be a fully qualified URL."]);
-        }
-
         if (!context.Updater.ModelState.IsValid)
         {
             return await EditAsync(site, context);
@@ -148,6 +167,7 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
         // Refresh the options built from these settings, so that they apply without restarting the tenant.
         if (resourceSettingsChanged)
         {
+            // 'ResourceManagementOptions' is built from 'ResourceOptions', so it has to be refreshed after it.
             _optionsUpdateNotifier
                 .RequestUpdate<ResourceOptions>()
                 .RequestUpdate<ResourceManagementOptions>();
@@ -217,4 +237,16 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
 
         return true;
     }
+
+    /// <summary>
+    /// Checks if the provided <paramref name="url"/> is a valid <see cref="Uri"/> and a suitable base URL. The latter
+    /// means that it should end with the path and not contain any query or hash parameters.   
+    /// </summary>
+    /// <param name="url">Raw value to validate</param>
+    /// <param name="restrictScheme">If <see langword="true"/>, only HTTP and HTTPS URLs are allowed.</param>
+    private static bool ValidateUri(string url, bool restrictScheme) =>
+        Uri.TryCreate(url, UriKind.Absolute, out var uri) &&
+        (!restrictScheme || uri.Scheme is "http" or "https") &&
+        string.IsNullOrEmpty(uri.Query) &&
+        string.IsNullOrEmpty(uri.Fragment);
 }

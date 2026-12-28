@@ -6,15 +6,11 @@ namespace OrchardCore.AdminMenu.Deployment;
 /// <summary>
 /// Adds all admin menus to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AdminMenuDeploymentStep : DeploymentStep
+public class AdminMenuDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<AdminMenuDeploymentStep>("Content Management");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<AdminMenuDeploymentStep>("Admin Menus");
+    public static string Name => "AdminMenu";
 
-    public AdminMenuDeploymentStep()
-    {
-        Name = "AdminMenu";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
+
+    public static LocalizationSource Title => AdminMenuLocalizationSources.AdminMenus;
 }

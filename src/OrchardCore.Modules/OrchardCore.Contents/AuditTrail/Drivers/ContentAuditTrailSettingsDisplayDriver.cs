@@ -7,6 +7,7 @@ using OrchardCore.Contents.AuditTrail.ViewModels;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Settings;
 
 namespace OrchardCore.Contents.AuditTrail.Drivers;
@@ -38,7 +39,7 @@ public sealed class ContentAuditTrailSettingsDisplayDriver : SiteDisplayDriver<C
         return Initialize<ContentAuditTrailSettingsViewModel>("ContentAuditTrailSettings_Edit", model =>
         {
             model.AllowedContentTypes = section.AllowedContentTypes;
-        }).Location("Content:10#Content;5")
+        }).Location(l => l.Zone("Content", "10").Tab(ContentsLocalizationSources.Content, "5").Card(CommonLocalizationSources.ContentTypes, "10"))
         .OnGroup(SettingsGroupId);
     }
 

@@ -3,17 +3,13 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.CustomSettings.Deployment;
 
-public class CustomSettingsDeploymentStep : DeploymentStep
+public class CustomSettingsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<CustomSettingsDeploymentStep>("Settings");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<CustomSettingsDeploymentStep>("Custom Settings");
+    public static string Name => "CustomSettings";
 
-    public CustomSettingsDeploymentStep()
-    {
-        Name = "CustomSettings";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Settings;
+
+    public static LocalizationSource Title => CustomSettingsLocalizationSources.CustomSettings;
 
     public bool IncludeAll { get; set; } = true;
 

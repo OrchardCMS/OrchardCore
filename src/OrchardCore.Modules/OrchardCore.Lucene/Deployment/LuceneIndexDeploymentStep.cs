@@ -6,17 +6,13 @@ namespace OrchardCore.Lucene.Deployment;
 /// <summary>
 /// Adds layers to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class LuceneIndexDeploymentStep : DeploymentStep
+public class LuceneIndexDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<LuceneIndexDeploymentStep>("Search");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<LuceneIndexDeploymentStep>("Lucene Search Indexes");
+    public static string Name => "LuceneIndex";
 
-    public LuceneIndexDeploymentStep()
-    {
-        Name = "LuceneIndex";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Search;
+
+    public static LocalizationSource Title => LuceneLocalizationSources.LuceneSearchIndexes;
 
     public bool IncludeAll { get; set; } = true;
 

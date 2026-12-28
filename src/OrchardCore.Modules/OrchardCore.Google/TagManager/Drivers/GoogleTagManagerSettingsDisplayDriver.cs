@@ -36,7 +36,7 @@ public sealed class GoogleTagManagerSettingsDisplayDriver : SiteDisplayDriver<Go
         return Initialize<GoogleTagManagerSettingsViewModel>("GoogleTagManagerSettings_Edit", model =>
         {
             model.ContainerID = settings.ContainerID;
-        }).Location("Content:5")
+        }).Location(l => l.Zone("Content", "5").Card(GoogleLocalizationSources.Container, "10"))
         .OnGroup(SettingsGroupId);
     }
 

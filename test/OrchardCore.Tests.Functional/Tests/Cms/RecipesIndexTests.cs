@@ -50,4 +50,31 @@ public sealed class RecipesIndexTests : CmsTestBase<RecipesIndexTestsFixture>, I
         Assert.Empty(consoleErrors);
         await page.CloseAsync();
     }
+
+    [Fact]
+    public async Task RecipeName_Click_ShowsDetailsWithNameAndTags()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+        var consoleErrors = page.CollectConsoleErrors();
+
+        await page.GotoAndAssertOkAsync("/Admin/Recipes");
+
+        await page.Locator(".recipe-details-button[data-recipe-key$='media-api-standalone.recipe.json']").ClickAsync();
+
+        var details = page.Locator("#recipe-details");
+        await Assertions.Expect(details).ToBeVisibleAsync();
+        await Assertions.Expect(page.Locator("#recipe-details-title")).ToHaveTextAsync("Media API — Standalone external app");
+        await Assertions.Expect(details.Locator(".recipe-details-info code").First).ToHaveTextAsync("MediaApiStandalone");
+
+        // The tags of the recipe are shown in its details, not in the list.
+        await Assertions.Expect(details.Locator(".fa-tag")).Not.ToHaveCountAsync(0);
+        await Assertions.Expect(page.Locator(".recipe-group .fa-tag")).ToHaveCountAsync(0);
+
+        await details.Locator(".recipe-details-close").ClickAsync();
+        await Assertions.Expect(details).Not.ToBeVisibleAsync();
+
+        Assert.Empty(consoleErrors);
+        await page.CloseAsync();
+    }
 }

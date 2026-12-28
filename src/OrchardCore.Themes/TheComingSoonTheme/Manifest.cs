@@ -7,5 +7,6 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Landing page for a project that is under construction.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/themes/",
     Tags = ["Landing page"]
 )]

@@ -34,7 +34,7 @@ public sealed class UrlConditionDisplayDriver : DisplayDriver<Condition, UrlCond
             }
             m.Value = condition.Value;
             m.Condition = condition;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(RulesLocalizationSources.Url, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(UrlCondition condition, UpdateEditorContext context)

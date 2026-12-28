@@ -1,0 +1,27 @@
+@model SecretEditViewModel
+
+<zone Name="Title">
+    @if (Model.IsNew)
+    {
+        <breadcrumb name="SecretsCreate" title="@T["New {0}", Model.SecretTypeDisplayName]">
+            <breadcrumb-item id="Secrets" action="Index" controller="Admin" area="OrchardCore.Secrets" permission="@SecretsPermissions.ViewSecrets.Name">@T["Secrets"]</breadcrumb-item>
+        </breadcrumb>
+    }
+    else
+    {
+        <breadcrumb name="SecretsEdit" title="@T["Edit '{0}' secret", Model.Name]">
+            <breadcrumb-item id="Secrets" action="Index" controller="Admin" area="OrchardCore.Secrets" permission="@SecretsPermissions.ViewSecrets.Name">@T["Secrets"]</breadcrumb-item>
+        </breadcrumb>
+    }
+</zone>
+
+<form asp-action="@(Model.IsNew ? "Create" : "Edit")" asp-route-store="@(Model.IsNew ? null : Model.Store)" method="post" class="no-multisubmit">
+    <input type="hidden" asp-for="SecretType" />
+
+    @await DisplayAsync(Model.Editor)
+
+    <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel" asp-action="Index">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button class="btn btn-primary save" type="submit">@Localize(CommonLocalizationSources.Save)</button>
+    </div>
+</form>

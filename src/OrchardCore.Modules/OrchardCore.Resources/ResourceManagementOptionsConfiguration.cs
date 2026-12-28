@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
+using OrchardCore.Environment.Shell;
 using OrchardCore.ResourceManagement;
 using OrchardCore.Settings;
 
@@ -12,8 +13,9 @@ public sealed class ResourceManagementOptionsConfiguration
     private readonly IOptionsMonitor<ResourceOptions> _resourceOptions;
     private readonly IHostEnvironment _env;
     private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly ShellSettings _shellSettings;
 
-    private PathString _pathBase;
+    private PathString? _pathBase;
 
     // Versions
     private const string CodeMirrorVersion = "5.65.7";
@@ -26,12 +28,14 @@ public sealed class ResourceManagementOptionsConfiguration
     public ResourceManagementOptionsConfiguration(
         IOptionsMonitor<ResourceOptions> resourceOptions,
         IHostEnvironment env,
-        IHttpContextAccessor httpContextAccessor
+        IHttpContextAccessor httpContextAccessor,
+        ShellSettings shellSettings
     )
     {
         _resourceOptions = resourceOptions;
         _env = env;
         _httpContextAccessor = httpContextAccessor;
+        _shellSettings = shellSettings;
     }
 
     private static ResourceManifest BuildManifest()
@@ -135,38 +139,6 @@ public sealed class ResourceManagementOptionsConfiguration
                 "sha384-x6NENSfxadikq2gB4e6/qompriNc+y1J3eqWg3hAAMNBs4dFU303XMTcU3uExJgZ"
             )
             .SetVersion("3.5.1");
-
-        manifest
-            .DefineScript("jQuery")
-            .SetUrl(
-                "~/OrchardCore.Resources/Vendor/jquery-3.4.1/jquery.min.js",
-                "~/OrchardCore.Resources/Vendor/jquery-3.4.1/jquery.js"
-            )
-            .SetCdn(
-                "https://code.jquery.com/jquery-3.4.1.min.js",
-                "https://code.jquery.com/jquery-3.4.1.js"
-            )
-            .SetCdnIntegrity(
-                "sha384-vk5WoKIaW/vJyUAd9n/wmopsmNhiy+L2Z+SBxGYnUkunIxVxAv/UtMOhba/xskxh",
-                "sha384-mlceH9HlqLp7GMKHrj5Ara1+LvdTZVMx4S1U43/NxCvAkzIo8WJ0FE7duLel3wVo"
-            )
-            .SetVersion("3.4.1");
-
-        manifest
-            .DefineScript("jQuery.slim")
-            .SetUrl(
-                "~/OrchardCore.Resources/Vendor/jquery-3.4.1/jquery.slim.min.js",
-                "~/OrchardCore.Resources/Vendor/jquery-3.4.1/jquery.slim.js"
-            )
-            .SetCdn(
-                "https://code.jquery.com/jquery-3.4.1.slim.min.js",
-                "https://code.jquery.com/jquery-3.4.1.slim.js"
-            )
-            .SetCdnIntegrity(
-                "sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n",
-                "sha384-teRaFq/YbXOM/9FZ1qTavgUgTagWUPsk6xapwcjkrkBHoWvKdZZuAeV8hhaykl+G"
-            )
-            .SetVersion("3.4.1");
 
         manifest
             .DefineScript("jQuery.easing")
@@ -1142,6 +1114,8 @@ public sealed class ResourceManagementOptionsConfiguration
             )
             .SetVersion("3.5.13");
 
+        // The 'vue-multiselect' script is obsolete and will be removed in the next major version: nothing in Orchard Core
+        // uses it, use the 'bootstrap-select' resources instead.
         manifest
             .DefineScript("vue-multiselect")
             .SetDependencies("vuejs")
@@ -1159,6 +1133,8 @@ public sealed class ResourceManagementOptionsConfiguration
             )
             .SetVersion("3.2.0");
 
+        // The 'vue-multiselect' style is obsolete and will be removed in the next major version: nothing in Orchard Core
+        // uses it, use the 'bootstrap-select' resources instead.
         manifest
             .DefineStyle("vue-multiselect")
             .SetUrl(
@@ -1250,14 +1226,6 @@ public sealed class ResourceManagementOptionsConfiguration
 
     public void Configure(ResourceManagementOptions options)
     {
-        // The options may be rebuilt outside of a request when the site settings are updated,
-        // in that case keep using the path base of the request they were first built from.
-        var httpContext = _httpContextAccessor.HttpContext;
-        if (httpContext is not null)
-        {
-            _pathBase = httpContext.Request.PathBase;
-        }
-
         var resourceOptions = _resourceOptions.CurrentValue;
 
         options.ResourceManifests.Add(BuildManifest());
@@ -1280,6 +1248,27 @@ public sealed class ResourceManagementOptionsConfiguration
         options.UseCdn = resourceOptions.UseCdn;
         options.CdnBaseUrl = resourceOptions.CdnBaseUrl;
         options.AppendVersion = resourceOptions.AppendVersion;
-        options.ContentBasePath = _pathBase.Value;
+        options.ContentBasePath = GetPathBase().Value;
+    }
+
+    private PathString GetPathBase()
+    {
+        // The options may be rebuilt outside of a request of this tenant, e.g. when another node updated them,
+        // so the path base, which may include a virtual path, is only read from the first actual request.
+        if (_pathBase is null &&
+            _httpContextAccessor.HttpContext is { } httpContext &&
+            !httpContext.Items.ContainsKey("IsBackground"))
+        {
+            _pathBase = httpContext.Request.PathBase;
+        }
+
+        if (_pathBase is not null)
+        {
+            return _pathBase.Value;
+        }
+
+        return string.IsNullOrWhiteSpace(_shellSettings.RequestUrlPrefix)
+            ? PathString.Empty
+            : new PathString("/" + _shellSettings.RequestUrlPrefix);
     }
 }

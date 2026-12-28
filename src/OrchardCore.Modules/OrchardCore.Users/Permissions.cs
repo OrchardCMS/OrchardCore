@@ -56,6 +56,6 @@ public sealed class Permissions : IPermissionProvider
         {
             Name = OrchardCoreConstants.Roles.Author,
             Permissions = _generalPermissions,
-        }
+        },
     ];
 }

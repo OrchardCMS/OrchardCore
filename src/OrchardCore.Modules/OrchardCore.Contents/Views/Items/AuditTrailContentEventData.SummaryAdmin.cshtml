@@ -15,7 +15,7 @@
 @if (Model.AuditTrailEvent.Name == ContentAuditTrailEventConfiguration.Restored)
 {
     <small>
-        @T["The {0} {1} was restored as {2}",
+        @T["The {0} {1} was restored as {2}.",
         contentItem.ContentType,
         editForLink,
         Html.ActionLink(versionText, "Display", "AuditTrailContent",

@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
+using OrchardCore.OpenId.Settings;
+using OrchardCore.Secrets;
 
 namespace OrchardCore.OpenId.ViewModels;
 
@@ -10,21 +11,18 @@ public class OpenIdClientSettingsViewModel
 
     public bool TestingModeEnabled { get; set; }
 
-    [Required(ErrorMessage = "Authority is required")]
+    [Required(ErrorMessage = "Authority is required.")]
     public string Authority { get; set; }
 
-    [Required(ErrorMessage = "ClientId is required")]
+    [Required(ErrorMessage = "ClientId is required.")]
     public string ClientId { get; set; }
 
-    public string ClientSecret { get; set; }
-
-    [BindNever]
-    public bool HasClientSecret { get; set; }
+    public SecretInputViewModel ClientSecret { get; set; } = new();
 
     [RegularExpression(@"\/[-A-Za-z0-9+&@#\/%?=~_|!:,.;]+[-A-Za-z0-9+&@#\/%=~_|]", ErrorMessage = "Invalid path")]
     public string CallbackPath { get; set; }
 
-    [Url(ErrorMessage = "Invalid SignedOut redirect url")]
+    [Url(ErrorMessage = "Invalid SignedOut redirect URL")]
     public string SignedOutRedirectUri { get; set; }
 
     [RegularExpression(@"\/[-A-Za-z0-9+&@#\/%?=~_|!:,.;]+[-A-Za-z0-9+&@#\/%=~_|]", ErrorMessage = "Invalid path")]
@@ -33,6 +31,7 @@ public class OpenIdClientSettingsViewModel
     public string Scopes { get; set; }
     public string ResponseMode { get; set; }
     public bool StoreExternalTokens { get; set; }
+    public OpenIdPushedAuthorizationBehavior PushedAuthorizationBehavior { get; set; }
     public bool UseCodeFlow { get; set; }
     public bool UseCodeIdTokenTokenFlow { get; set; }
     public bool UseCodeIdTokenFlow { get; set; }

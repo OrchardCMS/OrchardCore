@@ -1,14 +1,11 @@
-<div class="ocat-wrapper">
-    <div class="ocat-end-offset">
-        <button class="primaryAction btn btn-primary save" type="submit">@T["Save"]</button>
+<div class="action-bar-bottom">
+    @{
+        var returnUrl = Context.Request.Query["returnUrl"];
+    }
+    @if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+    {
+        <a href="@returnUrl" class="btn btn-secondary cancel" role="button">@Localize(CommonLocalizationSources.Cancel)</a>
+    }
 
-        @{
-            var returnUrl = Context.Request.Query["returnUrl"];
-        }
-
-        @if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
-        {
-            <a href="@returnUrl" class="btn btn-secondary cancel" role="button">@T["Cancel"]</a>
-        }
-    </div>
+    <button class="primaryAction btn btn-primary save" type="submit">@Localize(CommonLocalizationSources.Save)</button>
 </div>

@@ -79,7 +79,7 @@ public class OpenIdClientService : IOpenIdClientService
             settings.ResponseType != OpenIdConnectResponseType.CodeIdTokenToken && settings.ResponseType != OpenIdConnectResponseType.CodeToken &&
             settings.ResponseType != OpenIdConnectResponseType.IdToken && settings.ResponseType != OpenIdConnectResponseType.IdTokenToken)
         {
-            results.Add(new ValidationResult(S["Unknown response type ."], new[]
+            results.Add(new ValidationResult(S["Unknown response type."], new[]
             {
                 nameof(settings.ResponseType),
             }));

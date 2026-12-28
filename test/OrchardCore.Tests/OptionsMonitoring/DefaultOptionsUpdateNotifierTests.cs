@@ -3,7 +3,6 @@ using OrchardCore.Environment.Cache;
 using OrchardCore.Environment.Options;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Builders;
-using OrchardCore.Environment.Shell.Distributed;
 using OrchardCore.Environment.Shell.Scope;
 
 namespace OrchardCore.Tests.OptionsMonitoring;
@@ -11,83 +10,62 @@ namespace OrchardCore.Tests.OptionsMonitoring;
 public class DefaultOptionsUpdateNotifierTests
 {
     [Fact]
-    public async Task RequestUpdate_SeveralTypes_SignalsOncePerTypeInRequestOrder()
+    public async Task RequestUpdate_CommitSucceeded_NotifiesOtherInstancesOnceWithoutReleasingTenant()
     {
         var harness = new NotifierHarness();
 
-        await harness.RunAsync(notifier =>
-        {
-            notifier
-                .RequestUpdate<ThirdOptions>()
-                .RequestUpdate<FirstOptions>()
-                .RequestUpdate<ThirdOptions>()
-                .RequestUpdate<SecondOptions>()
-                .RequestUpdate<FirstOptions>();
-        });
+        await harness.RunAsync();
 
-        Assert.Equal(
-        [
-            OptionsUpdateSignal.GetKey(typeof(ThirdOptions), string.Empty),
-            OptionsUpdateSignal.GetKey(typeof(FirstOptions), string.Empty),
-            OptionsUpdateSignal.GetKey(typeof(SecondOptions), string.Empty),
-        ], harness.SignaledKeys);
+        Assert.Equal([NotifierHarness.FirstKey, NotifierHarness.SecondKey], harness.SignaledKeys.Order());
+        Assert.Equal([ShellSettings.DefaultShellName], harness.ReleasingTenants);
+
+        harness.ShellHost.Verify(host => host.ReleaseShellContextAsync(It.IsAny<ShellSettings>(), It.IsAny<bool>()), Times.Never);
     }
 
-    [Fact]
-    public async Task RequestUpdate_SameTypeDifferentNames_SignalsEachName()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task RequestUpdate_OptionsThatCannotBeRebuilt_StillUpdatesOthersAndNotifiesOtherInstances(bool firstFails)
     {
-        var harness = new NotifierHarness();
-
-        await harness.RunAsync(notifier =>
+        var harness = new NotifierHarness
         {
-            notifier
-                .RequestUpdate<FirstOptions>("B")
-                .RequestUpdate<FirstOptions>("A")
-                .RequestUpdate<FirstOptions>("B");
-        });
+            FailingKey = firstFails ? NotifierHarness.FirstKey : NotifierHarness.SecondKey,
+        };
 
-        Assert.Equal(
-        [
-            OptionsUpdateSignal.GetKey(typeof(FirstOptions), "B"),
-            OptionsUpdateSignal.GetKey(typeof(FirstOptions), "A"),
-        ], harness.SignaledKeys);
+        await harness.RunAsync();
+
+        Assert.Equal([NotifierHarness.FirstKey, NotifierHarness.SecondKey], harness.SignaledKeys.Order());
+        Assert.Equal([ShellSettings.DefaultShellName], harness.ReleasingTenants);
     }
 
     [Fact]
-    public async Task RequestUpdate_CommitNotSucceeded_DoesNotSignal()
+    public async Task RequestUpdate_CommitNotSucceeded_DoesNotSignalNorNotifyOtherInstances()
     {
         var harness = new NotifierHarness { CommitSucceeds = false };
 
-        await harness.RunAsync(notifier => notifier.RequestUpdate<FirstOptions>());
+        await harness.RunAsync();
 
         Assert.Empty(harness.SignaledKeys);
-        Assert.Empty(harness.UpdatedTenants);
-    }
-
-    [Fact]
-    public async Task RequestUpdate_CommitSucceeded_NotifiesOtherInstancesOnce()
-    {
-        var harness = new NotifierHarness();
-
-        await harness.RunAsync(notifier =>
-        {
-            notifier
-                .RequestUpdate<FirstOptions>()
-                .RequestUpdate<SecondOptions>();
-        });
-
-        Assert.Equal([ShellSettings.DefaultShellName], harness.UpdatedTenants);
+        Assert.Empty(harness.ReleasingTenants);
     }
 
     private sealed class NotifierHarness
     {
+        public static readonly string FirstKey = OptionsUpdateSignal.GetKey(typeof(FirstOptions), string.Empty);
+
+        public static readonly string SecondKey = OptionsUpdateSignal.GetKey(typeof(SecondOptions), string.Empty);
+
         public bool CommitSucceeds { get; set; } = true;
+
+        public string FailingKey { get; set; }
 
         public List<string> SignaledKeys { get; } = [];
 
-        public List<string> UpdatedTenants { get; } = [];
+        public List<string> ReleasingTenants { get; } = [];
 
-        public async Task RunAsync(Action<IOptionsUpdateNotifier> requestUpdates)
+        public Mock<IShellHost> ShellHost { get; } = new();
+
+        public async Task RunAsync()
         {
             var afterCommitCallbacks = new List<DocumentStoreCommitSuccessDelegate>();
 
@@ -100,28 +78,27 @@ public class DefaultOptionsUpdateNotifierTests
             signal
                 .Setup(signal => signal.SignalTokenAsync(It.IsAny<string>()))
                 .Callback<string>(SignaledKeys.Add)
-                .Returns(Task.CompletedTask);
+                .Returns<string>(key => key == FailingKey
+                    ? Task.FromException(new AggregateException())
+                    : Task.CompletedTask);
 
-            var shellHost = new Mock<IShellHost>();
-            shellHost
+            ShellHost
                 .Setup(host => host.GetScopeAsync(It.IsAny<ShellSettings>()))
                 .ThrowsAsync(new InvalidOperationException());
 
-            var optionsEvents = new ShellOptionsEvents
-            {
-                UpdatedAsync = tenant =>
+            ShellHost
+                .SetupGet(host => host.ReleasingAsync)
+                .Returns(tenant =>
                 {
-                    UpdatedTenants.Add(tenant);
+                    ReleasingTenants.Add(tenant);
                     return Task.CompletedTask;
-                },
-            };
+                });
 
             var services = new ServiceCollection()
                 .AddLogging()
                 .AddSingleton(documentStore.Object)
                 .AddSingleton(signal.Object)
-                .AddSingleton(shellHost.Object)
-                .AddSingleton(optionsEvents)
+                .AddSingleton(ShellHost.Object)
                 .AddScoped<IOptionsUpdateNotifier, DefaultOptionsUpdateNotifier>();
 
             var shellContext = new ShellContext
@@ -133,8 +110,10 @@ public class DefaultOptionsUpdateNotifierTests
             // The deferred tasks queued by the notifier run when this scope ends.
             await new ShellScope(shellContext).UsingAsync(async scope =>
             {
-                var notifier = scope.ServiceProvider.GetRequiredService<IOptionsUpdateNotifier>();
-                requestUpdates(notifier);
+                scope.ServiceProvider.GetRequiredService<IOptionsUpdateNotifier>()
+                    .RequestUpdate<FirstOptions>()
+                    .RequestUpdate<SecondOptions>()
+                    .RequestUpdate<FirstOptions>();
 
                 if (CommitSucceeds)
                 {
@@ -150,6 +129,4 @@ public class DefaultOptionsUpdateNotifierTests
     private sealed class FirstOptions;
 
     private sealed class SecondOptions;
-
-    private sealed class ThirdOptions;
 }

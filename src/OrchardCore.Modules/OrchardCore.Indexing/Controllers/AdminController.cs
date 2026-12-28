@@ -8,12 +8,14 @@ using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Indexing.Core;
 using OrchardCore.Indexing.Models;
 using OrchardCore.Indexing.ViewModels;
 using OrchardCore.Infrastructure.Entities;
+using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using OrchardCore.Routing;
 
@@ -21,6 +23,8 @@ namespace OrchardCore.Indexing.Controllers;
 
 public sealed class AdminController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = "Options.Search";
 
     private readonly IAuthorizationService _authorizationService;
@@ -43,8 +47,10 @@ public sealed class AdminController : Controller
         IServiceProvider serviceProvider,
         INotifier notifier,
         IHtmlLocalizer<AdminController> htmlLocalizer,
-        IStringLocalizer<AdminController> stringLocalizer)
+        IStringLocalizer<AdminController> stringLocalizer,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _updateModelAccessor = updateModelAccessor;
         _indexProfileManager = indexProfileManager;
@@ -105,29 +111,27 @@ public sealed class AdminController : Controller
 
         var viewModel = new AdminIndexViewModel
         {
-            Models = [],
+            Models = result.Models.ToList(),
             Options = options,
             Pager = await shapeFactory.PagerAsync(pager, result.Count, routeData),
             Sources = sourceGroups.SelectMany(x => x.Sources).ToArray(),
             SourceGroups = sourceGroups,
         };
 
-        foreach (var record in result.Models)
-        {
-            viewModel.Models.Add(new ModelEntry<IndexProfile>
-            {
-                Model = record,
-                Shape = await _displayManager.BuildDisplayAsync(record, _updateModelAccessor.ModelUpdater, "SummaryAdmin"),
-            });
-        }
-
         viewModel.Options.BulkActions =
         [
             new SelectListItem(S["Synchronize"], nameof(IndexingEntityAction.Synchronize)),
             new SelectListItem(S["Reset"], nameof(IndexingEntityAction.Reset)),
             new SelectListItem(S["Rebuild"], nameof(IndexingEntityAction.Rebuild)),
-            new SelectListItem(S["Delete"], nameof(IndexingEntityAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(IndexingEntityAction.Remove)),
         ];
+
+        // The AdminList shape renders the index profiles with the configured layout (List, Grid, ...).
+        viewModel.List = new AdminListContext<IndexProfile>
+        {
+            Source = viewModel.Models,
+            Pager = viewModel.Pager,
+        };
 
         return View(viewModel);
     }
@@ -544,7 +548,7 @@ public sealed class AdminController : Controller
 
                     if (removeCounter == 0)
                     {
-                        await _notifier.WarningAsync(H["No index were removed."]);
+                        await _notifier.WarningAsync(H["No indexes were removed."]);
                     }
                     else
                     {
@@ -573,7 +577,7 @@ public sealed class AdminController : Controller
 
                     if (resetCounter == 0)
                     {
-                        await _notifier.WarningAsync(H["No index were reset."]);
+                        await _notifier.WarningAsync(H["No indexes were reset."]);
                     }
                     else
                     {
@@ -600,7 +604,7 @@ public sealed class AdminController : Controller
 
                     if (synchronizedCounter == 0)
                     {
-                        await _notifier.WarningAsync(H["No index were synchronized."]);
+                        await _notifier.WarningAsync(H["No indexes were synchronized."]);
                     }
                     else
                     {
@@ -643,7 +647,7 @@ public sealed class AdminController : Controller
 
                     if (rebuildCounter == 0)
                     {
-                        await _notifier.WarningAsync(H["No index were rebuilt."]);
+                        await _notifier.WarningAsync(H["No indexes were rebuilt."]);
                     }
                     else
                     {

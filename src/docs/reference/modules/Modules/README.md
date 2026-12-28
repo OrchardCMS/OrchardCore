@@ -71,6 +71,11 @@ The following configuration values are used by default for module embedded stati
 }
 ```
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/yMzqwvr6Lgo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video creates your first Orchard Core module.
+
+<!-- video:module-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/1Rnf38zX_ec" title="Create a Module: Your First Orchard Core Module" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

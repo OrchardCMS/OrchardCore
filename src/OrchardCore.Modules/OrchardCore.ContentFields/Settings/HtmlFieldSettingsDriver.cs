@@ -4,6 +4,7 @@ using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 
 namespace OrchardCore.ContentFields.Settings;
 
@@ -16,9 +17,8 @@ public sealed class HtmlFieldSettingsDriver : ContentPartFieldDefinitionDisplayD
             var settings = partFieldDefinition.GetSettings<HtmlFieldSettings>();
 
             model.SanitizeHtml = settings.SanitizeHtml;
-            model.RenderLiquid = settings.RenderLiquid;
             model.Hint = settings.Hint;
-        }).Location("Content:20");
+        }).Location(l => l.Zone("Content", "20").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)
@@ -29,7 +29,6 @@ public sealed class HtmlFieldSettingsDriver : ContentPartFieldDefinitionDisplayD
         await context.Updater.TryUpdateModelAsync(model, Prefix);
 
         settings.SanitizeHtml = model.SanitizeHtml;
-        settings.RenderLiquid = model.RenderLiquid;
         settings.Hint = model.Hint;
 
         context.Builder.WithSettings(settings);

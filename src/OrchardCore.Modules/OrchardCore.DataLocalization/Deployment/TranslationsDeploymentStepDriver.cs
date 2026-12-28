@@ -40,7 +40,7 @@ public sealed class TranslationsDeploymentStepDriver : DisplayDriver<DeploymentS
             model.Categories = step.Categories;
             model.AllCultures = supportedCultures;
             model.AllCategories = categories;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(DataLocalizationLocalizationSources.Translations, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(TranslationsDeploymentStep step, UpdateEditorContext context)

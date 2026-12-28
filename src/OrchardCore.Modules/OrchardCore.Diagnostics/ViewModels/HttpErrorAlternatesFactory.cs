@@ -14,7 +14,7 @@ internal static class HttpErrorAlternatesFactory
         return s_cache.GetOrAdd(key, static k =>
         [
             $"HttpError__{k.Code}",
-            $"HttpError__{k.StatusCode}"
+            $"HttpError__{k.StatusCode}",
         ]);
     }
 

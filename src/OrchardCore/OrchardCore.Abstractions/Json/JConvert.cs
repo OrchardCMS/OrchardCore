@@ -33,7 +33,7 @@ public static class JConvert
     {
         var byteSpan = reader.HasValueSequence ? reader.ValueSequence.ToArray() : reader.ValueSpan;
         Span<char> chars = stackalloc char[byteSpan.Length];
-        Encoding.UTF8.GetChars(reader.ValueSpan, chars);
+        Encoding.UTF8.GetChars(byteSpan, chars);
         return BigInteger.TryParse(chars, NumberStyles.Integer, NumberFormatInfo.InvariantInfo, out big);
     }
 }

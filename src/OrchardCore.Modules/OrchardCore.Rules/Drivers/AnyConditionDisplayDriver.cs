@@ -27,7 +27,7 @@ public sealed class AnyConditionDisplayDriver : DisplayDriver<Condition, AnyCond
         {
             m.DisplayText = condition.DisplayText;
             m.Condition = condition;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(RulesLocalizationSources.Any, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(AnyConditionGroup condition, UpdateEditorContext context)

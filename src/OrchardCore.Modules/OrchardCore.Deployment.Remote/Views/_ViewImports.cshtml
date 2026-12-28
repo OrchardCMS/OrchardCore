@@ -1,3 +1,4 @@
+@using OrchardCore.Localization
 @inherits OrchardCore.DisplayManagement.Razor.RazorPage<TModel>
 @using Microsoft.AspNetCore.Mvc.Localization
 @using Microsoft.Extensions.Localization
@@ -10,3 +11,5 @@
 @addTagHelper *, OrchardCore.DisplayManagement
 @addTagHelper *, OrchardCore.Navigation.Core
 @addTagHelper *, OrchardCore.ResourceManagement
+
+@addTagHelper *, OrchardCore.Admin.Abstractions

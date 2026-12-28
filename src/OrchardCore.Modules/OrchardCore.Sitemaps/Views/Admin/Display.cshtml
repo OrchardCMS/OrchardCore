@@ -15,7 +15,7 @@
         <div class="float-end">
             <!-- Button trigger modal -->
             <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalSources">
-                @T["Add Source"]
+                @T["Add source"]
             </button>
         </div>
         @if (Model.Sitemap.Enabled)
@@ -61,7 +61,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="available-sources-title">@T["Available Sources"]</h5>
+                <h5 class="modal-title" id="available-sources-title">@T["Available sources"]</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -75,7 +75,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@T["Cancel"]</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localize(CommonLocalizationSources.Cancel)</button>
             </div>
         </div>
     </div>

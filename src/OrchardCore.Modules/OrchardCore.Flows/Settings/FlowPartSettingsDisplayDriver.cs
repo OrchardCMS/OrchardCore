@@ -5,6 +5,7 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Flows.Models;
 using OrchardCore.Flows.ViewModels;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Flows.Settings;
 
@@ -12,7 +13,8 @@ public sealed class FlowPartSettingsDisplayDriver : ContentTypePartDefinitionDis
 {
     private readonly IContentDefinitionManager _contentDefinitionManager;
 
-    public FlowPartSettingsDisplayDriver(IContentDefinitionManager contentDefinitionManager)
+    public FlowPartSettingsDisplayDriver(
+        IContentDefinitionManager contentDefinitionManager)
     {
         _contentDefinitionManager = contentDefinitionManager;
     }
@@ -31,7 +33,7 @@ public sealed class FlowPartSettingsDisplayDriver : ContentTypePartDefinitionDis
             {
                 model.ContentTypes.Add(contentTypeDefinition.Name, contentTypeDefinition.DisplayName);
             }
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

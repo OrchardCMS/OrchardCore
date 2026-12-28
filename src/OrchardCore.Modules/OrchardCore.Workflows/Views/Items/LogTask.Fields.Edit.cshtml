@@ -3,7 +3,7 @@
 @model LogTaskViewModel
 
 <div class="ocat-wrapper" asp-validation-class-for="LogLevel">
-    <label asp-for="LogLevel" class="ocat-label">@T["Log Level"]</label>
+    <label asp-for="LogLevel" class="ocat-label">@T["Log level"]</label>
     <div class="ocat-end">
         <select asp-for="LogLevel" class="form-select" asp-items="Html.GetEnumSelectList<LogLevel>()"></select>
         <span asp-validation-for="LogLevel"></span>
@@ -12,7 +12,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="Text">
-    <label asp-for="Text" class="ocat-label">@T["Text"]</label>
+    <label asp-for="Text" class="ocat-label ocat-label-required">@T["Text"]</label>
     <div class="ocat-end">
         <input type="text" asp-for="Text" class="form-control code" />
         <span asp-validation-for="Text"></span>

@@ -21,7 +21,7 @@ public class TaxonomyFieldHandler : ContentFieldHandler<TaxonomyField>
 
         if (settings.Required && field.TermContentItemIds.Length == 0)
         {
-            context.Fail(S["A value is required for '{0}'", context.ContentPartFieldDefinition.DisplayName()], nameof(field.TermContentItemIds));
+            context.Fail(S["A value is required for '{0}'.", context.ContentPartFieldDefinition.DisplayName()], nameof(field.TermContentItemIds));
         }
 
         return Task.CompletedTask;

@@ -16,7 +16,7 @@ A recipe is a `.recipe.json` file placed in a Recipes folder within your module 
 |-----------------|---------|---------------------------------------------------------------------------------------------------------------------------------------|
 | `name`          | string  | The unique internal name of the recipe. Used for identifying the recipe in code, including when executing it from other recipes.      |
 | `displayName`   | string  | The friendly name shown in the admin UI or during setup.                                                                              |
-| `description`   | string  | A short description of what the recipe does. Displayed in the admin and setup UIs.                                                    |
+| `description`   | string  | A short description of what the recipe does, in one or two sentences. Displayed in the admin and setup UIs.                           |
 | `author`        | string  | The name of the recipe creator or organization.                                                                                       |
 | `website`       | string  | URL to the website or documentation for the recipe.                                                                                   |
 | `version`       | string  | Semantic version (e.g., `1.0.0`) representing the recipe version.                                                                     |
@@ -24,6 +24,19 @@ A recipe is a `.recipe.json` file placed in a Recipes folder within your module 
 | `tags`          | array   | Keywords for categorizing the recipe in the UI (e.g., `["blog", "theme"]`).                                                           |
 | `variables`     | object  | Key-value pairs to define reusable values throughout the recipe.                                                                      |
 | `steps`         | array   | An ordered list of step objects that define the actions the recipe will perform. Each step has a `name` and step-specific parameters. |
+
+Keep the description short, a sentence or two saying what the recipe does: the admin shows it in the list of recipes. Describe what a user must do before or after running the recipe, such as the values to replace or the recipes to run first, on the documentation page of its module. A note for the maintainers of a recipe, such as why its steps are in a given order, can be a `//` comment, which recipe files accept:
+
+```json
+{
+  "name": "MediaApiStandalone",
+  "displayName": "Media API — Standalone external app",
+  // Redeclares the 'media_gallery' client with the callback addresses of the app added.
+  "description": "Lets the media gallery run as a standalone application on its own origin.",
+  "issetuprecipe": false,
+  "steps": []
+}
+```
 
 ### Example:
 
@@ -52,31 +65,38 @@ A recipe is a `.recipe.json` file placed in a Recipes folder within your module 
 
 ## Recipe Helpers
 
-These helpers allow dynamic expressions inside recipe values using a special syntax.
+These helpers allow dynamic expressions inside recipe values using the `[prefix:script]` syntax. Only the `js` and `file` scripting engines are available. An expression with any other prefix is not evaluated, and is stored as a literal string without its surrounding brackets.
 
-| Helper         | Example Usage                                                                       | Description                                                                                                            |
-|----------------|-------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
-| `js`           | `"ContentItemId": "[js:variables('homePageId')]"`                                   | Evaluates a JavaScript expression. Common for referencing `variables`.                                                 |
-| `file`         | `"Content": "[file:text('Snippets/homepage.liquid')]"`                              | Loads content from an external file. Often used for Liquid templates.                                                  |
-| `env`          | `"value": "[env:MyEnvironmentVariable]"`                                            | Injects values from environment variables.                                                                             |
-| `appsettings`  | `"value": "[appsettings:OrchardCore:SiteName]"`                                     | Reads configuration from `appsettings.json`.                                                                           |
-| `localization` | `"value": "[localization:WelcomeTitle]"`                                            | Retrieves localized strings by key.                                                                                    |
-| `uuid`         | `"Id": "[js:uuid()]"`                                                               | Generates a new unique identifier (UUID/GUID).                                                                         |
-| `base64`       | `"data": "[js:base64('ew0KICAgICJ0eXBlIjogIkNvbnRlbnRJdGVtL0Jsb2dQb3N0Ig0KfQ==')]"` | Decodes the specified string from Base64 encoding. Use https://www.base64-image.de/ to convert your files to base64.   |
-| `html`         | `"html": "[js:html('&lt;p&gt;Hello &amp; welcome&lt;/p&gt;')]"`                     | Decodes the specified string from HTML encoding.                                                                       |
-| `gzip`         | `"data": "[js:gzip('data')]"`                                                       | Decodes the specified string from gzip/base64 encoding. Use http://www.txtwizard.net/compression to gzip your strings. |
+| Prefix | Example Usage                                          | Description                                                           |
+|--------|--------------------------------------------------------|-----------------------------------------------------------------------|
+| `js`   | `"ContentItemId": "[js:variables('homePageId')]"`      | Evaluates a JavaScript expression. Common for referencing `variables`. |
+| `file` | `"Content": "[file:text('Snippets/homepage.liquid')]"` | Loads content from an external file. Often used for Liquid templates. |
+
+The following methods are commonly used in `js` expressions. They are JavaScript methods, not prefixes, see the [Scripting](../Scripting/README.md) documentation for the full list:
+
+| Method          | Example Usage                                                                       | Description                                                                                                            |
+|-----------------|-------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| `configuration` | `"value": "[js:configuration('SiteName', 'fallback')]"`                             | Reads a tenant configuration value, with an optional default. Keys are relative to the `OrchardCore` section.          |
+| `uuid`          | `"Id": "[js:uuid()]"`                                                               | Generates a new unique identifier (UUID/GUID).                                                                         |
+| `base64`        | `"data": "[js:base64('ew0KICAgICJ0eXBlIjogIkNvbnRlbnRJdGVtL0Jsb2dQb3N0Ig0KfQ==')]"` | Decodes the specified string from Base64 encoding. Use https://www.base64-image.de/ to convert your files to base64.   |
+| `html`          | `"html": "[js:html('&lt;p&gt;Hello &amp; welcome&lt;/p&gt;')]"`                     | Decodes the specified string from HTML encoding.                                                                       |
+| `gzip`          | `"data": "[js:gzip('data')]"`                                                       | Decodes the specified string from gzip/base64 encoding. Use http://www.txtwizard.net/compression to gzip your strings. |
+
+Environment variables are only available through `configuration` when they are part of the `OrchardCore` section. For example, an `OrchardCore__MY_ENV_VAR` environment variable can be read with `[js:configuration('MY_ENV_VAR')]`, but a root-level `MY_ENV_VAR` variable is not exposed to the tenant configuration. See the [Configuration](../Configuration/README.md) documentation for more details.
 
 ---
 
+## Unknown steps
+
+Each step is offered to every recipe step handler. A handler processes the steps it targets and ignores the others. When no handler processes a step, the step is skipped and the recipe continues. The recipe still succeeds, and a warning is written to the log naming the step and the recipe. This reports a step name with a typo, and a step whose feature is not enabled.
+
+The warning uses the name of the recipe, or its file name when the recipe has no name or is a deployment import.
+
 ## Custom Recipes
 
-To create a new recipe step, implement the `IRecipeStepHandler` interface and its `ExecuteAsync` method:
+Extend `NamedRecipeStepHandler` and implement `HandleAsync` to create a recipe step. The base class runs the step when its name matches, ignoring case, and marks the step handled.
 
-```csharp
-public async Task ExecuteAsync(RecipeExecutionContext context)
-```
-
-Alternatively, you can extend `NamedRecipeStepHandler` and implement the required abstract method, providing additional functionality for named steps.
+A step can also be created by implementing `IRecipeStepHandler` and `ExecuteAsync` directly. Set `RecipeExecutionContext.IsHandled` to `true` when the step name is one this handler processes, so a step it does not target can be reported as skipped.
 
 ## Built-in Recipe Steps
 
@@ -97,6 +117,8 @@ Enables or disables features (modules/themes).
 !!! warning
     If you want to use your own theme (e.g., `YourTheme`), make sure to enable its feature; otherwise, the theme layout will not work after the recipe is executed.
 
+An id that is not an installed feature is skipped. The recipe still succeeds, and a warning is written to the log naming the feature and the recipe. The name in the warning is the recipe's name, or the recipe file name when the recipe has none. A feature that is installed but not available on the tenant, such as a feature limited to the default tenant, is skipped without a warning.
+
 ---
 
 ### `themes`
@@ -110,6 +132,8 @@ Sets the active frontend and admin themes.
   "site": "MyCustomTheme"
 }
 ```
+
+A value that is not an installed theme is not saved, and the current theme is left as it is. The recipe still succeeds, and a warning is written to the log naming the theme and the recipe.
 
 ---
 
@@ -578,3 +602,18 @@ Second migration adds another image:
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/A13Li0CblK8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2c5pbXuJJb0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sets up and updates sites from a recipe file.
+
+<!-- video:recipes-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nBSha86Fk8c" title="Recipes: Set Up and Update Sites From a File" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a recipe with its steps, variables and content.
+
+<!-- video:recipes-write -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/hVMj_NCehak" title="Write a Recipe: Steps, Variables and Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a recipe step.
+
+<!-- video:recipe-step-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/7s9VnL0rDbI" title="Write a Recipe Step" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

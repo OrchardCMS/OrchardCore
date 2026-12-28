@@ -16,7 +16,7 @@ internal static class TermAlternatesFactory
         [
             $"TermPart_{k.DisplayType}",
             $"{k.ContentType}__TermPart",
-            $"{k.ContentType}_{k.DisplayType}__TermPart"
+            $"{k.ContentType}_{k.DisplayType}__TermPart",
         ]);
     }
 

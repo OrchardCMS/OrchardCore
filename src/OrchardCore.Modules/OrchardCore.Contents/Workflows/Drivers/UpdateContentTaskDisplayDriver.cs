@@ -3,6 +3,9 @@ using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.Contents.Workflows.Activities;
 using OrchardCore.Contents.Workflows.ViewModels;
+using OrchardCore.DisplayManagement.Handlers;
+using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Workflows.Models;
 
 namespace OrchardCore.Contents.Workflows.Drivers;
@@ -11,9 +14,16 @@ public sealed class UpdateContentTaskDisplayDriver : ContentTaskDisplayDriver<Up
 {
     private readonly IContentDefinitionManager _contentDefinitionManager;
 
-    public UpdateContentTaskDisplayDriver(IContentDefinitionManager contentDefinitionManager)
+    public UpdateContentTaskDisplayDriver(
+        IContentDefinitionManager contentDefinitionManager)
     {
         _contentDefinitionManager = contentDefinitionManager;
+    }
+
+    public override IDisplayResult Edit(UpdateContentTask activity, BuildEditorContext context)
+    {
+        return Initialize<UpdateContentTaskViewModel>("UpdateContentTask_Fields_Edit", model => EditActivityAsync(activity, model))
+            .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.ContentItem, "10"));
     }
 
     protected override async ValueTask EditActivityAsync(UpdateContentTask activity, UpdateContentTaskViewModel model)

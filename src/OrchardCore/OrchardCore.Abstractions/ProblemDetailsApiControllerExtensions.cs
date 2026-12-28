@@ -27,7 +27,7 @@ public static class ProblemDetailsApiControllerExtensions
 
         return controllerBase.Problem(
             title: S["Forbidden"],
-            detail: S["You do not have sufficient permissions to complete this request"],
+            detail: S["You do not have sufficient permissions to complete this request."],
             statusCode: StatusCodes.Status403Forbidden
         );
     }
@@ -73,7 +73,7 @@ public static class ProblemDetailsApiControllerExtensions
             >();
 
             return controllerBase.Problem(
-                title: S["Not Found"],
+                title: S["Not found"],
                 detail: detail,
                 statusCode: StatusCodes.Status404NotFound
             );
@@ -132,7 +132,7 @@ public static class ProblemDetailsApiControllerExtensions
 
         return TypedResults.Problem(
             title: S["Forbidden"],
-            detail: S["You do not have sufficient permissions to complete this request"],
+            detail: S["You do not have sufficient permissions to complete this request."],
             statusCode: StatusCodes.Status403Forbidden
         );
     }
@@ -173,7 +173,7 @@ public static class ProblemDetailsApiControllerExtensions
                 IStringLocalizer<ProblemDetailsApiLocalization>
             >();
 
-            return TypedResults.Problem(title: S["Not Found"], detail: detail, statusCode: StatusCodes.Status404NotFound);
+            return TypedResults.Problem(title: S["Not found"], detail: detail, statusCode: StatusCodes.Status404NotFound);
         }
 
         return TypedResults.Problem(title: title, detail: detail, statusCode: StatusCodes.Status404NotFound);

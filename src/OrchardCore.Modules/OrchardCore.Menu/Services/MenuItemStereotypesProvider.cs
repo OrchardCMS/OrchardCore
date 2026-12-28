@@ -15,5 +15,5 @@ public class MenuItemStereotypesProvider : IStereotypesProvider
 
     public Task<IEnumerable<StereotypeDescription>> GetStereotypesAsync()
         => Task.FromResult<IEnumerable<StereotypeDescription>>(
-          [new StereotypeDescription { Stereotype = "MenuItem", DisplayName = S["Menu Item"] }]);
+          [new StereotypeDescription { Stereotype = "MenuItem", DisplayName = S["Menu item"] }]);
 }

@@ -1,0 +1,131 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OrchardCore.Media.Core\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+#. Format arguments: {0}: adjustedSize
+#: Helpers/FileSizeHelper.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Core.Helpers.FileSizeHelper"
+msgid "{0} B"
+msgstr ""
+
+#. Format arguments: {0}: adjustedSize
+#: Helpers/FileSizeHelper.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Core.Helpers.FileSizeHelper"
+msgid "{0} EB"
+msgstr ""
+
+#. Format arguments: {0}: adjustedSize
+#: Helpers/FileSizeHelper.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Core.Helpers.FileSizeHelper"
+msgid "{0} GB"
+msgstr ""
+
+#. Format arguments: {0}: 0, adjustedSize
+#: Helpers/FileSizeHelper.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Core.Helpers.FileSizeHelper"
+msgid "{0} KB"
+msgstr ""
+
+#. Format arguments: {0}: adjustedSize
+#: Helpers/FileSizeHelper.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Core.Helpers.FileSizeHelper"
+msgid "{0} MB"
+msgstr ""
+
+#. Format arguments: {0}: adjustedSize
+#: Helpers/FileSizeHelper.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Core.Helpers.FileSizeHelper"
+msgid "{0} PB"
+msgstr ""
+
+#. Format arguments: {0}: adjustedSize
+#: Helpers/FileSizeHelper.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Core.Helpers.FileSizeHelper"
+msgid "{0} TB"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "Manage all media folders"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "Manage asset cache folder"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "Manage attached media fields folder"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "Manage media"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "Manage media API authentication settings"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "Manage media for others"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "Manage media profiles"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "Manage own media"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "Upload media file extensions requiring additional permission"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "View media content in all folders"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "View media content in the root folder"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "View media options"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "View others' media content"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "View own media content"
+msgstr ""
+
+#: Services/ChunkFileUploadBackgroundTask.cs
+msgctxt "OrchardCore.Media.Services.ChunkFileUploadBackgroundTask"
+msgid "Abandoned File Uploads Cleaner"
+msgstr ""

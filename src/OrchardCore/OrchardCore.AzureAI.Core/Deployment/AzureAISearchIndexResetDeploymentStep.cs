@@ -3,17 +3,13 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.AzureAI.Deployment;
 
-public class AzureAISearchIndexResetDeploymentStep : DeploymentStep
+public class AzureAISearchIndexResetDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<AzureAISearchIndexResetDeploymentStep>("Search");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<AzureAISearchIndexResetDeploymentStep>("Reset Azure AI Search Indices");
+    public static string Name => "AzureAISearchIndexReset";
 
-    public AzureAISearchIndexResetDeploymentStep()
-    {
-        Name = "AzureAISearchIndexReset";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Search;
+
+    public static LocalizationSource Title => AzureAILocalizationSources.ResetAzureAISearchIndices;
 
     public bool IncludeAll { get; set; }
 

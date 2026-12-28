@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TheComingSoonTheme.DataTranslations\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+msgctxt "data:Content Fields:Register"
+msgid "Button"
+msgstr ""
+
+msgctxt "data:Content Fields:Register"
+msgid "InputFieldName"
+msgstr ""
+
+msgctxt "data:Content Fields:Register"
+msgid "Placeholder"
+msgstr ""
+
+msgctxt "data:Content Fields:SocialIcon"
+msgid "Icon Class"
+msgstr ""
+
+msgctxt "data:Content Fields:SocialIcon"
+msgid "Social Site Url"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Coming Soon"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Register"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Social Icon"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Social Icons"
+msgstr ""

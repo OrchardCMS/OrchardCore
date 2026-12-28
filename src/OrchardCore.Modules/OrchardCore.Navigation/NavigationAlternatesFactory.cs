@@ -27,7 +27,7 @@ internal static class NavigationAlternatesFactory
             [
                 "NavigationItem__level__" + k.Level,
                 "NavigationItem__" + encodedMenuName,
-                "NavigationItem__" + encodedMenuName + "__level__" + k.Level
+                "NavigationItem__" + encodedMenuName + "__level__" + k.Level,
             ];
         });
     }
@@ -44,7 +44,7 @@ internal static class NavigationAlternatesFactory
             [
                 "NavigationItemLink__level__" + k.Level,
                 "NavigationItemLink__" + encodedMenuName,
-                "NavigationItemLink__" + encodedMenuName + "__level__" + k.Level
+                "NavigationItemLink__" + encodedMenuName + "__level__" + k.Level,
             ];
         });
     }

@@ -52,7 +52,7 @@ public sealed class TaxonomyContentsAdminListSettingsDisplayDriver : SiteDisplay
         return Initialize<TaxonomyContentsAdminListSettingsViewModel>("TaxonomyContentsAdminListSettings_Edit", model =>
         {
             model.TaxonomyEntries = entries;
-        }).Location("Content:2")
+        }).Location(l => l.Zone("Content", "2").Card(TaxonomiesLocalizationSources.Taxonomies, "10"))
         .OnGroup(SettingsGroupId);
     }
 

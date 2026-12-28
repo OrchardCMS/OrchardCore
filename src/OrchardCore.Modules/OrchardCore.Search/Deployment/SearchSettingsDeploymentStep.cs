@@ -6,15 +6,11 @@ namespace OrchardCore.Search.Deployment;
 /// <summary>
 /// Adds layers to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class SearchSettingsDeploymentStep : DeploymentStep
+public class SearchSettingsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<SearchSettingsDeploymentStep>("Search");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<SearchSettingsDeploymentStep>("Search Settings");
+    public static string Name => "SearchSettings";
 
-    public SearchSettingsDeploymentStep()
-    {
-        Name = "SearchSettings";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Search;
+
+    public static LocalizationSource Title => SearchLocalizationSources.SearchSettings;
 }

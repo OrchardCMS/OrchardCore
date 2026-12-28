@@ -6,17 +6,13 @@ namespace OrchardCore.Elasticsearch.Core.Deployment;
 /// <summary>
 /// Adds layers to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public sealed class ElasticsearchIndexDeploymentStep : DeploymentStep
+public sealed class ElasticsearchIndexDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<ElasticsearchIndexDeploymentStep>("Search");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<ElasticsearchIndexDeploymentStep>("Elasticsearch Search Indexes");
+    public static string Name => "ElasticIndexSettings";
 
-    public ElasticsearchIndexDeploymentStep()
-    {
-        Name = "ElasticIndexSettings";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Search;
+
+    public static LocalizationSource Title => ElasticsearchLocalizationSources.ElasticsearchSearchIndexes;
 
     public bool IncludeAll { get; set; } = true;
 

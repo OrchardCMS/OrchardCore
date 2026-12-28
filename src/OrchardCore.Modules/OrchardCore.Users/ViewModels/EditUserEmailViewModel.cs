@@ -6,7 +6,7 @@ namespace OrchardCore.Users.ViewModels;
 public class EditUserEmailViewModel
 {
     [Required(ErrorMessage = "Email is required.")]
-    [Email.EmailAddress(ErrorMessage = "Invalid Email.")]
+    [Email.EmailAddress(ErrorMessage = "Invalid email.")]
     public string Email { get; set; }
 
     [BindNever]

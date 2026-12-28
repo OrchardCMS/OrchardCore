@@ -23,10 +23,13 @@ public sealed class RateLimitGroupAttribute : Attribute, IRateLimitGroupMetadata
     {
         ArgumentNullException.ThrowIfNull(groupNames);
 
-        GroupNames = [.. groupNames
-            .Select(static groupName => groupName?.Trim())
-            .Where(static groupName => !string.IsNullOrWhiteSpace(groupName))
-            .Distinct(StringComparer.OrdinalIgnoreCase)];
+        GroupNames =
+        [
+            .. groupNames
+                .Select(static groupName => groupName?.Trim())
+                .Where(static groupName => !string.IsNullOrWhiteSpace(groupName))
+                .Distinct(StringComparer.OrdinalIgnoreCase),
+        ];
 
         if (GroupNames.Count == 0)
         {

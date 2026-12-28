@@ -20,7 +20,7 @@
         </div>
         @if (collapsedByDefault)
         {
-            <span class="hint">@T["NB. Setting is collapsed by default, and cannot be overwritten."]</span>
+            <span class="hint">@T["NB. This setting is collapsed by default and cannot be overwritten."]</span>
         }
         else
         {
@@ -33,9 +33,9 @@
     <div class="ocat-end-offset">
         <div class="form-check">
             <input type="checkbox" class="form-check-input" asp-for="Settings.PreventFieldNameCollision" checked="@settings.PreventFieldNameCollision" />
-            <label class="form-check-label" asp-for="Settings.PreventFieldNameCollision">@T["Prevent Field Name Collision"]</label>
+            <label class="form-check-label" asp-for="Settings.PreventFieldNameCollision">@T["Prevent field name collision"]</label>
         </div>
-        <span class="hint">@T["Check to prevent fields' names collisions in the GraphQL schema when they are collapsed."]</span>
+        <span class="hint">@T["Check to prevent field name collisions in the GraphQL schema when they are collapsed."]</span>
     </div>
 </div>
 
@@ -51,7 +51,7 @@
         }
         else
         {
-            <span class="hint">@T["Check to hide part from the GraphQL schema."]</span>
+            <span class="hint">@T["Check to hide the part from the GraphQL schema."]</span>
         }
     </div>
 </div>

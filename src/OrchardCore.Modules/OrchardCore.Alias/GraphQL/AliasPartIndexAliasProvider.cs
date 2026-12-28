@@ -12,7 +12,7 @@ public class AliasPartIndexAliasProvider : IIndexAliasProvider
             Alias = "aliasPart",
             Index = "AliasPartIndex",
             IndexType = typeof(AliasPartIndex),
-        }
+        },
     ];
 
     public ValueTask<IEnumerable<IndexAlias>> GetAliasesAsync()

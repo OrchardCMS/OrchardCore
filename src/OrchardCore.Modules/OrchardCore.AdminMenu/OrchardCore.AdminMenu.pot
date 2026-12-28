@@ -1,0 +1,508 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OrchardCore.AdminMenu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.AdminMenu.AdminMenu"
+msgid "Admin menus"
+msgstr ""
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.AdminMenu.AdminMenu"
+msgid "Tools"
+msgstr ""
+
+#: AdminMenuLocalizationSources.cs
+msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
+msgid "Admin menus"
+msgstr ""
+
+#. Card name.
+#: AdminMenuLocalizationSources.cs
+msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
+msgid "Link"
+msgstr ""
+
+#. Card name.
+#: AdminMenuLocalizationSources.cs
+msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
+msgid "Placeholder"
+msgstr ""
+
+#. Card name.
+#: AdminMenuLocalizationSources.cs
+msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
+msgid "Position"
+msgstr ""
+
+#: Controllers/MenuController.cs
+msgctxt "OrchardCore.AdminMenu.Controllers.MenuController"
+msgid "Admin menu deleted successfully."
+msgstr ""
+
+#: Controllers/MenuController.cs
+msgctxt "OrchardCore.AdminMenu.Controllers.MenuController"
+msgid "Admin menu toggled successfully."
+msgstr ""
+
+#: Controllers/MenuController.cs
+msgctxt "OrchardCore.AdminMenu.Controllers.MenuController"
+msgid "Admin menu updated successfully."
+msgstr ""
+
+#: Controllers/MenuController.cs
+msgctxt "OrchardCore.AdminMenu.Controllers.MenuController"
+msgid "Admin menus successfully removed."
+msgstr ""
+
+#: Controllers/MenuController.cs
+msgctxt "OrchardCore.AdminMenu.Controllers.MenuController"
+msgid "Can't delete the admin menu."
+msgstr ""
+
+#: Controllers/MenuController.cs
+msgctxt "OrchardCore.AdminMenu.Controllers.MenuController"
+msgid "Can't find the admin menu."
+msgstr ""
+
+#: Controllers/MenuController.cs
+msgctxt "OrchardCore.AdminMenu.Controllers.MenuController"
+msgid "Error when retrieving the list of admin menus."
+msgstr ""
+
+#: Controllers/NodeController.cs
+msgctxt "OrchardCore.AdminMenu.Controllers.NodeController"
+msgid "Admin node added successfully."
+msgstr ""
+
+#: Controllers/NodeController.cs
+msgctxt "OrchardCore.AdminMenu.Controllers.NodeController"
+msgid "Admin node deleted successfully."
+msgstr ""
+
+#: Controllers/NodeController.cs
+msgctxt "OrchardCore.AdminMenu.Controllers.NodeController"
+msgid "Admin node toggled successfully."
+msgstr ""
+
+#: Controllers/NodeController.cs
+msgctxt "OrchardCore.AdminMenu.Controllers.NodeController"
+msgid "Admin node updated successfully."
+msgstr ""
+
+#: Controllers/NodeController.cs
+msgctxt "OrchardCore.AdminMenu.Controllers.NodeController"
+msgid "The admin node has validation errors."
+msgstr ""
+
+#. Format arguments: {0}
+#: Permissions.cs
+#, csharp-format
+msgctxt "OrchardCore.AdminMenu.Permissions"
+msgid "View admin menu - {0}"
+msgstr ""
+
+#: Views/AdminMenuEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.AdminMenuEntry.ActionsMenuItems.SummaryAdmin"
+msgid "Disable"
+msgstr ""
+
+#: Views/AdminMenuEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.AdminMenuEntry.ActionsMenuItems.SummaryAdmin"
+msgid "Enable"
+msgstr ""
+
+#: Views/AdminMenuEntry.Buttons.SummaryAdmin.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.AdminMenuEntry.Buttons.SummaryAdmin"
+msgid "Edit nodes"
+msgstr ""
+
+#. Format arguments: {0}: Model.Value.AdminMenu.Name
+#: Views/AdminMenuEntry.Checkbox.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.AdminMenu.Views.AdminMenuEntry.Checkbox.SummaryAdmin"
+msgid "Select {0}"
+msgstr ""
+
+#: Views/AdminNodePosition.Edit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.AdminNodePosition.Edit"
+msgid "Position order"
+msgstr ""
+
+#: Views/AdminNodePosition.Edit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.AdminNodePosition.Edit"
+msgid "Selection priority"
+msgstr ""
+
+#: Views/AdminNodePosition.Edit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.AdminNodePosition.Edit"
+msgid "The position order of this link in the admin menu."
+msgstr ""
+
+#: Views/AdminNodePosition.Edit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.AdminNodePosition.Edit"
+msgid "The priority of this link to be displayed as active instead of another one when both are pointing to the same URL. The link with the highest value has the active status in the navigation."
+msgstr ""
+
+#: Views/Items/AdminMenuDeploymentStep.Fields.Edit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.AdminMenuDeploymentStep.Fields.Edit"
+msgid "Adds all the admin menus to the plan."
+msgstr ""
+
+#: Views/Items/AdminMenuDeploymentStep.Fields.Summary.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.AdminMenuDeploymentStep.Fields.Summary"
+msgid "Adds all admin menus to the plan."
+msgstr ""
+
+#: Views/Items/AdminMenuDeploymentStep.Fields.Summary.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.AdminMenuDeploymentStep.Fields.Summary"
+msgid "Admin menus"
+msgstr ""
+
+#: Views/Items/AdminMenuDeploymentStep.Fields.Thumbnail.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.AdminMenuDeploymentStep.Fields.Thumbnail"
+msgid "Admin menus"
+msgstr ""
+
+#: Views/Items/AdminMenuDeploymentStep.Fields.Thumbnail.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.AdminMenuDeploymentStep.Fields.Thumbnail"
+msgid "Exports all the admin menus."
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "Icon"
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "Link URL"
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "Link text"
+msgstr ""
+
+#. Format arguments: {0}: "{0}"
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "No permissions match {0}"
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "Opens the linked document in a new window or tab."
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "Opens the linked document in the full body of the window."
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "Opens the linked document in the parent frame."
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "Opens the linked document in the same frame as it was clicked (this is default)."
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "Permissions"
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "Pick"
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "Pick an icon"
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "Select an icon to display when this link is a first level menu item."
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "Target"
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "The Link Text as it will be shown in the tree."
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "The URL of the link. A link will be shown only if it or one of its children has a URL. The URL will be relative to the root of the admin site."
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "The permissions required to display this menu item (optional)."
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "The target attribute of the A tag, see more:"
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "Type to search"
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeSummary.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeSummary"
+msgid "Link"
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeThumbnail.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeThumbnail"
+msgid "Adds a link with a text and a URL."
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeThumbnail.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeThumbnail"
+msgid "Link admin node"
+msgstr ""
+
+#: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeEdit"
+msgid "Icon"
+msgstr ""
+
+#: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeEdit"
+msgid "Link text"
+msgstr ""
+
+#. Format arguments: {0}: "{0}"
+#: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeEdit"
+msgid "No permissions match {0}"
+msgstr ""
+
+#: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeEdit"
+msgid "Permissions"
+msgstr ""
+
+#: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeEdit"
+msgid "Pick"
+msgstr ""
+
+#: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeEdit"
+msgid "Pick an icon"
+msgstr ""
+
+#: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeEdit"
+msgid "Select an icon to display when this menu item is at the first level."
+msgstr ""
+
+#: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeEdit"
+msgid "The permissions required to display this menu item (optional)."
+msgstr ""
+
+#: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeEdit"
+msgid "The text of the menu item as it will be shown in the tree."
+msgstr ""
+
+#: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeEdit"
+msgid "Type to search"
+msgstr ""
+
+#: Views/Items/PlaceholderAdminNode.Fields.TreeSummary.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeSummary"
+msgid "Placeholder"
+msgstr ""
+
+#: Views/Items/PlaceholderAdminNode.Fields.TreeThumbnail.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeThumbnail"
+msgid "Adds a menu item that acts as a container for others."
+msgstr ""
+
+#: Views/Items/PlaceholderAdminNode.Fields.TreeThumbnail.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeThumbnail"
+msgid "Placeholder admin node"
+msgstr ""
+
+#: Views/Menu/Create.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Menu.Create"
+msgid "Admin menus"
+msgstr ""
+
+#: Views/Menu/Create.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Menu.Create"
+msgid "Create"
+msgstr ""
+
+#: Views/Menu/Create.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Menu.Create"
+msgid "Create admin menu"
+msgstr ""
+
+#: Views/Menu/Edit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Menu.Edit"
+msgid "Admin menus"
+msgstr ""
+
+#. Format arguments: {0}: localizedAdminMenuName
+#: Views/Menu/Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.AdminMenu.Views.Menu.Edit"
+msgid "Edit admin menu: {0}"
+msgstr ""
+
+#: Views/Menu/Edit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Menu.Edit"
+msgid "Edit admin nodes"
+msgstr ""
+
+#: Views/Menu/List.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Menu.List"
+msgid "<strong>Nothing here!</strong> There are no admin menus for the moment."
+msgstr ""
+
+#: Views/Menu/List.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Menu.List"
+msgid "Add admin menu"
+msgstr ""
+
+#: Views/Menu/List.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Menu.List"
+msgid "Admin menus"
+msgstr ""
+
+#: Views/Menu/List.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Menu.List"
+msgid "selected"
+msgstr ""
+
+#. Format arguments: {0}: menuType
+#: Views/MenuItem.TreeSummary.cshtml
+#, csharp-format
+msgctxt "OrchardCore.AdminMenu.Views.MenuItem.TreeSummary"
+msgid "Can't show the item of type: {0}. Maybe a required module has been disabled?"
+msgstr ""
+
+#: Views/MenuItem.TreeSummary.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.MenuItem.TreeSummary"
+msgid "Disable"
+msgstr ""
+
+#: Views/MenuItem.TreeSummary.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.MenuItem.TreeSummary"
+msgid "Enable"
+msgstr ""
+
+#: Views/MenuItem.TreeSummary.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.MenuItem.TreeSummary"
+msgid "Toggle"
+msgstr ""
+
+#: Views/MenuItem.TreeThumbnail.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.MenuItem.TreeThumbnail"
+msgid "Add"
+msgstr ""
+
+#: Views/Node/Create.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Node.Create"
+msgid "Admin menus"
+msgstr ""
+
+#: Views/Node/Create.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Node.Create"
+msgid "Create"
+msgstr ""
+
+#: Views/Node/Create.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Node.Create"
+msgid "Create node"
+msgstr ""
+
+#. Format arguments: {0}: adminMenu?.Name
+#: Views/Node/Create.cshtml
+#, csharp-format
+msgctxt "OrchardCore.AdminMenu.Views.Node.Create"
+msgid "Edit nodes for '{0}'"
+msgstr ""
+
+#: Views/Node/Edit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Node.Edit"
+msgid "Admin menus"
+msgstr ""
+
+#: Views/Node/Edit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Node.Edit"
+msgid "Edit node"
+msgstr ""
+
+#. Format arguments: {0}: adminMenu?.Name
+#: Views/Node/Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.AdminMenu.Views.Node.Edit"
+msgid "Edit nodes for '{0}'"
+msgstr ""
+
+#: Views/Node/Edit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Node.Edit"
+msgid "and continue"
+msgstr ""
+
+#: Views/Node/List.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Node.List"
+msgid "<strong>Nothing here!</strong> There are no nodes on this tree for the moment."
+msgstr ""
+
+#: Views/Node/List.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Node.List"
+msgid "Add node"
+msgstr ""
+
+#: Views/Node/List.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Node.List"
+msgid "Admin menus"
+msgstr ""
+
+#: Views/Node/List.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Node.List"
+msgid "Available admin nodes"
+msgstr ""
+
+#: Views/Node/List.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Node.List"
+msgid "Back"
+msgstr ""
+
+#. Format arguments: {0}: localizedAdminMenuName
+#: Views/Node/List.cshtml
+#, csharp-format
+msgctxt "OrchardCore.AdminMenu.Views.Node.List"
+msgid "Edit nodes for '{0}'"
+msgstr ""
+
+#: Views/Node/List.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Node.List"
+msgid "There was an error when moving the tree node."
+msgstr ""

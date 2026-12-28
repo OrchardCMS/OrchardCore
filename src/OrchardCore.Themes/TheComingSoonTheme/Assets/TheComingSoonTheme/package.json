@@ -44,9 +44,9 @@
     "browser-sync": "3.0.4",
     "chokidar": "4.0.3",
     "concurrently": "9.1.2",
-    "postcss": "8.5.3",
+    "postcss": "8.5.35",
     "prettier": "3.5.2",
-    "pug": "3.0.3",
+    "pug": "3.0.4",
     "sass": "1.85.1",
     "shelljs": "0.8.5",
     "upath": "2.0.1"

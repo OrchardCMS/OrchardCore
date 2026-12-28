@@ -877,7 +877,14 @@ public class DefaultContentManager : IContentManager
             await _session.SaveAsync(latestVersion);
         }
 
-        await CreateAsync(contentItem, VersionOptions.Draft);
+        if (!await CreateAsync(contentItem, VersionOptions.Draft))
+        {
+            await _session.CancelAsync();
+
+            validationResult.Succeeded = false;
+
+            return validationResult;
+        }
 
         await ReversedHandlers.InvokeAsync((handler, context) => handler.RestoredAsync(context), context, _logger);
 
@@ -909,7 +916,7 @@ public class DefaultContentManager : IContentManager
                 x.ContentItemId == contentItem.ContentItemId &&
                 (x.Published || x.Latest)).ListAsync();
 
-        if (!activeVersions.Any())
+        if (activeVersions.Count == 0)
         {
             return true;
         }
@@ -994,7 +1001,7 @@ public class DefaultContentManager : IContentManager
         return context.CloneContentItem;
     }
 
-    private async Task<ContentValidateResult> CreateContentItemVersionAsync(ContentItem contentItem, IEnumerable<ContentItem> evictionVersions = null)
+    private async Task<ContentValidateResult> CreateContentItemVersionAsync(ContentItem contentItem, IEnumerable<ContentItem> evictionVersions)
     {
         if (string.IsNullOrEmpty(contentItem.ContentItemId))
         {
@@ -1089,7 +1096,7 @@ public class DefaultContentManager : IContentManager
         return result;
     }
 
-    private async Task<ContentValidateResult> UpdateContentItemVersionAsync(ContentItem updatingVersion, ContentItem updatedVersion, IEnumerable<ContentItem> evictionVersions = null)
+    private async Task<ContentValidateResult> UpdateContentItemVersionAsync(ContentItem updatingVersion, ContentItem updatedVersion, IEnumerable<ContentItem> evictionVersions)
     {
         // Replaces the id to force the current item to be updated
         updatingVersion.Id = updatedVersion.Id;

@@ -20,9 +20,30 @@ public class ManageMediaFolderAuthorizationHandlerTests
     [Theory]
     [InlineData("_users/user-folder/../other-user-folder/victim-private.svg", false)]
     [InlineData("_users/user-folder/../user-folder/own-private.svg", true)]
-    [InlineData("_users/user-folder/%2e%2e/other-user-folder/victim-private.svg", false)]
-    [InlineData("_users/user-folder/%2e%2e/user-folder/own-private.svg", true)]
     public async Task OwnMediaPermissionFollowsResolvedPath(string resource, bool shouldSucceed)
+    {
+        // Arrange
+        var handler = CreateHandler();
+        var context = PermissionHandlerHelper.CreateTestAuthorizationHandlerContext(
+            MediaPermissions.ManageMediaFolder,
+            [MediaPermissions.ManageOwnMedia.Name],
+            authenticated: true,
+            resource);
+
+        // Act
+        await handler.HandleAsync(context);
+
+        // Assert
+        Assert.Equal(shouldSucceed, context.HasSucceeded);
+    }
+
+    [Theory]
+    // A path decoded once by ASP.NET Core from a double-encoded value (%252e%252e), which a file store writes to literally.
+    [InlineData("_users/other-user-folder/%2e%2e/user-folder", false)]
+    [InlineData("_users/other-user-folder/%2e%2e/user-folder/new-file.svg", false)]
+    [InlineData("mediafields/%2e%2e/_users/user-folder/new-file.svg", false)]
+    [InlineData("_users/user-folder/%2e%2e/other-user-folder/new-file.svg", true)]
+    public async Task HandleAsync_OwnMediaOnlyWithEncodedDotSegments_AuthorizesLiteralPath(string resource, bool shouldSucceed)
     {
         // Arrange
         var handler = CreateHandler();
@@ -87,6 +108,94 @@ public class ManageMediaFolderAuthorizationHandlerTests
             [MediaPermissions.ManageOthersMedia.Name],
             authenticated: true,
             "_users/user-folder/../other-user-folder/new-file.svg");
+
+        // Act
+        await handler.HandleAsync(context);
+
+        // Assert
+        Assert.True(context.HasSucceeded);
+    }
+
+    [Theory]
+    [InlineData("_users/other-user-folder/victim-private.svg")]
+    [InlineData("_USERS/other-user-folder/victim-private.svg")]
+    [InlineData("_Users/other-user-folder/victim-private.svg")]
+    [InlineData("_USERS/user-folder/own-private.svg")]
+    [InlineData("_users/USER-FOLDER/own-private.svg")]
+    [InlineData("mediafields/article/item-id/file.svg")]
+    [InlineData("MediaFields/article/item-id/file.svg")]
+    [InlineData("MEDIAFIELDS/temp/other-user-folder/file.svg")]
+    public async Task HandleAsync_OwnMediaOnlyWithOtherOrMisCasedReservedFolder_Fails(string resource)
+    {
+        // Arrange
+        var handler = CreateHandler();
+        var context = PermissionHandlerHelper.CreateTestAuthorizationHandlerContext(
+            MediaPermissions.ManageMediaFolder,
+            [MediaPermissions.ManageOwnMedia.Name],
+            authenticated: true,
+            resource);
+
+        // Act
+        await handler.HandleAsync(context);
+
+        // Assert
+        Assert.False(context.HasSucceeded);
+    }
+
+    [Theory]
+    [InlineData("_users/user-folder/own-private.svg")]
+    [InlineData("_users/user-folder/new-folder/new-file.svg")]
+    [InlineData("_users")]
+    [InlineData("_USERS")]
+    public async Task HandleAsync_OwnMediaOnlyWithOwnFolder_Succeeds(string resource)
+    {
+        // Arrange
+        var handler = CreateHandler();
+        var context = PermissionHandlerHelper.CreateTestAuthorizationHandlerContext(
+            MediaPermissions.ManageMediaFolder,
+            [MediaPermissions.ManageOwnMedia.Name],
+            authenticated: true,
+            resource);
+
+        // Act
+        await handler.HandleAsync(context);
+
+        // Assert
+        Assert.True(context.HasSucceeded);
+    }
+
+    [Theory]
+    [InlineData("_USERS/other-user-folder/victim-private.svg")]
+    [InlineData("_users/USER-FOLDER/own-private.svg")]
+    public async Task HandleAsync_OthersMediaWithMisCasedUsersFolder_Succeeds(string resource)
+    {
+        // Arrange
+        var handler = CreateHandler();
+        var context = PermissionHandlerHelper.CreateTestAuthorizationHandlerContext(
+            MediaPermissions.ManageMediaFolder,
+            [MediaPermissions.ManageOthersMedia.Name],
+            authenticated: true,
+            resource);
+
+        // Act
+        await handler.HandleAsync(context);
+
+        // Assert
+        Assert.True(context.HasSucceeded);
+    }
+
+    [Theory]
+    [InlineData("mediafields/article/item-id/file.svg")]
+    [InlineData("MediaFields/article/item-id/file.svg")]
+    public async Task HandleAsync_AttachedMediaFieldsPermissionWithMisCasedFolder_Succeeds(string resource)
+    {
+        // Arrange
+        var handler = CreateHandler();
+        var context = PermissionHandlerHelper.CreateTestAuthorizationHandlerContext(
+            MediaPermissions.ManageMediaFolder,
+            [MediaPermissions.ManageAttachedMediaFieldsFolder.Name],
+            authenticated: true,
+            resource);
 
         // Act
         await handler.HandleAsync(context);

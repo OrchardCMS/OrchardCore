@@ -10,11 +10,11 @@ A deployment plan is an ordered list of deployment steps. Each step contributes 
 
 To create and execute a plan:
 
-1. In the admin, go to **Tools** > **Deployments** > **Plans**.
-2. Select **Add Deployment Plan**, enter a name, and save the plan.
-3. Open the plan and select **Add Step**.
+1. In the admin, go to **Tools → Deployments → Plans**.
+2. Select **Add deployment plan**, enter a name, and save the plan.
+3. Open the plan and select **Add step**.
 4. Configure each step and arrange the steps in the order in which they should be added to the package.
-5. Select **Execute**, then select **File Download** to generate and download a `.zip` package.
+5. Select **Execute**, then select **File download** to generate and download a `.zip` package.
 
 The Deployment module provides these general-purpose steps:
 
@@ -30,15 +30,15 @@ The Deployment module provides these general-purpose steps:
 
 ## Import a package
 
-In the admin, go to **Tools** > **Deployments** and use one of these options:
+In the admin, go to **Tools → Deployments** and use one of these options:
 
-- **Package Import** accepts a `.zip` deployment package or a `.json` recipe file.
-- **JSON Import** accepts recipe JSON entered directly in the editor.
+- **Package import** accepts a `.zip` deployment package or a `.json` recipe file.
+- **JSON import** accepts recipe JSON entered directly in the editor.
 
 Importing a package executes its recipe immediately. The steps run in the order in which they appear in `Recipe.json`.
 
 !!! warning
-    Import only packages and JSON from trusted sources. Recipe steps can change site configuration, features, content definitions, and content. The **Import Data** permission is security-critical and should be granted only to trusted roles.
+    Import only packages and JSON from trusted sources. Recipe steps can change site configuration, features, content definitions, and content. The **Import data** permission is security-critical and should be granted only to trusted roles.
 
 ## Create deployment plans from a recipe
 
@@ -86,16 +86,27 @@ Administrators receive these permissions by default.
 
 ## Extending deployment
 
-A module can provide a custom deployment step by implementing an `IDeploymentSource`, deriving its step model from `DeploymentStep`, and optionally adding a display driver for its editor. Register the components together:
+A module can provide a custom deployment step by implementing an `IDeploymentSource`, deriving its step model from `DeploymentStep` and implementing `IDeploymentStepDescriptor`, and optionally adding a display driver for its editor. Register the components together:
 
 ```csharp
 services.AddDeployment<MyDeploymentSource, MyDeploymentStep, MyDeploymentStepDisplayDriver>();
 ```
 
-The step model sets its `Name`, `Category`, and `Title` in its parameterless constructor. Create the category and the title with `LocalizationSource`, specifying the step type as their localization context:
+The step model declares the static `Name`, `Category` and `Title` members of `IDeploymentStepDescriptor`, and inherits its `Id` from `DeploymentStep`. The name identifies the step, for example as the name of the recipe step it exports. The category and the title are `LocalizationSource` instances that are translated when they are shown. The title is optional and is `null` by default:
 
-- The category groups the step in the list of steps that can be added to a plan.
-- The title is the display name of the step. It is shown as the heading of the step's add and edit screens, and in their breadcrumb, so the screens do not need an `<h5>` of their own.
+- The category groups the step in the list of steps that can be added to a plan. Use a category of `CommonLocalizationSources` when the steps of several modules share it, such as `CommonLocalizationSources.ContentManagement`, `Security`, or `Search`, so that the step is listed with the other steps of the same category and the category is translated once. A category used only by the steps of one module, such as "Workflows", is declared in the module's class.
+- The title is the display name of the step. It is shown as the heading of the step's add and edit screens, and in their breadcrumb, so the screens do not need an `<h5>` of their own. Declare it in the class of the module's localization sources.
+
+```csharp
+using OrchardCore.Localization;
+
+namespace MyModule;
+
+internal static class MyModuleLocalizationSources
+{
+    public static readonly LocalizationSource ExportMyData = LocalizationSource.Create("Export My Data", typeof(MyModuleLocalizationSources));
+}
+```
 
 ```csharp
 using OrchardCore.Deployment;
@@ -103,21 +114,17 @@ using OrchardCore.Localization;
 
 namespace MyModule.Deployment;
 
-public sealed class MyDeploymentStep : DeploymentStep
+public sealed class MyDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<MyDeploymentStep>("Content Management");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<MyDeploymentStep>("Export My Data");
+    public static string Name => "MyStep";
 
-    public MyDeploymentStep()
-    {
-        Name = "MyStep";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
+
+    public static LocalizationSource Title => MyModuleLocalizationSources.ExportMyData;
 }
 ```
 
-The immutable sources are stored in static readonly fields to avoid allocating them for every step instance. They can be shared across tenants and cultures because the category and the title are translated only when they are shown with `IStringLocalizerFactory.Localize()`. The translation uses the source type as the context, for example `MyModule.Deployment.MyDeploymentStep`, so a PO file entry for them uses `msgctxt "MyModule.Deployment.MyDeploymentStep"`. These sources are not persisted with the deployment plan; the step factory assigns them to fresh instances. See [Deferring localization](../Localize/README.md#deferring-localization-with-localizationsource).
+The members are static, so the steps can be listed and grouped without creating them, and the sources are not allocated for every step instance. They can be shared across tenants and cultures because they are translated only when they are shown with `IStringLocalizerFactory.Localize()`. The translation uses the class that declares the source as the context, so a PO file entry for the title above uses `msgctxt "MyModule.MyModuleLocalizationSources"`, and the categories use `msgctxt "OrchardCore.Localization.CommonLocalizationSources"`. The name, category and title are not persisted with the deployment plan, because static members are never serialized. See [Deferring localization with LocalizationSource](../Localize/README.md#deferring-localization-with-localizationsource).
 
 The source processes the configured step and adds recipe steps or files to the `DeploymentPlanResult`. Register a custom execution destination by implementing `IDeploymentTargetProvider`.
 
@@ -128,3 +135,23 @@ To send packages directly to another Orchard Core site, see [Remote Deployment](
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wBWa28iHWHI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2c5pbXuJJb0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video moves configuration and content between sites with deployment.
+
+<!-- video:deployment-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FdvZOOeoi9A" title="Deployment: Move Configuration and Content Between Sites" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video chooses what to export with a deployment plan.
+
+<!-- video:deployment-plans -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/IdScRa614tg" title="Deployment Plans: Choose What to Export" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video imports a package or JSON into a site.
+
+<!-- video:deployment-import -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8NVMg07NQwU" title="Import: Package and JSON Import" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a deployment step.
+
+<!-- video:deployment-step-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/gVsqRULJGHc" title="Write a Deployment Step" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

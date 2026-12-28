@@ -13,7 +13,8 @@ public sealed class GraphQLContentTypePartSettingsDriver : ContentTypePartDefini
 {
     private readonly GraphQLContentOptions _contentOptions;
 
-    public GraphQLContentTypePartSettingsDriver(IOptions<GraphQLContentOptions> optionsAccessor)
+    public GraphQLContentTypePartSettingsDriver(
+        IOptions<GraphQLContentOptions> optionsAccessor)
     {
         _contentOptions = optionsAccessor.Value;
     }
@@ -36,7 +37,7 @@ public sealed class GraphQLContentTypePartSettingsDriver : ContentTypePartDefini
                 await context.Updater.TryUpdateModelAsync(model, Prefix,
                     m => m.Settings);
             }
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(ContentTypesLocalizationSources.GraphQL, "50"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

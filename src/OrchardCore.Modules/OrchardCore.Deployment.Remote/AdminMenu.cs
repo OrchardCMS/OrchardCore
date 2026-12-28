@@ -14,36 +14,15 @@ public sealed class AdminMenu : AdminNavigationProvider
 
     protected override ValueTask BuildAsync(NavigationBuilder builder)
     {
-        if (NavigationHelper.UseLegacyFormat())
-        {
-            builder
-                .Add(S["Configuration"], configuration => configuration
-                    .Add(S["Import/Export"], import => import
-                        .Add(S["Remote Instances"], S["Remote Instances"].PrefixPosition(), remote => remote
-                            .Action("Index", "RemoteInstance", "OrchardCore.Deployment.Remote")
-                            .Permission(DeploymentPermissions.ManageRemoteInstances)
-                            .LocalNav()
-                        )
-                        .Add(S["Remote Clients"], S["Remote Clients"].PrefixPosition(), remote => remote
-                            .Action("Index", "RemoteClient", "OrchardCore.Deployment.Remote")
-                            .Permission(DeploymentPermissions.ManageRemoteClients)
-                            .LocalNav()
-                        )
-                    )
-                );
-
-            return ValueTask.CompletedTask;
-        }
-
         builder
             .Add(S["Tools"], tools => tools
                 .Add(S["Deployments"], import => import
-                    .Add(S["Remote Instances"], S["Remote Instances"].PrefixPosition(), remote => remote
+                    .Add(S["Remote instances"], S["Remote instances"].PrefixPosition(), remote => remote
                         .Action("Index", "RemoteInstance", "OrchardCore.Deployment.Remote")
                         .Permission(DeploymentPermissions.ManageRemoteInstances)
                         .LocalNav()
                     )
-                    .Add(S["Remote Clients"], S["Remote Clients"].PrefixPosition(), remote => remote
+                    .Add(S["Remote clients"], S["Remote clients"].PrefixPosition(), remote => remote
                         .Action("Index", "RemoteClient", "OrchardCore.Deployment.Remote")
                         .Permission(DeploymentPermissions.ManageRemoteClients)
                         .LocalNav()

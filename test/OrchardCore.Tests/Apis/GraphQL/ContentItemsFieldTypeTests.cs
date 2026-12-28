@@ -721,7 +721,7 @@ public class MultipleAliasIndexProvider : IIndexAliasProvider
             Alias = nameof(AnimalPart),
             Index = nameof(AnimalIndex),
             IndexType = typeof(AnimalIndex),
-        }
+        },
     ];
 
     public ValueTask<IEnumerable<IndexAlias>> GetAliasesAsync()
@@ -739,7 +739,7 @@ public class AnimalLocalizationAliasProvider : IIndexAliasProvider
             Alias = "animalPart",
             Index = nameof(AnimalLocalizationIndex),
             IndexType = typeof(AnimalLocalizationIndex),
-        }
+        },
     ];
 
     public ValueTask<IEnumerable<IndexAlias>> GetAliasesAsync()
@@ -769,7 +769,7 @@ public class MultipleIndexesIndexProvider : IIndexAliasProvider
             Alias = "animals.isScary",
             Index = $"IsScary",
             IndexType = typeof(AnimalTraitsIndex),
-        }
+        },
     ];
 
     public ValueTask<IEnumerable<IndexAlias>> GetAliasesAsync()

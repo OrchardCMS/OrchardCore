@@ -12,5 +12,10 @@ public interface IRecipeStepHandler
     /// Processes a recipe step.
     /// </summary>
     /// <param name="context">The context object representing the processed step.</param>
+    /// <remarks>
+    /// Set <see cref="RecipeExecutionContext.IsHandled"/> when this handler processes the step.
+    /// <see cref="NamedRecipeStepHandler"/> does this when the step name matches.
+    /// A step that no handler marks as handled is skipped, and a warning that names the step and the recipe is logged.
+    /// </remarks>
     Task ExecuteAsync(RecipeExecutionContext context);
 }

@@ -1,0 +1,109 @@
+@model SecretStoreViewModel
+@{
+    var isSingleSecret = !string.IsNullOrEmpty(Model.Name);
+    var destinationStores = Model.AvailableStores
+        .Where(store => !store.Equals(Model.SourceStore, StringComparison.OrdinalIgnoreCase))
+        .ToList();
+    var canMove = isSingleSecret || Model.ActiveCount > 0;
+}
+
+<zone Name="Title">
+    @if (isSingleSecret)
+    {
+        <breadcrumb name="SecretsMove" title="@T["Move '{0}' secret", Model.Name]">
+            <breadcrumb-item id="Secrets" action="Index" controller="Admin" area="OrchardCore.Secrets" permission="@SecretsPermissions.ViewSecrets.Name">@T["Secrets"]</breadcrumb-item>
+        </breadcrumb>
+    }
+    else
+    {
+        <breadcrumb name="SecretStores" title="@T["Secret stores"]" />
+    }
+</zone>
+
+<div asp-validation-summary="ModelOnly"></div>
+
+@if (!isSingleSecret)
+{
+    <form asp-action="Index" method="get" id="source-store-form">
+        <div class="ocat-wrapper" asp-validation-class-for="SourceStore">
+            <label for="source-store" class="ocat-label ocat-label-required">@T["Source store"]</label>
+            <div class="ocat-end">
+                <select id="source-store" name="sourceStore" class="form-select" data-submit-on-change>
+                    @foreach (var store in Model.AvailableStores)
+                    {
+                        <option value="@store" selected="@(store == Model.SourceStore)">@store</option>
+                    }
+                </select>
+                <span asp-validation-for="SourceStore"></span>
+                @if (Model.ActiveCount.HasValue)
+                {
+                    <span class="hint">@T["Total active secrets in the selected store: {0}", Model.ActiveCount.Value]</span>
+                }
+            </div>
+        </div>
+    </form>
+}
+
+@if (canMove)
+{
+    <form asp-action="Index" method="post" class="no-multisubmit">
+        <input asp-for="SourceStore" type="hidden" />
+        <input asp-for="Name" type="hidden" />
+
+        @await DisplayAsync(Model.Editor)
+
+        @if (destinationStores.Count > 0)
+        {
+            <div class="action-bar-bottom">
+                @if (isSingleSecret)
+                {
+                    <a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">@Localize(CommonLocalizationSources.Cancel)</a>
+                }
+                <button type="submit" class="btn btn-primary">@T["Move"]</button>
+            </div>
+        }
+    </form>
+}
+
+@if (Model.Results.Count > 0)
+{
+    <div class="ocat-wrapper">
+        <div class="ocat-end-offset">
+            <h5>@T["Results"]</h5>
+            <ul class="list-group">
+                @foreach (var result in Model.Results)
+                {
+                    <li class="list-group-item">
+                        <div class="d-flex flex-column flex-md-row">
+                            <div class="me-2">@result.Name</div>
+                            <div class="me-1">
+                                @if (result.Succeeded)
+                                {
+                                    <span class="badge text-bg-success fw-normal"><i class="fa-solid fa-check" aria-hidden="true"></i> @T["Moved"]</span>
+                                }
+                                else
+                                {
+                                    <span class="badge text-bg-danger fw-normal"><i class="fa-solid fa-xmark" aria-hidden="true"></i> @T["Failed: {0}", result.Failure]</span>
+                                }
+                            </div>
+                        </div>
+                        @if (!result.Succeeded)
+                        {
+                            <small class="text-muted">
+                                @(result.DestinationSaved ? T["A copy exists in the destination. Inspect both stores before retrying."] : T["The source was not deleted."])
+                            </small>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+}
+
+<script at="Foot">
+    document.querySelectorAll('[data-submit-on-change]').forEach(function (select) {
+        select.addEventListener('change', function () {
+            select.form.submit();
+        });
+    });
+</script>

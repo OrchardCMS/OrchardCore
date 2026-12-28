@@ -46,18 +46,18 @@ public static class DeleteFolderEndpoint
 
         if (string.IsNullOrEmpty(path))
         {
-            return httpContext.ApiBadRequestProblem(detail: localizer["Cannot delete root media folder"]);
+            return httpContext.ApiBadRequestProblem(detail: localizer["Cannot delete root media folder."]);
         }
 
         if (MediaEndpointHelpers.IsSpecialFolder(options.Value, attachedMediaFieldFileService, path))
         {
-            return httpContext.ApiBadRequestProblem(detail: localizer["Cannot delete a system folder"]);
+            return httpContext.ApiBadRequestProblem(detail: localizer["Cannot delete a system folder."]);
         }
 
         var mediaFolder = await mediaFileStore.GetDirectoryInfoAsync(path);
         if (mediaFolder != null && !mediaFolder.IsDirectory)
         {
-            return httpContext.ApiBadRequestProblem(detail: localizer["Cannot delete path because it is not a directory"]);
+            return httpContext.ApiBadRequestProblem(detail: localizer["Cannot delete path because it is not a directory."]);
         }
 
         if (await mediaFileStore.TryDeleteDirectoryAsync(path) == false)

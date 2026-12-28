@@ -6,15 +6,11 @@ namespace OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget;
 /// <summary>
 /// Adds content selected with export content to deployment plan target feature to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class ExportContentToDeploymentTargetDeploymentStep : DeploymentStep
+public class ExportContentToDeploymentTargetDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<ExportContentToDeploymentTargetDeploymentStep>("Content Management");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<ExportContentToDeploymentTargetDeploymentStep>("Export Content To Deployment Target");
+    public static string Name => nameof(ExportContentToDeploymentTargetDeploymentStep);
 
-    public ExportContentToDeploymentTargetDeploymentStep()
-    {
-        Name = nameof(ExportContentToDeploymentTargetDeploymentStep);
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
+
+    public static LocalizationSource Title => ContentsLocalizationSources.ExportContentToDeploymentTarget;
 }

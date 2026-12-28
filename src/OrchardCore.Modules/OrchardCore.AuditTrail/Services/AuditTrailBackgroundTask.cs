@@ -3,19 +3,20 @@ using Microsoft.Extensions.Logging;
 using OrchardCore.AuditTrail.Settings;
 using OrchardCore.BackgroundTasks;
 using OrchardCore.Entities;
+using OrchardCore.Localization;
 using OrchardCore.Modules;
 using OrchardCore.Settings;
 
 namespace OrchardCore.AuditTrail.Services;
 
 [BackgroundTask(
-    Title = "Audit Trail Events Purger",
     Schedule = "0 0 * * *",
     Description = "Regularly purges old Audit Trail events.",
     LockTimeout = 3_000, LockExpiration = 30_000)]
-
 public sealed class AuditTrailBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<AuditTrailBackgroundTask>("Audit Trail Events Purger");
+
     public async Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken)
     {
         var siteService = serviceProvider.GetRequiredService<ISiteService>();

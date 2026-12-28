@@ -6,13 +6,9 @@ namespace OrchardCore.Roles.Deployment;
 /// <summary>
 /// Adds roles to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllRolesDeploymentStep : DeploymentStep
+public class AllRolesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<AllRolesDeploymentStep>("Security");
+    public static string Name => "AllRoles";
 
-    public AllRolesDeploymentStep()
-    {
-        Name = "AllRoles";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Security;
 }

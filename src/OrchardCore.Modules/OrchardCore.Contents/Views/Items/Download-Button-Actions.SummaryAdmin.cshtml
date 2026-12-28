@@ -9,15 +9,15 @@
 <div class="dropdown-divider"></div>
 @if (hasDraft)
 {
-    <a asp-action="Display" asp-controller="Download" asp-area="OrchardCore.Contents" asp-route-contentItemId="@contentItem.ContentItemId" asp-route-returnUrl="@FullRequestPath" asp-route-latest="true" class="dropdown-item">@T["View Draft as JSON"]</a>
-    <a asp-action="Download" asp-controller="Download" asp-area="OrchardCore.Contents" asp-route-contentItemId="@contentItem.ContentItemId" asp-route-latest="@bool.TrueString" class="dropdown-item download-json-toggle-dropdown" data-url-af="UnsafeUrl">@T["Download Draft as JSON"]</a>
+    <a asp-action="Display" asp-controller="Download" asp-area="OrchardCore.Contents" asp-route-contentItemId="@contentItem.ContentItemId" asp-route-returnUrl="@FullRequestPath" asp-route-latest="true" class="dropdown-item">@T["View draft as JSON"]</a>
+    <a asp-action="Download" asp-controller="Download" asp-area="OrchardCore.Contents" asp-route-contentItemId="@contentItem.ContentItemId" asp-route-latest="@bool.TrueString" class="dropdown-item download-json-toggle-dropdown" data-url-af="UnsafeUrl">@T["Download draft as JSON"]</a>
 
     if (hasPublished)
     {
         <div class="dropdown-divider"></div>
 
-        <a asp-action="Display" asp-controller="Download" asp-area="OrchardCore.Contents" asp-route-contentItemId="@contentItem.ContentItemId" asp-route-returnUrl="@FullRequestPath" class="dropdown-item">@T["View Published as JSON"]</a>
-        <a asp-action="Download" asp-controller="Download" asp-area="OrchardCore.Contents" asp-route-contentItemId="@contentItem.ContentItemId" class="dropdown-item download-json-toggle-dropdown" data-url-af="UnsafeUrl">@T["Download Published as JSON"]</a>
+        <a asp-action="Display" asp-controller="Download" asp-area="OrchardCore.Contents" asp-route-contentItemId="@contentItem.ContentItemId" asp-route-returnUrl="@FullRequestPath" class="dropdown-item">@T["View published as JSON"]</a>
+        <a asp-action="Download" asp-controller="Download" asp-area="OrchardCore.Contents" asp-route-contentItemId="@contentItem.ContentItemId" class="dropdown-item download-json-toggle-dropdown" data-url-af="UnsafeUrl">@T["Download published as JSON"]</a>
     }
 }
 else

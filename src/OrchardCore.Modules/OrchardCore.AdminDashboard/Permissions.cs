@@ -5,8 +5,8 @@ namespace OrchardCore.AdminDashboard;
 
 public sealed class Permissions : IPermissionProvider
 {
-    public static readonly Permission ManageAdminDashboard = new("ManageAdminDashboard", LocalizationSource.Create<Permissions>("Manage the Admin Dashboard"));
-    public static readonly Permission AccessAdminDashboard = new("AccessAdminDashboard", LocalizationSource.Create<Permissions>("Access the Admin Dashboard"), new[] { ManageAdminDashboard });
+    public static readonly Permission ManageAdminDashboard = new("ManageAdminDashboard", LocalizationSource.Create<Permissions>("Manage the admin dashboard"));
+    public static readonly Permission AccessAdminDashboard = new("AccessAdminDashboard", LocalizationSource.Create<Permissions>("Access the admin dashboard"), new[] { ManageAdminDashboard });
 
     private readonly IEnumerable<Permission> _allPermissions =
     [

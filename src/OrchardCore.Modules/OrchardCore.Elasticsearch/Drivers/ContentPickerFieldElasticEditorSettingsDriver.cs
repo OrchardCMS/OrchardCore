@@ -2,6 +2,7 @@ using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Elasticsearch.Core;
 using OrchardCore.Indexing;
 using OrchardCore.Elasticsearch.Core.Models;
 
@@ -25,7 +26,7 @@ public sealed class ContentPickerFieldElasticEditorSettingsDriver : ContentPartF
             model.Index = settings.Index;
 
             model.Indices = (await _store.GetByProviderAsync(ElasticsearchConstants.ProviderName)).Select(x => x.IndexName).ToArray();
-        }).Location("Editor");
+        }).Location(l => l.Zone("Editor").Card(ElasticsearchLocalizationSources.Editor, "30"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)

@@ -1,0 +1,1094 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OrchardCore.ContentTypes\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.ContentTypes.AdminMenu"
+msgid "Content definition"
+msgstr ""
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.ContentTypes.AdminMenu"
+msgid "Content parts"
+msgstr ""
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.ContentTypes.AdminMenu"
+msgid "Design"
+msgstr ""
+
+#. Card name.
+#: ContentTypesLocalizationSources.cs
+msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
+msgid "Behavior"
+msgstr ""
+
+#. Card name.
+#: ContentTypesLocalizationSources.cs
+msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
+msgid "Content definitions"
+msgstr ""
+
+#. Card name.
+#: ContentTypesLocalizationSources.cs
+msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
+msgid "Fields"
+msgstr ""
+
+#. Card name.
+#: ContentTypesLocalizationSources.cs
+msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
+msgid "GraphQL"
+msgstr ""
+
+#. Card name.
+#: ContentTypesLocalizationSources.cs
+msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
+msgid "Parts"
+msgstr ""
+
+#: ContentTypesLocalizationSources.cs
+msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
+msgid "Replace content definitions"
+msgstr ""
+
+#: ContentTypesLocalizationSources.cs
+msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
+msgid "Update content definitions"
+msgstr ""
+
+#. Format arguments: {0}: partViewModel.DisplayName, typeViewModel.DisplayName
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "\"{0}\" has been removed."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "A field with the same display name already exists."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "A field with the same technical name already exists."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "A part with the same display name already exists."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "A part with the same technical name already exists."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "A type with the same display name already exists."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "A type with the same technical name already exists."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "Content type updated successfully."
+msgstr ""
+
+#. Format arguments: {0}: viewModel.DisplayName
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "Display name changed to {0}."
+msgstr ""
+
+#. Format arguments: {0}: partViewModel.Name
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The \"{0}\" content part has been created."
+msgstr ""
+
+#. Format arguments: {0}: typeViewModel.DisplayName
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The \"{0}\" content type has been created."
+msgstr ""
+
+#. Format arguments: {0}: field.DisplayName()
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The \"{0}\" field has been removed."
+msgstr ""
+
+#. Format arguments: {0}: field.DisplayName()
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The \"{0}\" field settings have been saved."
+msgstr ""
+
+#. Format arguments: {0}: partToAdd, partToConfigure.DisplayName
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The \"{0}\" part has been added."
+msgstr ""
+
+#. Format arguments: {0}: name
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The \"{0}\" part has been removed."
+msgstr ""
+
+#. Format arguments: {0}: part.DisplayName()
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The \"{0}\" part settings have been saved."
+msgstr ""
+
+#. Format arguments: {0}: count; {1}: string.Join(", ", partsToAdd)
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The \"{1}\" part has been added."
+msgid_plural "The following parts have been added: {1}."
+msgstr[0] ""
+msgstr[1] ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The content part could not be created."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The display name can't be empty."
+msgstr ""
+
+#. Format arguments: {0}: viewModel.DisplayName
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The field \"{0}\" has been added."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The selected part is no longer available."
+msgstr ""
+
+#. Format arguments: {0}: contentPartDefinition.Name
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The settings of \"{0}\" have been saved."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The technical name can't be empty."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The technical name contains invalid characters."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The technical name is reserved for internal use."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The technical name must start with a letter."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "There are no fields."
+msgstr ""
+
+#: Editors/ContentTypeSettingsDisplayDriver.cs
+msgctxt "OrchardCore.ContentTypes.Editors.ContentTypeSettingsDisplayDriver"
+msgid "The stereotype should be alphanumeric."
+msgstr ""
+
+#: Editors/DefaultContentTypeDisplayDriver.cs
+msgctxt "OrchardCore.ContentTypes.Editors.DefaultContentTypeDisplayDriver"
+msgid "The content type name can't be empty."
+msgstr ""
+
+#. Format arguments: {0}: part.Name
+#: RecipeSteps/ContentDefinitionStep.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.RecipeSteps.ContentDefinitionStep"
+msgid "Unable to add content-field to the '{0}' content-part. The part name cannot be null or empty."
+msgstr ""
+
+#. Format arguments: {0}: type.Name
+#: RecipeSteps/ContentDefinitionStep.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.RecipeSteps.ContentDefinitionStep"
+msgid "Unable to add content-part to the '{0}' content-type. The part name cannot be null or empty."
+msgstr ""
+
+#. Format arguments: {0}: name
+#: Services/ContentDefinitionService.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Services.ContentDefinitionService"
+msgid "Cannot add part named '{0}'. It already exists."
+msgstr ""
+
+#: Views/AddFieldGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.AddFieldGeneral.Edit"
+msgid "Display name"
+msgstr ""
+
+#: Views/AddFieldGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.AddFieldGeneral.Edit"
+msgid "Field type"
+msgstr ""
+
+#: Views/AddFieldGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.AddFieldGeneral.Edit"
+msgid "Name of the field as it will be displayed in screens."
+msgstr ""
+
+#: Views/AddFieldGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.AddFieldGeneral.Edit"
+msgid "Technical name"
+msgstr ""
+
+#: Views/AddFieldGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.AddFieldGeneral.Edit"
+msgid "Technical name of the field."
+msgstr ""
+
+#: Views/AddPartsSelection.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.AddPartsSelection.Edit"
+msgid "Add and configure"
+msgstr ""
+
+#: Views/AddPartsSelection.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.AddPartsSelection.Edit"
+msgid "Choose the parts to add to this content type."
+msgstr ""
+
+#: Views/AddReusablePartGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.AddReusablePartGeneral.Edit"
+msgid "Description"
+msgstr ""
+
+#: Views/AddReusablePartGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.AddReusablePartGeneral.Edit"
+msgid "Description of the reusable part."
+msgstr ""
+
+#: Views/AddReusablePartGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.AddReusablePartGeneral.Edit"
+msgid "Display name"
+msgstr ""
+
+#: Views/AddReusablePartGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.AddReusablePartGeneral.Edit"
+msgid "Name of the reusable part as it will be displayed in screens."
+msgstr ""
+
+#: Views/AddReusablePartGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.AddReusablePartGeneral.Edit"
+msgid "Technical name"
+msgstr ""
+
+#: Views/AddReusablePartGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.AddReusablePartGeneral.Edit"
+msgid "Technical name of the reusable part."
+msgstr ""
+
+#. Format arguments: {0}: localizedPartName
+#: Views/Admin/AddFieldTo.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.Admin.AddFieldTo"
+msgid "Add new field to \"{0}\""
+msgstr ""
+
+#: Views/Admin/AddFieldTo.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.AddFieldTo"
+msgid "Content parts"
+msgstr ""
+
+#. Format arguments: {0}: localizedPartName
+#: Views/Admin/AddFieldTo.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.Admin.AddFieldTo"
+msgid "Edit content part - {0}"
+msgstr ""
+
+#. Format arguments: {0}: D[typeDefinition.DisplayName, "Content Types"]
+#: Views/Admin/AddFieldTo.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.Admin.AddFieldTo"
+msgid "Edit content type - {0}"
+msgstr ""
+
+#: Views/Admin/AddFieldTo.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.AddFieldTo"
+msgid "Save and configure"
+msgstr ""
+
+#: Views/Admin/AddPartsTo.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.AddPartsTo"
+msgid "Add parts"
+msgstr ""
+
+#: Views/Admin/AddPartsTo.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.AddPartsTo"
+msgid "Add selected parts"
+msgstr ""
+
+#. Format arguments: {0}: localizedTypeName
+#: Views/Admin/AddPartsTo.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.Admin.AddPartsTo"
+msgid "Edit content type - {0}"
+msgstr ""
+
+#: Views/Admin/AddReusablePartTo.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.AddReusablePartTo"
+msgid "Add named part"
+msgstr ""
+
+#. Format arguments: {0}: localizedTypeName
+#: Views/Admin/AddReusablePartTo.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.Admin.AddReusablePartTo"
+msgid "Edit content type - {0}"
+msgstr ""
+
+#: Views/Admin/AddReusablePartTo.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.AddReusablePartTo"
+msgid "Save and configure"
+msgstr ""
+
+#: Views/Admin/AddReusablePartTo.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.AddReusablePartTo"
+msgid "There are no available named parts."
+msgstr ""
+
+#: Views/Admin/Create.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.Create"
+msgid "Create"
+msgstr ""
+
+#: Views/Admin/Create.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.Create"
+msgid "New content type"
+msgstr ""
+
+#: Views/Admin/CreatePart.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.CreatePart"
+msgid "Content parts"
+msgstr ""
+
+#: Views/Admin/CreatePart.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.CreatePart"
+msgid "Create"
+msgstr ""
+
+#: Views/Admin/CreatePart.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.CreatePart"
+msgid "New content part"
+msgstr ""
+
+#: Views/Admin/Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.Edit"
+msgid "Are you sure you want to delete this content type?"
+msgstr ""
+
+#. Format arguments: {0}: localizedTypeName
+#: Views/Admin/Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.Admin.Edit"
+msgid "Edit content type - {0}"
+msgstr ""
+
+#: Views/Admin/Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.Edit"
+msgid "System-defined types are integral components of the system and cannot be removed."
+msgstr ""
+
+#: Views/Admin/Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.Edit"
+msgid "and continue"
+msgstr ""
+
+#. Format arguments: {0}: localizedFieldName
+#: Views/Admin/EditField.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.Admin.EditField"
+msgid "\"{0}\" settings"
+msgstr ""
+
+#: Views/Admin/EditField.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.EditField"
+msgid "Content parts"
+msgstr ""
+
+#. Format arguments: {0}: localizedPartName
+#: Views/Admin/EditField.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.Admin.EditField"
+msgid "Edit content part - {0}"
+msgstr ""
+
+#. Format arguments: {0}: D[typeDefinition.DisplayName, "Content Types"]
+#: Views/Admin/EditField.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.Admin.EditField"
+msgid "Edit content type - {0}"
+msgstr ""
+
+#: Views/Admin/EditPart.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.EditPart"
+msgid "Are you sure you want to delete this content part?"
+msgstr ""
+
+#: Views/Admin/EditPart.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.EditPart"
+msgid "Content parts"
+msgstr ""
+
+#. Format arguments: {0}: localizedPartName
+#: Views/Admin/EditPart.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.Admin.EditPart"
+msgid "Edit content part - {0}"
+msgstr ""
+
+#. Format arguments: {0}: localizedTypeName
+#: Views/Admin/EditTypePart.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.Admin.EditTypePart"
+msgid "Edit content type - {0}"
+msgstr ""
+
+#. Format arguments: {0}: localizedDisplayName
+#: Views/Admin/EditTypePart.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.Admin.EditTypePart"
+msgid "Edit part - {0}"
+msgstr ""
+
+#. Format arguments: {0}: Url.Action("EditPart", new { id = typePart.PartDefinition.Name })
+#: Views/Admin/EditTypePart.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.Admin.EditTypePart"
+msgid "Some part settings common to all types can also be defined at the <a href=\"{0}\">part definition</a> level."
+msgstr ""
+
+#: Views/Admin/List.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.List"
+msgid "<strong>Nothing here!</strong> There are no content types for the moment."
+msgstr ""
+
+#: Views/Admin/List.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.List"
+msgid "Create new type"
+msgstr ""
+
+#: Views/Admin/List.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.List"
+msgid "Display name"
+msgstr ""
+
+#: Views/Admin/List.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.List"
+msgid "Technical name"
+msgstr ""
+
+#: Views/Admin/List.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.List"
+msgid "Your search returned no results."
+msgstr ""
+
+#: Views/Admin/ListParts.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.ListParts"
+msgid "<strong>Nothing here!</strong> There are no content parts for the moment."
+msgstr ""
+
+#: Views/Admin/ListParts.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.ListParts"
+msgid "Content parts"
+msgstr ""
+
+#: Views/Admin/ListParts.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.ListParts"
+msgid "Create new part"
+msgstr ""
+
+#: Views/Admin/ListParts.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.ListParts"
+msgid "Display name"
+msgstr ""
+
+#: Views/Admin/ListParts.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Admin.ListParts"
+msgid "Your search returned no results."
+msgstr ""
+
+#: Views/ContentPartEntry.Buttons.SummaryAdmin.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartEntry.Buttons.SummaryAdmin"
+msgid "Are you sure you want to delete this content part?"
+msgstr ""
+
+#: Views/ContentPartFieldGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartFieldGeneral.Edit"
+msgid "Display name"
+msgstr ""
+
+#: Views/ContentPartFieldGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartFieldGeneral.Edit"
+msgid "Name of the field as it will be displayed in screens."
+msgstr ""
+
+#: Views/ContentPartFieldGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartFieldGeneral.Edit"
+msgid "Technical name"
+msgstr ""
+
+#: Views/ContentPartFieldGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartFieldGeneral.Edit"
+msgid "Technical name of the field."
+msgstr ""
+
+#: Views/ContentPartFieldGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartFieldGeneral.Edit"
+msgid "What type of display mode should be used?"
+msgstr ""
+
+#: Views/ContentPartFieldGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartFieldGeneral.Edit"
+msgid "What type of editor should be used?"
+msgstr ""
+
+#: Views/ContentPartFields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartFields.Edit"
+msgid "Add field"
+msgstr ""
+
+#: Views/ContentPartFields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartFields.Edit"
+msgid "System-defined fields are integral components of the system and cannot be removed."
+msgstr ""
+
+#: Views/ContentPartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartSettings.Edit"
+msgid "Attachable"
+msgstr ""
+
+#: Views/ContentPartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartSettings.Edit"
+msgid "Check to allow this part to be attached multiple times."
+msgstr ""
+
+#: Views/ContentPartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartSettings.Edit"
+msgid "Check to allow this part to be attached to other content types."
+msgstr ""
+
+#: Views/ContentPartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartSettings.Edit"
+msgid "Description"
+msgstr ""
+
+#: Views/ContentPartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartSettings.Edit"
+msgid "Display name"
+msgstr ""
+
+#: Views/ContentPartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartSettings.Edit"
+msgid "Name of the part as it will be displayed in screens. Leave empty to use defaults."
+msgstr ""
+
+#: Views/ContentPartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartSettings.Edit"
+msgid "Optionally provide a description for this part."
+msgstr ""
+
+#: Views/ContentPartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartSettings.Edit"
+msgid "Reusable"
+msgstr ""
+
+#: Views/ContentPartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartSettings.Edit"
+msgid "Technical name"
+msgstr ""
+
+#: Views/ContentPartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentPartSettings.Edit"
+msgid "Technical name of the part."
+msgstr ""
+
+#: Views/ContentType.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentType.Edit"
+msgid "Display name"
+msgstr ""
+
+#: Views/ContentType.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentType.Edit"
+msgid "Name of the type as it will be displayed on screens."
+msgstr ""
+
+#: Views/ContentType.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentType.Edit"
+msgid "Technical name"
+msgstr ""
+
+#: Views/ContentType.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentType.Edit"
+msgid "Technical name of the type."
+msgstr ""
+
+#: Views/ContentTypeEntry.Buttons.SummaryAdmin.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeEntry.Buttons.SummaryAdmin"
+msgid "Are you sure you want to delete this content type?"
+msgstr ""
+
+#. Format arguments: {0}: localizedDisplayName
+#: Views/ContentTypeEntry.Buttons.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeEntry.Buttons.SummaryAdmin"
+msgid "Create new {0}"
+msgstr ""
+
+#: Views/ContentTypeEntry.Buttons.SummaryAdmin.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeEntry.Buttons.SummaryAdmin"
+msgid "List items"
+msgstr ""
+
+#: Views/ContentTypeEntry.Buttons.SummaryAdmin.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeEntry.Buttons.SummaryAdmin"
+msgid "System-defined types are integral components of the system and cannot be removed."
+msgstr ""
+
+#: Views/ContentTypeEntry.DefaultTags.SummaryAdmin.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeEntry.DefaultTags.SummaryAdmin"
+msgid "Stereotype"
+msgstr ""
+
+#: Views/ContentTypeEntry.DefaultTags.SummaryAdmin.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeEntry.DefaultTags.SummaryAdmin"
+msgid "Technical name"
+msgstr ""
+
+#: Views/ContentTypeFields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeFields.Edit"
+msgid "Add field"
+msgstr ""
+
+#: Views/ContentTypeFields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeFields.Edit"
+msgid "Display mode"
+msgstr ""
+
+#: Views/ContentTypeFields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeFields.Edit"
+msgid "Editor"
+msgstr ""
+
+#: Views/ContentTypeFields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeFields.Edit"
+msgid "System-defined fields are integral components of the system and cannot be removed."
+msgstr ""
+
+#: Views/ContentTypePartGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypePartGeneral.Edit"
+msgid "Description"
+msgstr ""
+
+#: Views/ContentTypePartGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypePartGeneral.Edit"
+msgid "Display name"
+msgstr ""
+
+#: Views/ContentTypePartGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypePartGeneral.Edit"
+msgid "Name of the part as it will be displayed in screens."
+msgstr ""
+
+#: Views/ContentTypePartGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypePartGeneral.Edit"
+msgid "The description of the part as it will be displayed in screens."
+msgstr ""
+
+#: Views/ContentTypePartGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypePartGeneral.Edit"
+msgid "What type of display mode should be used?"
+msgstr ""
+
+#: Views/ContentTypePartGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypePartGeneral.Edit"
+msgid "What type of editor should be used?"
+msgstr ""
+
+#: Views/ContentTypeParts.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeParts.Edit"
+msgid "Add named part"
+msgstr ""
+
+#: Views/ContentTypeParts.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeParts.Edit"
+msgid "Add parts"
+msgstr ""
+
+#: Views/ContentTypeParts.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeParts.Edit"
+msgid "Contains the fields for the current type."
+msgstr ""
+
+#: Views/ContentTypeParts.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeParts.Edit"
+msgid "Display mode"
+msgstr ""
+
+#: Views/ContentTypeParts.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeParts.Edit"
+msgid "Editor"
+msgstr ""
+
+#: Views/ContentTypeParts.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeParts.Edit"
+msgid "System-defined parts are integral components of the system and cannot be removed."
+msgstr ""
+
+#: Views/ContentTypeSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettings.Edit"
+msgid "(Optional) Category for grouping content types in content type pickers. e.g., Common, Media, Layout, ..."
+msgstr ""
+
+#: Views/ContentTypeSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettings.Edit"
+msgid "(Optional) Path to thumbnail image for content type pickers."
+msgstr ""
+
+#: Views/ContentTypeSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettings.Edit"
+msgid "(Optional) The stereotype of the content type. e.g., Widget, MenuItem, ..."
+msgstr ""
+
+#: Views/ContentTypeSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettings.Edit"
+msgid "(Optional) description of the content type"
+msgstr ""
+
+#: Views/ContentTypeSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettings.Edit"
+msgid "Category"
+msgstr ""
+
+#: Views/ContentTypeSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettings.Edit"
+msgid "Description"
+msgstr ""
+
+#: Views/ContentTypeSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettings.Edit"
+msgid "Stereotype"
+msgstr ""
+
+#: Views/ContentTypeSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettings.Edit"
+msgid "Thumbnail"
+msgstr ""
+
+#: Views/ContentTypeSettingsBehavior.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettingsBehavior.Edit"
+msgid "Creatable"
+msgstr ""
+
+#: Views/ContentTypeSettingsBehavior.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettingsBehavior.Edit"
+msgid "Determines if an instance of this content type can be created through the UI."
+msgstr ""
+
+#: Views/ContentTypeSettingsBehavior.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettingsBehavior.Edit"
+msgid "Determines if an instance of this content type can be listed through the UI."
+msgstr ""
+
+#: Views/ContentTypeSettingsBehavior.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettingsBehavior.Edit"
+msgid "Determines if this content type can have custom permissions."
+msgstr ""
+
+#: Views/ContentTypeSettingsBehavior.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettingsBehavior.Edit"
+msgid "Determines if this content type supports draft versions."
+msgstr ""
+
+#: Views/ContentTypeSettingsBehavior.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettingsBehavior.Edit"
+msgid "Determines if this content type supports versioning."
+msgstr ""
+
+#: Views/ContentTypeSettingsBehavior.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettingsBehavior.Edit"
+msgid "Draftable"
+msgstr ""
+
+#: Views/ContentTypeSettingsBehavior.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettingsBehavior.Edit"
+msgid "Listable"
+msgstr ""
+
+#: Views/ContentTypeSettingsBehavior.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettingsBehavior.Edit"
+msgid "Securable"
+msgstr ""
+
+#: Views/ContentTypeSettingsBehavior.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettingsBehavior.Edit"
+msgid "Versionable"
+msgstr ""
+
+#: Views/CreatePartGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.CreatePartGeneral.Edit"
+msgid "Use no spaces or special characters. For example, \"MyCustomPart\"."
+msgstr ""
+
+#: Views/CreateTypeGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.CreateTypeGeneral.Edit"
+msgid "Display name"
+msgstr ""
+
+#: Views/CreateTypeGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.CreateTypeGeneral.Edit"
+msgid "Name of the type as it will be displayed on screens."
+msgstr ""
+
+#: Views/CreateTypeGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.CreateTypeGeneral.Edit"
+msgid "Technical name"
+msgstr ""
+
+#: Views/CreateTypeGeneral.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.CreateTypeGeneral.Edit"
+msgid "Technical name of the type."
+msgstr ""
+
+#: Views/GraphQLContentTypePartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypePartSettings.Edit"
+msgid "Check to collapse fields in the GraphQL schema."
+msgstr ""
+
+#: Views/GraphQLContentTypePartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypePartSettings.Edit"
+msgid "Check to hide the part from the GraphQL schema."
+msgstr ""
+
+#: Views/GraphQLContentTypePartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypePartSettings.Edit"
+msgid "Check to prevent field name collisions in the GraphQL schema when they are collapsed."
+msgstr ""
+
+#: Views/GraphQLContentTypePartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypePartSettings.Edit"
+msgid "Collapse"
+msgstr ""
+
+#: Views/GraphQLContentTypePartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypePartSettings.Edit"
+msgid "Hide"
+msgstr ""
+
+#: Views/GraphQLContentTypePartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypePartSettings.Edit"
+msgid "NB. This setting is collapsed by default and cannot be overwritten."
+msgstr ""
+
+#: Views/GraphQLContentTypePartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypePartSettings.Edit"
+msgid "Prevent field name collision"
+msgstr ""
+
+#: Views/GraphQLContentTypePartSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypePartSettings.Edit"
+msgid "Setting is hidden by default, and cannot be overwritten."
+msgstr ""
+
+#: Views/GraphQLContentTypeSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypeSettings.Edit"
+msgid "Check to hide the type from the GraphQL schema."
+msgstr ""
+
+#: Views/GraphQLContentTypeSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypeSettings.Edit"
+msgid "Hide"
+msgstr ""
+
+#: Views/GraphQLContentTypeSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypeSettings.Edit"
+msgid "Setting is hidden by default, and cannot be overwritten."
+msgstr ""
+
+#: Views/Items/ContentDefinitionDeploymentStep.Fields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ContentDefinitionDeploymentStep.Fields.Edit"
+msgid "Content parts"
+msgstr ""
+
+#: Views/Items/ContentDefinitionDeploymentStep.Fields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ContentDefinitionDeploymentStep.Fields.Edit"
+msgid "Include all content types and parts definitions."
+msgstr ""
+
+#: Views/Items/ContentDefinitionDeploymentStep.Fields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ContentDefinitionDeploymentStep.Fields.Edit"
+msgid "The content parts to add as part of the plan."
+msgstr ""
+
+#: Views/Items/ContentDefinitionDeploymentStep.Fields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ContentDefinitionDeploymentStep.Fields.Edit"
+msgid "The content types to add as part of the plan."
+msgstr ""
+
+#: Views/Items/ContentDefinitionDeploymentStep.Fields.Summary.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ContentDefinitionDeploymentStep.Fields.Summary"
+msgid "Content definitions should be placed before any content steps."
+msgstr ""
+
+#: Views/Items/ContentDefinitionDeploymentStep.Fields.Summary.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ContentDefinitionDeploymentStep.Fields.Summary"
+msgid "Update content definitions"
+msgstr ""
+
+#: Views/Items/ContentDefinitionDeploymentStep.Fields.Thumbnail.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ContentDefinitionDeploymentStep.Fields.Thumbnail"
+msgid "Exports specified content type and part definitions for updating."
+msgstr ""
+
+#: Views/Items/ContentDefinitionDeploymentStep.Fields.Thumbnail.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ContentDefinitionDeploymentStep.Fields.Thumbnail"
+msgid "Update content definitions"
+msgstr ""
+
+#: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.DeleteContentDefinitionDeploymentStep.Fields.Edit"
+msgid "A comma-separated list of content part definitions to delete."
+msgstr ""
+
+#: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.DeleteContentDefinitionDeploymentStep.Fields.Edit"
+msgid "A comma-separated list of content type definitions to delete."
+msgstr ""
+
+#: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.DeleteContentDefinitionDeploymentStep.Fields.Edit"
+msgid "Content part definitions"
+msgstr ""
+
+#: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.DeleteContentDefinitionDeploymentStep.Fields.Edit"
+msgid "Content type definitions"
+msgstr ""
+
+#: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Summary.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.DeleteContentDefinitionDeploymentStep.Fields.Summary"
+msgid "Delete content definitions"
+msgstr ""
+
+#: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Thumbnail.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.DeleteContentDefinitionDeploymentStep.Fields.Thumbnail"
+msgid "Delete content definitions"
+msgstr ""
+
+#: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Thumbnail.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.DeleteContentDefinitionDeploymentStep.Fields.Thumbnail"
+msgid "Exports specified content type and part definitions for deletion."
+msgstr ""
+
+#: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ReplaceContentDefinitionDeploymentStep.Fields.Edit"
+msgid "Content parts"
+msgstr ""
+
+#: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ReplaceContentDefinitionDeploymentStep.Fields.Edit"
+msgid "Include all content types and parts definitions."
+msgstr ""
+
+#: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ReplaceContentDefinitionDeploymentStep.Fields.Edit"
+msgid "The content parts to add as part of the plan."
+msgstr ""
+
+#: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ReplaceContentDefinitionDeploymentStep.Fields.Edit"
+msgid "The content types to add as part of the plan."
+msgstr ""
+
+#: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Summary.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ReplaceContentDefinitionDeploymentStep.Fields.Summary"
+msgid "Content definitions should be placed before any content steps."
+msgstr ""
+
+#: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Summary.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ReplaceContentDefinitionDeploymentStep.Fields.Summary"
+msgid "Replace content definitions"
+msgstr ""
+
+#: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Thumbnail.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ReplaceContentDefinitionDeploymentStep.Fields.Thumbnail"
+msgid "Exports specified content type and part definitions for replacement."
+msgstr ""
+
+#: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Thumbnail.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Items.ReplaceContentDefinitionDeploymentStep.Fields.Thumbnail"
+msgid "Replace content definitions"
+msgstr ""
+
+#: Views/Shared/DisplayTemplates/EditPartViewModel.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Shared.DisplayTemplates.EditPartViewModel"
+msgid "Are you sure you want to delete this content part?"
+msgstr ""
+
+#: Views/Shared/DisplayTemplates/EditTypeViewModel.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Shared.DisplayTemplates.EditTypeViewModel"
+msgid "Are you sure you want to delete this content type?"
+msgstr ""
+
+#. Format arguments: {0}: localizedDisplayName
+#: Views/Shared/DisplayTemplates/EditTypeViewModel.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentTypes.Views.Shared.DisplayTemplates.EditTypeViewModel"
+msgid "Create new {0}"
+msgstr ""
+
+#: Views/Shared/DisplayTemplates/EditTypeViewModel.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Shared.DisplayTemplates.EditTypeViewModel"
+msgid "List items"
+msgstr ""
+
+#: Views/Shared/DisplayTemplates/EditTypeViewModel.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Shared.DisplayTemplates.EditTypeViewModel"
+msgid "System-defined types are integral components of the system and cannot be removed."
+msgstr ""
+
+#: Views/Shared/DisplayTemplates/EditTypeViewModel.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.Shared.DisplayTemplates.EditTypeViewModel"
+msgid "Technical name"
+msgstr ""

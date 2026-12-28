@@ -210,7 +210,7 @@ public sealed class BagPartDisplayDriver : ContentPartDisplayDriver<BagPart>
             {
                 _logger.LogWarning("The Widget content item with id {ContentItemId} has no matching {ContentType} content type definition.", contentItem.ContentItemId, contentItem.ContentType);
 
-                await _notifier.WarningAsync(H["The Widget content item with id {0} has no matching {1} content type definition.", contentItem.ContentItemId, contentItem.ContentType]);
+                await _notifier.WarningAsync(H["The Widget content item with ID {0} has no matching {1} content type definition.", contentItem.ContentItemId, contentItem.ContentType]);
 
                 continue;
             }

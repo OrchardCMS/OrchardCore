@@ -49,7 +49,7 @@ public static class Scenes
         await scene.StartCaptureAsync();
 
         ILocator Row(string feature)
-            => scene.Page.Locator(".list-group-item").Filter(new() { Has = scene.Page.Locator($"#btn-enable-{feature}, #btn-disable-{feature}") }).First;
+            => scene.Page.Locator($".list-group-item[data-feature-id='{feature}']").First;
 
         await scene.StepAsync("features-1", async () =>
         {
@@ -58,8 +58,8 @@ public static class Scenes
 
         await scene.StepAsync("features-2", async () =>
         {
-            await scene.MoveToAsync(Row("OrchardCore_Secrets"), -200);
-            await scene.HighlightAsync(Row("OrchardCore_Secrets"), "The core feature");
+            await scene.MoveToAsync(Row("OrchardCore.Secrets"), -200);
+            await scene.HighlightAsync(Row("OrchardCore.Secrets"), "The core feature");
         });
 
         await scene.ClearHighlightsAsync();

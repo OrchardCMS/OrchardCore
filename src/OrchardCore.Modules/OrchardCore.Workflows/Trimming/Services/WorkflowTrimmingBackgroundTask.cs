@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using OrchardCore.BackgroundTasks;
 using OrchardCore.Documents;
+using OrchardCore.Localization;
 using OrchardCore.Modules;
 using OrchardCore.Settings;
 using OrchardCore.Workflows.Trimming.Models;
@@ -11,13 +12,14 @@ namespace OrchardCore.Workflows.Trimming.Services;
 
 [BackgroundTask(
     Schedule = "0 0 * * *",
-    Title = "Workflow Trimming Background Task",
     Description = "Regularly deletes old workflow instances.",
     LockTimeout = 3_000,
     LockExpiration = 30_000
 )]
 public class WorkflowTrimmingBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<WorkflowTrimmingBackgroundTask>("Workflow Trimming Background Task");
+
     public async Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken)
     {
         var siteService = serviceProvider.GetRequiredService<ISiteService>();

@@ -1,0 +1,302 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OrchardCore.Email\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Email.AdminMenu"
+msgid "Communication"
+msgstr ""
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Email.AdminMenu"
+msgid "Email"
+msgstr ""
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Email.AdminMenu"
+msgid "Email test"
+msgstr ""
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Email.AdminMenu"
+msgid "Testing"
+msgstr ""
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Email.AdminMenu"
+msgid "Tools"
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Email.Controllers.AdminController"
+msgid "Message sent successfully."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Email.Controllers.AdminController"
+msgid "The selected provider is invalid or no longer enabled."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Email.Controllers.AdminController"
+msgid "Unable to send the message using the selected provider."
+msgstr ""
+
+#. Card name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
+msgid "Addresses"
+msgstr ""
+
+#. Card name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
+msgid "Default provider"
+msgstr ""
+
+#. Card name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
+msgid "Message"
+msgstr ""
+
+#. Card name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
+msgid "Provider"
+msgstr ""
+
+#. Tab name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
+msgid "Providers"
+msgstr ""
+
+#: Views/Admin/Test.cshtml
+msgctxt "OrchardCore.Email.Views.Admin.Test"
+msgid "Email"
+msgstr ""
+
+#: Views/Admin/Test.cshtml
+msgctxt "OrchardCore.Email.Views.Admin.Test"
+msgid "No email providers are currently enabled. Please enable at least one email provider feature."
+msgstr ""
+
+#: Views/Admin/Test.cshtml
+msgctxt "OrchardCore.Email.Views.Admin.Test"
+msgid "Send"
+msgstr ""
+
+#: Views/EmailSettings.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.EmailSettings.Edit"
+msgid "Default provider"
+msgstr ""
+
+#: Views/EmailSettings.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.EmailSettings.Edit"
+msgid "No email providers are currently enabled."
+msgstr ""
+
+#: Views/EmailTestAddresses.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.EmailTestAddresses.Edit"
+msgid "Bcc"
+msgstr ""
+
+#: Views/EmailTestAddresses.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.EmailTestAddresses.Edit"
+msgid "Cc"
+msgstr ""
+
+#: Views/EmailTestAddresses.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.EmailTestAddresses.Edit"
+msgid "Reply to"
+msgstr ""
+
+#: Views/EmailTestAddresses.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.EmailTestAddresses.Edit"
+msgid "Sender"
+msgstr ""
+
+#: Views/EmailTestAddresses.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.EmailTestAddresses.Edit"
+msgid "The sender is optional. It is useful when the email author is different from the email submitter."
+msgstr ""
+
+#: Views/EmailTestAddresses.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.EmailTestAddresses.Edit"
+msgid "To"
+msgstr ""
+
+#: Views/EmailTestMessage.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.EmailTestMessage.Edit"
+msgid "Body"
+msgstr ""
+
+#: Views/EmailTestMessage.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.EmailTestMessage.Edit"
+msgid "Subject"
+msgstr ""
+
+#: Views/EmailTestProvider.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.EmailTestProvider.Edit"
+msgid "Provider"
+msgstr ""
+
+#: Views/EmailTestProvider.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.EmailTestProvider.Edit"
+msgid "Select a provider"
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Design.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Design"
+msgid "Send Email"
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Edit"
+msgid "Bcc"
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Edit"
+msgid "Cc"
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Edit"
+msgid "From"
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Edit"
+msgid "Recipients"
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Edit"
+msgid "ReplyTo"
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Edit"
+msgid "Sender"
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Edit"
+msgid "The \"reply to\" email address. Required if you want email replies to be sent to a different address than the \"From\" address. With Liquid support."
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Edit"
+msgid "The author's email address that defines who the email is from. Leave blank to use the configured email address. With Liquid support."
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Edit"
+msgid "The comma-separated list of blind copy email addresses. With Liquid support."
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Edit"
+msgid "The comma-separated list of carbon copy email addresses. With Liquid support."
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Edit"
+msgid "The comma-separated list of recipient email addresses. With Liquid support."
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Edit"
+msgid "The sender's email address. Required if not the same as the \"From\" email address. With Liquid support."
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Thumbnail.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Thumbnail"
+msgid "Send Email"
+msgstr ""
+
+#: Views/Items/EmailTask.Fields.Thumbnail.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Thumbnail"
+msgid "Send an email."
+msgstr ""
+
+#: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
+msgid "All"
+msgstr ""
+
+#: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
+msgid "Format"
+msgstr ""
+
+#: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
+msgid "HTML"
+msgstr ""
+
+#: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
+msgid "HTML body"
+msgstr ""
+
+#: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
+msgid "Subject"
+msgstr ""
+
+#: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
+msgid "Text"
+msgstr ""
+
+#: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
+msgid "Text body"
+msgstr ""
+
+#: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
+msgid "The HTML body of the email message. With Liquid support."
+msgstr ""
+
+#: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
+msgid "The format of the email message."
+msgstr ""
+
+#: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
+msgid "The plain text body of the email message. With Liquid support."
+msgstr ""
+
+#: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
+msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
+msgid "The subject of the email message. With Liquid support."
+msgstr ""
+
+#: Workflows/Activities/EmailTask.cs
+msgctxt "OrchardCore.Email.Workflows.Activities.EmailTask"
+msgid "Email Task"
+msgstr ""
+
+#: Workflows/Activities/EmailTask.cs
+msgctxt "OrchardCore.Email.Workflows.Activities.EmailTask"
+msgid "Failed"
+msgstr ""
+
+#: Workflows/Activities/EmailTask.cs
+msgctxt "OrchardCore.Email.Workflows.Activities.EmailTask"
+msgid "The result of sending the email."
+msgstr ""
+
+#: ViewModels/EmailTestViewModel.cs
+msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
+msgid "Invalid email."
+msgstr ""

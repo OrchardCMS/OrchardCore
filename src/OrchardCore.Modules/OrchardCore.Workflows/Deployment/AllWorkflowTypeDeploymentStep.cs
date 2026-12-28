@@ -3,15 +3,11 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Workflows.Deployment;
 
-public class AllWorkflowTypeDeploymentStep : DeploymentStep
+public class AllWorkflowTypeDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<AllWorkflowTypeDeploymentStep>("Workflows");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<AllWorkflowTypeDeploymentStep>("All Workflow Types");
+    public static string Name => "AllWorkflowType";
 
-    public AllWorkflowTypeDeploymentStep()
-    {
-        Name = "AllWorkflowType";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => WorkflowsLocalizationSources.Workflows;
+
+    public static LocalizationSource Title => WorkflowsLocalizationSources.AllWorkflowTypes;
 }

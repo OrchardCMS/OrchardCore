@@ -1,12 +1,14 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.RateLimits.Controllers;
 using OrchardCore.RateLimits.Core;
 using OrchardCore.RateLimits.Models;
 using OrchardCore.RateLimits.ViewModels;
 using OrchardCore.RateLimits;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.RateLimits;
 
@@ -188,14 +190,16 @@ public class AdminControllerTests
         return new AdminController(
             CreateAuthorizationService().Object,
             Mock.Of<IDisplayManager<RateLimitLimiter>>(),
+            Mock.Of<IDisplayManager<RateLimitPolicyEditViewModel>>(),
+            Mock.Of<IUpdateModelAccessor>(),
             Mock.Of<INotifier>(),
             policyStore,
-            new ServiceCollection().BuildServiceProvider(),
             new EmptyEndpointDataSource(),
             Options.Create(new RateLimitsOptions()),
-            Mock.Of<IDisplayManager<RateLimitPolicy>>(),
+            Options.Create(new RateLimiterSourceOptions()),
             Mock.Of<IStringLocalizer<AdminController>>(),
-            Mock.Of<IHtmlLocalizer<AdminController>>())
+            Mock.Of<IHtmlLocalizer<AdminController>>(),
+            new NullStringLocalizerFactory())
         {
             ControllerContext = new ControllerContext
             {

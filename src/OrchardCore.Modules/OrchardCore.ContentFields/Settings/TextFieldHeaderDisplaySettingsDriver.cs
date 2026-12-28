@@ -16,7 +16,7 @@ public sealed class TextFieldHeaderDisplaySettingsDriver : ContentPartFieldDefin
             var settings = partFieldDefinition.GetSettings<TextFieldHeaderDisplaySettings>();
 
             model.Level = settings.Level;
-        }).Location("DisplayMode");
+        }).Location(l => l.Zone("DisplayMode").Card(ContentFieldsLocalizationSources.DisplayMode, "60"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)

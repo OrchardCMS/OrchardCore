@@ -110,7 +110,7 @@ public partial class TenantSetupOptions
 
         if (!string.IsNullOrWhiteSpace(RequestUrlPrefix) && RequestUrlPrefix.Contains('/'))
         {
-            yield return new ValidationResult("The RequestUrlPrefix can not contain more than one segment.");
+            yield return new ValidationResult("The RequestUrlPrefix cannot contain more than one segment.");
         }
 
         if (string.IsNullOrWhiteSpace(SiteName))

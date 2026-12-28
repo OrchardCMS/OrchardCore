@@ -31,5 +31,6 @@
     <div class="ocat-end">
         <textarea asp-for="AdditionalRules" rows="10" class="form-control"></textarea>
         <div class="hint">@T["Optionally, you can include any additional rules."]</div>
+        <div class="hint">@T["A robot that has a <code>{0}</code> group of its own follows only that group, and ignores the <code>{1}</code> rules.", "User-agent", "User-agent: *"]</div>
     </div>
 </div>

@@ -66,7 +66,7 @@ public class JsonSerializerTests
                 Email = "test@test.com",
                 LoginInfos =
                 [
-                    loginInfo
+                    loginInfo,
                 ],
             };
 

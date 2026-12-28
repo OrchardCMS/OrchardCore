@@ -1,6 +1,7 @@
 using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.ContentManagement.Display.Models;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Sitemaps.Models;
 using OrchardCore.Sitemaps.ViewModels;
 
@@ -11,7 +12,7 @@ public sealed class SitemapPartDisplayDriver : ContentPartDisplayDriver<SitemapP
     public override IDisplayResult Edit(SitemapPart part, BuildPartEditorContext context)
     {
         return Initialize<SitemapPartViewModel>("SitemapPart_Edit", m => BuildViewModel(m, part))
-            .Location("Parts#SEO:5");
+            .Location(l => l.Zone("Parts", "5").Tab(CommonLocalizationSources.Seo));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(SitemapPart model, UpdatePartEditorContext context)

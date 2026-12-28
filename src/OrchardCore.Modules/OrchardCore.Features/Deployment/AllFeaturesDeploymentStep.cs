@@ -6,17 +6,13 @@ namespace OrchardCore.Features.Deployment;
 /// <summary>
 /// Adds enabled and disabled features to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllFeaturesDeploymentStep : DeploymentStep
+public class AllFeaturesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<AllFeaturesDeploymentStep>("Infrastructure");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<AllFeaturesDeploymentStep>("All Features");
+    public static string Name => "AllFeatures";
 
-    public AllFeaturesDeploymentStep()
-    {
-        Name = "AllFeatures";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Infrastructure;
+
+    public static LocalizationSource Title => FeaturesLocalizationSources.AllFeatures;
 
     public bool IgnoreDisabledFeatures { get; set; }
 }

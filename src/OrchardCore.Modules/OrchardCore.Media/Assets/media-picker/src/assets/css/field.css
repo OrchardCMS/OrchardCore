@@ -191,6 +191,26 @@
   box-shadow: var(--oc-media-box-shadow-sm);
 }
 
+/* The upload toasts of the page, one per attached media field, stacked so that none hides another, above the fixed
+   action bar of the admin, whose height TheAdmin publishes while the bar is fixed. */
+.mf-upload-toast-stack {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(var(--oc-action-bar-bottom-height, 0px) + 1rem);
+  z-index: 1060;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  max-height: calc(100vh - var(--oc-action-bar-bottom-height, 0px) - 2rem);
+  overflow-y: auto;
+  pointer-events: none;
+}
+
+.mf-upload-toast-stack > .mf-upload-toast {
+  pointer-events: auto;
+}
+
 .mf-upload-toast-header {
   display: flex;
   justify-content: space-between;

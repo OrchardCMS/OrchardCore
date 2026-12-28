@@ -11,6 +11,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using OrchardCore.Admin;
 using OrchardCore.BackgroundTasks;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
@@ -49,6 +50,7 @@ using OrchardCore.Media.ViewModels;
 using OrchardCore.Modules;
 using OrchardCore.Modules.FileProviders;
 using OrchardCore.Navigation;
+using OrchardCore.RateLimits;
 using OrchardCore.Recipes;
 using OrchardCore.Security.Permissions;
 using OrchardCore.Settings;
@@ -76,12 +78,9 @@ public sealed class Startup : StartupBase
         services.AddSingleton<IBackgroundTask, RemoteMediaCacheBackgroundTask>();
 
         services
-            .Configure<TemplateOptions>(o =>
+            .Configure<TemplateOptionsBuilder>(o =>
             {
-                o.MemberAccessStrategy.Register<DisplayMediaFieldViewModel>();
-                o.MemberAccessStrategy.Register<Anchor>();
-
-                o.Filters.AddFilter("img_tag", MediaFilters.ImgTag);
+                o.AddFilter("img_tag", MediaFilters.ImgTag);
             })
             .AddLiquidFilter<AssetUrlFilter>("asset_url")
             .AddLiquidFilter<ResizeUrlFilter>("resize_url");
@@ -215,8 +214,17 @@ public sealed class Startup : StartupBase
         services.AddTagHelpers<ImageResizeTagHelper>();
         services.AddTagHelpers<AnchorTagHelper>();
 
+        // Builds the Media options page.
+        services.AddDisplayDriver<MediaOptionsViewModel, MediaOptionsDisplayDriver>();
+
         // Media Profiles
         services.AddScoped<MediaProfilesManager>();
+
+        // Builds the rows of the media profiles admin list.
+        services.AddDisplayDriver<MediaProfileEntry, MediaProfileEntryDisplayDriver>();
+
+        // Builds the editor of the pages creating and editing a media profile.
+        services.AddDisplayDriver<MediaProfileViewModel, MediaProfileDisplayDriver>();
         services.AddScoped<IMediaProfileService, MediaProfileService>();
         services.AddRecipeExecutionStep<MediaProfileStep>();
 
@@ -225,6 +233,7 @@ public sealed class Startup : StartupBase
 
         services.AddScoped<IUserAssetFolderNameProvider, DefaultUserAssetFolderNameProvider>();
         services.AddChunkFileUploadServices();
+
     }
 
     public override void Configure(
@@ -332,6 +341,15 @@ public sealed class MediaSlugifyStartup : StartupBase
 
         // Media Name Normalizer
         services.AddScoped<IMediaNameNormalizerService, SlugifyMediaNameNormalizerService>();
+    }
+}
+
+[RequireFeatures("OrchardCore.RateLimits")]
+public sealed class RateLimitsStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddTransient<IConfigureOptions<RateLimitsOptions>, MediaRateLimitsOptionsConfiguration>();
     }
 }
 

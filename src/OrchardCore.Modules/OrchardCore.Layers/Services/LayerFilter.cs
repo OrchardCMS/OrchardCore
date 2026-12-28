@@ -11,6 +11,7 @@ using OrchardCore.Contents;
 using OrchardCore.Data.Documents;
 using OrchardCore.DisplayManagement.Layout;
 using OrchardCore.DisplayManagement.ModelBinding;
+using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Theming;
 using OrchardCore.Documents;
 using OrchardCore.Layers.Handlers;
@@ -24,6 +25,8 @@ namespace OrchardCore.Layers.Services;
 public sealed class LayerFilter : IAsyncResultFilter
 {
     private const string WidgetsKey = "OrchardCore.Layers.LayerFilter:AllWidgets";
+    private const string LayerWidgetName = "OrchardCore.Layers.LayerFilter:Widget";
+    private const string WidgetsAddedKey = "OrchardCore.Layers.LayerFilter:WidgetsAdded";
     private readonly IContentDefinitionManager _contentDefinitionManager;
     private readonly ILayoutAccessor _layoutAccessor;
     private readonly IContentItemDisplayManager _contentItemDisplayManager;
@@ -61,8 +64,32 @@ public sealed class LayerFilter : IAsyncResultFilter
 
     public async Task OnResultExecutionAsync(ResultExecutingContext context, ResultExecutionDelegate next)
     {
+        if (!context.IsViewOrPageResult())
+        {
+            await next.Invoke();
+            return;
+        }
+
+        // Re-execution can reuse the layout, but must reevaluate layers for the new path,
+        // including when it renders an admin page. Only a request that added widgets can hold stale ones.
+        if (context.HttpContext.Items.ContainsKey(WidgetsAddedKey))
+        {
+            var previousLayout = await _layoutAccessor.GetLayoutAsync();
+
+            foreach (var property in previousLayout.Properties)
+            {
+                if (property.Value is Shape zone)
+                {
+                    while (zone.Named(LayerWidgetName) is not null)
+                    {
+                        zone.Remove(LayerWidgetName);
+                    }
+                }
+            }
+        }
+
         // Should only run on the front-end for a full view
-        if (context.IsViewOrPageResult() && !AdminAttribute.IsApplied(context.HttpContext))
+        if (!AdminAttribute.IsApplied(context.HttpContext))
         {
             // Even if the Admin attribute is not applied we might be using the admin theme, for instance in Login views.
             // In this case don't render Layers.
@@ -93,26 +120,26 @@ public sealed class LayerFilter : IAsyncResultFilter
 
             var widgets = cacheEntry.Widgets;
 
-            var layers = (await _layerService.GetLayersAsync()).Layers.ToDictionary(x => x.Name);
+            var layers = (await _layerService.GetLayersAsync()).Layers;
 
             var layout = await _layoutAccessor.GetLayoutAsync();
             var updater = _modelUpdaterAccessor.ModelUpdater;
 
-            var layersCache = new Dictionary<string, bool>();
-            var widgetDefinitions = (await _contentDefinitionManager.ListWidgetTypeDefinitionsAsync())
-                .ToDictionary(x => x.Name, StringComparer.OrdinalIgnoreCase);
+            // The display state of a layer is only evaluated once, even if it holds multiple widgets.
+            Dictionary<string, bool> layersCache = null;
 
             foreach (var widget in widgets)
             {
-                var layer = widget.Layer != null && layers.TryGetValue(widget.Layer, out var widgetLayer) ? widgetLayer : null;
+                var layer = widget.Layer != null ? FindLayer(layers, widget.Layer) : null;
 
                 if (layer == null)
                 {
                     continue;
                 }
 
-                bool display;
-                if (!layersCache.TryGetValue(layer.Name, out display))
+                layersCache ??= [];
+
+                if (!layersCache.TryGetValue(layer.Name, out var display))
                 {
                     display = await _ruleService.EvaluateAsync(layer.LayerRule);
 
@@ -124,7 +151,11 @@ public sealed class LayerFilter : IAsyncResultFilter
                     continue;
                 }
 
-                if (widgetDefinitions.TryGetValue(widget.ContentItem.ContentType, out var definition) &&
+                // Only the definition of the widget content type is needed, not the list of all the widget types.
+                var definition = await _contentDefinitionManager.GetTypeDefinitionAsync(widget.ContentItem.ContentType);
+
+                if (definition != null &&
+                    definition.StereotypeEquals("Widget") &&
                     (!definition.IsSecurable() || await _authorizationService.AuthorizeAsync(context.HttpContext.User, CommonPermissions.ViewContent, widget.ContentItem)))
                 {
                     // Note: We clone the cached content item to avoid sharing the same instance across threads when rendering widgets.
@@ -139,6 +170,8 @@ public sealed class LayerFilter : IAsyncResultFilter
                     {
                         Widget = contentItem,
                         Content = widgetContent,
+                        // The cached metadata is shared with the view so that it is not deserialized again from the clone.
+                        LayerMetadata = widget,
                     };
 
                     // Get cached alternates and add them efficiently
@@ -147,15 +180,34 @@ public sealed class LayerFilter : IAsyncResultFilter
                         widget.Zone);
 
                     wrapper.Metadata.Alternates.AddRange(cachedAlternates);
+                    wrapper.Metadata.Name = LayerWidgetName;
 
                     var contentZone = layout.Zones[widget.Zone];
 
+                    // The value isn't important, it's just a marker for a later re-execution.
+                    context.HttpContext.Items[WidgetsAddedKey] = null;
                     await contentZone.AddAsync(wrapper, "");
                 }
             }
         }
 
         await next.Invoke();
+    }
+
+    private static Layer FindLayer(List<Layer> layers, string name)
+    {
+        // Sites only have a handful of layers, a linear scan is cheaper than building a dictionary on each request.
+        for (var i = 0; i < layers.Count; i++)
+        {
+            var layer = layers[i];
+
+            if (string.Equals(layer.Name, name, StringComparison.Ordinal))
+            {
+                return layer;
+            }
+        }
+
+        return null;
     }
 
     internal sealed class CacheEntry : Document

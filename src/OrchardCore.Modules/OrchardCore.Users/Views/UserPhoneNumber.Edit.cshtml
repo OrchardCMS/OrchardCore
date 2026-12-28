@@ -1,7 +1,7 @@
 @model OrchardCore.Users.ViewModels.EditUserPhoneNumberViewModel
 
 <div class="ocat-wrapper" asp-validation-class-for="PhoneNumber">
-    <label asp-for="PhoneNumber" class="ocat-label">@T["Phone Number"]</label>
+    <label asp-for="PhoneNumber" class="ocat-label">@T["Phone number"]</label>
     <div class="ocat-end">
         <div class="input-group col-md-4">
             <span class="input-group-text"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
@@ -17,7 +17,7 @@
                 }
             </span>
         </div>
-        <span>@T["Phone number must include a country code. For example, +1 for United States."]</span>
+        <span>@T["Phone number must include a country code. For example, +1 for the United States."]</span>
         <span asp-validation-for="PhoneNumber" class="text-danger"></span>
     </div>
 </div>

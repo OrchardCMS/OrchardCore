@@ -17,7 +17,7 @@ public abstract class BaseShapeTagHelper : TagHelper
         "cache-context",
         "cache-tag",
         "cache-fixed-duration",
-        "cache-sliding-duration"
+        "cache-sliding-duration",
     ];
 
     private static readonly char[] s_separators = [',', ' '];

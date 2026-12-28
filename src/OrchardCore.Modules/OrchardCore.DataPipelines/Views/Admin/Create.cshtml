@@ -1,0 +1,16 @@
+@model DataPipelineCreateViewModel
+
+<zone Name="Title">
+    <breadcrumb name="DataPipelinesCreate" title="@T["Add pipeline"]">
+        <breadcrumb-item action="Index" controller="Admin" area="OrchardCore.DataPipelines">@T["Data pipelines"]</breadcrumb-item>
+    </breadcrumb>
+</zone>
+
+<form asp-action="Create" method="post">
+    @await DisplayAsync(Model.Editor)
+
+    <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel" asp-action="Index">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button type="submit" class="btn btn-primary save">@T["Create"]</button>
+    </div>
+</form>

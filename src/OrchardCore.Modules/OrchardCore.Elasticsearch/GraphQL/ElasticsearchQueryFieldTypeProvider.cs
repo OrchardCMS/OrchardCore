@@ -152,7 +152,7 @@ public sealed class ElasticsearchQueryFieldTypeProvider : ISchemaBuilder
                 new QueryArgument<StringGraphType> { Name = "parameters" }
             ),
             Name = fieldTypeName,
-            Description = S["Represents the {0} Query : {1}", query.Source, query.Name],
+            Description = S["Represents the {0} query: {1}", query.Source, query.Name],
             ResolvedType = new ListGraphType(typeType),
             Resolver = new LockedAsyncFieldResolver<object, object>(ResolveAsync),
             Type = typeof(ListGraphType<ObjectGraphType<JsonObject>>),
@@ -195,7 +195,7 @@ public sealed class ElasticsearchQueryFieldTypeProvider : ISchemaBuilder
                 new QueryArgument<StringGraphType> { Name = "parameters" }
             ),
             Name = fieldTypeName,
-            Description = S["Represents the {0} Query : {1}", query.Source, query.Name],
+            Description = S["Represents the {0} query: {1}", query.Source, query.Name],
             ResolvedType = typeType.ResolvedType,
             Resolver = new LockedAsyncFieldResolver<object, object>(ResolveAsync),
             Type = typeType.Type,

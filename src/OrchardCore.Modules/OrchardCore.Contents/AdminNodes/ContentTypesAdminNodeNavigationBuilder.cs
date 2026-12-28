@@ -58,11 +58,12 @@ public class ContentTypesAdminNodeNavigationBuilder : IAdminNodeNavigationBuilde
                     contentTypeId = ctd.Name,
                 }));
 
+                itemBuilder.Id($"{node.UniqueId}_{ctd.Name}");
                 itemBuilder.MenuName(node.MenuName);
                 itemBuilder.Priority(node.Priority);
                 itemBuilder.Position(node.Position);
                 itemBuilder.Permission(
-                    ContentTypePermissionsHelper.CreateDynamicPermission(ContentTypePermissionsHelper.PermissionTemplates[CommonPermissions.ViewContent.Name], ctd));
+                    ContentTypePermissionsHelper.CreateDynamicPermissionOf(CommonPermissions.ViewContent, ctd));
 
                 GetIconClasses(ctd, node).ToList().ForEach(c => itemBuilder.AddClass(c));
             });
@@ -91,7 +92,7 @@ public class ContentTypesAdminNodeNavigationBuilder : IAdminNodeNavigationBuilde
 
         foreach (var contentTypeDefinition in contentTypeDefinitions)
         {
-            if (!node.ShowAll && !node.ContentTypes.Any(entry => string.Equals(contentTypeDefinition.Name, entry.ContentTypeName, StringComparison.OrdinalIgnoreCase)))
+            if (!node.IncludesContentType(contentTypeDefinition))
             {
                 continue;
             }

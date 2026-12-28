@@ -29,10 +29,15 @@ public sealed class UserDisplayDriver : DisplayDriver<User>
     public override Task<IDisplayResult> DisplayAsync(User user, BuildDisplayContext context)
     {
         return CombineAsync(
-            Initialize<SummaryAdminUserViewModel>("UserFields", model => model.User = user).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Header:1"),
+            Initialize<SummaryAdminUserViewModel>("UserCheckbox", model => model.User = user).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Checkbox:1")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Select:1"),
+            Initialize<SummaryAdminUserViewModel>("UserFields", model => model.User = user).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Header:1")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "User:1"),
             Initialize<SummaryAdminUserViewModel>("UserInfo", model => model.User = user).Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:5"),
-            Initialize<SummaryAdminUserViewModel>("UserButtons", model => model.User = user).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Actions:1"),
+            Initialize<SummaryAdminUserViewModel>("UserButtons", model => model.User = user).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Actions:1")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Actions:1"),
             Initialize<SummaryAdminUserViewModel>("UserActionsMenu", model => model.User = user).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "ActionsMenu:5")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "ActionsMenu:5")
         );
     }
 
@@ -43,11 +48,17 @@ public sealed class UserDisplayDriver : DisplayDriver<User>
             return null;
         }
 
+        // The password is only set when the user is created.
+        if (!context.IsNew)
+        {
+            return null;
+        }
+
         return Initialize<EditUserViewModel>("UserFields_Edit", model =>
         {
             model.IsNewRequest = context.IsNew;
         })
-       .Location("Content:1.5");
+        .Location(l => l.Zone("Content", "1.5").Card(UsersLocalizationSources.Password, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(User user, UpdateEditorContext context)
@@ -67,7 +78,7 @@ public sealed class UserDisplayDriver : DisplayDriver<User>
         {
             if (string.IsNullOrWhiteSpace(model.Password))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.Password), S["A password is required"]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.Password), S["A password is required."]);
             }
 
             if (model.Password != model.PasswordConfirmation)

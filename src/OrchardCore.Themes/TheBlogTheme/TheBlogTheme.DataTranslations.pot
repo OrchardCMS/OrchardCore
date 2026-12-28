@@ -1,0 +1,135 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TheBlogTheme.DataTranslations\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+msgctxt "data:Admin Menus"
+msgid "Admin menus"
+msgstr ""
+
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Article"
+msgstr ""
+
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Blog"
+msgstr ""
+
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Content"
+msgstr ""
+
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Content Items"
+msgstr ""
+
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Main Menu"
+msgstr ""
+
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Page"
+msgstr ""
+
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Taxonomy"
+msgstr ""
+
+msgctxt "data:Content Fields:Article"
+msgid "Banner Image"
+msgstr ""
+
+msgctxt "data:Content Fields:Article"
+msgid "Subtitle"
+msgstr ""
+
+msgctxt "data:Content Fields:Blockquote"
+msgid "Quote"
+msgstr ""
+
+msgctxt "data:Content Fields:Blog"
+msgid "Banner Image"
+msgstr ""
+
+msgctxt "data:Content Fields:BlogPost"
+msgid "Banner Image"
+msgstr ""
+
+msgctxt "data:Content Fields:BlogPost"
+msgid "Category"
+msgstr ""
+
+msgctxt "data:Content Fields:BlogPost"
+msgid "Subtitle"
+msgstr ""
+
+msgctxt "data:Content Fields:BlogPost"
+msgid "Tags"
+msgstr ""
+
+msgctxt "data:Content Fields:Category"
+msgid "Icon"
+msgstr ""
+
+msgctxt "data:Content Fields:Image"
+msgid "Caption"
+msgstr ""
+
+msgctxt "data:Content Fields:Image"
+msgid "Image"
+msgstr ""
+
+msgctxt "data:Content Fields:Paragraph"
+msgid "Content"
+msgstr ""
+
+msgctxt "data:Content Fields:RawHtml"
+msgid "Content"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Article"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Blockquote"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Blog"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Blog Post"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Category"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Container"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Image"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Page"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Paragraph"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Raw Html"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Tag"
+msgstr ""

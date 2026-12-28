@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using OrchardCore.Localization;
 
 namespace OrchardCore.Deployment.Steps;
@@ -5,17 +6,13 @@ namespace OrchardCore.Deployment.Steps;
 /// <summary>
 /// Adds a JSON recipe to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class JsonRecipeDeploymentStep : DeploymentStep
+public class JsonRecipeDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<JsonRecipeDeploymentStep>("Deployment");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<JsonRecipeDeploymentStep>("JSON Recipe");
+    public static string Name => "JsonRecipe";
 
-    public JsonRecipeDeploymentStep()
-    {
-        Name = "JsonRecipe";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => DeploymentLocalizationSources.Deployment;
+
+    public static LocalizationSource Title => DeploymentLocalizationSources.JsonRecipe;
 
     public string Json { get; set; }
 }

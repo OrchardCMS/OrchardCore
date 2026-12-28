@@ -6,7 +6,7 @@ namespace OrchardCore.Google;
 public static class Permissions
 {
     public static readonly Permission ManageGoogleAuthentication
-        = new("ManageGoogleAuthentication", LocalizationSource.Create("Manage Google Authentication settings", typeof(Permissions)));
+        = new("ManageGoogleAuthentication", LocalizationSource.Create("Manage Google authentication settings", typeof(Permissions)));
 
     public static readonly Permission ManageGoogleAnalytics
         = new("ManageGoogleAnalytics", LocalizationSource.Create("Manage Google Analytics settings", typeof(Permissions)));

@@ -1,3 +1,5 @@
+using OrchardCore.ContentManagement;
+using OrchardCore.Contents.Security;
 using OrchardCore.Security;
 using OrchardCore.Security.Permissions;
 
@@ -49,6 +51,21 @@ internal sealed class PermissionContextAuthorizationHandler : AuthorizationHandl
             var grantingNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             GetGrantingNamesInternal(requirement.Permission, grantingNames);
+
+            // A permission evaluated on a content item is also granted by the permission of its content type,
+            // as 'ContentTypeAuthorizationHandler' does, which this handler would otherwise always revoke.
+            var contentType = context.Resource switch
+            {
+                ContentItem contentItem => contentItem.ContentType,
+                string name => name,
+                _ => null,
+            };
+
+            if (!string.IsNullOrEmpty(contentType) &&
+                ContentTypePermissionsHelper.CreateDynamicPermissionOf(requirement.Permission.Name, contentType) is { } dynamicPermission)
+            {
+                GetGrantingNamesInternal(dynamicPermission, grantingNames);
+            }
 
             if (permissions.Any(p => grantingNames.Contains(p.Name)))
             {

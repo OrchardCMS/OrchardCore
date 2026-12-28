@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Apis.GraphQL;
 using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.GraphQL;
 using OrchardCore.ContentManagement.GraphQL.Queries.Types;
 using OrchardCore.Taxonomies.Fields;
 
@@ -16,7 +17,7 @@ public class TaxonomyFieldQueryObjectType : ObjectGraphType<TaxonomyField>
         Name = nameof(TaxonomyField);
 
         Field<ListGraphType<StringGraphType>, IEnumerable<string>>("termContentItemIds")
-            .Description(S["term content item ids"])
+            .Description(S["term content item IDs"])
             .PagingArguments()
             .Resolve(x =>
             {
@@ -24,7 +25,7 @@ public class TaxonomyFieldQueryObjectType : ObjectGraphType<TaxonomyField>
             });
 
         Field<StringGraphType, string>("taxonomyContentItemId")
-            .Description(S["taxonomy content item id"])
+            .Description(S["taxonomy content item ID"])
             .Resolve(x =>
             {
                 return x.Source.TaxonomyContentItemId;
@@ -39,6 +40,9 @@ public class TaxonomyFieldQueryObjectType : ObjectGraphType<TaxonomyField>
                 var contentManager = x.RequestServices.GetService<IContentManager>();
 
                 var taxonomy = await contentManager.GetAsync(x.Source.TaxonomyContentItemId);
+
+                // The terms are stored in the taxonomy, so they are only returned when the taxonomy can be viewed.
+                taxonomy = await x.GetViewableContentItemAsync(taxonomy);
 
                 if (taxonomy == null)
                 {
@@ -65,7 +69,9 @@ public class TaxonomyFieldQueryObjectType : ObjectGraphType<TaxonomyField>
             {
                 var contentManager = context.RequestServices.GetService<IContentManager>();
 
-                return await contentManager.GetAsync(context.Source.TaxonomyContentItemId);
+                var taxonomy = await contentManager.GetAsync(context.Source.TaxonomyContentItemId);
+
+                return await context.GetViewableContentItemAsync(taxonomy);
             });
     }
 }

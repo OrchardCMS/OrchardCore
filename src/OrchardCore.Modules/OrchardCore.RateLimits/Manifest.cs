@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Rate Limits",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/security/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -15,11 +16,11 @@ using OrchardCore.Modules.Manifest;
     Priority = "-100", // Ensure that the Rate Limits feature is loaded before other features that may depend on it.
     After =
     [
-        "OrchardCore.Tenants.FileProvider"
+        "OrchardCore.Tenants.FileProvider",
     ],
     Before = 
     [
         "OrchardCore.Api.GraphQL",
-        "OrchardCore.Seo"
+        "OrchardCore.Seo",
     ]
 )]

@@ -47,8 +47,7 @@ public class FilesScriptEngine : IScriptingEngine
 
             using var fileStream = fileInfo.CreateReadStream();
             using var memoryStream = MemoryStreamFactory.GetStream();
-            memoryStream.WriteTo(fileStream);
-            memoryStream.Seek(0, SeekOrigin.Begin);
+            fileStream.CopyTo(memoryStream);
 
             return Convert.ToBase64String(memoryStream.GetBuffer(), 0, (int)memoryStream.Length);
         }

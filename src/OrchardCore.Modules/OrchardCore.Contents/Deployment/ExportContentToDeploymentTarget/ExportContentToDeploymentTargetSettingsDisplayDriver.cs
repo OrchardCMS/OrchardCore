@@ -37,7 +37,7 @@ public sealed class ExportContentToDeploymentTargetSettingsDisplayDriver : SiteD
         return Initialize<ExportContentToDeploymentTargetSettingsViewModel>("ExportContentToDeploymentTargetSettings_Edit", model =>
         {
             model.ExportContentToDeploymentTargetPlanId = settings.ExportContentToDeploymentTargetPlanId;
-        }).Location("Content:2")
+        }).Location(l => l.Zone("Content", "2").Card(ContentsLocalizationSources.DeploymentPlan, "10"))
         .OnGroup(SettingsGroupId);
     }
 

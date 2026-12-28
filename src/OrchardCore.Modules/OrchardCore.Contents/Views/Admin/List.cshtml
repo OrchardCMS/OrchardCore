@@ -14,7 +14,7 @@
 @{
     var contentType = Model.Options.SelectedContentType;
     var isFiltered = !string.IsNullOrEmpty(contentType);
-    IHtmlContent title = T["Manage Content"];
+    IHtmlContent title = T["Manage content"];
     var canList = false;
 
     if (isFiltered)
@@ -35,7 +35,7 @@
     <breadcrumb name="Contents" title="@title">
         @if (isFiltered)
         {
-            <breadcrumb-item id="Contents" action="List" controller="Admin" area="OrchardCore.Contents" route-contentTypeId="" link-enabled="@canList">@T["Manage Content"]</breadcrumb-item>
+            <breadcrumb-item id="Contents" action="List" controller="Admin" area="OrchardCore.Contents" route-contentTypeId="" link-enabled="@canList">@T["Manage content"]</breadcrumb-item>
         }
     </breadcrumb>
 </zone>

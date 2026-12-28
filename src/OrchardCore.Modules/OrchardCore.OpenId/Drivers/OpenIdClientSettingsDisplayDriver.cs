@@ -1,3 +1,4 @@
+using OrchardCore.Localization;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
@@ -13,6 +14,7 @@ using OrchardCore.OpenId.Configuration;
 using OrchardCore.OpenId.Services;
 using OrchardCore.OpenId.Settings;
 using OrchardCore.OpenId.ViewModels;
+using OrchardCore.Secrets;
 using OrchardCore.Settings;
 
 namespace OrchardCore.OpenId.Drivers;
@@ -23,9 +25,10 @@ public sealed class OpenIdClientSettingsDisplayDriver : SiteDisplayDriver<OpenId
 
     private readonly IShellReleaseManager _shellReleaseManager;
     private readonly IAuthorizationService _authorizationService;
-    private readonly IDataProtectionProvider _dataProtectionProvider;
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IOpenIdClientService _clientService;
+    private readonly IDataProtectionProvider _dataProtectionProvider;
+    private readonly IServiceProvider _serviceProvider;
 
     internal readonly IStringLocalizer S;
 
@@ -35,16 +38,18 @@ public sealed class OpenIdClientSettingsDisplayDriver : SiteDisplayDriver<OpenId
     public OpenIdClientSettingsDisplayDriver(
         IShellReleaseManager shellReleaseManager,
         IAuthorizationService authorizationService,
-        IDataProtectionProvider dataProtectionProvider,
         IOpenIdClientService clientService,
         IHttpContextAccessor httpContextAccessor,
+        IDataProtectionProvider dataProtectionProvider,
+        IServiceProvider serviceProvider,
         IStringLocalizer<OpenIdClientSettingsDisplayDriver> stringLocalizer)
     {
         _shellReleaseManager = shellReleaseManager;
         _authorizationService = authorizationService;
-        _dataProtectionProvider = dataProtectionProvider;
         _clientService = clientService;
         _httpContextAccessor = httpContextAccessor;
+        _dataProtectionProvider = dataProtectionProvider;
+        _serviceProvider = serviceProvider;
         S = stringLocalizer;
     }
 
@@ -58,47 +63,23 @@ public sealed class OpenIdClientSettingsDisplayDriver : SiteDisplayDriver<OpenId
 
         context.AddTenantReloadWarningWrapper();
 
-        return Initialize<OpenIdClientSettingsViewModel>("OpenIdClientSettings_Edit", model =>
-        {
-            model.DisplayName = settings.DisplayName;
-            model.Scopes = settings.Scopes != null ? string.Join(" ", settings.Scopes) : null;
-            model.Authority = settings.Authority?.AbsoluteUri;
-            model.CallbackPath = settings.CallbackPath;
-            model.ClientId = settings.ClientId;
-            model.HasClientSecret = !string.IsNullOrEmpty(settings.ClientSecret);
-            model.SignedOutCallbackPath = settings.SignedOutCallbackPath;
-            model.SignedOutRedirectUri = settings.SignedOutRedirectUri;
-            model.ResponseMode = settings.ResponseMode;
-            model.StoreExternalTokens = settings.StoreExternalTokens;
-
-            if (settings.ResponseType == OpenIdConnectResponseType.Code)
-            {
-                model.UseCodeFlow = true;
-            }
-            else if (settings.ResponseType == OpenIdConnectResponseType.CodeIdToken)
-            {
-                model.UseCodeIdTokenFlow = true;
-            }
-            else if (settings.ResponseType == OpenIdConnectResponseType.CodeIdTokenToken)
-            {
-                model.UseCodeIdTokenTokenFlow = true;
-            }
-            else if (settings.ResponseType == OpenIdConnectResponseType.CodeToken)
-            {
-                model.UseCodeTokenFlow = true;
-            }
-            else if (settings.ResponseType == OpenIdConnectResponseType.IdToken)
-            {
-                model.UseIdTokenFlow = true;
-            }
-            else if (settings.ResponseType == OpenIdConnectResponseType.IdTokenToken)
-            {
-                model.UseIdTokenTokenFlow = true;
-            }
-
-            model.Parameters = JConvert.SerializeObject(settings.Parameters, JOptions.CamelCase);
-        }).Location("Content:2")
-        .OnGroup(SettingsGroupId);
+        return Combine(
+            Initialize<OpenIdClientSettingsViewModel>("OpenIdClientSettings_Edit", model => PopulateViewModel(settings, model))
+                .Location(l => l.Zone("Content", "2").Card(CommonLocalizationSources.General, "10"))
+                .OnGroup(SettingsGroupId),
+            Initialize<OpenIdClientSettingsViewModel>("OpenIdClientSettings_Edit__CodeFlow", model => PopulateViewModel(settings, model))
+                .Location(l => l.Zone("Content", "2.1").Card(OpenIdLocalizationSources.CodeFlow, "20"))
+                .OnGroup(SettingsGroupId),
+            Initialize<OpenIdClientSettingsViewModel>("OpenIdClientSettings_Edit__HybridFlow", model => PopulateViewModel(settings, model))
+                .Location(l => l.Zone("Content", "2.2").Card(OpenIdLocalizationSources.HybridFlow, "30"))
+                .OnGroup(SettingsGroupId),
+            Initialize<OpenIdClientSettingsViewModel>("OpenIdClientSettings_Edit__ImplicitFlow", model => PopulateViewModel(settings, model))
+                .Location(l => l.Zone("Content", "2.3").Card(OpenIdLocalizationSources.ImplicitFlow, "40"))
+                .OnGroup(SettingsGroupId),
+            Initialize<OpenIdClientSettingsViewModel>("OpenIdClientSettings_Edit__Advanced", model => PopulateViewModel(settings, model))
+                .Location(l => l.Zone("Content", "2.4").Card(OpenIdLocalizationSources.Advanced, "50"))
+                .OnGroup(SettingsGroupId)
+        );
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ISite site, OpenIdClientSettings settings, UpdateEditorContext context)
@@ -109,7 +90,6 @@ public sealed class OpenIdClientSettingsDisplayDriver : SiteDisplayDriver<OpenId
             return null;
         }
 
-        var previousClientSecret = settings.ClientSecret;
         var model = new OpenIdClientSettingsViewModel();
         await context.Updater.TryUpdateModelAsync(model, Prefix);
 
@@ -124,6 +104,7 @@ public sealed class OpenIdClientSettingsDisplayDriver : SiteDisplayDriver<OpenId
         settings.SignedOutRedirectUri = model.SignedOutRedirectUri;
         settings.ResponseMode = model.ResponseMode;
         settings.StoreExternalTokens = model.StoreExternalTokens;
+        settings.PushedAuthorizationBehavior = model.PushedAuthorizationBehavior;
 
         var useClientSecret = true;
 
@@ -170,15 +151,23 @@ public sealed class OpenIdClientSettingsDisplayDriver : SiteDisplayDriver<OpenId
             context.Updater.ModelState.AddModelError(Prefix, S["The parameters are written in an incorrect format."]);
         }
 
-        if (!useClientSecret)
+        if (useClientSecret)
         {
-            model.ClientSecret = previousClientSecret = null;
-        }
+            var clientSecret = await model.ClientSecret.UpdateAsync(new SecretInputUpdateContext(
+                _serviceProvider,
+                _dataProtectionProvider.CreateProtector(nameof(OpenIdClientConfiguration)),
+                context.Updater.ModelState,
+                $"{Prefix}.{nameof(model.ClientSecret)}")
+            {
+                ProtectedValue = settings.ClientSecret,
+                SecretName = settings.ClientSecretSecretName,
+            });
 
-        if (!string.IsNullOrEmpty(model.ClientSecret))
-        {
-            var protector = _dataProtectionProvider.CreateProtector(nameof(OpenIdClientConfiguration));
-            settings.ClientSecret = protector.Protect(model.ClientSecret);
+            if (clientSecret.Succeeded)
+            {
+                settings.ClientSecret = clientSecret.ProtectedValue;
+                settings.ClientSecretSecretName = clientSecret.SecretName;
+            }
         }
 
         foreach (var result in await _clientService.ValidateSettingsAsync(settings))
@@ -193,5 +182,47 @@ public sealed class OpenIdClientSettingsDisplayDriver : SiteDisplayDriver<OpenId
         _shellReleaseManager.RequestRelease();
 
         return await EditAsync(site, settings, context);
+    }
+
+    private static void PopulateViewModel(OpenIdClientSettings settings, OpenIdClientSettingsViewModel model)
+    {
+        model.DisplayName = settings.DisplayName;
+        model.Scopes = settings.Scopes != null ? string.Join(" ", settings.Scopes) : null;
+        model.Authority = settings.Authority?.AbsoluteUri;
+        model.CallbackPath = settings.CallbackPath;
+        model.ClientId = settings.ClientId;
+        model.ClientSecret = SecretInputViewModel.Create(settings.ClientSecret, settings.ClientSecretSecretName);
+        model.SignedOutCallbackPath = settings.SignedOutCallbackPath;
+        model.SignedOutRedirectUri = settings.SignedOutRedirectUri;
+        model.ResponseMode = settings.ResponseMode;
+        model.StoreExternalTokens = settings.StoreExternalTokens;
+        model.PushedAuthorizationBehavior = settings.PushedAuthorizationBehavior;
+
+        if (settings.ResponseType == OpenIdConnectResponseType.Code)
+        {
+            model.UseCodeFlow = true;
+        }
+        else if (settings.ResponseType == OpenIdConnectResponseType.CodeIdToken)
+        {
+            model.UseCodeIdTokenFlow = true;
+        }
+        else if (settings.ResponseType == OpenIdConnectResponseType.CodeIdTokenToken)
+        {
+            model.UseCodeIdTokenTokenFlow = true;
+        }
+        else if (settings.ResponseType == OpenIdConnectResponseType.CodeToken)
+        {
+            model.UseCodeTokenFlow = true;
+        }
+        else if (settings.ResponseType == OpenIdConnectResponseType.IdToken)
+        {
+            model.UseIdTokenFlow = true;
+        }
+        else if (settings.ResponseType == OpenIdConnectResponseType.IdTokenToken)
+        {
+            model.UseIdTokenTokenFlow = true;
+        }
+
+        model.Parameters = JConvert.SerializeObject(settings.Parameters, JOptions.CamelCase);
     }
 }

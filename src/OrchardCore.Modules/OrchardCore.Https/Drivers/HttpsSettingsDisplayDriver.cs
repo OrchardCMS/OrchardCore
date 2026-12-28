@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.AspNetCore.Mvc.Localization;
+using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Notify;
@@ -9,6 +10,7 @@ using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Environment.Options;
 using OrchardCore.Https.Settings;
 using OrchardCore.Https.ViewModels;
+using OrchardCore.Localization;
 using OrchardCore.Settings;
 
 namespace OrchardCore.Https.Drivers;
@@ -65,7 +67,7 @@ public sealed class HttpsSettingsDisplayDriver : SiteDisplayDriver<HttpsSettings
                             (isHttpsRequest && !settings.RequireHttps
                                 ? _httpContextAccessor.HttpContext.Request.Host.Port
                                 : null);
-        }).Location("Content:2")
+        }).Location(l => l.Zone("Content", "2").Card(CommonLocalizationSources.General, "10"))
         .OnGroup(GroupId);
     }
 

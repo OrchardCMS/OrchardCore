@@ -3,34 +3,17 @@ using OrchardCore.Tests.Functional.Helpers;
 
 namespace OrchardCore.Tests.Functional.Tests.Cms;
 
-// Covers OrchardCore.Features' features-index.ts, a fully rewritten interactive admin
-// script (search/filter, per-group select-all, badge show-more, keyboard Escape
-// handling) converted from onDocumentReady/jQuery in PR #19522. This exact class of bug
+// Covers OrchardCore.Features' features-index.ts, the interactive admin script of the
+// features page (search/filter, keyboard Escape handling, the switches and the details
+// of a feature) converted from onDocumentReady/jQuery in PR #19522. This exact class of bug
 // already shipped once and was only caught manually (commit f5533d29bd on that PR): three
 // independent attribute/value mismatches between features-index.ts and Features.cshtml
 // (data-search-text vs. the real data-filter-value, wrong status-filter option values, a
 // visibility-filter checkbox .value collision) together made the page render as
 // permanently empty regardless of filter state.
-//
-// A second, separate instance of this same bug class was caught and fixed while writing
-// this test (see issue #19772): features-index.ts looked up "#features-summary",
-// ".feature-group-select-all", ".feature-group-select-all-label",
-// ".feature-group-select-all-text", and ".feature-group-toggle-container", none of which
-// exist in Features.cshtml (the real markup uses "#list-summary" and the
-// ".list-group-select-all*" class family, shared with the generic list-management.js
-// helper - see src/docs/reference/modules/Resources/README.md's "List management"
-// section). Because updateFeatureGroupSelectAllState() returns early when either
-// querySelector call comes back null, this silently disabled the per-group select-all
-// checkbox (never checked/unchecked/indeterminate), the group-hidden-when-empty toggle,
-// and the "Showing X of Y features" summary text - while leaving the search/filter
-// d-none toggling itself working, since that part doesn't depend on the broken
-// selectors. Fixed by renaming features-index.ts's selectors to match the real markup.
 public sealed class FeaturesIndexTests : CmsTestBase<BlogFixture>, IClassFixture<BlogFixture>
 {
     public FeaturesIndexTests(BlogFixture fixture) : base(fixture) { }
-
-    private static ILocator FeatureGroups(IPage page)
-        => page.Locator(".feature-group");
 
     [Fact]
     public async Task Search_PartialModuleName_FiltersToMatchingFeaturesOnly()
@@ -97,7 +80,7 @@ public sealed class FeaturesIndexTests : CmsTestBase<BlogFixture>, IClassFixture
     }
 
     [Fact]
-    public async Task SelectAllWithinGroup_ChecksOnlyThatGroupsFeatures_AndUpdatesSummaryText()
+    public async Task Toggle_FeatureWithDisabledDependency_TurnsOnDependencyUntilDiscarded()
     {
         var page = await Fixture.CreatePageAsync();
         await page.LoginAsync();
@@ -105,74 +88,113 @@ public sealed class FeaturesIndexTests : CmsTestBase<BlogFixture>, IClassFixture
 
         await page.GotoAndAssertOkAsync("/Admin/Features");
 
-        // Find a group whose select-all checkbox is actually enabled (not disabled, which
-        // happens when the group has zero selectable - i.e. non-always-enabled,
-        // non-on-demand - features) and has at least 2 selectable feature checkboxes, so
-        // the "other groups unaffected" assertion below is meaningful.
-        var groups = FeatureGroups(page);
-        var groupCount = await groups.CountAsync();
-        ILocator targetGroup = null;
-        var targetGroupCheckboxes = default(ILocator);
+        var swaggerToggle = page.FeatureToggle("OrchardCore.OpenApi.SwaggerUI");
+        var openApiToggle = page.FeatureToggle("OrchardCore.OpenApi");
+        var openApiRow = page.Locator(".list-group-item[data-feature-id='OrchardCore.OpenApi']");
+        var save = page.Locator("#features-save");
 
-        for (var i = 0; i < groupCount; i++)
+        await Assertions.Expect(swaggerToggle).Not.ToBeCheckedAsync();
+        await Assertions.Expect(openApiToggle).Not.ToBeCheckedAsync();
+        await Assertions.Expect(save).ToBeDisabledAsync();
+
+        // Turning on a feature turns on the features it depends on, which the save enables with it.
+        await swaggerToggle.CheckAsync();
+
+        await Assertions.Expect(openApiToggle).ToBeCheckedAsync();
+        await Assertions.Expect(openApiRow.Locator(".feature-pending")).ToHaveTextAsync("Enabled with OpenApi Swagger UI");
+        await Assertions.Expect(page.Locator("#features-pending-summary")).ToHaveTextAsync("2 changes to apply");
+        await Assertions.Expect(save).ToHaveTextAsync("Apply");
+        await Assertions.Expect(save).ToBeEnabledAsync();
+        await Assertions.Expect(page.Locator("#features-changes input[name='EnableIds']")).ToHaveCountAsync(1);
+
+        // The dependency follows the feature depending on it: its switch is locked until that change is undone.
+        await Assertions.Expect(openApiToggle).ToBeDisabledAsync();
+
+        await swaggerToggle.UncheckAsync();
+
+        await Assertions.Expect(openApiToggle).Not.ToBeCheckedAsync();
+        await Assertions.Expect(openApiToggle).ToBeEnabledAsync();
+        await Assertions.Expect(save).ToBeDisabledAsync();
+
+        await swaggerToggle.CheckAsync();
+        await page.Locator("#features-discard").ClickAsync();
+
+        await Assertions.Expect(swaggerToggle).Not.ToBeCheckedAsync();
+        await Assertions.Expect(openApiToggle).Not.ToBeCheckedAsync();
+        await Assertions.Expect(page.Locator("#features-changes input")).ToHaveCountAsync(0);
+
+        Assert.Empty(consoleErrors);
+        await page.CloseAsync();
+    }
+
+    [Fact]
+    public async Task CategorySwitch_TurnedOn_TurnsOnItsFeaturesAndIgnoresLaterChanges()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+        var consoleErrors = page.CollectConsoleErrors();
+
+        await page.GotoAndAssertOkAsync("/Admin/Features");
+
+        var group = page.Locator(".feature-group").Filter(new LocatorFilterOptions { Has = page.Locator(".feature-group-title", new() { HasTextRegex = new System.Text.RegularExpressions.Regex("^Api$") }) });
+        var groupSwitch = group.Locator(".feature-group-switch");
+        var featureSwitches = group.Locator(".feature-switch:not([disabled])");
+
+        await Assertions.Expect(groupSwitch).Not.ToBeCheckedAsync();
+
+        // The switch of the category turns on every feature of the category that can be turned.
+        await groupSwitch.CheckAsync();
+
+        var count = await featureSwitches.CountAsync();
+        Assert.True(count > 1);
+
+        for (var i = 0; i < count; i++)
         {
-            var candidate = groups.Nth(i);
-            var candidateSelectAll = candidate.Locator(".list-group-select-all");
-            if (await candidateSelectAll.CountAsync() == 0 || await candidateSelectAll.IsDisabledAsync())
-            {
-                continue;
-            }
-
-            var candidateCheckboxes = candidate.Locator("input[name='featureIds']");
-            if (await candidateCheckboxes.CountAsync() >= 2)
-            {
-                targetGroup = candidate;
-                targetGroupCheckboxes = candidateCheckboxes;
-                break;
-            }
+            await Assertions.Expect(featureSwitches.Nth(i)).ToBeCheckedAsync();
         }
 
-        Assert.NotNull(targetGroup);
+        // Turning one feature off doesn't change the switch of the category.
+        await page.FeatureToggle("OrchardCore.Apis.GraphQL").UncheckAsync();
+        await Assertions.Expect(groupSwitch).ToBeCheckedAsync();
 
-        var selectAllCheckbox = targetGroup.Locator(".list-group-select-all");
+        await groupSwitch.UncheckAsync();
 
-        // The bug this test guards against made this querySelector-dependent state
-        // machine a permanent no-op - assert the checkbox is not already checked/
-        // indeterminate before interacting, so a regression back to "does nothing"
-        // can't slip through as a false pass.
-        await Assertions.Expect(selectAllCheckbox).Not.ToBeCheckedAsync();
-
-        await selectAllCheckbox.CheckAsync();
-
-        // Checking the group-level checkbox is itself a native DOM operation that
-        // succeeds regardless of whether the JS listener wiring it up to the individual
-        // feature checkboxes is broken - so the real assertion is that the CASCADE
-        // actually happened (every feature checkbox in the group became checked), not
-        // just that the group checkbox itself is checked.
-        var checkboxCount = await targetGroupCheckboxes.CountAsync();
-        for (var i = 0; i < checkboxCount; i++)
+        for (var i = 0; i < count; i++)
         {
-            await Assertions.Expect(targetGroupCheckboxes.Nth(i)).ToBeCheckedAsync();
+            await Assertions.Expect(featureSwitches.Nth(i)).Not.ToBeCheckedAsync();
         }
 
-        // Checkboxes OUTSIDE this group must remain unchecked - this is the exact "value
-        // collision"/cross-group-leak class of bug this whole feature guards against.
-        var allCheckboxesCount = await page.Locator("input[name='featureIds']").CountAsync();
-        var checkedCount = await page.Locator("input[name='featureIds']:checked").CountAsync();
-        Assert.Equal(checkboxCount, checkedCount);
-        Assert.True(allCheckboxesCount >= checkboxCount);
+        await Assertions.Expect(page.Locator("#features-save")).ToBeDisabledAsync();
 
-        // The per-group summary text (".list-group-select-all-text") must reflect the new
-        // checked count - this is the exact text-update logic the selector mismatch
-        // silently broke.
-        var summaryText = await targetGroup.Locator(".list-group-select-all-text").TextContentAsync();
-        Assert.Contains(checkboxCount.ToString(), summaryText);
+        Assert.Empty(consoleErrors);
+        await page.CloseAsync();
+    }
 
-        await selectAllCheckbox.UncheckAsync();
-        for (var i = 0; i < checkboxCount; i++)
-        {
-            await Assertions.Expect(targetGroupCheckboxes.Nth(i)).Not.ToBeCheckedAsync();
-        }
+    [Fact]
+    public async Task FeatureName_Click_ShowsDetailsWithIdAndDependencies()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+        var consoleErrors = page.CollectConsoleErrors();
+
+        await page.GotoAndAssertOkAsync("/Admin/Features");
+
+        // The list doesn't show the ids or the dependencies of the features, only their details do.
+        await Assertions.Expect(page.Locator(".feature-group code")).ToHaveCountAsync(0);
+
+        await page.Locator(".feature-details-button[data-feature-id='OrchardCore.OpenApi.SwaggerUI']").ClickAsync();
+
+        var details = page.Locator("#feature-details");
+        await Assertions.Expect(details).ToBeVisibleAsync();
+        await Assertions.Expect(page.Locator("#feature-details-title")).ToHaveTextAsync("OpenApi Swagger UI");
+        await Assertions.Expect(details.Locator(".feature-details-info code").First).ToHaveTextAsync("OrchardCore.OpenApi.SwaggerUI");
+
+        // A dependency named in the details opens in their place.
+        await details.Locator(".feature-details-link[data-feature-id='OrchardCore.OpenApi']").ClickAsync();
+        await Assertions.Expect(page.Locator("#feature-details-title")).ToHaveTextAsync("OpenApi");
+
+        await details.Locator(".feature-details-close").ClickAsync();
+        await Assertions.Expect(details).Not.ToBeVisibleAsync();
 
         Assert.Empty(consoleErrors);
         await page.CloseAsync();

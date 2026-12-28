@@ -2,15 +2,18 @@
 @model ActivityViewModel<ForLoopTask>
 
 @{
-    var fromExpression = Model.Activity.Syntax == WorkflowScriptSyntax.Liquid
-        ? Model.Activity.LiquidFrom?.Expression
-        : Model.Activity.From?.Expression;
-    var toExpression = Model.Activity.Syntax == WorkflowScriptSyntax.Liquid
-        ? Model.Activity.LiquidTo?.Expression
-        : Model.Activity.To?.Expression;
+    var fromExpression = WorkflowExpressionSyntaxes.Resolve(Model.Activity.From, Model.Activity.LiquidFrom?.Expression, Model.Activity.Syntax).Expression;
+    var toExpression = WorkflowExpressionSyntaxes.Resolve(Model.Activity.To, Model.Activity.LiquidTo?.Expression, Model.Activity.Syntax).Expression;
 }
 
 <header>
     <h4><i class="fa-solid fa-circle-notch" aria-hidden="true"></i>@Model.Activity.GetTitleOrDefault(() => T["For Loop"])</h4>
 </header>
-<span>@T["Iterate <em>{0}</em> from <em>{1}</em> to <em>{2}</em>", Model.Activity.LoopVariableName, fromExpression, toExpression]</span>
+@if (Model.Activity.UpperBoundInclusive ?? false)
+{
+    <span>@T["Iterate <em>{0}</em> from <em>{1}</em> to <em>{2}</em> (inclusive)", Model.Activity.LoopVariableName, fromExpression, toExpression]</span>
+}
+else
+{
+    <span>@T["Iterate <em>{0}</em> from <em>{1}</em> to <em>{2}</em> (exclusive)", Model.Activity.LoopVariableName, fromExpression, toExpression]</span>
+}

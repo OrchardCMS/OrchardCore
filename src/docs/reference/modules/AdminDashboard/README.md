@@ -27,7 +27,7 @@ To create a new widget of the recently created content type, perform the followi
 
 1. Log in with a user with `ManageAdminDashboard` permission and navigate to the admin dashboard (accessible at `/admin` endpoint).
 2. Locate and click on the `Manage Dashboard` button. If the button is not visible, ensure that you have the `ManageAdminDashboard` permission.
-3. Click the `Add Widget` button and select the newly created content type.
+3. Click the `Add widget` button and select the newly created content type.
 4. Complete the form and click the `Publish` button.
 
 Please note that users lacking the `ManageAdminDashboard` permission will require the `AccessAdminDashboard` permission to view the admin dashboard, in addition to the `ViewContent` or permission.
@@ -174,3 +174,8 @@ A ready-to-use `dashboard-widgets-samples` recipe is included with the module.
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MQuiXEnyEBw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/c7aiCPi2-BM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a start page for your editors with the admin dashboard.
+
+<!-- video:admin-dashboard -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ntsvip--znA" title="Admin Dashboard: Build a Start Page for Your Editors" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

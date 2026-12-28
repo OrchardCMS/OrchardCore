@@ -47,7 +47,8 @@ public class SecureMediaMiddleware
                 }
             }
 
-            if (await authorizationService.AuthorizeAsync(context.User, MediaPermissions.ViewMedia, (object)subPath.ToString()))
+            // The unescaped value is authorized, as it is the path that the media file store serves, see MediaFileStoreResolverMiddleware.
+            if (await authorizationService.AuthorizeAsync(context.User, MediaPermissions.ViewMedia, (object)(subPath.Value ?? string.Empty)))
             {
                 await next(context);
             }

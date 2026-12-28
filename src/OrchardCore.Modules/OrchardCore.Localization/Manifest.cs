@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Localization",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/localization/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

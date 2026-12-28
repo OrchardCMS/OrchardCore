@@ -6,13 +6,9 @@ namespace OrchardCore.Placements.Deployment;
 /// <summary>
 /// Adds placements to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class PlacementsDeploymentStep : DeploymentStep
+public class PlacementsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<PlacementsDeploymentStep>("Development");
+    public static string Name => "Placements";
 
-    public PlacementsDeploymentStep()
-    {
-        Name = "Placements";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Development;
 }

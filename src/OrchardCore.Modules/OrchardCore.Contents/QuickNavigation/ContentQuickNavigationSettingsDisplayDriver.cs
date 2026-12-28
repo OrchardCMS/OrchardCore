@@ -35,7 +35,7 @@ public sealed class ContentQuickNavigationSettingsDisplayDriver : SiteDisplayDri
             "ContentQuickNavigationSettings_Edit",
             static (model, settings) => model.MaxItems = settings.MaxItems,
             settings)
-            .Location("Content:4")
+            .Location(l => l.Zone("Content", "4").Card(ContentsLocalizationSources.QuickNavigation, "20"))
             .OnGroup(SettingsGroupId);
     }
 

@@ -239,7 +239,7 @@ public class PredicateQuery : IPredicateQuery
             PostgreSqlDialect => ('"', '"'),
             SqliteDialect or
             SqlServerDialect => ('[', ']'),
-            _ => ExtractQuoteChars(dialect)
+            _ => ExtractQuoteChars(dialect),
         };
 
     private static (char startQuote, char endQuote) ExtractQuoteChars(ISqlDialect dialect)

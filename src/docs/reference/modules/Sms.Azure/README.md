@@ -4,7 +4,7 @@ This feature provides SMS providers for sending SMS through [Azure Communication
 
 ## **Azure Communication Services** Provider Configuration
 
-Enabling this feature will introduce a new tab labeled **Azure Communication Services** within the SMS settings, allowing you to configure the service. To access these settings from the admin dashboard, navigate to `Settings` → `Communication` → `SMS` and click on the **Azure Communication Services** tab. The following are the available settings.
+Enabling this feature will introduce a new tab labeled **Azure Communication Services** within the SMS settings, allowing you to configure the service. To access these settings from the admin dashboard, navigate to **Settings → Communication → SMS** and click on the **Azure Communication Services** tab. The following are the available settings.
 
 | Provider       | Description                                                                                                                               |
 |----------------|-------------------------------------------------------------------------------------------------------------------------------------------|
@@ -58,3 +58,10 @@ For more information about configurations, please refer to [Configuration](../Co
 
 !!! note
     Configuration of the **Default Azure Communication Services** provider cannot be performed through Admin Settings. Instead, use the configuration provider for setup. Note that the provider will only appear if the configuration is present.
+
+## Video
+
+This video sets up an SMS provider and sends a test message.
+
+<!-- video:sms-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/f_C50Hp40A8" title="SMS: Configure a Provider and Send a Test Message" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

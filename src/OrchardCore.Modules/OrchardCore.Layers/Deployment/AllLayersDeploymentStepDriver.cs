@@ -17,6 +17,6 @@ public sealed class AllLayersDeploymentStepDriver : DisplayDriver<DeploymentStep
 
     public override IDisplayResult Edit(AllLayersDeploymentStep step, BuildEditorContext context)
     {
-        return View("AllLayersDeploymentStep_Edit", step).Location("Content");
+        return View("AllLayersDeploymentStep_Edit", step).Location(l => l.Zone("Content").Card(LayersLocalizationSources.Layers, "10"));
     }
 }

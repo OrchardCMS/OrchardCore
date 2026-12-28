@@ -28,10 +28,12 @@ public sealed class TranslationsStep : IRecipeStepHandler
     {
         if (string.Equals(context.Name, "Translations", StringComparison.OrdinalIgnoreCase))
         {
+            context.IsHandled = true;
             await HandleNewFormatAsync(context);
         }
         else if (string.Equals(context.Name, "DynamicDataTranslations", StringComparison.OrdinalIgnoreCase))
         {
+            context.IsHandled = true;
             await HandleLegacyFormatAsync(context);
         }
     }

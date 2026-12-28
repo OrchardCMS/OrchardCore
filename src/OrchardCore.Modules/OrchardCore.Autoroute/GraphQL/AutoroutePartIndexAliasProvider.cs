@@ -12,7 +12,7 @@ public class AutoroutePartIndexAliasProvider : IIndexAliasProvider
             Alias = "autoroutePart",
             Index = nameof(AutoroutePartIndex),
             IndexType = typeof(AutoroutePartIndex),
-        }
+        },
     ];
 
     public ValueTask<IEnumerable<IndexAlias>> GetAliasesAsync()

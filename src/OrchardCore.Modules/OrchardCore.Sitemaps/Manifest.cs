@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Sitemaps",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/sitemaps/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -24,7 +25,7 @@ using OrchardCore.Modules.Manifest;
     Description = "Provides decoupled razor pages support for dynamic sitemap generation.",
     Dependencies =
     [
-        "OrchardCore.Sitemaps"
+        "OrchardCore.Sitemaps",
     ],
     Category = "Content Management"
 )]
@@ -35,7 +36,7 @@ using OrchardCore.Modules.Manifest;
     Description = "Cleanup sitemap cache files through a background task.",
     Dependencies =
     [
-        "OrchardCore.Sitemaps"
+        "OrchardCore.Sitemaps",
     ],
     Category = "Content Management"
 )]

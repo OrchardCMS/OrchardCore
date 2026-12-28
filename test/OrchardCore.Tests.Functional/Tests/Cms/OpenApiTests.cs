@@ -33,7 +33,7 @@ public sealed class OpenApiTests : CmsTestBase, IClassFixture<CmsSetupFixture>
     {
         var page = await Fixture.CreatePageAsync();
         await EnableOpenApiAsync(page);
-        await Assertions.Expect(page.Locator("#btn-disable-OrchardCore_OpenApi")).ToBeVisibleAsync();
+        await Assertions.Expect(page.FeatureToggle("OrchardCore.OpenApi")).ToBeCheckedAsync();
         await page.CloseAsync();
     }
 

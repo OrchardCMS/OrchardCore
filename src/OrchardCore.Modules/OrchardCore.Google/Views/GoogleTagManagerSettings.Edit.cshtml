@@ -4,19 +4,13 @@
 <div class="ocat-wrapper">
     <div class="ocat-end-offset">
         <p class="alert alert-secondary">
-            <a class="seedoc" href="@(OrchardCore.Admin.Constants.DocsUrl)reference/modules/Google/#google-tag-manager" target="_blank">@T["See documentation"]</a>
+            <a class="seedoc" href="@(OrchardCore.Admin.Constants.DocsUrl)reference/modules/Google/#google-tag-manager" target="_blank">@Localize(CommonLocalizationSources.SeeDocumentation)</a>
         </p>
     </div>
 </div>
 
-<div class="ocat-wrapper">
-    <div class="ocat-end-offset">
-        <h3>@T["Google Tag Manager Settings"]</h3>
-    </div>
-</div>
-
 <div class="ocat-limited-wrapper" asp-validation-class-for="ContainerID">
-    <label asp-for="ContainerID" class="ocat-label">@T["Container ID"]</label>
+    <label asp-for="ContainerID" class="ocat-label ocat-label-required">@T["Container ID"]</label>
     <div class="ocat-limited">
         <input asp-for="ContainerID" class="form-control" autocomplete="off" />
         <span asp-validation-for="ContainerID"></span>

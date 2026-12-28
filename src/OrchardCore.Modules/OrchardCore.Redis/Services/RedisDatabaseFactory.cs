@@ -69,7 +69,9 @@ public sealed class RedisDatabaseFactory : IRedisDatabaseFactory, IDisposable
             foreach (var factory in factories)
             {
                 var database = factory.Value.GetAwaiter().GetResult();
-                database.Multiplexer.Dispose();
+
+                // The database is null when the connection could not be established, e.g. when Redis was unreachable.
+                database?.Multiplexer.Dispose();
             }
         }
     }

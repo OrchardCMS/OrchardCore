@@ -4,19 +4,13 @@
 <div class="ocat-wrapper">
     <div class="ocat-end-offset">
         <p class="alert alert-secondary">
-            <a class="seedoc" href="@(OrchardCore.Admin.Constants.DocsUrl)reference/modules/Google/#google-analytics" target="_blank">@T["See documentation"]</a>
+            <a class="seedoc" href="@(OrchardCore.Admin.Constants.DocsUrl)reference/modules/Google/#google-analytics" target="_blank">@Localize(CommonLocalizationSources.SeeDocumentation)</a>
         </p>
     </div>
 </div>
 
-<div class="ocat-wrapper">
-    <div class="ocat-end-offset">
-        <h3>@T["Google Analytics Settings"]</h3>
-    </div>
-</div>
-
 <div class="ocat-limited-wrapper" asp-validation-class-for="TrackingID">
-    <label asp-for="TrackingID" class="ocat-label">@T["Tracking ID"]</label>
+    <label asp-for="TrackingID" class="ocat-label ocat-label-required">@T["Tracking ID"]</label>
     <div class="ocat-limited">
         <input asp-for="TrackingID" class="form-control" autocomplete="off" />
         <span asp-validation-for="TrackingID"></span>

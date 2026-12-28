@@ -5,7 +5,7 @@ namespace OrchardCore.Themes;
 
 public sealed class Permissions : IPermissionProvider
 {
-    public static readonly Permission ApplyTheme = new("ApplyTheme", LocalizationSource.Create<Permissions>("Apply a Theme"));
+    public static readonly Permission ApplyTheme = new("ApplyTheme", LocalizationSource.Create<Permissions>("Apply a theme"));
 
     private readonly IEnumerable<Permission> _allPermissions =
     [

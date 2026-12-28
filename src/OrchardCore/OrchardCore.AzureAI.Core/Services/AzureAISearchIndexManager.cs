@@ -344,7 +344,7 @@ public sealed class AzureAISearchIndexManager : IIndexManager
     }
 
     private static VectorSearchAlgorithmMetric? ToVectorSearchAlgorithmMetric(string metric)
-        => string.IsNullOrWhiteSpace(metric) ? null : new VectorSearchAlgorithmMetric(metric);
+        => string.IsNullOrWhiteSpace(metric) ? (VectorSearchAlgorithmMetric?)null : new VectorSearchAlgorithmMetric(metric);
 
     private static string GetVectorSearchProfileName(AzureAISearchIndexMetadata metadata, AzureAISearchIndexMapVectorInfo vectorInfo)
     {
@@ -457,6 +457,6 @@ public sealed class AzureAISearchIndexManager : IIndexManager
             Types.Text => SearchFieldDataType.String,
             Types.Complex => SearchFieldDataType.Complex,
             Types.Vector => SearchFieldDataType.Single,
-            _ => throw new ArgumentOutOfRangeException(nameof(type), $"The type '{type}' is not support by Azure AI Search")
+            _ => throw new ArgumentOutOfRangeException(nameof(type), $"The type '{type}' is not support by Azure AI Search"),
         };
 }

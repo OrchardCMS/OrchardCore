@@ -31,7 +31,7 @@ public sealed class ContentTypePartIndexSettingsDisplayDriver : ContentTypePartD
         return Initialize<AzureAISearchContentIndexSettings>("AzureAISearchContentIndexSettings_Edit", model =>
         {
             model.Included = contentTypePartDefinition.GetSettings<AzureAISearchContentIndexSettings>().Included;
-        }).Location("Content:10");
+        }).Location(l => l.Zone("Content", "10").Card(AzureAILocalizationSources.Indexing, "40"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

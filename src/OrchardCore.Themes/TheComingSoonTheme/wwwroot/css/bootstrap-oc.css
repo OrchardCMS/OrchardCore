@@ -162,72 +162,72 @@ video.bg-video {
 }
 
 .message-primary {
-  color: rgb(25.2, 51, 51);
-  background-color: rgb(212.4, 221, 221);
-  border-color: rgb(191.1, 204, 204);
+  color: rgb(9.8823529412%, 20%, 20%);
+  background-color: rgb(83.2941176471%, 86.6666666667%, 86.6666666667%);
+  border-color: rgb(74.9411764706%, 80%, 80%);
 }
 .message-primary .alert-link {
-  color: rgb(20.16, 40.8, 40.8);
+  color: rgb(7.9058823529%, 16%, 16%);
 }
 
 .message-secondary {
-  color: rgb(64.8, 70.2, 75);
-  background-color: rgb(225.6, 227.4, 229);
-  border-color: rgb(210.9, 213.6, 216);
+  color: rgb(25.4117647059%, 27.5294117647%, 29.4117647059%);
+  background-color: rgb(88.4705882353%, 89.1764705882%, 89.8039215686%);
+  border-color: rgb(82.7058823529%, 83.7647058824%, 84.7058823529%);
 }
 .message-secondary .alert-link {
-  color: rgb(51.84, 56.16, 60);
+  color: rgb(20.3294117647%, 22.0235294118%, 23.5294117647%);
 }
 
 .message-success {
-  color: rgb(15, 81, 50.4);
-  background-color: rgb(209, 231, 220.8);
-  border-color: rgb(186, 219, 203.7);
+  color: rgb(5.8823529412%, 31.7647058824%, 19.7647058824%);
+  background-color: rgb(81.9607843137%, 90.5882352941%, 86.5882352941%);
+  border-color: rgb(72.9411764706%, 85.8823529412%, 79.8823529412%);
 }
 .message-success .alert-link {
-  color: rgb(12, 64.8, 40.32);
+  color: rgb(4.7058823529%, 25.4117647059%, 15.8117647059%);
 }
 
 .message-info {
-  color: rgb(7.8, 121.2, 144);
-  background-color: rgb(206.6, 244.4, 252);
-  border-color: rgb(182.4, 239.1, 250.5);
+  color: rgb(3.0588235294%, 47.5294117647%, 56.4705882353%);
+  background-color: rgb(81.0196078431%, 95.8431372549%, 98.8235294118%);
+  border-color: rgb(71.5294117647%, 93.7647058824%, 98.2352941176%);
 }
 .message-info .alert-link {
-  color: rgb(6.24, 96.96, 115.2);
+  color: rgb(2.4470588235%, 38.0235294118%, 45.1764705882%);
 }
 
 .message-warning {
-  color: rgb(153, 115.8, 4.2);
-  background-color: rgb(255, 242.6, 205.4);
-  border-color: rgb(255, 236.4, 180.6);
+  color: rgb(60%, 45.4117647059%, 1.6470588235%);
+  background-color: rgb(100%, 95.137254902%, 80.5490196078%);
+  border-color: rgb(100%, 92.7058823529%, 70.8235294118%);
 }
 .message-warning .alert-link {
-  color: rgb(122.4, 92.64, 3.36);
+  color: rgb(48%, 36.3294117647%, 1.3176470588%);
 }
 
 .message-danger {
-  color: rgb(132, 31.8, 41.4);
-  background-color: rgb(248, 214.6, 217.8);
-  border-color: rgb(244.5, 194.4, 199.2);
+  color: rgb(51.7647058824%, 12.4705882353%, 16.2352941176%);
+  background-color: rgb(97.2549019608%, 84.1568627451%, 85.4117647059%);
+  border-color: rgb(95.8823529412%, 76.2352941176%, 78.1176470588%);
 }
 .message-danger .alert-link {
-  color: rgb(105.6, 25.44, 33.12);
+  color: rgb(41.4117647059%, 9.9764705882%, 12.9882352941%);
 }
 
 .message-light {
-  color: rgb(148.8, 149.4, 150);
-  background-color: rgb(253.6, 253.8, 254);
-  border-color: rgb(252.9, 253.2, 253.5);
+  color: rgb(58.3529411765%, 58.5882352941%, 58.8235294118%);
+  background-color: rgb(99.4509803922%, 99.5294117647%, 99.6078431373%);
+  border-color: rgb(99.1764705882%, 99.2941176471%, 99.4117647059%);
 }
 .message-light .alert-link {
-  color: rgb(119.04, 119.52, 120);
+  color: rgb(46.6823529412%, 46.8705882353%, 47.0588235294%);
 }
 
 .message-dark {
   color: black;
   background-color: #cccccc;
-  border-color: rgb(178.5, 178.5, 178.5);
+  border-color: rgb(70%, 70%, 70%);
 }
 .message-dark .alert-link {
   color: black;
@@ -364,7 +364,7 @@ ul.pager li a {
 }
 ul.pager li a:hover {
   z-index: 2;
-  color: rgb(33.6, 68, 68);
+  color: rgb(13.1764705882%, 26.6666666667%, 26.6666666667%);
   text-decoration: none;
   background-color: #e9ecef;
   border-color: #dee2e6;
