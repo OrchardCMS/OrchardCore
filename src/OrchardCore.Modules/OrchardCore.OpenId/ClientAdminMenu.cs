@@ -15,7 +15,6 @@ public sealed class ClientAdminMenu : AdminNavigationProvider
         { "groupId", "OrchardCore.OpenId.Client" },
     };
 
-
     internal readonly IStringLocalizer S;
 
     public ClientAdminMenu(IStringLocalizer<ClientAdminMenu> stringLocalizer, IStringLocalizerFactory localizerFactory)
@@ -31,6 +30,11 @@ public sealed class ClientAdminMenu : AdminNavigationProvider
                 .Add(S["OpenID Connect"], S["OpenID Connect"].PrefixPosition(), openId => openId
                     .Add(S["Authentication client"], S["Authentication client"].PrefixPosition(), client => client
                         .Action("Index", "Admin", s_clientRouteValues)
+                        .Permission(OpenIdPermissions.ManageClientSettings)
+                        .LocalNav()
+                    )
+                    .Add(S["Client registrations"], S["Client registrations"].PrefixPosition(), registrations => registrations
+                        .Action("Index", "ClientRegistration", "OrchardCore.OpenId")
                         .Permission(OpenIdPermissions.ManageClientSettings)
                         .LocalNav()
                     )

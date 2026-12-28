@@ -58,7 +58,7 @@ public class OpenIdClientPushedAuthorizationTests
         };
 
         // Act
-        await new OpenIdClientSettingsStep(clientService.Object).ExecuteAsync(recipeContext);
+        await new OpenIdClientSettingsStep(clientService.Object, new EphemeralDataProtectionProvider()).ExecuteAsync(recipeContext);
 
         // Assert
         Assert.NotNull(updatedSettings);
@@ -148,12 +148,24 @@ public class OpenIdClientPushedAuthorizationTests
             .Setup(m => m.ValidateSettingsAsync(It.IsAny<OpenIdClientSettings>()))
             .ReturnsAsync([]);
 
-        var configuration = new OpenIdClientConfiguration(
-            clientService.Object,
+        var serviceProvider = new ServiceCollection().BuildServiceProvider();
+
+        var factory = new OpenIdClientRegistrationFactory(
+            serviceProvider,
             new EphemeralDataProtectionProvider(),
-            new ServiceCollection().BuildServiceProvider(),
+            NullLogger<OpenIdClientRegistrationFactory>.Instance);
+
+        var provider = new SiteOpenIdClientRegistrationProvider(
+            clientService.Object,
+            factory,
             new ShellSettings(),
-            NullLogger<OpenIdClientConfiguration>.Instance);
+            NullLogger<SiteOpenIdClientRegistrationProvider>.Instance);
+
+        var resolver = new OpenIdClientRegistrationResolver(
+            [provider],
+            NullLogger<OpenIdClientRegistrationResolver>.Instance);
+
+        var configuration = new OpenIdClientConfiguration(resolver, serviceProvider);
 
         var options = new OpenIddictClientOptions();
         configuration.Configure(options);

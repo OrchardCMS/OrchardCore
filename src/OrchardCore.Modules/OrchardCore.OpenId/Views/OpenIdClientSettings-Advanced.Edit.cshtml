@@ -1,7 +1,6 @@
 @using OpenIddict.Abstractions
 @using OrchardCore.OpenId.Settings
 @using OrchardCore.OpenId.ViewModels
-@using Microsoft.IdentityModel.Protocols.OpenIdConnect
 @model OpenIdClientSettingsViewModel
 
 @{
@@ -12,9 +11,9 @@
 <div class="ocat-wrapper" asp-validation-class-for="ResponseMode">
     <label asp-for="ResponseMode" class="ocat-label">@T["Response mode"]</label>
     <div class="ocat-end">
-        <select asp-for="ResponseMode" class="form-select openid-response-mode" data-form-post-value="@OpenIdConnectResponseMode.FormPost">
-            <option id="@OpenIdConnectResponseMode.FormPost" value="@OpenIdConnectResponseMode.FormPost">@T[OpenIdConnectResponseMode.FormPost]</option>
-            <option id="@OpenIdConnectResponseMode.Query" value="@OpenIdConnectResponseMode.Query" class="openid-response-mode-query">@T[OpenIdConnectResponseMode.Query]</option>
+        <select asp-for="ResponseMode" class="form-select openid-response-mode" data-form-post-value="@OpenIddictConstants.ResponseModes.FormPost">
+            <option id="@OpenIddictConstants.ResponseModes.FormPost" value="@OpenIddictConstants.ResponseModes.FormPost">@T[OpenIddictConstants.ResponseModes.FormPost]</option>
+            <option id="@OpenIddictConstants.ResponseModes.Query" value="@OpenIddictConstants.ResponseModes.Query" class="openid-response-mode-query">@T[OpenIddictConstants.ResponseModes.Query]</option>
         </select>
         <span asp-validation-for="ResponseMode"></span>
         <span class="hint">@T["Configure 'Response mode'. Click <a href=\"{0}\" target=\"_blank\">here</a> for more info.", "http://openid.net/specs/openid-connect-core-1_0.html#ImplicitAuthResponse"]</span>

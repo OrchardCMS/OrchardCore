@@ -16,7 +16,7 @@ internal sealed class OpenIdChallengeEventHandler : IOpenIddictClientHandler<Pro
     public ValueTask HandleAsync(ProcessChallengeContext context)
     {
         // The settings are only attached to the client registration managed by Orchard.
-        if (!context.Registration.Properties.TryGetValue(nameof(OpenIdClientSettings), out var value) ||
+        if (!context.Registration.Properties.TryGetValue(OpenIdConstants.Client.SettingsProperty, out var value) ||
             value is not OpenIdClientSettings settings)
         {
             return default;

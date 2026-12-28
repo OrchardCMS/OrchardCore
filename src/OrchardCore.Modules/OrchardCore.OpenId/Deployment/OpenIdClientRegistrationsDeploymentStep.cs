@@ -1,0 +1,14 @@
+using OrchardCore.Deployment;
+using OrchardCore.Localization;
+
+namespace OrchardCore.OpenId.Deployment;
+
+/// <summary>
+/// Adds the additional OpenID Connect client registrations to a <see cref="DeploymentPlanResult"/>.
+/// </summary>
+public sealed class OpenIdClientRegistrationsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
+{
+    public static string Name => "OpenID Client Registrations";
+
+    public static LocalizationSource Category => OpenIdLocalizationSources.OpenIdConnect;
+}
