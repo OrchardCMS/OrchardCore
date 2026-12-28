@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using System.Text.Json.Settings;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
@@ -20,6 +21,8 @@ public static class CreateEndpoint
     {
         MergeArrayHandling = MergeArrayHandling.Replace,
     };
+
+    private static readonly string[] _schedulingPartNames = ["PublishLaterPart", "ArchiveLaterPart"];
 
     public static IEndpointRouteBuilder AddCreateContentEndpoint(this IEndpointRouteBuilder builder)
     {
@@ -115,6 +118,7 @@ public static class CreateEndpoint
             }
 
             var owner = contentItem.Owner;
+            var schedules = GetSchedules(contentItem);
 
             contentItem.Merge(model, _updateJsonMergeSettings);
 
@@ -139,7 +143,10 @@ public static class CreateEndpoint
                 return httpContext.ChallengeOrForbid("Api");
             }
 
-            if (!draft && !await authorizationService.AuthorizeAsync(httpContext.User, CommonPermissions.PublishContent, contentItem))
+            // A scheduled publication or archival is done later without checking the permissions, so it's authorized when it's set.
+            var isPublicationChanged = !draft || !JsonNode.DeepEquals(schedules, GetSchedules(contentItem));
+
+            if (isPublicationChanged && !await authorizationService.AuthorizeAsync(httpContext.User, CommonPermissions.PublishContent, contentItem))
             {
                 await session.CancelAsync();
 
@@ -176,6 +183,19 @@ public static class CreateEndpoint
         }
 
         return Results.Json(contentItem, options.Value.SerializerOptions);
+    }
+
+    private static JsonObject GetSchedules(ContentItem contentItem)
+    {
+        var schedules = new JsonObject();
+        var content = (JsonObject)contentItem.Content;
+
+        foreach (var partName in _schedulingPartNames)
+        {
+            schedules[partName] = content[partName]?.DeepClone();
+        }
+
+        return schedules;
     }
 
     private static void AddValidationErrorsToModelState(ContentValidateResult result, ModelStateDictionary modelState)
