@@ -192,9 +192,12 @@ Find the feature by the name shown in **Tools → Features**. The categories are
 | Feature | What it does | User Manual page |
 | --- | --- | --- |
 | **Admin Templates** (`OrchardCore.AdminTemplates`) | Lets you write templates that change how parts of the admin look, in **Design → Admin Templates**. | [Templates and placements](../design/templates-and-placements.md) |
+| **Admin Templates Core Services** (`OrchardCore.AdminTemplates.Core`) | Turned on automatically when another feature needs it. Shows the admin templates and lets recipes import them; no screen of its own. | [Templates and placements](../design/templates-and-placements.md) |
+| **Assisted Templates Core Services** (`OrchardCore.Templates.Assisted.Core`) | Turned on automatically when another feature needs it. Finds the templates that come with themes and features; no screen of its own. | [Templates and placements](../design/templates-and-placements.md) |
 | **Placements** (`OrchardCore.Placements`) | Lets you decide where the parts and fields of a content item appear, and in what order, in **Design → Placements**. | [Templates and placements](../design/templates-and-placements.md) |
 | **Placements file storage** (`OrchardCore.Placements.FileStorage`) | Keeps placements in a file on the server instead of the database; the screens stay the same. Your IT team sets it up. | [Templates and placements](../design/templates-and-placements.md) |
 | **Templates** (`OrchardCore.Templates`) | Lets you write templates that change how parts of the public site look, in **Design → Templates**, with a preview. | [Templates and placements](../design/templates-and-placements.md) |
+| **Templates Core Services** (`OrchardCore.Templates.Core`) | Turned on automatically when another feature needs it. Shows the templates on the public site and lets recipes import them; no screen of its own. | [Templates and placements](../design/templates-and-placements.md) |
 
 ### Distributed
 
