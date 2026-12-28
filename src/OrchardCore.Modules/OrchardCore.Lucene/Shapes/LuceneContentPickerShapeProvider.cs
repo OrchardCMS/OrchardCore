@@ -23,8 +23,8 @@ public sealed class LuceneContentPickerShapeProvider : IShapeAttributeProvider
         var selected = shape.Editor == "Lucene";
         if (selected)
         {
-            return new HtmlString($"<option value=\"Lucene\" selected=\"selected\">{S["Lucene"]}</option>");
+            return new HtmlFormattableString("<option value=\"Lucene\" selected=\"selected\">{0}</option>", S["Lucene"]);
         }
-        return new HtmlString($"<option value=\"Lucene\">{S["Lucene"]}</option>");
+        return new HtmlFormattableString("<option value=\"Lucene\">{0}</option>", S["Lucene"]);
     }
 }

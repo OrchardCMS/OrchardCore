@@ -20,6 +20,36 @@ internal static class WorkflowsLocalizationSources
     /// <summary>Gets the "Workflows" text.</summary>
     public static readonly LocalizationSource Workflows = LocalizationSource.Create("Workflows", typeof(WorkflowsLocalizationSources));
 
+    /// <summary>Gets the title of the job that retries a workflow instance.</summary>
+    public static readonly LocalizationSource RetryJobTitle = LocalizationSource.Create("Workflow retry", typeof(WorkflowsLocalizationSources));
+
+    /// <summary>Gets the description of the job that retries a workflow instance.</summary>
+    public static readonly LocalizationSource RetryJobDescription = LocalizationSource.Create("Retries the task of a workflow instance that faulted, when the delay of its retry policy is over.", typeof(WorkflowsLocalizationSources));
+
+    /// <summary>Gets the title of the job that resumes a workflow instance that waits for a job run.</summary>
+    public static readonly LocalizationSource ResumeJobTitle = LocalizationSource.Create("Workflow resumption", typeof(WorkflowsLocalizationSources));
+
+    /// <summary>Gets the description of the job that resumes a workflow instance that waits for a job run.</summary>
+    public static readonly LocalizationSource ResumeJobDescription = LocalizationSource.Create("Resumes a workflow instance that waits for a job run, when it couldn't be resumed as the run ended.", typeof(WorkflowsLocalizationSources));
+
+    /// <summary>Gets the title of the job that runs a workflow.</summary>
+    public static readonly LocalizationSource RunWorkflowJobTitle = LocalizationSource.Create("Run workflow", typeof(WorkflowsLocalizationSources));
+
+    /// <summary>Gets the description of the job that runs a workflow.</summary>
+    public static readonly LocalizationSource RunWorkflowJobDescription = LocalizationSource.Create("Starts an instance of a workflow. Its parameters are the WorkflowTypeId of the workflow, and optionally the Inputs of its input variables and a CorrelationId.", typeof(WorkflowsLocalizationSources));
+
+    /// <summary>Gets the title of the job that triggers the timer events.</summary>
+    public static readonly LocalizationSource TimerJobTitle = LocalizationSource.Create("Workflow timers", typeof(WorkflowsLocalizationSources));
+
+    /// <summary>Gets the description of the job that triggers the timer events.</summary>
+    public static readonly LocalizationSource TimerJobDescription = LocalizationSource.Create("Starts the workflows that begin with a timer event, and resumes the ones waiting on a timer that is due.", typeof(WorkflowsLocalizationSources));
+
+    /// <summary>Gets the title of the trimming job.</summary>
+    public static readonly LocalizationSource TrimmingJobTitle = LocalizationSource.Create("Workflow trimming", typeof(WorkflowsLocalizationSources));
+
+    /// <summary>Gets the description of the trimming job.</summary>
+    public static readonly LocalizationSource TrimmingJobDescription = LocalizationSource.Create("Deletes the workflow instances older than the retention period of the workflow trimming settings.", typeof(WorkflowsLocalizationSources));
+
     /// <summary>The "Retry policy" card name.</summary>
     public static readonly LocalizationSource RetryPolicy = LocalizationSource.Create("Retry policy", typeof(WorkflowsLocalizationSources),
         note: "Card name.");

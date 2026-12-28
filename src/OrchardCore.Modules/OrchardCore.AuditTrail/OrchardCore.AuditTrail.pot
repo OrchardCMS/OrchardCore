@@ -6,6 +6,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
+#: AuditTrailLocalizationSources.cs
+msgctxt "OrchardCore.AuditTrail.AuditTrailLocalizationSources"
+msgid "Audit trail trimming"
+msgstr ""
+
+#: AuditTrailLocalizationSources.cs
+msgctxt "OrchardCore.AuditTrail.AuditTrailLocalizationSources"
+msgid "Deletes the audit trail events older than the retention period of the audit trail settings."
+msgstr ""
+
 #. Card name.
 #: AuditTrailLocalizationSources.cs
 msgctxt "OrchardCore.AuditTrail.AuditTrailLocalizationSources"
@@ -64,11 +74,6 @@ msgstr ""
 #: Navigation/AuditTrailAdminMenu.cs
 msgctxt "OrchardCore.AuditTrail.Navigation.AuditTrailAdminMenu"
 msgid "Tools"
-msgstr ""
-
-#: Services/AuditTrailBackgroundTask.cs
-msgctxt "OrchardCore.AuditTrail.Services.AuditTrailBackgroundTask"
-msgid "Audit Trail Events Purger"
 msgstr ""
 
 #: Services/DefaultAuditTrailAdminListQueryService.cs

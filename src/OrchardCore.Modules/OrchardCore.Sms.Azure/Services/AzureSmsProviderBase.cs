@@ -51,7 +51,7 @@ public abstract class AzureSmsProviderBase<TOptions> : ISmsProvider
 
         if (_logger.IsEnabled(LogLevel.Debug))
         {
-            _logger.LogDebug("Attempting to send an SMS message using Azure Communication service to {Recipient}.", message.To);
+            _logger.LogDebug("Attempting to send an SMS message using Azure Communication Service.");
         }
 
         if (string.IsNullOrWhiteSpace(message.To))

@@ -2,7 +2,7 @@
   "name": "MediaApiStandalone",
   "displayName": "Media API — Standalone external app",
   // Enables OrchardCore.Cors with a default policy allowing the app origin for the Media API, /connect/token and /hubs/media
-  // (bearer-only, so AllowCredentials is false), and re-declares the 'media_gallery' public client with the app-origin callback
+  // (bearer-only, so AllowCredentials is false), and redeclares the 'media_gallery' public client with the app-origin callback
   // and silent-renew redirect URIs added.
   "description": "Lets the media gallery run as a standalone application on its own origin: allows that origin to call the Media API with CORS, and adds its callback addresses to the 'media_gallery' client.",
   "author": "The Orchard Core Team",

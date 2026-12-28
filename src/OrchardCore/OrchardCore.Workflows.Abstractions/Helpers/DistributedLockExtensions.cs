@@ -28,7 +28,8 @@ public static class DistributedLockExtensions
 
     /// <summary>
     /// Tries to acquire the lock of this workflow instance, even if it isn't an atomic workflow, before a change that
-    /// mustn't happen at the same time as another one, such as retrying or canceling the instance.
+    /// mustn't happen at the same time as another one, such as retrying or canceling the instance. It is held for up to
+    /// 5 minutes when the workflow isn't atomic, as the activities of the instance may run while it is held.
     /// </summary>
     public static Task<(ILocker locker, bool locked)> TryAcquireWorkflowExclusiveLockAsync(
         this IDistributedLock distributedLock,
@@ -36,7 +37,7 @@ public static class DistributedLockExtensions
         => distributedLock.TryAcquireLockAsync(
             "WFI_" + workflow.WorkflowId + "_LOCK",
             TimeSpan.FromMilliseconds(workflow.IsAtomic ? workflow.LockTimeout : 20_000),
-            TimeSpan.FromMilliseconds(workflow.IsAtomic ? workflow.LockExpiration : 20_000));
+            TimeSpan.FromMilliseconds(workflow.IsAtomic ? workflow.LockExpiration : 300_000));
 
     /// <summary>
     /// Tries to acquire a lock before starting an instance of this workflow type, if it is

@@ -1,5 +1,7 @@
 using Microsoft.Extensions.Primitives;
 using OrchardCore.Environment.Cache;
+using OrchardCore.Environment.Shell.Builders;
+using OrchardCore.Environment.Shell.Scope;
 
 namespace OrchardCore.Caching.Distributed;
 
@@ -14,11 +16,46 @@ public class DistributedSignal : Signal, ISignal
 
     IChangeToken ISignal.GetToken(string key) => GetToken(key);
 
-    Task ISignal.SignalTokenAsync(string key)
+    async Task ISignal.SignalTokenAsync(string key)
     {
-        SignalToken(key);
-        return _messageBus.PublishAsync("Signal", key);
+        try
+        {
+            SignalToken(key);
+        }
+        finally
+        {
+            // Still signal the other instances if a local callback has failed.
+            await _messageBus.PublishAsync("Signal", key);
+        }
     }
 
-    public override Task ActivatedAsync() => _messageBus.SubscribeAsync("Signal", (channel, message) => SignalToken(message));
+    public override Task ActivatedAsync()
+    {
+        var shellContext = ShellScope.Context;
+
+        return _messageBus.SubscribeAsync("Signal", (channel, message) => ReceiveAsync(shellContext, message).GetAwaiter().GetResult());
+    }
+
+    /// <summary>
+    /// Triggers a token signaled by another instance.
+    /// </summary>
+    /// <remarks>
+    /// The message bus invokes its handlers outside of any shell scope, but the callbacks of the token may need one,
+    /// e.g. to rebuild options from the site settings.
+    /// </remarks>
+    private async Task ReceiveAsync(ShellContext shellContext, string key)
+    {
+        var scope = shellContext is not null ? await shellContext.CreateScopeAsync() : null;
+        if (scope is null)
+        {
+            SignalToken(key);
+            return;
+        }
+
+        await scope.UsingServiceScopeAsync(_ =>
+        {
+            SignalToken(key);
+            return Task.CompletedTask;
+        });
+    }
 }

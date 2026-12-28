@@ -210,7 +210,7 @@ A task can be retried by itself when it fails, for example when a service it cal
 How it runs:
 
 - **At once.** Without a delay, the task runs again right away, until it succeeds or the retries are spent.
-- **Later.** With a delay, the instance is faulted with a retry due, and its page says when the next retry is due. The **Workflow Retries** background task, which runs every minute on one node of a farm at a time, retries the due instances from the task, with their state, on the version they run on. A retry is due at the earliest when its delay is over, and runs within a minute of it. Waiting doesn't hold anything in memory, and survives a restart.
+- **Later.** With a delay, the instance is faulted with a retry due, and its page says when the next retry is due. The **Workflow Retries** background task looks every minute for the instances whose retry is due, and queues a run of the **Workflow retry** [job](../Jobs/README.md) for each of them, which a single server of a farm executes: it retries the instance from the task, with its state, on the version it runs on. A retry is due at the earliest when its delay is over, and runs within a minute or two of it. Waiting doesn't hold anything in memory, and survives a restart.
 - **Spent.** Once the retries are spent, the instance is faulted as without retries: the workflows that start with a **Catch Workflow Fault Event** run then, not at each failed attempt, and the instance can be [retried by hand](#retrying-a-faulted-instance), which starts the retries again. With **Follow the Failed outcome**, the task shows a **Failed** outcome on the canvas instead, and the instance goes on with it, for example to notify someone or to call another service; the error is the task's [last result](#last-result).
 - **Journal.** Each failed attempt that is retried is recorded as **Retrying**, with its error, and a failure that follows the outcome as **Failed**. The card of a task that is retried shows how many times.
 
@@ -813,10 +813,12 @@ The following activities are available with any default Orchard installation:
 | Fork                          | Task  | Fork workflow execution into separate paths of execution.                           |
 | For Loop                      | Task  | Iterate between numeric start and end values (inclusive when **Include end value** is checked, which is the default, or exclusive when unchecked) with a positive or negative step. |
 | If / Else                     | Task  | Evaluate a JavaScript or Liquid boolean condition and continue execution based on the outcome. |
+| Job Run Completed             | Event | Executes when a run of a [job](../Jobs/README.md#workflows) ends, for one job or for all of them. |
 | Join                          | Task  | Join a forked workflow execution back into a single path of execution.              |
 | Liquid                        | Task  | Evaluate a Liquid expression and store the result as the workflow's last result.    |
 | Log                           | Task  | Write a log entry.                                                                  |
 | Notify                        | Task  | Display a notification.                                                             |
+| Run Job                       | Task  | Queue a run of a [job](../Jobs/README.md#workflows), and optionally wait for it to end. |
 | Script                        | Task  | Execute script and continue execution based on the returned outcome.                |
 | Set Output                    | Task  | Evaluate a JavaScript or Liquid expression and store the result into the workflow's output. |
 | Set Property                  | Task  | Evaluate a JavaScript or Liquid expression and store the result into workflow properties. |
@@ -830,7 +832,7 @@ The following activities are available with any default Orchard installation:
 | **Email**                     | *     | *                                                                                   | * |
 | Send Email                    | Task  | Send an email.                                                                      |
 | **Timer Workflow Activities** | *     | *                                                                                   | * |
-| Timer                         | Event | Executes repeatedly according to a specified CRON expression.                       |
+| Timer                         | Event | Executes repeatedly according to a specified cron expression. The timers are evaluated every minute by the **Workflow timers** [job](../Jobs/README.md), on a single server whatever their number. |
 | **Contents**                  | *     | *                                                                                   | * |
 | Content Created               | Event | Executes when content is created.                                                   |
 | Content Deleted               | Event | Executes when content is deleted.                                                   |
@@ -843,6 +845,54 @@ The following activities are available with any default Orchard installation:
 | Publish Content               | Task  | Publish a content item.                                                             |
 | **User**                      | *     | *                                                                                   | * |
 | ValidateUser                  | Task  | Used to check if the user is logged in and has the specified role(s).               |
+
+### Securing the HTTP Request Task
+
+The server sends the requests of the **HTTP Request** task, so they can reach hosts that the visitors of the site can't, such as internal services or the metadata endpoint of a cloud provider. By default, the task doesn't restrict its destinations. Validate every value that comes from a visitor, such as the query string, a posted form or a request header, before a workflow uses it in the URL, above all in the host:
+
+- Write the scheme and host in the **URL**, and use the values only in the path or the query string. In Liquid, the values are URL encoded, unless the `raw` filter is used. Encoding doesn't protect the host: a host name or an IP address is the same once it's encoded.
+- Don't build the URL from the host of the incoming request (`Request.Host` or `Request.UriHost`), which is sent by the client.
+- To let a value choose the destination, compare it with a list of allowed values first, for example with an **If / Else** task, instead of using it as the URL.
+- Set the [allowed hosts](#allowed-hosts-of-the-http-request-task) of the task, so that no workflow can send a request to another one.
+- Restrict the outbound traffic of the server on its network, for defense in depth.
+- Give the **Manage workflows** permission only to trusted users: it lets them send requests from the server.
+
+#### Allowed Hosts of the HTTP Request Task
+
+The `OrchardCore:Workflows:HttpRequestTask` configuration section restricts the hosts that the **HTTP Request** tasks of all the workflows can send requests to, for example in an `appsettings.json` file:
+
+```json
+{
+  "OrchardCore": {
+    "Workflows": {
+      "HttpRequestTask": {
+        "AllowedHosts": [
+          "api.example.com",
+          "*.example.org",
+          "localhost:5001"
+        ]
+      }
+    }
+  }
+}
+```
+
+| Entry | Allows |
+|---|---|
+| `api.example.com` | This host, on any port. |
+| `api.example.com:8443` | This host, only on this port. |
+| `*.example.org` | The subdomains of `example.org`, at any level, but not `example.org` itself. |
+| `10.0.0.5`, `[::1]` | This IP address. An IP address and a name that resolves to it are different hosts: `localhost` doesn't allow `127.0.0.1`. |
+
+- **Default.** When `AllowedHosts` isn't set or is empty, the task can send requests to any host.
+- **What is checked.** The host of the URL, once its Liquid expression is evaluated, and the host of each redirect, before it's followed. A `Host` header set in the **Headers** of the task must also name an allowed host; without a port, it has the default port of the URL's scheme. The letter case, the trailing dot of a name, and the Unicode or Punycode form of an internationalized name don't matter.
+- **Other hosts.** A request to another host isn't sent. A warning is logged, and the task fails like when a server can't be reached: the workflow is faulted, unless the task [is retried or follows its Failed outcome](#retrying-failed-tasks-automatically).
+- **Invalid entries.** An entry that isn't a host, such as a URL or `*`, is ignored with a warning in the log. It allows no host, so a list with only invalid entries blocks every request.
+- **Single value.** The hosts can also be set as one value separated by semicolons, such as in the `OrchardCore__Workflows__HttpRequestTask__AllowedHosts` environment variable. When the hosts are set in both forms, the single value is used and the array is ignored.
+
+The names are compared, not the addresses they resolve to: only allow names whose DNS records you trust.
+
+When the hosts are restricted, the task uses the `HttpClient` named `OrchardCore.Workflows.HttpRequestTask` (`HttpRequestTask.HttpClientName`) instead of the default one. A module can configure it, such as with a proxy, with `services.AddHttpClient(HttpRequestTask.HttpClientName)`. Its primary handler must be a `SocketsHttpHandler` or an `HttpClientHandler`. If it needs credentials, set them in a `CredentialCache`, which ties them to their host: any other credentials are also sent to an allowed host that a redirect leads to, when it asks for them.
 
 ## Developing Custom Activities
 
@@ -1171,7 +1221,7 @@ Workflow trimming settings can be configured using the `Settings` recipe step:
 
 Old workflow instances can be automatically deleted with the Trimming feature. This is enabled by default and you can configure it (including disabling it) in Settings → Workflow trimming. Without trimming, workflow instances remain in the database indefinitely.
 
-By default, the trimming background task runs once a day and removes at most 5000 workflow instances. You can change the frequency of the background task via [the `OrchardCore.BackgroundTasks` configuration](../BackgroundTasks/README.md), and the batch size via the `OrchardCore:Workflows` configuration from e.g. an `appsettings` file:
+By default, the **Workflow trimming** [job](../Jobs/README.md) runs once a day, on a single server whatever their number, and removes at most 5000 workflow instances. You can change its schedule, or run it at once, under **Tools → Jobs → Schedules**, and the batch size via the `OrchardCore:Workflows` configuration from e.g. an `appsettings` file:
 
 ```json
 {
@@ -1188,7 +1238,7 @@ By default, the trimming background task runs once a day and removes at most 500
 See [Configuration](../Configuration/README.md) for more information on such configuration.
 
 !!! tip
-    If you enable the trimming feature on a site that has tens or even hundreds of thousands of workflow instances already, the initial trimming operation may take weeks to complete. You can expedite this by lowering the background task's frequency, even to once a minute temporarily with the `* * * * *` cron expression.
+    If you enable the trimming feature on a site that has tens or even hundreds of thousands of workflow instances already, the initial trimming operation may take weeks to complete. You can expedite this by making the schedule of the **Workflow trimming** job more frequent under **Tools → Jobs → Schedules**, even once a minute temporarily with the `* * * * *` cron expression.
 
 ## Videos
 

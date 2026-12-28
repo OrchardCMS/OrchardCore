@@ -99,7 +99,7 @@ public sealed class BackgroundTaskController : Controller
         {
             var defaultSettings = task.GetDefaultSettings();
 
-            if (!document.Settings.TryGetValue(task.GetTaskName(), out var settings))
+            if (task.IsRequired() || !document.Settings.TryGetValue(task.GetTaskName(), out var settings))
             {
                 settings = defaultSettings;
             }
@@ -112,6 +112,7 @@ public sealed class BackgroundTaskController : Controller
                 Title = GetLocalizedTitle(task, defaultSettings),
                 Description = settings.Description,
                 Enable = settings.Enable,
+                IsRequired = task.IsRequired(),
                 IsMonitored = _backgroundTaskMonitor is not null,
                 State = state,
             };
@@ -238,12 +239,19 @@ public sealed class BackgroundTaskController : Controller
         }
 
         var document = await _backgroundTaskManager.LoadDocumentAsync();
+        var hasRequiredTasks = false;
 
         foreach (var name in taskNames)
         {
             var task = _backgroundTasks.GetTaskByName(name);
             if (task == null)
             {
+                continue;
+            }
+
+            if (task.IsRequired())
+            {
+                hasRequiredTasks = true;
                 continue;
             }
 
@@ -272,6 +280,11 @@ public sealed class BackgroundTaskController : Controller
                 break;
         }
 
+        if (hasRequiredTasks)
+        {
+            await _notifier.WarningAsync(H["The tasks that their feature requires were left as they are."]);
+        }
+
         return RedirectToAction(nameof(Index));
     }
 
@@ -291,13 +304,14 @@ public sealed class BackgroundTaskController : Controller
         var document = await _backgroundTaskManager.GetDocumentAsync();
 
         var defaultSettings = task.GetDefaultSettings();
-        if (!document.Settings.TryGetValue(name, out var settings))
+        if (task.IsRequired() || !document.Settings.TryGetValue(name, out var settings))
         {
             settings = defaultSettings;
         }
 
         var model = new BackgroundTaskDetailsViewModel
         {
+            IsRequired = task.IsRequired(),
             Name = defaultSettings.Name,
             Title = GetLocalizedTitle(task, defaultSettings),
             Description = settings.Description,
@@ -370,6 +384,11 @@ public sealed class BackgroundTaskController : Controller
             return NotFound();
         }
 
+        if (task.IsRequired())
+        {
+            return await RedirectFromRequiredTaskAsync(null);
+        }
+
         var document = await _backgroundTaskManager.GetDocumentAsync();
 
         var defaultSettings = task.GetDefaultSettings();
@@ -407,6 +426,11 @@ public sealed class BackgroundTaskController : Controller
         if (task == null)
         {
             return NotFound();
+        }
+
+        if (task.IsRequired())
+        {
+            return await RedirectFromRequiredTaskAsync(null);
         }
 
         var defaultSettings = task.GetDefaultSettings();
@@ -463,6 +487,11 @@ public sealed class BackgroundTaskController : Controller
             return NotFound();
         }
 
+        if (task.IsRequired())
+        {
+            return await RedirectFromRequiredTaskAsync(returnUrl);
+        }
+
         var document = await _backgroundTaskManager.LoadDocumentAsync();
         if (!document.Settings.TryGetValue(name, out var settings))
         {
@@ -492,6 +521,11 @@ public sealed class BackgroundTaskController : Controller
             return NotFound();
         }
 
+        if (task.IsRequired())
+        {
+            return await RedirectFromRequiredTaskAsync(returnUrl);
+        }
+
         var document = await _backgroundTaskManager.LoadDocumentAsync();
         if (!document.Settings.TryGetValue(name, out var settings))
         {
@@ -503,6 +537,14 @@ public sealed class BackgroundTaskController : Controller
         await _backgroundTaskManager.UpdateAsync(name, settings);
 
         await _notifier.SuccessAsync(H["The task has been disabled."]);
+
+        return RedirectToReturnUrlOrIndex(returnUrl);
+    }
+
+    // The feature of a required task doesn't work without it: its settings don't change.
+    private async Task<IActionResult> RedirectFromRequiredTaskAsync(string returnUrl)
+    {
+        await _notifier.WarningAsync(H["The settings of the task can't be changed, as its feature requires it."]);
 
         return RedirectToReturnUrlOrIndex(returnUrl);
     }

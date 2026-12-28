@@ -4,12 +4,31 @@
     position: relative;
     padding: $alert-padding-y $alert-padding-x;
     margin-bottom: $alert-margin-bottom;
-    border: $alert-border-width solid transparent;
+    // The colors are variables set by 'alert-variant', as of Bootstrap 5.2.
+    color: var(--#{$prefix}alert-color);
+    background-color: var(--#{$prefix}alert-bg);
+    border: $alert-border-width solid var(--#{$prefix}alert-border-color, transparent);
     @include border-radius($alert-border-radius);
+
+    // The link color of the theme is too light for these backgrounds.
+    a:not(.btn) {
+        color: inherit;
+    }
   }
 
-@each $color, $value in $theme-colors {
-    .message-#{$color} {
-        @include alert-variant(shift-color($value, $alert-bg-scale), shift-color($value, $alert-border-scale), shift-color($value, $alert-color-scale));
+// The notifications use the names of their types, which differ from two color names of Bootstrap.
+$message-colors: map-merge($theme-colors, ("information": $info, "error": $danger));
+
+@each $type, $value in $message-colors {
+    $message-background: shift-color($value, $alert-bg-scale);
+    $message-color: shift-color($value, $alert-color-scale);
+
+    // Same rule as the alerts of Bootstrap, with the contrast ratio of WCAG AA.
+    @if (contrast-ratio($message-background, $message-color) < 4.5) {
+        $message-color: mix($value, color-contrast($message-background), abs($alert-color-scale));
+    }
+
+    .message-#{$type} {
+        @include alert-variant($message-background, shift-color($value, $alert-border-scale), $message-color);
     }
   }

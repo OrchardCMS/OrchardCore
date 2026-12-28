@@ -13,7 +13,7 @@ public class SitemapBuilderContextTests
     [InlineData("https://example.com/", "https://example.com/guides")]
     public async Task CustomPathUrl_BaseUrlFromSiteSettings_HasNoDuplicateSlash(string baseUrl, string expectedLoc)
     {
-        // SiteSettings returns the base URL with a trailing slash, as the sitemap controller passes it.
+        // The sitemap controller passes the base URL as it is stored, with or without a trailing slash.
         var siteSettings = new SiteSettings { BaseUrl = baseUrl };
 
         var urlHelper = new Mock<IUrlHelper>();

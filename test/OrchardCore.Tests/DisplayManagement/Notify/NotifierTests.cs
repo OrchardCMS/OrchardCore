@@ -6,6 +6,19 @@ namespace OrchardCore.Tests.DisplayManagement.Notify;
 public class NotifierTests
 {
     [Fact]
+    public async Task AddAsync_WithArguments_LogsTheMessageWithoutThem()
+    {
+        var logger = new Mock<ILogger<Notifier>>();
+        logger.Setup(x => x.IsEnabled(LogLevel.Information)).Returns(true);
+
+        await new Notifier(logger.Object).SuccessAsync(new LocalizedHtmlString("Sent to {0}.", "Sent to {0}.", false, "user@example.com"));
+
+        var state = Assert.Single(logger.Invocations, invocation => invocation.Method.Name == nameof(ILogger.Log)).Arguments[2].ToString();
+        Assert.Contains("Sent to {0}.", state);
+        Assert.DoesNotContain("user@example.com", state);
+    }
+
+    [Fact]
     public async Task SuccessAsync_OutMilliseconds_DoesNotAutoDismissByDefault()
     {
         var notifier = new Notifier(NullLogger<Notifier>.Instance);

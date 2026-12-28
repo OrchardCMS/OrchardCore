@@ -1,7 +1,7 @@
 using System.Text;
 using Microsoft.AspNetCore.Rewrite;
-using Microsoft.Extensions.Localization;
 using OrchardCore.Entities;
+using OrchardCore.Localization;
 using OrchardCore.Modules.Extensions;
 using OrchardCore.UrlRewriting.Models;
 
@@ -11,21 +11,12 @@ public sealed class UrlRedirectRuleSource : IUrlRewriteRuleSource
 {
     public const string SourceName = "Redirect";
 
-    internal readonly IStringLocalizer S;
-
-    public UrlRedirectRuleSource(IStringLocalizer<UrlRedirectRuleSource> stringLocalizer)
-    {
-        S = stringLocalizer;
-        DisplayName = S["Redirect"];
-        Description = S["URL redirect rule"];
-    }
-
     public string TechnicalName
         => SourceName;
 
-    public LocalizedString DisplayName { get; }
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<UrlRedirectRuleSource>("Redirect");
 
-    public LocalizedString Description { get; }
+    public static LocalizationSource Description { get; } = LocalizationSource.Create<UrlRedirectRuleSource>("URL redirect rule");
 
     public void Configure(RewriteOptions options, RewriteRule rule)
     {

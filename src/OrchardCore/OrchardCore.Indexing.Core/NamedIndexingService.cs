@@ -44,10 +44,16 @@ public abstract class NamedIndexingService
     {
         var indexProfiles = await _indexProfileStore.GetByTypeAsync(Name);
 
-        await ProcessRecordsAsync(indexProfiles);
+        await ProcessRecordsAsync(indexProfiles, CancellationToken.None);
     }
 
-    public async Task ProcessRecordsAsync(IEnumerable<string> indexIds)
+    /// <summary>
+    /// Updates the given indexes with the indexing tasks they didn't process yet.
+    /// </summary>
+    /// <param name="indexIds">The identifiers of the indexes to update.</param>
+    /// <param name="cancellationToken">A token that stops the update between two batches. The batches that were processed
+    /// are kept, and the next update starts after them.</param>
+    public async Task ProcessRecordsAsync(IEnumerable<string> indexIds, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(indexIds);
 
@@ -58,10 +64,49 @@ public abstract class NamedIndexingService
 
         var indexProfiles = await _indexProfileStore.GetByTypeAsync(Name);
 
-        await ProcessRecordsAsync(indexProfiles.Where(x => indexIds.Contains(x.Id)));
+        await ProcessRecordsAsync(indexProfiles.Where(x => indexIds.Contains(x.Id)), cancellationToken);
     }
 
-    private async Task ProcessRecordsAsync(IEnumerable<IndexProfile> indexProfiles)
+    /// <summary>
+    /// Returns whether one of the given indexes has indexing tasks it didn't process yet, without processing them.
+    /// An index whose provider is not available, or that doesn't exist, is ignored.
+    /// </summary>
+    /// <param name="indexIds">The identifiers of the indexes to check.</param>
+    public async Task<bool> HasPendingTasksAsync(IEnumerable<string> indexIds)
+    {
+        ArgumentNullException.ThrowIfNull(indexIds);
+
+        if (!indexIds.Any())
+        {
+            return false;
+        }
+
+        var indexProfiles = (await _indexProfileStore.GetByTypeAsync(Name)).Where(x => indexIds.Contains(x.Id));
+        var lastTaskId = long.MaxValue;
+
+        // Find the lowest task id that was processed.
+        foreach (var indexProfile in indexProfiles)
+        {
+            var documentIndexManager = _serviceProvider.GetKeyedService<IDocumentIndexManager>(indexProfile.ProviderName);
+            var indexManager = _serviceProvider.GetKeyedService<IIndexManager>(indexProfile.ProviderName);
+
+            if (documentIndexManager is null || indexManager is null || !await indexManager.ExistsAsync(indexProfile.IndexFullName))
+            {
+                continue;
+            }
+
+            lastTaskId = Math.Min(lastTaskId, await documentIndexManager.GetLastTaskIdAsync(indexProfile));
+        }
+
+        if (lastTaskId == long.MaxValue)
+        {
+            return false;
+        }
+
+        return (await _indexingTaskManager.GetIndexingTasksAsync(lastTaskId, 1, Name)).Any();
+    }
+
+    private async Task ProcessRecordsAsync(IEnumerable<IndexProfile> indexProfiles, CancellationToken cancellationToken)
     {
         if (!indexProfiles.Any())
         {
@@ -151,6 +196,8 @@ public abstract class NamedIndexingService
 
             while (true)
             {
+                cancellationToken.ThrowIfCancellationRequested();
+
                 List<RecordIndexingTask> currentBatch = null;
                 var batchProcessedSuccessfully = false;
 
