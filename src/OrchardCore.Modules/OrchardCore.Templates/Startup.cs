@@ -59,12 +59,30 @@ public sealed class TemplatesCoreStartup : StartupBase
         services.AddScoped<TemplatesManager>();
         services.AddScoped<TemplateOverridesManager>();
         services.AddPermissionProvider<Permissions>();
-        services.AddRecipeExecutionStep<TemplateStep>();
-        services.AddDeployment<AllTemplatesDeploymentSource, AllTemplatesDeploymentStep, AllTemplatesDeploymentStepDriver>();
 
         // Used by the services and pages shared by the site and admin templates, even when the admin templates are not rendered.
         services.AddScoped<AdminTemplatesManager>();
         services.AddPermissionProvider<AdminTemplatesPermissions>();
+    }
+}
+
+[Feature("OrchardCore.Templates.Core")]
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class TemplatesRecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<TemplateStep>();
+    }
+}
+
+[Feature("OrchardCore.Templates.Core")]
+[RequireFeatures("OrchardCore.Deployment")]
+public sealed class TemplatesDeploymentStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDeployment<AllTemplatesDeploymentSource, AllTemplatesDeploymentStep, AllTemplatesDeploymentStepDriver>();
     }
 }
 
@@ -87,7 +105,25 @@ public sealed class AdminTemplatesCoreStartup : StartupBase
     {
         services.AddScoped<IShapeBindingResolver, AdminTemplatesShapeBindingResolver>();
         services.AddScoped<AdminPreviewTemplatesProvider>();
+    }
+}
+
+[Feature("OrchardCore.AdminTemplates.Core")]
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class AdminTemplatesRecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
         services.AddRecipeExecutionStep<AdminTemplateStep>();
+    }
+}
+
+[Feature("OrchardCore.AdminTemplates.Core")]
+[RequireFeatures("OrchardCore.Deployment")]
+public sealed class AdminTemplatesDeploymentStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
         services.AddDeployment<AllAdminTemplatesDeploymentSource, AllAdminTemplatesDeploymentStep, AllAdminTemplatesDeploymentStepDriver>();
     }
 }

@@ -58,6 +58,10 @@ public class TemplatesCoreFeaturesTests
             Assert.DoesNotContain("OrchardCore.AdminTemplates", enabled);
             Assert.DoesNotContain("OrchardCore.Templates.Assisted", enabled);
 
+            // The deployment steps are only registered with the Deployment feature, which this tenant doesn't enable.
+            Assert.DoesNotContain("OrchardCore.Deployment", enabled);
+            Assert.DoesNotContain(services.GetServices<IDeploymentSource>(), source => source is AllTemplatesDeploymentSource or AllAdminTemplatesDeploymentSource);
+
             Assert.DoesNotContain(services.GetServices<INavigationProvider>(), provider => provider is TemplateAdminMenu or AdminTemplatesAdminMenu);
         });
     }
@@ -65,7 +69,7 @@ public class TemplatesCoreFeaturesTests
     [Fact]
     public async Task CoreFeatures_WithoutAdminPages_ProvideServicesPermissionsAndDeployment()
     {
-        using var context = await CreateContextAsync("OrchardCore.AdminTemplates.Core", "OrchardCore.Templates.Assisted.Core");
+        using var context = await CreateContextAsync("OrchardCore.AdminTemplates.Core", "OrchardCore.Templates.Assisted.Core", "OrchardCore.Deployment");
 
         await context.UsingTenantScopeAsync(async scope =>
         {

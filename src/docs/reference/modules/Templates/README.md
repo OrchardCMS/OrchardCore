@@ -116,7 +116,7 @@ A module can use the templates without the admin pages of Orchard Core, e.g. to 
 | `OrchardCore.AdminTemplates.Core` | Rendering of the admin templates, and the `AdminTemplates` recipe and deployment steps. Depends on `OrchardCore.Templates.Core`. |
 | `OrchardCore.Templates.Assisted.Core` | `SourceTemplatesService`, which lists and clones the templates of the [template sources](#template-sources), and the theme and feature sources. Depends on `OrchardCore.Templates.Core`. |
 
-`OrchardCore.Templates`, `OrchardCore.AdminTemplates` and `OrchardCore.Templates.Assisted` depend on them and add the admin pages.
+`OrchardCore.Templates`, `OrchardCore.AdminTemplates` and `OrchardCore.Templates.Assisted` depend on them and add the admin pages. The recipe steps are registered when `OrchardCore.Recipes.Core` is enabled too, and the deployment steps when `OrchardCore.Deployment` is.
 
 Reference the `OrchardCore.Templates.Core` package for the types, and the `OrchardCore.Templates` package for the features, and depend on the core features you need in the manifest of the module:
 
