@@ -24,7 +24,7 @@ Instead of a password kept by your site, people can sign in with an account they
 | Facebook | **Settings → Security → Authentication → Meta** | *View and edit the Facebook app.* | **Meta Login** (`OrchardCore.Facebook.Login`) |
 | GitHub | **Settings → Security → Authentication → GitHub** | *Manage GitHub Authentication settings* | **GitHub Authentication** (`OrchardCore.GitHub.Authentication`) |
 | X | **Settings → Security → Authentication → Sign In with X (Twitter)** | *Manage Sign in with X (Twitter) settings* | **Sign in with X (Twitter)** (`OrchardCore.Twitter.Signin`) |
-| Any OpenID Connect provider | **Settings → OpenID Connect → Authentication Client** | *View and edit the OpenID Connect client settings.* | **OpenID Connect Client Integration** (`OrchardCore.OpenId.Client`) |
+| Any OpenID Connect provider | **Settings → OpenID Connect → Authentication client**, and **Settings → OpenID Connect → Client registrations** for more providers | *View and edit the OpenID Connect client settings.* | **OpenID Connect Client Integration** (`OrchardCore.OpenId.Client`) |
 
 Each of these features turns on **External Authentication** (`OrchardCore.Users.ExternalAuthentication`), which holds the shared options described in [Decide what happens at the first sign-in](#decide-what-happens-at-the-first-sign-in).
 
@@ -33,7 +33,7 @@ Each of these features turns on **External Authentication** (`OrchardCore.Users.
 
 ## What people see
 
-Once a service is set up, the login page shows a column **Use another service to log in** with one button per service: **Microsoft Account**, **Google**, **Facebook**, **GitHub**, **X (Twitter)**, and the display name you choose for Microsoft Entra ID and for an OpenID Connect provider. Clicking a button takes the person to the service to sign in, then back to your site. A signed-in person finds **External logins** in their user menu to link or remove services, see [Signing in](../getting-started/signing-in.md#manage-linked-services).
+Once a service is set up, the login page shows a column **Use another service to log in** with one button per service: **Microsoft Account**, **Google**, **Facebook**, **GitHub**, **X (Twitter)**, and the display name you choose for Microsoft Entra ID and for each OpenID Connect provider. Clicking a button takes the person to the service to sign in, then back to your site. A signed-in person finds **External logins** in their user menu to link or remove services, see [Signing in](../getting-started/signing-in.md#manage-linked-services).
 
 A button appears only when its settings are complete. If a button is missing after you save, check that the ID and the secret are both filled in.
 
@@ -151,6 +151,20 @@ Many identity providers, such as Okta, Auth0, Keycloak or another Orchard Core s
 | **Response mode** | How the provider returns the answer: `form_post` or `query`. |
 | **Pushed authorization** | Whether the sign-in request is sent to the provider first (PAR). **Use if available** is the default; it does so when the provider supports it. Choose **Disable** if every sign-in fails with an error about the pushed authorization, or **Require** to refuse providers without it. |
 | **Advanced parameters** | Extra name and value pairs sent to the provider with each sign-in request. Click **Add a parameter** to add a row. |
+
+## Connect more OpenID Connect providers
+
+To let people sign in with several OpenID Connect providers, set up the first one in **Authentication client**, then add a client registration for each other one. Each registration shows its own button on the login page.
+
+1. Open **Settings → OpenID Connect → Client registrations**.
+2. Click **New registration**.
+3. Enter a **Name** made of letters, digits, dashes and underscores, starting with a letter. The name can't be changed later: the accounts linked through the registration are tied to it.
+4. Fill in the other fields as for the authentication client, see the table above. The **Display name**, the **Authority** and the **ClientId** are required.
+5. Click **Save**.
+
+Give the provider the callback paths of the registration. Unless you enter others, they are `/signin-oidc-` followed by the name, and `/signout-callback-oidc-` followed by the name, for example `/signin-oidc-partners` for a registration named `partners`.
+
+To change a registration, click **Edit** next to it. To remove one, click **Delete** and confirm: people who signed in through it can no longer use its button, but keep their account.
 
 ## Decide what happens at the first sign-in
 
