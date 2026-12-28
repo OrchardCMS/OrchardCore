@@ -12,6 +12,7 @@ public class SecretManagerTests
 {
     private readonly Mock<ILogger<SecretManager>> _loggerMock;
     private readonly Mock<IDistributedLock> _distributedLock = new();
+    private readonly Mock<ISecretChangeTokenProvider> _changeTokenProvider = new();
 
     public SecretManagerTests()
     {
@@ -34,7 +35,7 @@ public class SecretManagerTests
         var store2 = new Mock<ISecretStore>();
         store2.Setup(s => s.Name).Returns("Store2");
 
-        var manager = new SecretManager([store1.Object, store2.Object], _loggerMock.Object, _distributedLock.Object);
+        var manager = new SecretManager([store1.Object, store2.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
 
         // Act
         var result = await manager.GetSecretAsync<TextSecret>("test-secret");
@@ -61,7 +62,7 @@ public class SecretManagerTests
         store2.Setup(s => s.GetSecretAsync("test-secret"))
             .ReturnsAsync(expectedSecret);
 
-        var manager = new SecretManager([store1.Object, store2.Object], _loggerMock.Object, _distributedLock.Object);
+        var manager = new SecretManager([store1.Object, store2.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
 
         // Act
         var result = await manager.GetSecretAsync<TextSecret>("test-secret");
@@ -80,7 +81,7 @@ public class SecretManagerTests
         store1.Setup(s => s.GetSecretAsync("test-secret"))
             .ReturnsAsync((TextSecret)null);
 
-        var manager = new SecretManager([store1.Object], _loggerMock.Object, _distributedLock.Object);
+        var manager = new SecretManager([store1.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
 
         // Act
         var result = await manager.GetSecretAsync<TextSecret>("test-secret");
@@ -106,7 +107,7 @@ public class SecretManagerTests
         store2.Setup(s => s.GetSecretAsync("test-secret"))
             .ReturnsAsync(secret2);
 
-        var manager = new SecretManager([store1.Object, store2.Object], _loggerMock.Object, _distributedLock.Object);
+        var manager = new SecretManager([store1.Object, store2.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
 
         // Act
         var result = await manager.GetSecretAsync<TextSecret>("test-secret", "Store2");
@@ -123,7 +124,7 @@ public class SecretManagerTests
         var store1 = new Mock<ISecretStore>();
         store1.Setup(s => s.Name).Returns("Store1");
 
-        var manager = new SecretManager([store1.Object], _loggerMock.Object, _distributedLock.Object);
+        var manager = new SecretManager([store1.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
 
         // Act
         var result = await manager.GetSecretAsync<TextSecret>("test-secret", "NonExistentStore");
@@ -146,7 +147,7 @@ public class SecretManagerTests
         writableStore.Setup(s => s.Name).Returns("Writable");
         writableStore.Setup(s => s.IsReadOnly).Returns(false);
 
-        var manager = new SecretManager([readOnlyStore.Object, writableStore.Object], _loggerMock.Object, _distributedLock.Object);
+        var manager = new SecretManager([readOnlyStore.Object, writableStore.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
 
         // Act
         await manager.SaveSecretAsync("test-secret", secret);
@@ -166,7 +167,7 @@ public class SecretManagerTests
         readOnlyStore.Setup(s => s.Name).Returns("ReadOnly");
         readOnlyStore.Setup(s => s.IsReadOnly).Returns(true);
 
-        var manager = new SecretManager([readOnlyStore.Object], _loggerMock.Object, _distributedLock.Object);
+        var manager = new SecretManager([readOnlyStore.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
 
         // Act & Assert
         await Assert.ThrowsAsync<InvalidOperationException>(
@@ -187,7 +188,7 @@ public class SecretManagerTests
         store2.Setup(s => s.Name).Returns("Store2");
         store2.Setup(s => s.IsReadOnly).Returns(false);
 
-        var manager = new SecretManager([store1.Object, store2.Object], _loggerMock.Object, _distributedLock.Object);
+        var manager = new SecretManager([store1.Object, store2.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
 
         // Act
         await manager.SaveSecretAsync("test-secret", secret, "Store2");
@@ -207,7 +208,7 @@ public class SecretManagerTests
         readOnlyStore.Setup(s => s.Name).Returns("ReadOnly");
         readOnlyStore.Setup(s => s.IsReadOnly).Returns(true);
 
-        var manager = new SecretManager([readOnlyStore.Object], _loggerMock.Object, _distributedLock.Object);
+        var manager = new SecretManager([readOnlyStore.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
 
         // Act & Assert
         await Assert.ThrowsAsync<InvalidOperationException>(
@@ -230,7 +231,7 @@ public class SecretManagerTests
         writableStore2.Setup(s => s.Name).Returns("Writable2");
         writableStore2.Setup(s => s.IsReadOnly).Returns(false);
 
-        var manager = new SecretManager([readOnlyStore.Object, writableStore1.Object, writableStore2.Object], _loggerMock.Object, _distributedLock.Object);
+        var manager = new SecretManager([readOnlyStore.Object, writableStore1.Object, writableStore2.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
 
         // Act
         await manager.RemoveSecretAsync("test-secret");
@@ -264,7 +265,7 @@ public class SecretManagerTests
         store2.Setup(s => s.Name).Returns("Store2");
         store2.Setup(s => s.GetSecretInfosAsync()).ReturnsAsync(store2Infos);
 
-        var manager = new SecretManager([store1.Object, store2.Object], _loggerMock.Object, _distributedLock.Object);
+        var manager = new SecretManager([store1.Object, store2.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
 
         // Act
         var result = (await manager.GetSecretInfosAsync()).ToList();
@@ -286,12 +287,51 @@ public class SecretManagerTests
         var store2 = new Mock<ISecretStore>();
         store2.Setup(s => s.Name).Returns("Store2");
 
-        var manager = new SecretManager([store1.Object, store2.Object], _loggerMock.Object, _distributedLock.Object);
+        var manager = new SecretManager([store1.Object, store2.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
 
         // Act
         var stores = manager.GetStores().ToList();
 
         // Assert
         Assert.Equal(2, stores.Count);
+    }
+
+    [Fact]
+    public async Task SaveSecretAsync_Saved_NotifiesTheChange()
+    {
+        var store = new Mock<ISecretStore>();
+        store.Setup(s => s.Name).Returns("Store");
+        var manager = new SecretManager([store.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
+
+        await manager.SaveSecretAsync("test-secret", new TextSecret { Text = "value" });
+        await manager.SaveSecretAsync("test-secret", new TextSecret { Text = "value" }, "Store");
+
+        _changeTokenProvider.Verify(p => p.NotifyChangedAsync(), Times.Exactly(2));
+    }
+
+    [Fact]
+    public async Task RemoveSecretAsync_Removed_NotifiesTheChange()
+    {
+        var store = new Mock<ISecretStore>();
+        store.Setup(s => s.Name).Returns("Store");
+        var manager = new SecretManager([store.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
+
+        await manager.RemoveSecretAsync("test-secret");
+        await manager.RemoveSecretAsync("test-secret", "Store");
+
+        _changeTokenProvider.Verify(p => p.NotifyChangedAsync(), Times.Exactly(2));
+    }
+
+    [Fact]
+    public async Task SaveSecretAsync_NoWritableStore_DoesNotNotify()
+    {
+        var store = new Mock<ISecretStore>();
+        store.Setup(s => s.Name).Returns("Store");
+        store.Setup(s => s.IsReadOnly).Returns(true);
+        var manager = new SecretManager([store.Object], _loggerMock.Object, _distributedLock.Object, _changeTokenProvider.Object);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => manager.SaveSecretAsync("test-secret", new TextSecret { Text = "value" }));
+
+        _changeTokenProvider.Verify(p => p.NotifyChangedAsync(), Times.Never);
     }
 }

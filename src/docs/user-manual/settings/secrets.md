@@ -95,7 +95,7 @@ The settings then point to the new secrets and no longer keep the values. If a s
 
 ![The Secrets list](images/secrets.webp)
 
-- **Edit**: change the value, description or expiration date. Leave **Value** empty to keep the current value; stored values are never displayed. The **Name** can't be changed.
+- **Edit**: change the value, description or expiration date. Leave **Value** empty to keep the current value; stored values are never displayed. The **Name** can't be changed. The settings that use the secret, such as email, text messages, search and external sign-in, use the new value right away, without restarting the site.
 - **Move**: move the secret to another store (see below).
 - **Delete**: removes the secret after you confirm. To delete several, check them and pick **Delete** in the **Actions** menu.
 

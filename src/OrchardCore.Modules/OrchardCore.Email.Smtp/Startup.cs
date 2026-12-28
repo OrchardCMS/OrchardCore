@@ -28,6 +28,7 @@ public sealed class Startup
         services.AddSmtpEmailProvider()
             .AddSiteDisplayDriver<SmtpSettingsDisplayDriver>()
             .AddSignalOptionsChangeTokenSource<SmtpOptions>()
+            .AddSecretOptionsChangeTokenSource<SmtpOptions>()
             .AddTransient<IConfigureOptions<SmtpOptions>, SmtpOptionsConfiguration>()
             .AddTransient<IPostConfigureOptions<DefaultSmtpOptions>, DefaultSmtpOptionsConfiguration>();
 

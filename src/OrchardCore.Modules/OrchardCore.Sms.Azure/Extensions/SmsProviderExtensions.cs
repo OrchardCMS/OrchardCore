@@ -11,5 +11,6 @@ public static class SmsProviderExtensions
     public static IServiceCollection AddAzureSmsProvider(this IServiceCollection services)
         => services.AddSmsProviderOptionsConfiguration<AzureSmsProviderOptionsConfigurations>()
         .AddSignalOptionsChangeTokenSource<AzureSmsOptions>()
+        .AddSecretOptionsChangeTokenSource<AzureSmsOptions>()
         .AddTransient<IConfigureOptions<AzureSmsOptions>, AzureSmsOptionsConfiguration>();
 }

@@ -12,15 +12,18 @@ public class SecretManager : ISecretManager
     private readonly IEnumerable<ISecretStore> _stores;
     private readonly ILogger _logger;
     private readonly IDistributedLock _distributedLock;
+    private readonly ISecretChangeTokenProvider _changeTokenProvider;
 
     public SecretManager(
         IEnumerable<ISecretStore> stores,
         ILogger<SecretManager> logger,
-        IDistributedLock distributedLock)
+        IDistributedLock distributedLock,
+        ISecretChangeTokenProvider changeTokenProvider)
     {
         _stores = stores;
         _logger = logger;
         _distributedLock = distributedLock;
+        _changeTokenProvider = changeTokenProvider;
     }
 
     /// <inheritdoc />
@@ -62,6 +65,7 @@ public class SecretManager : ISecretManager
         }
 
         await store.SaveSecretAsync(name, secret, options);
+        await _changeTokenProvider.NotifyChangedAsync();
     }
 
     /// <inheritdoc />
@@ -80,6 +84,7 @@ public class SecretManager : ISecretManager
         }
 
         await store.SaveSecretAsync(name, secret, options);
+        await _changeTokenProvider.NotifyChangedAsync();
     }
 
     /// <inheritdoc />
@@ -90,6 +95,8 @@ public class SecretManager : ISecretManager
         {
             await store.RemoveSecretAsync(name);
         }
+
+        await _changeTokenProvider.NotifyChangedAsync();
     }
 
     /// <inheritdoc />
@@ -108,6 +115,7 @@ public class SecretManager : ISecretManager
         }
 
         await store.RemoveSecretAsync(name);
+        await _changeTokenProvider.NotifyChangedAsync();
     }
 
     /// <inheritdoc />

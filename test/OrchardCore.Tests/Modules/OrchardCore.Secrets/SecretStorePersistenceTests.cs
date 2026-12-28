@@ -88,7 +88,8 @@ public class SecretStorePersistenceTests
     {
         var database = provider.GetRequiredService<ISecretManager>().GetStores().Single(store => store.Name == "Database");
         var locking = provider.GetRequiredService<IDistributedLock>();
-        var manager = new SecretManager([database, otherStore], NullLogger<SecretManager>.Instance, locking);
-        return new SecretStoreOperations(manager, provider.GetServices<ISecretTypeProvider>(), locking, NullLogger<SecretStoreOperations>.Instance);
+        var changeTokenProvider = provider.GetRequiredService<ISecretChangeTokenProvider>();
+        var manager = new SecretManager([database, otherStore], NullLogger<SecretManager>.Instance, locking, changeTokenProvider);
+        return new SecretStoreOperations(manager, provider.GetServices<ISecretTypeProvider>(), locking, changeTokenProvider, NullLogger<SecretStoreOperations>.Instance);
     }
 }

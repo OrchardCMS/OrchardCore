@@ -34,6 +34,7 @@ public sealed class MicrosoftAccountStartup : StartupBase
         services.AddTransient<IConfigureOptions<MicrosoftAccountSettings>, MicrosoftAccountSettingsConfiguration>();
         services.AddTransient<IConfigureOptions<AuthenticationOptions>, MicrosoftAccountOptionsConfiguration>();
         services.AddTransient<IConfigureOptions<MicrosoftAccountOptions>, MicrosoftAccountOptionsConfiguration>();
+        services.AddSecretOptionsChangeTokenSource<MicrosoftAccountOptions>(MicrosoftAccountDefaults.AuthenticationScheme);
         services.AddTransient<IPostConfigureOptions<MicrosoftAccountOptions>, OAuthPostConfigureOptions<MicrosoftAccountOptions, MicrosoftAccountHandler>>();
     }
 }

@@ -34,6 +34,7 @@ public sealed class GitHubLoginStartup : StartupBase
         services.AddTransient<IConfigureOptions<AuthenticationOptions>, AuthenticationOptionsConfiguration>();
 
         services.AddTransient<IConfigureOptions<GitHubAuthenticationOptions>, GitHubAuthenticationOptionsConfiguration>();
+        services.AddSecretOptionsChangeTokenSource<GitHubAuthenticationOptions>(GitHubAuthenticationDefaults.AuthenticationScheme);
 
         // Built-in initializers:
         services.AddTransient<IPostConfigureOptions<GitHubAuthenticationOptions>, OAuthPostConfigureOptions<GitHubAuthenticationOptions, GitHubAuthenticationHandler>>();

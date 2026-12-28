@@ -83,6 +83,7 @@ public sealed class TwitterSigninStartup : StartupBase
         // Orchard-specific initializers:
         services.AddTransient<IConfigureOptions<AuthenticationOptions>, TwitterOptionsConfiguration>();
         services.AddTransient<IConfigureOptions<TwitterOptions>, TwitterOptionsConfiguration>();
+        services.AddSecretOptionsChangeTokenSource<TwitterOptions>(TwitterDefaults.AuthenticationScheme);
         // Built-in initializers:
         services.AddTransient<IPostConfigureOptions<TwitterOptions>, TwitterPostConfigureOptions>();
     }

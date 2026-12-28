@@ -14,6 +14,7 @@ public static class ServiceCollectionExtensions
     {
         services.AddAzureClientsCore();
         services.AddSignalOptionsChangeTokenSource<AzureAISearchDefaultOptions>();
+        services.AddSecretOptionsChangeTokenSource<AzureAISearchDefaultOptions>();
         services.AddTransient<IConfigureOptions<AzureAISearchDefaultOptions>, AzureAISearchDefaultOptionsConfigurations>();
         services.AddScoped<AzureAISearchContentFieldMapper>();
         services.AddScoped<IAzureAISearchFieldIndexEvents, DefaultAzureAISearchFieldIndexEvents>();

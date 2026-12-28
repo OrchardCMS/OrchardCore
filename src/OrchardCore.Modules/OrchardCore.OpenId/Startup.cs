@@ -94,6 +94,10 @@ public sealed class ClientStartup : StartupBase
             // Built-in initializers:
             ServiceDescriptor.Singleton<IPostConfigureOptions<OpenIdConnectOptions>, OpenIdConnectPostConfigureOptions>(),
         });
+
+        // Rebuild the options of the handler when a secret changes, so a client secret stored in the Secrets module is
+        // used as soon as it is updated.
+        services.AddSecretOptionsChangeTokenSource<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme);
     }
 }
 

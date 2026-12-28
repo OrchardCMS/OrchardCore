@@ -13,17 +13,20 @@ public sealed class SecretStoreOperations : ISecretStoreOperations
     private readonly ISecretManager _manager;
     private readonly IEnumerable<ISecretTypeProvider> _providers;
     private readonly IDistributedLock _distributedLock;
+    private readonly ISecretChangeTokenProvider _changeTokenProvider;
     private readonly ILogger _logger;
 
     public SecretStoreOperations(
         ISecretManager manager,
         IEnumerable<ISecretTypeProvider> providers,
         IDistributedLock distributedLock,
+        ISecretChangeTokenProvider changeTokenProvider,
         ILogger<SecretStoreOperations> logger)
     {
         _manager = manager;
         _providers = providers;
         _distributedLock = distributedLock;
+        _changeTokenProvider = changeTokenProvider;
         _logger = logger;
     }
 
@@ -32,7 +35,10 @@ public sealed class SecretStoreOperations : ISecretStoreOperations
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         var (source, destination) = GetMoveStores(sourceStore, destinationStore);
         await using var locker = await AcquireMutationLockAsync(_distributedLock);
-        return await MoveAsync(name, source, destination, Stopwatch.StartNew());
+        var result = await MoveAsync(name, source, destination, Stopwatch.StartNew());
+        await NotifyChangedAsync([result]);
+
+        return result;
     }
 
     public async Task<IReadOnlyList<SecretStoreOperationResult>> MoveAllSecretsAsync(string sourceStore, string destinationStore)
@@ -47,8 +53,14 @@ public sealed class SecretStoreOperations : ISecretStoreOperations
             results.Add(await MoveAsync(name, source, destination, elapsed));
         }
 
+        await NotifyChangedAsync(results);
+
         return results;
     }
+
+    // A moved secret keeps its value, but the store it is read from changes, so the options reading it are rebuilt.
+    private Task NotifyChangedAsync(IEnumerable<SecretStoreOperationResult> results)
+        => results.Any(result => result.DestinationSaved) ? _changeTokenProvider.NotifyChangedAsync() : Task.CompletedTask;
 
     private async Task<SecretStoreOperationResult> MoveAsync(string name, ISecretStore source, ISecretStore destination, Stopwatch elapsed)
     {
