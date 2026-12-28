@@ -16,7 +16,7 @@ msgctxt "OrchardCore.Apis.GraphQL.AdminMenu"
 msgid "Tools"
 msgstr ""
 
-#. Format arguments: {0}: value.Value; {1}: arg.Name; {2}: _maxNumberOfResults
+#. Format arguments: {0}: value.Value; {1}: name; {2}: _maxNumberOfResults
 #: ValidationRules/MaxNumberOfResultsValidationRule.cs
 #, csharp-format
 msgctxt "OrchardCore.Apis.GraphQL.ValidationRules.MaxNumberOfResultsValidationRule"
