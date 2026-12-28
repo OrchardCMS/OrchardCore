@@ -553,6 +553,60 @@ public sealed class JobsTests
     }
 
     [Fact]
+    public async Task Execute_ChildRunsEndedAfterTheClockOfTheRun_EndsNoEarlierThanThem()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var childrenEndUtc = DateTime.UtcNow.AddHours(1);
+
+        // Act: the child runs already ended when the run that queued them ends.
+        var runId = await EnqueueAsync(context, new TestJobParameters { Key = NewKey(), Children = 2, ChildrenEndUtc = childrenEndUtc });
+        var run = await WaitForRunAsync(context, runId);
+
+        // Assert
+        Assert.True(run.Status == JobRunStatus.Succeeded, run.Error);
+
+        var children = await ListChildrenAsync(context, runId);
+
+        Assert.Equal(2, children.Count);
+        Assert.All(children, child => Assert.True(child.CompletedUtc <= run.CompletedUtc));
+    }
+
+    [Theory]
+    [InlineData(JobRunStatus.Succeeded, JobRunStatus.Succeeded)]
+    [InlineData(JobRunStatus.Failed, JobRunStatus.Failed)]
+    public async Task TryCompleteParent_ChildRunEndedAfterTheClockOfTheParent_EndsNoEarlierThanIt(JobRunStatus childStatus, JobRunStatus expectedStatus)
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var childEndUtc = DateTime.UtcNow.AddHours(1);
+        var runId = await CreateRunAsync(context, new TestJobParameters { Key = NewKey() }, run =>
+        {
+            run.Status = JobRunStatus.Waiting;
+            run.Attempt = 1;
+        });
+
+        await CreateRunAsync(context, new TestJobParameters { Key = NewKey() }, run =>
+        {
+            run.Status = childStatus;
+            run.ParentRunId = runId;
+            run.ParentAttempt = 1;
+            run.CompletedUtc = childEndUtc;
+        });
+
+        // Act
+        await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<JobRunCoordinator>().TryCompleteParentAsync(runId));
+        var run = await GetRunAsync(context, runId);
+
+        // Assert
+        Assert.Equal(expectedStatus, run.Status);
+
+        var child = Assert.Single(await ListChildrenAsync(context, runId));
+
+        Assert.True(child.CompletedUtc <= run.CompletedUtc);
+    }
+
+    [Fact]
     public async Task Enqueue_JobWithFailingChild_Fails()
     {
         // Arrange
