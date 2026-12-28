@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Apis.GraphQL;
 using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.GraphQL;
 using OrchardCore.ContentManagement.GraphQL.Queries;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Layers.Models;
@@ -51,7 +52,7 @@ public class LayerQueryObjectType : ObjectGraphType<Layer>
                 return metadata.Layer == context.Source.Name;
             });
 
-            return layerWidgets;
+            return await context.FilterViewableContentItemsAsync(layerWidgets);
         }
     }
 

@@ -709,6 +709,10 @@ Media files attached to content items also adhere to the `ViewContent` permissio
 
 A middleware component validates access to secure media requests and returns `404 Not Found` for any unauthorized request (including unauthenticated requests). This both restricts access and conceals file existence.
 
+### GraphQL media query
+
+The `mediaAssets` GraphQL query only returns the files and folders the caller can view, with the same permissions as the media URLs. When the **Secure Media** feature is disabled, it returns all of them, except the folders of the users and of the attached media fields, which require the permission to manage these folders.
+
 ### Configurable Cache-Control for Secured Files
 
 The `Cache-Control` header for secured files is set to `no-store` by default, preventing their caching. This can be changed with the `MaxSecureFilesBrowserCacheDays` configuration, [see above](#configuration).
