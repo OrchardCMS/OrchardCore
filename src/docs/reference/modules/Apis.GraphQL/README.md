@@ -135,7 +135,7 @@ If set to true stack traces are exposed to graphql clients
 The default number of results returned by all paged fields/types.
 
 *MaxNumberOfResults (int, Default: 1000)*
-The maximum number of results returned by all paged fields/types.
+The maximum number of results returned by all paged fields/types. It limits the `first` and `last` arguments, whether their value is written in the query or comes from a variable. A negative value is treated as `0`.
 
 *MaxNumberOfResultsValidationMode (enum, Values: Default|Enabled|Disabled, Default: Default)()*
 Specify the validation behaviour if the max number of results is exceeded in a pager parameter
