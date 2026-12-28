@@ -96,7 +96,14 @@ public sealed class Startup : StartupBase
         services.AddDataPipelineStep<LimitStep, LimitStepDisplayDriver>();
         services.AddDataPipelineStep<CreateFileStep, CreateFileStepDisplayDriver>();
         services.AddDataPipelineStep<ZipFilesStep, ZipFilesStepDisplayDriver>();
+    }
+}
 
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
         services.AddRecipeExecutionStep<DataPipelinesRecipeStep>();
     }
 }

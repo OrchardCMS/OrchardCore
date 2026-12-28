@@ -134,8 +134,16 @@ public sealed class FeatureProfilesStartup : StartupBase
         services.AddScoped<IFeatureProfilesSchemaService, FeatureProfilesSchemaService>();
         services.AddShapeTableProvider<TenantFeatureProfileShapeTableProvider>();
 
-        services.AddRecipeExecutionStep<FeatureProfilesStep>();
+    }
+}
 
+[Feature("OrchardCore.Tenants.FeatureProfiles")]
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class FeatureProfilesRecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<FeatureProfilesStep>();
     }
 }
 

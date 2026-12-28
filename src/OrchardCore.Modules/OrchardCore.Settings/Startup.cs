@@ -40,7 +40,6 @@ public sealed class Startup : StartupBase
             .AddScoped<IAuthorizationHandler, SuperUserHandler>()
             .AddScoped<IAuthorizationHandler, SiteSettingsAuthorizationHandler>();
 
-        services.AddRecipeExecutionStep<SettingsStep>();
         services.AddSingleton<ISiteService, SiteService>();
 
         // Site Settings editor
@@ -53,8 +52,6 @@ public sealed class Startup : StartupBase
 
         services.AddScoped<ITimeZoneSelector, DefaultTimeZoneSelector>();
 
-        services.AddDeployment<SiteSettingsDeploymentSource, SiteSettingsDeploymentStep, SiteSettingsDeploymentStepDriver>();
-
         services.AddScoped<IRecipeEnvironmentProvider, RecipeEnvironmentSiteNameProvider>();
         services.AddSignalOptionsChangeTokenSource<ShapeRenderingOptions>();
 
@@ -63,6 +60,15 @@ public sealed class Startup : StartupBase
         services.AddTransient<IConfigureOptions<ShapeRenderingOptions>, ShapeRenderingOptionsConfiguration>();
 
         services.AddScoped<IModularTenantEvents, PreloadSiteSettingsTenantEventHandler>();
+    }
+}
+
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<SettingsStep>();
     }
 }
 
@@ -125,6 +131,8 @@ public sealed class DeploymentStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
+        services.AddDeployment<SiteSettingsDeploymentSource, SiteSettingsDeploymentStep, SiteSettingsDeploymentStepDriver>();
+
         services.AddSiteSettingsPropertyDeploymentStep<DebugSettings, DeploymentStartup>(
             S => S["Debugging settings"],
             S => S["Exports the debugging settings."]);

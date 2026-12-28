@@ -38,8 +38,6 @@ public sealed class CoreStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.AddRecipeExecutionStep<QueryStep>();
-        services.AddDeployment<AllQueriesDeploymentSource, AllQueriesDeploymentStep, AllQueriesDeploymentStepDriver>();
         services.AddSingleton<IGlobalMethodProvider, QueryGlobalMethodProvider>();
 
         services.Configure<TemplateOptionsBuilder>(o =>
@@ -58,6 +56,26 @@ public sealed class CoreStartup : StartupBase
         .AddLiquidFilter<QueryFilter>("query");
 
         services.AddScoped<IQueryManager, DefaultQueryManager>();
+    }
+}
+
+[Feature("OrchardCore.Queries.Core")]
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class CoreRecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<QueryStep>();
+    }
+}
+
+[Feature("OrchardCore.Queries.Core")]
+[RequireFeatures("OrchardCore.Deployment")]
+public sealed class CoreDeploymentStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDeployment<AllQueriesDeploymentSource, AllQueriesDeploymentStep, AllQueriesDeploymentStepDriver>();
     }
 }
 

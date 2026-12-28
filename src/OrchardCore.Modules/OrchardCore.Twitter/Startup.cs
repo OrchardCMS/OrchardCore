@@ -37,8 +37,6 @@ public sealed class TwitterStartup : StartupBase
         services.AddNavigationProvider<AdminMenu>();
         services.AddSingleton<ITwitterSettingsService, TwitterSettingsService>();
 
-        services.AddRecipeExecutionStep<TwitterSettingsStep>();
-
         services.AddTransient<TwitterClientMessageHandler>();
         services.AddTransient<IConfigureOptions<TwitterSettings>, TwitterSettingsConfiguration>();
 
@@ -57,6 +55,16 @@ public sealed class TwitterStartup : StartupBase
                     },
                 })
             );
+    }
+}
+
+[Feature(TwitterConstants.Features.Twitter)]
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class TwitterRecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<TwitterSettingsStep>();
     }
 }
 

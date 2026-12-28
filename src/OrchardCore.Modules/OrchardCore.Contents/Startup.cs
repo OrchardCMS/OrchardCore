@@ -145,7 +145,6 @@ public sealed class Startup : StartupBase
         services.AddScoped<IContentDisplayDriver, ContentsDriver>();
         services.AddScoped<IAdminListItemDisplayManager<ContentItem>, ContentItemAdminListDisplayManager>();
         services.AddScoped<IContentHandler, ContentsHandler>();
-        services.AddRecipeExecutionStep<ContentStep>();
 
         services.AddScoped<IDocumentIndexHandler, FullTextContentIndexHandler>();
         services.AddScoped<IDocumentIndexHandler, AspectsContentIndexHandler>();
@@ -237,6 +236,15 @@ public sealed class Startup : StartupBase
             pattern: "Contents/ContentItems/{contentItemId}/Version/{version}/Preview",
             defaults: new { controller = itemControllerName, action = nameof(ItemController.Preview) }
         );
+    }
+}
+
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<ContentStep>();
     }
 }
 

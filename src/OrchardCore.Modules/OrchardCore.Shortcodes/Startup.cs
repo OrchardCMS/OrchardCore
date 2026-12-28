@@ -74,11 +74,19 @@ public sealed class ShortcodeTemplatesStartup : StartupBase
         services.AddPermissionProvider<Permissions>();
         services.AddNavigationProvider<AdminMenu>();
 
-        services.AddRecipeExecutionStep<ShortcodeTemplateStep>();
-
         services.AddScoped<Sc.IShortcodeProvider, TemplateShortcodeProvider>();
         services.AddScoped<IShortcodeDescriptorProvider, ShortcodeTemplatesDescriptorProvider>();
 
+    }
+}
+
+[Feature("OrchardCore.Shortcodes.Templates")]
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class ShortcodeTemplatesRecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<ShortcodeTemplateStep>();
     }
 }
 

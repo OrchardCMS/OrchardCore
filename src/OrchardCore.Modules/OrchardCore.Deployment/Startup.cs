@@ -57,12 +57,19 @@ public sealed class Startup : StartupBase
         services.AddDisplayDriver<ImportPackageViewModel, ImportPackageDisplayDriver>();
         services.AddDisplayDriver<ImportJsonViewModel, ImportJsonDisplayDriver>();
 
-        services.AddRecipeExecutionStep<DeploymentPlansRecipeStep>();
-
         services.AddDeployment<DeploymentPlanDeploymentSource, DeploymentPlanDeploymentStep, DeploymentPlanDeploymentStepDriver>();
 
         services.AddDeployment<JsonRecipeDeploymentSource, JsonRecipeDeploymentStep, JsonRecipeDeploymentStepDriver>();
 
+    }
+}
+
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<DeploymentPlansRecipeStep>();
     }
 }
 

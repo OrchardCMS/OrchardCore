@@ -27,8 +27,6 @@ public sealed class Startup : StartupBase
         services.AddPermissionProvider<Permissions>();
         services.AddScoped<IAuthorizationHandler, CustomSettingsAuthorizationHandler>();
 
-        services.AddRecipeExecutionStep<CustomSettingsStep>();
-
         services.Configure<ContentTypeDefinitionOptions>(options =>
         {
             options.Stereotypes.TryAdd("CustomSettings", new ContentTypeDefinitionDriverOptions
@@ -39,6 +37,15 @@ public sealed class Startup : StartupBase
                 ShowVersionable = false,
             });
         });
+    }
+}
+
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<CustomSettingsStep>();
     }
 }
 

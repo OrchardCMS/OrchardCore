@@ -201,11 +201,19 @@ public sealed class Startup : StartupBase
         services.AddActivity<LiquidTask, LiquidTaskDisplayDriver>(activity => activity.Icon = "fa-solid fa-droplet");
         services.AddActivity<LogTask, LogTaskDisplayDriver>(activity => activity.Icon = "fa-solid fa-file-lines");
 
-        services.AddRecipeExecutionStep<WorkflowTypeStep>();
         services.AddResourceConfiguration<ResourceManagementOptionsConfiguration>();
 
         services.AddTrimmingServices(_shellConfiguration);
 
+    }
+}
+
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<WorkflowTypeStep>();
     }
 }
 

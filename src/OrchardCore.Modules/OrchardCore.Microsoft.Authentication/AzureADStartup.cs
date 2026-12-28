@@ -26,7 +26,6 @@ public sealed class AzureADStartup : StartupBase
         services.AddPermissionProvider<Permissions>();
 
         services.AddSingleton<IAzureADService, AzureADService>();
-        services.AddRecipeExecutionStep<AzureADSettingsStep>();
 
         services.AddSiteDisplayDriver<AzureADSettingsDisplayDriver>();
         services.AddNavigationProvider<AdminMenuAAD>();
@@ -39,6 +38,16 @@ public sealed class AzureADStartup : StartupBase
         services.AddTransient<IConfigureOptions<OpenIdConnectOptions>, OpenIdConnectOptionsConfiguration>();
 
         services.AddSingleton<IPostConfigureOptions<OpenIdConnectOptions>, OpenIdConnectPostConfigureOptions>();
+    }
+}
+
+[Feature(MicrosoftAuthenticationConstants.Features.AAD)]
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class AzureADRecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<AzureADSettingsStep>();
     }
 }
 

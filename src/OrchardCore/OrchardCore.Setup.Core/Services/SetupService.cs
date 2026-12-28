@@ -124,6 +124,8 @@ public class SetupService : ISetupService
             "OrchardCore.Features",
             "OrchardCore.Scripting",
             "OrchardCore.Recipes",
+            // The setup shell only composes the listed features, so the one gating the recipe steps must be listed too.
+            "OrchardCore.Recipes.Core",
         ];
 
         context.EnabledFeatures = coreFeatures.Union(context.EnabledFeatures ?? []).Distinct().ToList();

@@ -28,10 +28,6 @@ public class Startup : StartupBase
 
         services.AddScoped<TranslationsManager>();
         services.AddScoped<IDataTranslationStore>(sp => sp.GetRequiredService<TranslationsManager>());
-        services.AddRecipeExecutionStep<TranslationsStep>();
-
-        services.AddDeployment<TranslationsDeploymentSource, TranslationsDeploymentStep, TranslationsDeploymentStepDriver>();
-        services.AddDeployment<AllDataTranslationsDeploymentSource, AllDataTranslationsDeploymentStep, AllDataTranslationsDeploymentStepDriver>();
 
         services.AddScoped<IPermissionProvider, Permissions>();
         services.AddScoped<INavigationProvider, AdminMenu>();
@@ -41,5 +37,24 @@ public class Startup : StartupBase
         services.Replace(ServiceDescriptor.Singleton<IDataTranslationProvider, DataTranslationProvider>());
 
         services.AddScoped<ILocalizationDataProvider, PlacementFileLocalizationDataProvider>();
+    }
+}
+
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<TranslationsStep>();
+    }
+}
+
+[RequireFeatures("OrchardCore.Deployment")]
+public sealed class DeploymentStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDeployment<TranslationsDeploymentSource, TranslationsDeploymentStep, TranslationsDeploymentStepDriver>();
+        services.AddDeployment<AllDataTranslationsDeploymentSource, AllDataTranslationsDeploymentStep, AllDataTranslationsDeploymentStepDriver>();
     }
 }

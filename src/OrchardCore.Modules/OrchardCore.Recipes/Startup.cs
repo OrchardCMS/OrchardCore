@@ -28,9 +28,15 @@ public sealed class Startup : StartupBase
         services.AddRecipeExecutionStep<CommandStep>();
         services.AddRecipeExecutionStep<RecipesStep>();
         services.AddRecipeExecutionStep<ReloadTenantStep>();
+    }
+}
 
+[RequireFeatures("OrchardCore.Deployment")]
+public sealed class DeploymentStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
         services.AddDeploymentTargetHandler<RecipeDeploymentTargetHandler>();
-
     }
 }
 
