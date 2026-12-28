@@ -1,8 +1,13 @@
+using System.Text.Json.Nodes;
 using OrchardCore.Autoroute.Core.Indexes;
 using OrchardCore.Autoroute.Models;
+using OrchardCore.BackgroundTasks;
 using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Lists.Models;
+using OrchardCore.PublishLater.Models;
+using OrchardCore.PublishLater.Services;
 using OrchardCore.Security.Permissions;
 using OrchardCore.Taxonomies.Fields;
 using OrchardCore.Tests.Apis.Context;
@@ -349,6 +354,110 @@ public class BlogPostApiControllerTests
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.True(draftContentItem.Latest);
         Assert.False(draftContentItem.Published);
+    }
+
+    [Fact]
+    public async Task Create_SchedulePublicationWithoutPublishPermission_IsForbidden()
+    {
+        using var context = new BlogPostApiControllerContext()
+            .WithPermissionsContext(CreatePermissionsContext());
+
+        await context.InitializeAsync();
+        await AddPublishLaterPartAsync(context);
+
+        context.BlogPost.DisplayText = "Scheduled without publish permission";
+        context.BlogPost.Weld(new PublishLaterPart { ScheduledPublishUtc = DateTime.UtcNow.AddDays(-1) });
+
+        // Act
+        var response = await context.Client.PostAsJsonAsync("api/content?draft=true", context.BlogPost);
+
+        // Test
+        await RunScheduledPublishingAsync(context);
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var contentItem = await scope.ServiceProvider.GetRequiredService<IContentManager>().GetAsync(context.BlogPost.ContentItemId);
+
+            Assert.NotEqual("Scheduled without publish permission", contentItem.DisplayText);
+        });
+
+        AssertUnauthorized(response);
+    }
+
+    [Fact]
+    public async Task Create_SchedulePublicationWithPublishPermission_Succeeds()
+    {
+        using var context = new BlogPostApiControllerContext()
+            .WithPermissionsContext(CreatePermissionsContext(global::OrchardCore.Contents.CommonPermissions.PublishContent));
+
+        await context.InitializeAsync();
+        await AddPublishLaterPartAsync(context);
+
+        context.BlogPost.Weld(new PublishLaterPart { ScheduledPublishUtc = DateTime.UtcNow.AddDays(1) });
+
+        // Act
+        var response = await context.Client.PostAsJsonAsync("api/content?draft=true", context.BlogPost);
+
+        // Test
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Create_DraftWithUnchangedScheduleWithoutPublishPermission_Succeeds()
+    {
+        var permissions = CreatePermissionsContext(global::OrchardCore.Contents.CommonPermissions.PublishContent);
+
+        using var context = new BlogPostApiControllerContext()
+            .WithPermissionsContext(permissions);
+
+        await context.InitializeAsync();
+        await AddPublishLaterPartAsync(context);
+
+        context.BlogPost.Weld(new PublishLaterPart { ScheduledPublishUtc = DateTime.UtcNow.AddDays(1) });
+
+        var response = await context.Client.PostAsJsonAsync("api/content?draft=true", context.BlogPost);
+        var draftContentItem = await response.Content.ReadAsAsync<ContentItem>();
+
+        permissions.AuthorizedPermissions = CreatePermissionsContext().AuthorizedPermissions;
+        draftContentItem.DisplayText = "Edited draft";
+
+        // Act
+        response = await context.Client.PostAsJsonAsync("api/content?draft=true", draftContentItem);
+
+        // Test
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("Edited draft", (await response.Content.ReadAsAsync<ContentItem>()).DisplayText);
+    }
+
+    private static async Task AddPublishLaterPartAsync(BlogPostApiControllerContext context)
+    {
+        await RecipeHelpers.RunRecipeAsync(context, new JsonObject
+        {
+            ["steps"] = new JsonArray
+            {
+                new JsonObject
+                {
+                    { "name", "feature" },
+                    { "enable", new JsonArray("OrchardCore.PublishLater") },
+                },
+            },
+        });
+
+        await context.UsingTenantScopeAsync(scope =>
+        {
+            return scope.ServiceProvider.GetRequiredService<IContentDefinitionManager>()
+                .AlterTypeDefinitionAsync("BlogPost", type => type.WithPart(nameof(PublishLaterPart)));
+        });
+    }
+
+    private static Task RunScheduledPublishingAsync(BlogPostApiControllerContext context)
+    {
+        return context.UsingTenantScopeAsync(scope =>
+        {
+            var task = scope.ServiceProvider.GetServices<IBackgroundTask>().OfType<ScheduledPublishingBackgroundTask>().Single();
+
+            return task.DoWorkAsync(scope.ServiceProvider, TestContext.Current.CancellationToken);
+        });
     }
 
     [Fact]

@@ -61,6 +61,12 @@ public class BlobFileStore : IFileStore
 
     public async Task<IFileStoreEntry> GetFileInfoAsync(string path)
     {
+        // A path with relative segments never identifies an item of this store.
+        if (this.HasRelativeSegments(path))
+        {
+            return null;
+        }
+
         try
         {
             var blob = GetBlobReference(path);
@@ -82,6 +88,12 @@ public class BlobFileStore : IFileStore
 
     public async Task<IFileStoreEntry> GetDirectoryInfoAsync(string path)
     {
+        // A path with relative segments never identifies an item of this store.
+        if (this.HasRelativeSegments(path))
+        {
+            return null;
+        }
+
         try
         {
             if (path == string.Empty)
@@ -127,7 +139,7 @@ public class BlobFileStore : IFileStore
     {
         path = this.NormalizePath(path);
 
-        var prefix = this.Combine(_basePrefix, path);
+        var prefix = GetFullPath(path);
         prefix = NormalizePrefix(prefix);
 
         var page = _blobContainer.GetBlobsByHierarchyAsync(BlobTraits.Metadata, BlobStates.None, "/", prefix, CancellationToken.None);
@@ -166,7 +178,7 @@ public class BlobFileStore : IFileStore
         // Folders are considered case sensitive in blob storage.
         var directories = new HashSet<string>();
 
-        var prefix = this.Combine(_basePrefix, path);
+        var prefix = GetFullPath(path);
         prefix = NormalizePrefix(prefix);
 
         var page = _blobContainer.GetBlobsAsync(BlobTraits.Metadata, BlobStates.None, prefix, CancellationToken.None);
@@ -263,7 +275,7 @@ public class BlobFileStore : IFileStore
             }
 
             var blobsWereDeleted = false;
-            var prefix = this.Combine(_basePrefix, path);
+            var prefix = GetFullPath(path);
             prefix = NormalizePrefix(prefix);
 
             var page = _blobContainer.GetBlobsAsync(BlobTraits.Metadata, BlobStates.None, prefix, CancellationToken.None);
@@ -411,17 +423,29 @@ public class BlobFileStore : IFileStore
         }
     }
 
+    /// <summary>
+    /// Gets the full path of an item in the container, refusing a path that could leave the root of the store.
+    /// </summary>
+    private string GetFullPath(string path)
+    {
+        if (this.HasRelativeSegments(path))
+        {
+            throw new FileStoreException($"The path '{path}' can't contain relative segments.");
+        }
+
+        return this.Combine(_basePrefix, path);
+    }
+
     private BlobClient GetBlobReference(string path)
     {
-        var blobPath = this.Combine(_options.BasePath, path);
-        var blob = _blobContainer.GetBlobClient(blobPath);
+        var blob = _blobContainer.GetBlobClient(GetFullPath(path));
 
         return blob;
     }
 
     private async Task<BlobHierarchyItem> GetBlobDirectoryReference(string path)
     {
-        var prefix = this.Combine(_basePrefix, path);
+        var prefix = GetFullPath(path);
         prefix = NormalizePrefix(prefix);
 
         // Directory exists if path contains any files.
