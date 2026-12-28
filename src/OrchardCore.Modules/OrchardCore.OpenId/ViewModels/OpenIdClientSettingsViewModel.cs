@@ -34,6 +34,12 @@ public class OpenIdClientSettingsViewModel
     [RegularExpression(@"\/[-A-Za-z0-9+&@#\/%?=~_|!:,.;]+[-A-Za-z0-9+&@#\/%=~_|]", ErrorMessage = "Invalid path")]
     public string SignedOutCallbackPath { get; set; }
 
+    [BindNever]
+    public string DefaultCallbackPath { get; set; }
+
+    [BindNever]
+    public string DefaultSignedOutCallbackPath { get; set; }
+
     public string Scopes { get; set; }
     public string ResponseMode { get; set; }
     public bool StoreExternalTokens { get; set; }

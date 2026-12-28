@@ -55,7 +55,13 @@ public sealed class OpenIdClientSettingsDisplayDriver : SiteDisplayDriver<OpenId
 
         context.AddTenantReloadWarningWrapper();
 
-        return Combine(OpenIdClientSettingsEditor.BuildEditorShapes(this, settings, _serviceProvider, "2")
+        return Combine(OpenIdClientSettingsEditor.BuildEditorShapes(
+                this,
+                settings,
+                _serviceProvider,
+                "2",
+                $"/{OpenIdConstants.Client.DefaultCallbackPath}",
+                $"/{OpenIdConstants.Client.DefaultSignedOutCallbackPath}")
             .Select(shape => shape.OnGroup(SettingsGroupId)));
     }
 

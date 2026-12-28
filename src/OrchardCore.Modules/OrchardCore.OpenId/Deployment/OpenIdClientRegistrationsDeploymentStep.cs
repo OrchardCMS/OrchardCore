@@ -11,4 +11,6 @@ public sealed class OpenIdClientRegistrationsDeploymentStep : DeploymentStep, ID
     public static string Name => "OpenID Client Registrations";
 
     public static LocalizationSource Category => OpenIdLocalizationSources.OpenIdConnect;
+
+    public static LocalizationSource Title => OpenIdLocalizationSources.ClientRegistrations;
 }

@@ -59,7 +59,16 @@ public sealed class OpenIdClientRegistrationDisplayDriver : DisplayDriver<OpenId
             model.IsNew = context.IsNew;
         }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
 
-        return Combine(OpenIdClientSettingsEditor.BuildEditorShapes(this, registration, _serviceProvider, "2").Prepend(name));
+        // The callback paths of a registration default to paths suffixed with its name.
+        var suffix = context.IsNew ? "{name}" : registration.Name;
+
+        return Combine(OpenIdClientSettingsEditor.BuildEditorShapes(
+            this,
+            registration,
+            _serviceProvider,
+            "2",
+            $"/{OpenIdConstants.Client.DefaultCallbackPath}-{suffix}",
+            $"/{OpenIdConstants.Client.DefaultSignedOutCallbackPath}-{suffix}").Prepend(name));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(OpenIdClientRegistration registration, UpdateEditorContext context)

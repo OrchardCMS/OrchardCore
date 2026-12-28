@@ -51,6 +51,10 @@ internal static class OpenIdLocalizationSources
     public static readonly LocalizationSource Advanced = LocalizationSource.Create("Advanced", typeof(OpenIdLocalizationSources),
         note: "Card name.");
 
+    /// <summary>The title of the deployment step exporting the client registrations.</summary>
+    public static readonly LocalizationSource ClientRegistrations = LocalizationSource.Create("OpenID client registrations", typeof(OpenIdLocalizationSources),
+        note: "Deployment step title.");
+
     /// <summary>The "Endpoints" card name.</summary>
     public static readonly LocalizationSource Endpoints = LocalizationSource.Create("Endpoints", typeof(OpenIdLocalizationSources),
         note: "Card name.");

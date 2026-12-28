@@ -26,11 +26,19 @@ internal static class OpenIdClientSettingsEditor
     /// Builds the editor shapes of the settings, one card each: the general settings, the three flows and the
     /// advanced settings.
     /// </summary>
+    /// <param name="driver">The display driver building the shapes.</param>
+    /// <param name="settings">The settings to edit.</param>
+    /// <param name="serviceProvider">The service provider of the request.</param>
+    /// <param name="position">The position of the first shape in the <c>Content</c> zone.</param>
+    /// <param name="defaultCallbackPath">The callback path used when none is set, shown as a placeholder.</param>
+    /// <param name="defaultSignedOutCallbackPath">The signed out callback path used when none is set, shown as a placeholder.</param>
     public static IEnumerable<ShapeResult> BuildEditorShapes(
         DisplayDriverBase driver,
         OpenIdClientSettings settings,
         IServiceProvider serviceProvider,
-        string position)
+        string position,
+        string defaultCallbackPath,
+        string defaultSignedOutCallbackPath)
     {
         (string Differentiator, LocalizationSource Card, string Order)[] cards =
         [
@@ -47,7 +55,12 @@ internal static class OpenIdClientSettingsEditor
             var shapeType = differentiator is null ? "OpenIdClientSettings_Edit" : $"OpenIdClientSettings_Edit__{differentiator}";
             var zonePosition = index == 0 ? position : $"{position}.{index}";
 
-            yield return driver.Initialize<OpenIdClientSettingsViewModel>(shapeType, model => Populate(model, settings, serviceProvider))
+            yield return driver.Initialize<OpenIdClientSettingsViewModel>(shapeType, model =>
+            {
+                Populate(model, settings, serviceProvider);
+                model.DefaultCallbackPath = defaultCallbackPath;
+                model.DefaultSignedOutCallbackPath = defaultSignedOutCallbackPath;
+            })
                 .Location(l => l.Zone("Content", zonePosition).Card(card, order));
         }
     }
