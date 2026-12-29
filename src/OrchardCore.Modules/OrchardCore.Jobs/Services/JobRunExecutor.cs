@@ -442,6 +442,7 @@ public sealed class JobRunExecutor
         var waitsForChildren = false;
         var failedChildren = 0;
         var childrenCount = 0;
+        var endUtc = now;
 
         if (error is null && context.HasChildren)
         {
@@ -451,6 +452,7 @@ public sealed class JobRunExecutor
             childrenCount = children.Count;
             waitsForChildren = children.Any(child => !child.IsCompleted);
             failedChildren = children.Count(child => child.IsCompleted && child.Status != JobRunStatus.Succeeded);
+            endUtc = JobRunStore.GetEndUtc(now, children);
         }
 
         DateTime? retryUtc = null;
@@ -484,14 +486,14 @@ public sealed class JobRunExecutor
                 else if (failedChildren > 0)
                 {
                     run.Status = JobRunStatus.Failed;
-                    run.CompletedUtc = now;
+                    run.CompletedUtc = endUtc;
                     run.Error = $"{failedChildren} of its {childrenCount} child runs didn't succeed.";
                     JobRunStore.AddLog(run, now, LogLevel.Error, run.Error);
                 }
                 else
                 {
                     run.Status = JobRunStatus.Succeeded;
-                    run.CompletedUtc = now;
+                    run.CompletedUtc = endUtc;
                     run.Progress = 100;
                 }
 

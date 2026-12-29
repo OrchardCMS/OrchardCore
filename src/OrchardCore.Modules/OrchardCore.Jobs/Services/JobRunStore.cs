@@ -112,6 +112,15 @@ internal static class JobRunStore
     }
 
     /// <summary>
+    /// Tells when a run that ends along with its child runs ended: now, unless one of them ended later, such as after
+    /// the clock was read, or on a server whose clock is ahead. So such a run never ends before its child runs.
+    /// </summary>
+    public static DateTime GetEndUtc(DateTime utcNow, IEnumerable<JobRun> children)
+    {
+        return children.Max(child => child.CompletedUtc) is { } lastEndUtc && lastEndUtc > utcNow ? lastEndUtc : utcNow;
+    }
+
+    /// <summary>
     /// Tells whether a run was queued by another attempt of the parent run of a child run. Such a run is canceled with
     /// its attempt, so it doesn't do the work of the child run, even when both have the same deduplication key.
     /// </summary>
