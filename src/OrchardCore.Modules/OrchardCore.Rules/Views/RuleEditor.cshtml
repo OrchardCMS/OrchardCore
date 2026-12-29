@@ -1,0 +1,20 @@
+@model RuleEditorViewModel
+@using OrchardCore
+@inject IDisplayManager<Rule> RuleDisplayManager
+
+@* The conditions of a rule, wherever it is stored. The route values lead to the controller managing it. *@
+
+@{
+    // Read by the summary of each condition, to link to the actions editing and deleting it.
+    ViewData["ConditionRouteValues"] = new RouteValueDictionary(Model.RouteValues);
+
+    var orderUrl = Url.RouteUrl(new RouteValueDictionary(Model.RouteValues) { ["action"] = "UpdateOrder" });
+
+    var rule = await RuleDisplayManager.BuildDisplayAsync(Model.Rule, null, OrchardCoreConstants.DisplayType.Summary);
+    rule.Properties["ConditionId"] = Model.Rule.ConditionId;
+}
+
+<div class="d-none" id="ruleOrderUrl" data-url="@orderUrl"></div>
+<div class="d-none" id="ruleOrderErrorMessage" data-message="@T["Error updating rule order"]"></div>
+
+@await DisplayAsync(rule)

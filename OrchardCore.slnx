@@ -274,6 +274,7 @@
     <Project Path="src/OrchardCore/OrchardCore.Infrastructure.Abstractions/OrchardCore.Infrastructure.Abstractions.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Infrastructure/OrchardCore.Infrastructure.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Jobs.Abstractions/OrchardCore.Jobs.Abstractions.csproj" />
+    <Project Path="src/OrchardCore/OrchardCore.Layers.Core/OrchardCore.Layers.Core.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Liquid.Abstractions/OrchardCore.Liquid.Abstractions.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Localization.Abstractions/OrchardCore.Localization.Abstractions.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Localization.Analyzers/OrchardCore.Localization.Analyzers.csproj" />

@@ -151,11 +151,6 @@ msgctxt "OrchardCore.Layers.LayersLocalizationSources"
 msgid "Zones"
 msgstr ""
 
-#: Permissions.cs
-msgctxt "OrchardCore.Layers.Permissions"
-msgid "Manage layers"
-msgstr ""
-
 #. Format arguments: {0}: string.Join(", ", unknownTypes)
 #: Recipes/LayerStep.cs
 #, csharp-format
@@ -190,11 +185,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.Admin.Edit"
 msgid "Edit layer - {0}"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Layers.Views.Admin.Edit"
-msgid "Error updating rule order"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml

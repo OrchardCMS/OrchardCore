@@ -92,7 +92,7 @@ Each operator has a **Case sensitive** option. Case-insensitive comparisons are 
 
 The JavaScript condition evaluates its expression through the Orchard Core scripting engine. The expression must produce a value that can be converted to a Boolean. The admin editor validates syntax, runtime errors, and Boolean conversion before saving.
 
-Global methods are supplied by enabled features. When Layers is enabled, it provides:
+Global methods are supplied by enabled features. When Layers, or its [core feature](../Layers/README.md#core-feature), is enabled, it provides:
 
 | Function | Behavior |
 | --- | --- |
@@ -144,6 +144,105 @@ Condition editors are display drivers and shapes that a consuming module can com
 Layers exposes the built-in rule editor and protects its create, edit, delete, and reorder actions with the `ManageLayers` permission. A custom consumer must define and enforce its own permission.
 
 Each condition has a `ConditionId` used by editors to locate, move, update, and delete conditions in a nested tree. Use `IConditionIdGenerator.GenerateUniqueId()` when adding conditions through custom management code.
+
+### Reuse the rule editor
+
+A module can let users edit a `Rule` it stores itself with the editor the layers use. The module keeps the rule, checks the permissions and saves the changes in its own controller. The `OrchardCore.Rules` feature provides the rest:
+
+| Type | Use |
+| --- | --- |
+| `RuleEditorViewModel` | The shape listing the conditions of a rule, with the buttons adding, editing, deleting and reordering them. |
+| `RuleConditionsModalViewModel` | The shape of the dialog listing the conditions that can be added. |
+| `IDisplayManager<Condition>` | Builds and updates the editor of one condition. |
+| `ConditionGroupExtensions` | `FindCondition()`, `FindConditionGroup()`, `RemoveCondition()` and `MoveCondition()`, which find and edit the conditions of a rule by their `ConditionId`. |
+
+Reference the `OrchardCore.Rules.Core` package, depend on the `OrchardCore.Rules` feature, and give the rule a `ConditionId` when it is created. Then render both shapes with the route values of the controller. The dialog goes outside of the form, and a page can only hold one rule editor:
+
+```cshtml
+@using Microsoft.AspNetCore.Routing
+@using OrchardCore.Rules.ViewModels
+@{
+    var routeValues = new RouteValueDictionary
+    {
+        { "area", "My.Module" },
+        { "controller", "ProfileRule" },
+        { "id", Model.ProfileId },
+    };
+}
+
+<form asp-action="Edit" method="post">
+    @await DisplayAsync(new RuleEditorViewModel { Rule = Model.Rule, RouteValues = routeValues })
+</form>
+
+@await DisplayAsync(new RuleConditionsModalViewModel { RouteValues = routeValues })
+```
+
+The shapes link to these actions of the controller, which also receive the route values identifying the rule:
+
+| Action | Parameters | What it does |
+| --- | --- | --- |
+| `Create` (GET and POST) | `type`, `conditionGroupId` | Shows the editor of a new condition, then adds the condition to the group. |
+| `Edit` (GET and POST) | `conditionId` | Shows the editor of a condition, then saves it. |
+| `Delete` (POST) | `conditionId` | Removes the condition. |
+| `UpdateOrder` (POST) | `conditionId`, `toConditionId`, `toPosition` | Moves the condition to a position of a group. |
+
+For example, these actions add a condition and reorder the conditions. `_profiles` stands for the storage of the module:
+
+```csharp
+[HttpPost]
+[ActionName(nameof(Create))]
+public async Task<IActionResult> CreatePost(string id, string type, string conditionGroupId)
+{
+    if (!await _authorizationService.AuthorizeAsync(User, MyPermissions.ManageProfiles))
+    {
+        return Forbid();
+    }
+
+    var profile = await _profiles.LoadAsync(id);
+    var group = profile?.Rule.FindConditionGroup(conditionGroupId);
+    var condition = _conditionFactories.FirstOrDefault(factory => factory.Name == type)?.Create();
+
+    if (group is null || condition is null)
+    {
+        return NotFound();
+    }
+
+    var editor = await _conditionDisplayManager.UpdateEditorAsync(condition, _updateModelAccessor.ModelUpdater, isNew: true, "", "");
+
+    if (!ModelState.IsValid)
+    {
+        return View(editor);
+    }
+
+    _conditionIdGenerator.GenerateUniqueId(condition);
+    group.Conditions.Add(condition);
+    await _profiles.SaveAsync(profile);
+
+    return RedirectToAction("Edit", "Profile", new { id });
+}
+
+[HttpPost]
+public async Task<IActionResult> UpdateOrder(string id, string conditionId, string toConditionId, int toPosition)
+{
+    if (!await _authorizationService.AuthorizeAsync(User, MyPermissions.ManageProfiles))
+    {
+        return Forbid();
+    }
+
+    var profile = await _profiles.LoadAsync(id);
+
+    if (profile is null || !profile.Rule.MoveCondition(conditionId, toConditionId, toPosition))
+    {
+        return NotFound();
+    }
+
+    await _profiles.SaveAsync(profile);
+
+    return Ok();
+}
+```
+
+The views of `Create` and `Edit` render the editor of the condition in a form with `@await DisplayAsync(Model)`.
 
 ## Recipes and deployment
 

@@ -47,7 +47,6 @@ internal sealed class LayerEditDisplayDriver : DisplayDriver<LayerEditViewModel>
         model.Name = source.Name;
         model.Description = source.Description;
         model.LayerRule = source.LayerRule;
-        model.Thumbnails = source.Thumbnails;
         model.IsNew = isNew;
     }
 }

@@ -1,0 +1,23 @@
+@model RuleConditionsModalViewModel
+@using OrchardCore
+@using Microsoft.AspNetCore.WebUtilities
+@inject IDisplayManager<Condition> ConditionDisplayManager
+@inject IEnumerable<IConditionFactory> ConditionFactories
+
+@* The types of conditions that can be added to a rule. The script of the dialog adds the id of the condition group to the query. *@
+
+@{
+    var createUrl = Url.RouteUrl(new RouteValueDictionary(Model.RouteValues) { ["action"] = "Create" });
+    var thumbnails = new Dictionary<string, dynamic>();
+
+    foreach (var factory in ConditionFactories)
+    {
+        var condition = factory.Create();
+        var thumbnail = await ConditionDisplayManager.BuildDisplayAsync(condition, null, OrchardCoreConstants.DisplayType.Thumbnail);
+        thumbnail.Properties["Condition"] = condition;
+        thumbnail.Properties["TargetUrl"] = QueryHelpers.AddQueryString(createUrl, "type", factory.Name);
+        thumbnails.Add(factory.Name, thumbnail);
+    }
+}
+
+@await DisplayAsync(await New.ConditionsModal(Thumbnails: thumbnails))

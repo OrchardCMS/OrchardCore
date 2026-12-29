@@ -121,6 +121,7 @@ Find the feature by the name shown in **Tools → Features**. The categories are
 | **Feeds** (`OrchardCore.Feeds`) | Adds RSS feeds to lists, such as a blog, so readers can follow new items in a feed reader. | [RSS feeds](../search/feeds.md) |
 | **Flows** (`OrchardCore.Flows`) | Adds the Flow and Bag parts, which let editors build a content item from a stack of widgets or of items placed inside it. | [Flows and bags](../content/flows-and-bags.md) |
 | **Forms** (`OrchardCore.Forms`) | Adds form widgets, such as text boxes and buttons, and workflow activities, so you can build forms like a contact form. | [Forms](../forms-and-automation/forms.md) |
+| **Layers Core Services** (`OrchardCore.Layers.Core`) | Shows the widgets of the layers without the admin pages. Turned on by the features that need it; no screen of its own. | [Widgets and layers](../design/widgets-and-layers.md) |
 | **Layers** (`OrchardCore.Layers`) | Shows widgets in the theme's zones across many pages, using layers with rules such as the page address or the visitor's role. | [Widgets and layers](../design/widgets-and-layers.md) |
 | **Shortcode Templates** (`OrchardCore.Shortcodes.Templates`) | Lets you create your own shortcodes in **Design → Shortcodes**. | [Shortcodes](../design/shortcodes.md) |
 | **Widgets** (`OrchardCore.Widgets`) | Lets a content item show widgets, such as a paragraph or an image, in the zones of the theme. | [Widgets and layers](../design/widgets-and-layers.md) |

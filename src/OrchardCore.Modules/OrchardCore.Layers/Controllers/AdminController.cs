@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using OrchardCore.Admin;
@@ -18,6 +19,7 @@ using OrchardCore.Layers.Services;
 using OrchardCore.Layers.ViewModels;
 using OrchardCore.Rules;
 using OrchardCore.Rules.Services;
+using OrchardCore.Rules.ViewModels;
 using OrchardCore.Settings;
 using YesSql;
 
@@ -35,11 +37,8 @@ public sealed class AdminController : Controller
     private readonly ISession _session;
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly IVolatileDocumentManager<LayerState> _layerStateManager;
-    private readonly IDisplayManager<Condition> _conditionDisplayManager;
-    private readonly IDisplayManager<Rule> _ruleDisplayManager;
     private readonly IDisplayManager<LayerEditViewModel> _layerDisplayManager;
     private readonly IConditionIdGenerator _conditionIdGenerator;
-    private readonly IEnumerable<IConditionFactory> _conditionFactories;
     private readonly INotifier _notifier;
     private readonly IShapeFactory _shapeFactory;
     private readonly ILogger _logger;
@@ -57,11 +56,8 @@ public sealed class AdminController : Controller
         ISession session,
         IUpdateModelAccessor updateModelAccessor,
         IVolatileDocumentManager<LayerState> layerStateManager,
-        IDisplayManager<Condition> conditionDisplayManager,
-        IDisplayManager<Rule> ruleDisplayManager,
         IDisplayManager<LayerEditViewModel> layerDisplayManager,
         IConditionIdGenerator conditionIdGenerator,
-        IEnumerable<IConditionFactory> conditionFactories,
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer,
         INotifier notifier,
@@ -77,11 +73,8 @@ public sealed class AdminController : Controller
         _session = session;
         _updateModelAccessor = updateModelAccessor;
         _layerStateManager = layerStateManager;
-        _conditionDisplayManager = conditionDisplayManager;
-        _ruleDisplayManager = ruleDisplayManager;
         _layerDisplayManager = layerDisplayManager;
         _conditionIdGenerator = conditionIdGenerator;
-        _conditionFactories = conditionFactories;
         _notifier = notifier;
         _shapeFactory = shapeFactory;
         S = stringLocalizer;
@@ -213,25 +206,20 @@ public sealed class AdminController : Controller
             return NotFound();
         }
 
-        var rule = await _ruleDisplayManager.BuildDisplayAsync(layer.LayerRule, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.Summary);
-        rule.Properties["ConditionId"] = layer.LayerRule.ConditionId;
-
-        var thumbnails = new Dictionary<string, dynamic>();
-        foreach (var factory in _conditionFactories)
-        {
-            var condition = factory.Create();
-            var thumbnail = await _conditionDisplayManager.BuildDisplayAsync(condition, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.Thumbnail);
-            thumbnail.Properties["Condition"] = condition;
-            thumbnail.Properties["TargetUrl"] = Url.ActionLink("Create", "LayerRule", new { name, type = factory.Name });
-            thumbnails.Add(factory.Name, thumbnail);
-        }
-
         var model = new LayerEditViewModel
         {
             Name = layer.Name,
             Description = layer.Description,
-            LayerRule = rule,
-            Thumbnails = thumbnails,
+            LayerRule = new RuleEditorViewModel
+            {
+                Rule = layer.LayerRule,
+                RouteValues = new RouteValueDictionary
+                {
+                    { "area", "OrchardCore.Layers" },
+                    { "controller", "LayerRule" },
+                    { "name", layer.Name },
+                },
+            },
         };
 
         model.Editor = await _layerDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);

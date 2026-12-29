@@ -457,3 +457,8 @@ msgstr ""
 msgctxt "OrchardCore.Rules.Views.Rule.Summary"
 msgid "Add"
 msgstr ""
+
+#: Views/RuleEditor.cshtml
+msgctxt "OrchardCore.Rules.Views.RuleEditor"
+msgid "Error updating rule order"
+msgstr ""

@@ -1,15 +1,5 @@
 @model LayerEditViewModel
-@{
-    var routeValues = new RouteValueDictionary
-    {
-        { "area", "OrchardCore.Layers" },
-        { "controller", "LayerRule" },
-        { "name", Model.Name }
-    };
-    ViewData["ConditionRouteValues"] = routeValues;
-
-    var orderUrl = Url.Action("UpdateOrder", "LayerRule");
-}
+@using OrchardCore.Rules.ViewModels
 
 <zone Name="Title">
     <breadcrumb name="LayersEdit" title="@T["Edit layer - {0}", Model.Name]">
@@ -18,10 +8,6 @@
 </zone>
 
 <form asp-action="Edit" method="post" class="no-multisubmit">
-    <div class="d-none" id="ruleOrderUrl" data-url="@orderUrl"></div>
-    <div class="d-none ruleorderparameters" data-param="name" data-value="@Model.Name"></div>
-    <div class="d-none" id="ruleOrderErrorMessage" data-message="@T["Error updating rule order"]"></div>
-
     @await DisplayAsync(Model.Editor)
 
     <div class="action-bar-bottom">
@@ -30,4 +16,7 @@
     </div>
 </form>
 
-@await DisplayAsync(await New.ConditionsModal(Thumbnails: Model.Thumbnails, Name: Model.Name))
+@if (Model.LayerRule is not null)
+{
+    @await DisplayAsync(new RuleConditionsModalViewModel { RouteValues = Model.LayerRule.RouteValues })
+}

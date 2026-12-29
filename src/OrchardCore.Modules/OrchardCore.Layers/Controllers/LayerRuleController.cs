@@ -60,7 +60,7 @@ public sealed class LayerRuleController : Controller
             return NotFound();
         }
 
-        var conditionGroup = FindConditionGroup(layer.LayerRule, conditionGroupId);
+        var conditionGroup = layer.LayerRule.FindConditionGroup(conditionGroupId);
 
         if (conditionGroup == null)
         {
@@ -101,7 +101,7 @@ public sealed class LayerRuleController : Controller
             return NotFound();
         }
 
-        var conditionGroup = FindConditionGroup(layer.LayerRule, model.ConditionGroupId);
+        var conditionGroup = layer.LayerRule.FindConditionGroup(model.ConditionGroupId);
 
         if (conditionGroup == null)
         {
@@ -147,7 +147,7 @@ public sealed class LayerRuleController : Controller
             return NotFound();
         }
 
-        var condition = FindCondition(layer.LayerRule, conditionId);
+        var condition = layer.LayerRule.FindCondition(conditionId);
 
         if (condition == null)
         {
@@ -179,7 +179,7 @@ public sealed class LayerRuleController : Controller
             return NotFound();
         }
 
-        var condition = FindCondition(layer.LayerRule, model.ConditionId);
+        var condition = layer.LayerRule.FindCondition(model.ConditionId);
 
         if (condition == null)
         {
@@ -218,15 +218,11 @@ public sealed class LayerRuleController : Controller
             return NotFound();
         }
 
-        var condition = FindCondition(layer.LayerRule, conditionId);
-        var conditionParent = FindConditionParent(layer.LayerRule, conditionId);
-
-        if (condition == null || conditionParent == null)
+        if (!layer.LayerRule.RemoveCondition(conditionId))
         {
             return NotFound();
         }
 
-        conditionParent.Conditions.Remove(condition);
         await _layerService.UpdateAsync(layers);
 
         await _notifier.SuccessAsync(H["Condition deleted successfully."]);
@@ -250,105 +246,13 @@ public sealed class LayerRuleController : Controller
             return NotFound();
         }
 
-        var condition = FindCondition(layer.LayerRule, conditionId);
-        var conditionParent = FindConditionParent(layer.LayerRule, conditionId);
-        var toCondition = FindCondition(layer.LayerRule, toConditionId);
-
-        if (condition == null || conditionParent == null || toCondition == null || toCondition is not ConditionGroup toGroupCondition)
+        if (!layer.LayerRule.MoveCondition(conditionId, toConditionId, toPosition))
         {
             return NotFound();
         }
 
-        conditionParent.Conditions.Remove(condition);
-        toGroupCondition.Conditions.Insert(toPosition, condition);
-
         await _layerService.UpdateAsync(layers);
 
         return Ok();
-    }
-
-    private static Condition FindCondition(Condition condition, string conditionId)
-    {
-        if (string.Equals(condition.ConditionId, conditionId, StringComparison.OrdinalIgnoreCase))
-        {
-            return condition;
-        }
-
-        if (condition is not ConditionGroup conditionGroup)
-        {
-            return null;
-        }
-
-        if (conditionGroup.Conditions.Count == 0)
-        {
-            return null;
-        }
-
-        Condition result;
-
-        foreach (var nestedCondition in conditionGroup.Conditions)
-        {
-            // Search in inner conditions.
-            result = FindCondition(nestedCondition, conditionId);
-
-            if (result != null)
-            {
-                return result;
-            }
-        }
-
-        return null;
-    }
-
-    private static ConditionGroup FindConditionGroup(ConditionGroup condition, string groupConditionId)
-    {
-        if (string.Equals(condition.ConditionId, groupConditionId, StringComparison.OrdinalIgnoreCase))
-        {
-            return condition;
-        }
-
-        if (condition.Conditions.Count == 0)
-        {
-            return null;
-        }
-
-        ConditionGroup result;
-
-        foreach (var nestedCondition in condition.Conditions.OfType<ConditionGroup>())
-        {
-            // Search in inner conditions.
-            result = FindConditionGroup(nestedCondition, groupConditionId);
-
-            if (result != null)
-            {
-                return result;
-            }
-        }
-
-        return null;
-    }
-
-    private static ConditionGroup FindConditionParent(ConditionGroup condition, string conditionId)
-    {
-        ConditionGroup result;
-
-        foreach (var nestedCondition in condition.Conditions)
-        {
-            if (string.Equals(nestedCondition.ConditionId, conditionId, StringComparison.OrdinalIgnoreCase))
-            {
-                return condition;
-            }
-
-            if (nestedCondition is ConditionGroup nestedConditionGroup)
-            {
-                result = FindConditionParent(nestedConditionGroup, conditionId);
-                if (result != null)
-                {
-                    return result;
-                }
-            }
-        }
-
-        return null;
     }
 }
