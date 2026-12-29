@@ -379,6 +379,13 @@ public sealed class ExternalAuthenticationsController : AccountBaseController
         {
             await _loginFormEvents.InvokeAsync((e, model, modelState) => e.LoggingInAsync(user.UserName, (key, message) => modelState.AddModelError(key, message)), model, ModelState, _logger);
 
+            if (!ModelState.IsValid)
+            {
+                CopyModelStateErrorsToTempData(null);
+
+                return RedirectToLogin();
+            }
+
             var signInResult = await _signInManager.CheckPasswordSignInAsync(user, model.Password, lockoutOnFailure: true);
 
             if (!signInResult.Succeeded)
@@ -388,6 +395,14 @@ public sealed class ExternalAuthenticationsController : AccountBaseController
             }
             else
             {
+                // Before linking, so that an account that isn't allowed to log in doesn't get a new way to do it.
+                var loginResult = await ValidateLoginAsync(user);
+
+                if (loginResult != null)
+                {
+                    return loginResult;
+                }
+
                 var identityResult = await _userManager.AddLoginAsync(user, new UserLoginInfo(info.LoginProvider, info.ProviderKey, info.ProviderDisplayName));
 
                 if (identityResult.Succeeded)
@@ -468,6 +483,15 @@ public sealed class ExternalAuthenticationsController : AccountBaseController
             _logger.LogError("Unexpected error occurred loading external login info for user '{UserName}'.", user.UserName);
 
             return RedirectToLogin();
+        }
+
+        var loginResult = await ValidateLoginAsync(user);
+
+        if (loginResult != null)
+        {
+            await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+
+            return loginResult;
         }
 
         var result = await _userManager.AddLoginAsync(user, new UserLoginInfo(info.LoginProvider, info.ProviderKey, info.ProviderDisplayName));
@@ -590,6 +614,30 @@ public sealed class ExternalAuthenticationsController : AccountBaseController
         {
             ModelState.AddModelError(nameof(model.Email), S["Invalid email."]);
         }
+    }
+
+    /// <summary>
+    /// Returns the result that stops the login of a user whose identity is proven, such as a disabled user, or <see langword="null"/>.
+    /// </summary>
+    private async Task<IActionResult> ValidateLoginAsync(IUser user)
+    {
+        foreach (var loginFormEvent in _loginFormEvents)
+        {
+            var loginResult = await loginFormEvent.ValidatingLoginAsync(user);
+
+            if (loginResult != null)
+            {
+                if (loginResult is EmailConfirmationRequiredResult)
+                {
+                    // The user has proven their identity, so they can request a new confirmation email.
+                    await SignInEmailConfirmationUserAsync(await _userManager.GetUserIdAsync(user));
+                }
+
+                return loginResult;
+            }
+        }
+
+        return null;
     }
 
     private async Task<Microsoft.AspNetCore.Identity.SignInResult> ExternalSignInAsync(IUser user, ExternalLoginInfo info, bool rememberMe = false)

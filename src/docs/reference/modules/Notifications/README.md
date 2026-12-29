@@ -541,7 +541,7 @@ Link to the notification center filtered on the type, for example from the page 
 
 `INotifier` is used for transient UI notifications that are rendered in the `Messages` zone of the current theme. These entries survive redirects for the next request and are intended for immediate feedback in the UI.
 
-The default `TheAdmin` and `TheTheme` themes currently render these entries as Bootstrap toasts through the `NotifyMessages` and `Message` shapes.
+The default `TheAdmin` and `TheTheme` themes currently render these entries as Bootstrap toasts through the `NotifyMessages` and `Message` shapes. Links in a message take the text color of the toast, so they stay readable without a class of their own.
 
 ```csharp
 using Microsoft.AspNetCore.Mvc;

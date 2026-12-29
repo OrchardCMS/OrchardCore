@@ -1,6 +1,9 @@
+@using System.Globalization
 @using OrchardCore
 @using OrchardCore.BackgroundTasks.ViewModels
 @using OrchardCore.DisplayManagement.Views
+
+@inject OrchardCore.Modules.ILocalClock LocalClock
 
 @model ShapeViewModel<BackgroundTaskEntry>
 
@@ -33,7 +36,7 @@
             _ => ("ta-badge", "fa-circle-stop"),
         };
 
-        <span class="badge fw-normal @badgeClasses" data-last-run data-run-result="@lastRun.Result" title="@await DisplayAsync(await New.DateTime(Utc: lastRun.StartTime, Format: "G"))">
+        <span class="badge fw-normal @badgeClasses" data-last-run data-run-result="@lastRun.Result" title="@((await LocalClock.ConvertToLocalAsync(lastRun.StartTime)).ToString("G", CultureInfo.CurrentUICulture))">
             <i class="fa-solid @icon" aria-hidden="true"></i>
             @if (showLabel)
             {

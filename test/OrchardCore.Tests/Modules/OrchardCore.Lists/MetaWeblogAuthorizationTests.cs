@@ -118,13 +118,12 @@ public class MetaWeblogAuthorizationTests
         ClaimsPrincipal xmlRpcPrincipal,
         IMetaWeblogDriver driver)
     {
-        var membershipService = new Mock<IMembershipService>();
-        membershipService
-            .Setup(service => service.CheckPasswordAsync("user", "password"))
-            .ReturnsAsync(true);
-        membershipService
-            .Setup(service => service.GetUserAsync("user"))
+        var userService = new Mock<IUserService>();
+        userService
+            .Setup(service => service.AuthenticateAsync("user", "password", It.IsAny<Action<string, string>>()))
             .ReturnsAsync(Mock.Of<IUser>());
+
+        var membershipService = new Mock<IMembershipService>();
         membershipService
             .Setup(service => service.CreateClaimsPrincipal(It.IsAny<IUser>()))
             .ReturnsAsync(xmlRpcPrincipal);
@@ -133,6 +132,7 @@ public class MetaWeblogAuthorizationTests
             contentManager.Object,
             authorizationService.Object,
             membershipService.Object,
+            userService.Object,
             session.Object,
             contentDefinitionManager,
             Mock.Of<IMediaFileStore>(),

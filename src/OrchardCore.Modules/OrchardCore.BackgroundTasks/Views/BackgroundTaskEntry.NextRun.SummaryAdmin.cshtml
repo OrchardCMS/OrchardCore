@@ -1,9 +1,11 @@
+@using System.Globalization
 @using OrchardCore
 @using OrchardCore.BackgroundTasks.ViewModels
 @using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Modules
 
 @inject IClock Clock
+@inject ILocalClock LocalClock
 
 @model ShapeViewModel<BackgroundTaskEntry>
 
@@ -19,7 +21,7 @@
 
 @if (state is not null)
 {
-    <span class="badge ta-badge fw-normal" data-next-run title="@(nextStartTime is null ? null : await DisplayAsync(await New.DateTime(Utc: nextStartTime.Value, Format: "G")))">
+    <span class="badge ta-badge fw-normal" data-next-run title="@(nextStartTime is null ? null : (await LocalClock.ConvertToLocalAsync(nextStartTime.Value)).ToString("G", CultureInfo.CurrentUICulture))">
         <i class="fa-regular fa-clock text-secondary" aria-hidden="true"></i>
         @if (showLabel)
         {

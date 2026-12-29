@@ -1,18 +1,15 @@
-using System.Text.Json.Serialization;
 using OrchardCore.Deployment;
 using OrchardCore.Localization;
 
 namespace OrchardCore.AzureAI.Deployment;
 
-public class AzureAISearchIndexRebuildDeploymentStep : DeploymentStep
+public class AzureAISearchIndexRebuildDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public override string Name => "AzureAISearchIndexRebuild";
+    public static string Name => "AzureAISearchIndexRebuild";
 
-    [JsonIgnore]
-    public override LocalizationSource Category => CommonLocalizationSources.Search;
+    public static LocalizationSource Category => CommonLocalizationSources.Search;
 
-    [JsonIgnore]
-    public override LocalizationSource Title => AzureAILocalizationSources.RebuildAzureAISearchIndices;
+    public static LocalizationSource Title => AzureAILocalizationSources.RebuildAzureAISearchIndices;
 
     public bool IncludeAll { get; set; }
 

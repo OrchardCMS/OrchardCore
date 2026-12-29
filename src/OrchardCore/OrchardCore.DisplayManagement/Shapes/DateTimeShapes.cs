@@ -36,8 +36,12 @@ public class DateTimeShapes : IShapeAttributeProvider
         Utc ??= _clock.UtcNow;
         Origin ??= _clock.UtcNow;
 
-        var time = Origin.Value - Utc.Value;
+        // The text refers to a point in time, e.g. '3 days ago', so the machine-readable value is this date and not a duration.
+        return CreateTimeTag(Utc.Value.ToString("u", CultureInfo.InvariantCulture), GetRelativeTime(Origin.Value - Utc.Value));
+    }
 
+    private LocalizedHtmlString GetRelativeTime(TimeSpan time)
+    {
         if (time.TotalYears() > 1)
         {
             return H.Plural(time.TotalYears(), "1 year ago", "{0} years ago");
@@ -120,7 +124,18 @@ public class DateTimeShapes : IShapeAttributeProvider
         var zonedTime = await _localClock.ConvertToLocalAsync(Utc.Value);
         Format ??= S["dddd, MMMM d, yyyy h:mm:ss tt"].Value;
 
-        return Html.Raw(Html.Encode(zonedTime.ToString(Format, CultureInfo.CurrentUICulture)));
+        var text = Html.Raw(Html.Encode(zonedTime.ToString(Format, CultureInfo.CurrentUICulture)));
+
+        return CreateTimeTag(zonedTime.ToString("u", CultureInfo.InvariantCulture), text);
+    }
+
+    private static TagBuilder CreateTimeTag(string dateTime, IHtmlContent text)
+    {
+        var tag = new TagBuilder("time");
+        tag.Attributes["datetime"] = dateTime;
+        tag.InnerHtml.AppendHtml(text);
+
+        return tag;
     }
 
     [Shape]

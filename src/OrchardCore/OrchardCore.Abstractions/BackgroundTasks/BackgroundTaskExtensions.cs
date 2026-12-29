@@ -39,6 +39,15 @@ public static class BackgroundTaskExtensions
         };
     }
 
+    /// <summary>
+    /// Tells whether a task is required by its feature, so its settings can't be changed, see
+    /// <see cref="BackgroundTaskAttribute.IsRequired"/>.
+    /// </summary>
+    public static bool IsRequired(this IBackgroundTask task)
+    {
+        return task.GetType().GetCustomAttribute<BackgroundTaskAttribute>()?.IsRequired == true;
+    }
+
     public static IBackgroundTask GetTaskByName(this IEnumerable<IBackgroundTask> tasks, string name)
         => tasks.LastOrDefault(task => task.GetTaskName() == name);
 

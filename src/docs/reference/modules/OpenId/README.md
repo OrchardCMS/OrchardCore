@@ -106,6 +106,18 @@ A sample of OpenID Connect Settings recipe step:
 }
 ```
 
+The step also reads the values from a nested `OpenIdServerSettings` object, which is the format of the plans exported with the **OpenID server settings** deployment step:
+
+```json
+{
+      "name": "OpenIdServerSettings",
+      "OpenIdServerSettings": {
+        "EnableTokenEndpoint": true,
+        "AllowClientCredentialsFlow": true
+      }
+}
+```
+
 ### OpenID Connect Client Integration Configuration
 
 OpenID Connect apps can be set through OpenID Connect Apps menu in the admin dashboard (through the Management Interface feature)
@@ -184,6 +196,8 @@ A sample of OpenID Connect Scope recipe step:
 ```
 
 ### Configuring Certificates
+
+When no signing or encryption certificate is configured, the server creates its own, valid for three months, and stores them with their protected passwords in the `IdentityModel-Signing-Certificates` and `IdentityModel-Encryption-Certificates` folders of the tenant, under `App_Data/Sites/{TenantName}`. When the tenant starts and none of its certificates has more than seven days left, a new one is created. The **OpenID Cleaner** background task deletes the certificates that expired more than seven days ago.
 
 #### Windows / IIS
 
@@ -281,6 +295,18 @@ A sample of Token Validation Settings recipe step:
       "name": "OpenIdValidationSettings",
       "Audience": "my_recipient",
       "Authority": "https://idp.domain.com"
+    }
+```
+
+The step also reads the values from a nested `OpenIdValidationSettings` object, which is the format of the plans exported with the **OpenID validation settings** deployment step:
+
+```json
+    {
+      "name": "OpenIdValidationSettings",
+      "OpenIdValidationSettings": {
+        "Audience": "my_recipient",
+        "Authority": "https://idp.domain.com"
+      }
     }
 ```
 

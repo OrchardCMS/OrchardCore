@@ -1,7 +1,11 @@
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using OrchardCore.Data.Documents;
 using OrchardCore.Environment.Cache;
+using OrchardCore.Environment.Shell;
+using OrchardCore.Environment.Shell.Events;
 using OrchardCore.Environment.Shell.Scope;
+using OrchardCore.Modules;
 
 namespace OrchardCore.Environment.Options;
 
@@ -62,7 +66,24 @@ public sealed class DefaultOptionsUpdateNotifier : IOptionsUpdateNotifier
 
                 foreach (var update in _pendingUpdates)
                 {
-                    await signal.SignalTokenAsync(OptionsUpdateSignal.GetKey(update.OptionsType, update.Name));
+                    try
+                    {
+                        await signal.SignalTokenAsync(OptionsUpdateSignal.GetKey(update.OptionsType, update.Name));
+                    }
+                    catch (Exception ex) when (!ex.IsFatal())
+                    {
+                        // Options that can't be rebuilt should not prevent the other ones from being updated.
+                        scope.ServiceProvider.GetService<ILogger<DefaultOptionsUpdateNotifier>>()?.LogError(
+                            ex, "Unable to update the options '{OptionsType}' named '{OptionsName}'.", update.OptionsType, update.Name);
+                    }
+                }
+
+                // The other instances may not receive the signals, or while they still cache the previous documents,
+                // so keep them in sync as if this tenant was released, but without releasing it locally.
+                var releasing = scope.ServiceProvider.GetRequiredService<IShellHost>().ReleasingAsync;
+                foreach (var handler in releasing?.GetInvocationList() ?? [])
+                {
+                    await ((ShellEvent)handler)(scope.ShellContext.Settings.Name);
                 }
             }
             finally
