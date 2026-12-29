@@ -3,7 +3,8 @@
 
 @if (Model.Entries.Length == 0)
 {
-    <div class="ocat-end-offset">
+    @* Hiding the overflow keeps the alert beside the floated buttons, instead of over them. *@
+    <div class="ocat-end-offset overflow-hidden">
         <p class="alert alert-warning message-warning mb-0 ms-0 mt-3 me-3">@T["No conditions found. Please add at least one condition."]</p>
     </div>
 
