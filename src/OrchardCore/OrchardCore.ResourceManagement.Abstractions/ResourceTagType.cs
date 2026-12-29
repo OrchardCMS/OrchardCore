@@ -38,7 +38,7 @@ public enum ResourceTagType
     Header,
 
     /// <summary>
-    /// Resources that should be rendered inside the <c>/html/head</c> element, near the end of the document.
+    /// Resources that should be rendered inside the <c>/html/body</c> element, near the end of the document.
     /// </summary>
     Footer,
 }
