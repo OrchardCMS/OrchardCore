@@ -124,7 +124,7 @@ public class SetupService : ISetupService
             "OrchardCore.Features",
             "OrchardCore.Scripting",
             "OrchardCore.Recipes",
-            // The setup shell only composes the listed features, so the one gating the recipe steps must be listed too.
+            // The recipe event handlers run in the setup shell, which only counts the listed features as enabled, so the one gating them must be listed too.
             "OrchardCore.Recipes.Core",
         ];
 
