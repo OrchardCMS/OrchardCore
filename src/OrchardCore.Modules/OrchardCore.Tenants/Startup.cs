@@ -133,7 +133,6 @@ public sealed class FeatureProfilesStartup : StartupBase
         services.AddScoped<IFeatureProfilesService, FeatureProfilesService>();
         services.AddScoped<IFeatureProfilesSchemaService, FeatureProfilesSchemaService>();
         services.AddShapeTableProvider<TenantFeatureProfileShapeTableProvider>();
-
     }
 }
 

@@ -27,7 +27,6 @@ public sealed class Startup : StartupBase
 
         // Builds the rows of the features admin list.
         services.AddDisplayDriver<FeatureEntry, FeatureEntryDisplayDriver>();
-
     }
 }
 

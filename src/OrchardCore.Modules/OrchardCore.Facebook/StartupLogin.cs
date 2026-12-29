@@ -45,7 +45,7 @@ public sealed class LoginRecipesStartup : StartupBase
     }
 }
 
-[Feature(FacebookConstants.Features.Login)]
+// The step exports the settings of the Meta app, so it belongs to the main feature, not to Meta Login.
 [RequireFeatures("OrchardCore.Deployment")]
 public class DeploymentStartup : StartupBase
 {
