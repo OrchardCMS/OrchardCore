@@ -242,6 +242,75 @@ public sealed class ElasticsearchQuerySourceTests : IAsyncLifetime
         Assert.Equal(["item-a-v1", "item-b-v1", "item-c-v1"], items.Select(x => x.ContentItemVersionId).ToArray());
     }
 
+    [Fact]
+    public async Task ExecuteQueryAsync_FilteredSourceOmittingIds_FallsBackToHitId()
+    {
+        await SeedContentItemAsync("item-a", "item-a-v1", published: true, latest: false, "Item A Published");
+        await SeedContentItemAsync("item-a", "item-a-v2", published: false, latest: true, "Item A Draft");
+        await SeedContentItemAsync("item-b", "item-b-v1", published: true, latest: true, "Item B Published");
+
+        var searchJson = CreateSearchResponseJson(
+            new JsonObject
+            {
+                ["_index"] = "test-index",
+                ["_id"] = "item-b",
+                ["_score"] = 2.0,
+                ["_source"] = new JsonObject
+                {
+                    ["Content"] = new JsonObject
+                    {
+                        ["ContentItem"] = new JsonObject
+                        {
+                            ["DisplayText"] = "Item B Published",
+                        },
+                    },
+                },
+            },
+            new JsonObject
+            {
+                ["_index"] = "test-index",
+                ["_id"] = "item-a",
+                ["_score"] = 1.0,
+                ["_source"] = new JsonObject
+                {
+                    ["Content"] = new JsonObject(),
+                },
+            });
+
+        await using var session = _store.CreateSession();
+        var querySource = CreateQuerySource(searchJson, storeSourceData: true, indexLatest: false, session);
+        var result = Assert.IsType<ElasticsearchQueryResults>(await querySource.ExecuteQueryAsync(CreateQuery(returnContentItems: true), new Dictionary<string, object>()));
+
+        Assert.Equal(2, result.Count);
+        var items = result.Items.Cast<ContentItem>().ToArray();
+        Assert.Equal(["item-b-v1", "item-a-v1"], items.Select(x => x.ContentItemVersionId).ToArray());
+    }
+
+    [Fact]
+    public async Task ExecuteQueryAsync_FilteredSourceOmittingIdsOnNonContentIndex_SkipsHit()
+    {
+        await SeedContentItemAsync("item-a", "item-a-v1", published: true, latest: true, "Item A Published");
+
+        var searchJson = CreateSearchResponseJson(
+            new JsonObject
+            {
+                ["_index"] = "test-index",
+                ["_id"] = "item-a",
+                ["_score"] = 1.0,
+                ["_source"] = new JsonObject
+                {
+                    ["Content"] = new JsonObject(),
+                },
+            });
+
+        await using var session = _store.CreateSession();
+        var querySource = CreateQuerySource(searchJson, storeSourceData: true, indexLatest: false, session, indexType: "Custom");
+        var result = Assert.IsType<ElasticsearchQueryResults>(await querySource.ExecuteQueryAsync(CreateQuery(returnContentItems: true), new Dictionary<string, object>()));
+
+        Assert.Equal(1, result.Count);
+        Assert.Empty(result.Items);
+    }
+
     private async Task SeedContentItemAsync(string contentItemId, string contentItemVersionId, bool published, bool latest, string displayText)
     {
         await using var session = _store.CreateSession();
@@ -259,7 +328,7 @@ public sealed class ElasticsearchQuerySourceTests : IAsyncLifetime
         await session.SaveChangesAsync();
     }
 
-    private static ElasticsearchQuerySource CreateQuerySource(string searchResponseJson, bool storeSourceData, bool indexLatest, ISession session)
+    private static ElasticsearchQuerySource CreateQuerySource(string searchResponseJson, bool storeSourceData, bool indexLatest, ISession session, string indexType = IndexingConstants.ContentsIndexSource)
     {
         var settings = new ElasticsearchClientSettings(
             new SingleNodePool(new Uri("http://localhost:9200")),
@@ -288,7 +357,7 @@ public sealed class ElasticsearchQuerySourceTests : IAsyncLifetime
             Name = "test-index",
             IndexFullName = "test-index",
             ProviderName = ElasticsearchConstants.ProviderName,
-            Type = IndexingConstants.ContentsIndexSource,
+            Type = indexType,
         };
 
         indexProfile.Put(new ElasticsearchIndexMetadata

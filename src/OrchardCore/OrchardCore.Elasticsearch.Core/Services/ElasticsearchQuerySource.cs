@@ -7,6 +7,7 @@ using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Entities;
 using OrchardCore.Indexing;
+using OrchardCore.Indexing.Core;
 using OrchardCore.Indexing.Core.Models;
 using OrchardCore.Liquid;
 using OrchardCore.Queries;
@@ -101,9 +102,15 @@ public sealed class ElasticsearchQuerySource : IQuerySource
                         contentItemIdValue.TryGetValue<string>(out var contentItemId) &&
                         !string.IsNullOrEmpty(contentItemId))
                     {
-                        // When _source is disabled or omits ContentItemVersionId, fall back to ContentItemId (_id).
+                        // When _source is disabled or omits ContentItemVersionId, fall back to ContentItemId.
                         hitIdentifiers.Add((false, contentItemId));
                         contentItemIds.Add(contentItemId);
+                    }
+                    else if (index.Type == IndexingConstants.ContentsIndexSource && !string.IsNullOrEmpty(topDoc.Id))
+                    {
+                        // A '_source' filter can leave out both IDs; the '_id' of a content index is the ContentItemId.
+                        hitIdentifiers.Add((false, topDoc.Id));
+                        contentItemIds.Add(topDoc.Id);
                     }
                 }
 

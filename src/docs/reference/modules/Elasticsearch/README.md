@@ -260,7 +260,7 @@ The Elasticsearch module provides a management UI and APIs for querying Elastics
 See: <https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html>
 
 !!! note
-    When a query has `ReturnContentItems` enabled on an index without source data (`StoreSourceData` disabled, or when `_source` is omitted from the query), Orchard Core falls back to the document `_id` (`ContentItemId`) and loads the current `Published` version (or `Latest` version when **Index latest version** is enabled on the index profile). Between a content update and the next indexing run, the returned version may differ from the exact indexed version.
+    When a query has `ReturnContentItems` enabled on an index without source data (`StoreSourceData` disabled, or when the query turns off or filters `_source` so `ContentItemVersionId` is missing), Orchard Core falls back to `ContentItemId` (from `_source`, or from the document `_id` for content indexes) and loads the current `Published` version (or `Latest` version when **Index latest version** is enabled on the index profile). Between a content update and the next indexing run, the returned version may differ from the exact indexed version.
 
 ## Elasticsearch configuration
 
