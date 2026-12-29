@@ -95,7 +95,7 @@ public override void ConfigureServices(IServiceCollection services)
 }
 ```
 
-Recipe steps and deployment services are only used by optional features, so don't register them in a startup that runs without those features. Unless the manifest of the feature already depends on `OrchardCore.Recipes.Core` or `OrchardCore.Deployment`, use a separate startup:
+Recipe steps, recipe event handlers (`IRecipeEventHandler`) and deployment services are only used by optional features, so don't register them in a startup that runs without those features. Unless the manifest of the feature already depends on `OrchardCore.Recipes.Core` or `OrchardCore.Deployment`, use a separate startup:
 
 ```csharp
 [RequireFeatures("OrchardCore.Recipes.Core")]

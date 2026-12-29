@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Reflection.Emit;
 using OrchardCore.Modules;
 using OrchardCore.Modules.Manifest;
+using OrchardCore.Recipes.Events;
 using IStartup = OrchardCore.Modules.IStartup;
 using ManifestFeatureAttribute = OrchardCore.Modules.Manifest.FeatureAttribute;
 using StartupFeatureAttribute = OrchardCore.Modules.FeatureAttribute;
@@ -21,6 +22,12 @@ public class OptionalServiceRegistrationTests
         ["AddDeploymentWithoutSource"] = DeploymentFeature,
         ["AddDeploymentTargetHandler"] = DeploymentFeature,
         ["AddSiteSettingsPropertyDeploymentStep"] = DeploymentFeature,
+    };
+
+    // The services without a registration method of their own, and the feature consuming them.
+    private static readonly Dictionary<Type, string> s_services = new()
+    {
+        [typeof(IRecipeEventHandler)] = RecipesFeature,
     };
 
     private static readonly Dictionary<short, OpCode> s_opCodes = typeof(OpCodes)
@@ -124,9 +131,22 @@ public class OptionalServiceRegistrationTests
 
         return startupType.GetMethods(declaredMethods)
             .SelectMany(GetCalledMethods)
-            .Where(method => s_registrations.ContainsKey(method.Name))
-            .Select(method => s_registrations[method.Name])
+            .SelectMany(GetRegistrationFeatures)
             .Distinct();
+    }
+
+    private static IEnumerable<string> GetRegistrationFeatures(MethodBase method)
+    {
+        if (s_registrations.TryGetValue(method.Name, out var feature))
+        {
+            yield return feature;
+        }
+
+        // The service type of a generic registration, such as 'AddTransient<TService, TImplementation>()'.
+        if (method.IsGenericMethod && s_services.TryGetValue(method.GetGenericArguments()[0], out var serviceFeature))
+        {
+            yield return serviceFeature;
+        }
     }
 
     private static IEnumerable<MethodBase> GetCalledMethods(MethodInfo method)

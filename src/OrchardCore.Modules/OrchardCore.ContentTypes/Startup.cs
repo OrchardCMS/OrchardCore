@@ -76,9 +76,6 @@ public sealed class Startup : StartupBase
         services.AddDisplayDriver<AddFieldViewModel, AddFieldDisplayDriver>();
         services.AddDisplayDriver<AddPartsViewModel, AddPartsDisplayDriver>();
         services.AddDisplayDriver<AddReusablePartViewModel, AddReusablePartDisplayDriver>();
-
-        services.AddTransient<IRecipeEventHandler, LuceneRecipeEventHandler>();
-
     }
 }
 
@@ -92,6 +89,8 @@ public sealed class RecipesStartup : StartupBase
         services.AddRecipeExecutionStep<ContentDefinitionStep>();
         services.AddRecipeExecutionStep<ReplaceContentDefinitionStep>();
         services.AddRecipeExecutionStep<DeleteContentDefinitionStep>();
+
+        services.AddTransient<IRecipeEventHandler, LuceneRecipeEventHandler>();
     }
 }
 
