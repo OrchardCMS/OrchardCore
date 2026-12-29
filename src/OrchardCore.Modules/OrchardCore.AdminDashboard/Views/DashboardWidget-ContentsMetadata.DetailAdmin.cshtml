@@ -1,6 +1,7 @@
 @model OrchardCore.ContentManagement.Display.ViewModels.ContentItemViewModel
 @using System.Globalization
 @inject IContentManager ContentManager
+@inject OrchardCore.Modules.ILocalClock LocalClock
 @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
 
 @{
@@ -12,14 +13,13 @@
 @if (dashboardFeature != null && dashboardFeature.IsManageRequest)
 {
     ContentItem contentItem = Model.ContentItem;
-    var modifiedUtc = contentItem.ModifiedUtc?.ToString("yyyy-MM-ddTHH:mm:sszzz", CultureInfo.InvariantCulture);
     var hasPublished = await ContentManager.HasPublishedVersionAsync(contentItem);
     var hasDraft = contentItem.HasDraft();
 
     if (contentItem.ModifiedUtc.HasValue)
     {
-        <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@await DisplayAsync(await New.DateTime(Utc: contentItem.ModifiedUtc, Format: "g"))">
-            <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> <time datetime="@modifiedUtc">@await DisplayAsync(await New.Timespan(Utc: contentItem.ModifiedUtc))</time>
+        <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@((await LocalClock.ConvertToLocalAsync(contentItem.ModifiedUtc.Value)).ToString("g", CultureInfo.CurrentUICulture))">
+            <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> @await DisplayAsync(await New.TimeSpan(Utc: contentItem.ModifiedUtc))
         </span>
     }
 

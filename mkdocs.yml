@@ -229,6 +229,7 @@ nav:
           - Remote deployment: user-manual/administration/remote-deployment.md
           - Audit trail: user-manual/content/audit-trail.md
           - Background tasks: user-manual/settings/background-tasks.md
+          - Jobs: user-manual/settings/jobs.md
           - URL rewriting: user-manual/settings/url-rewriting.md
           - Secrets: user-manual/settings/secrets.md
           - Admin menus: user-manual/design/admin-menu.md
@@ -241,6 +242,7 @@ nav:
       - Getting started:
           - AI Quick Start: getting-started/ai-quick-start.md
           - Development Tools: getting-started/development-tools.md
+          - Run with the Aspire host: getting-started/aspire-host.md
           - Create a CMS Web application: getting-started/README.md
           - Test drive Orchard Core: getting-started/test-drive-orchard-core.md
           - Configure Preview package source: getting-started/preview-package-source.md
@@ -437,6 +439,7 @@ nav:
                   - Workflows: reference/modules/Workflows/README.md
                   - DataProtection (Azure Storage): reference/modules/DataProtection.Azure/README.md
                   - Background Tasks: reference/modules/BackgroundTasks/README.md
+                  - Jobs: reference/modules/Jobs/README.md
                   - URL Rewriting: reference/modules/UrlRewriting/README.md
                   - Reverse Proxy: reference/modules/ReverseProxy/README.md
           - Branding: reference/branding/README.md

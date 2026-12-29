@@ -21,7 +21,9 @@ public sealed class OpenIdValidationSettingsStep : NamedRecipeStepHandler
 
     protected override async Task HandleAsync(RecipeExecutionContext context)
     {
-        var model = context.Step.ToObject<OpenIdValidationSettingsStepModel>();
+        // Deployment plans export the settings in a nested object, while other recipes set them on the step itself.
+        var step = context.Step[nameof(OpenIdValidationSettings)] as JsonObject ?? context.Step;
+        var model = step.ToObject<OpenIdValidationSettingsStepModel>();
         var settings = await _validationService.LoadSettingsAsync();
 
         settings.Tenant = model.Tenant;

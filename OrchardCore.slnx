@@ -124,8 +124,10 @@
     <Project Path="src/OrchardCore.Modules/OrchardCore.Markdown/OrchardCore.Markdown.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Media.AmazonS3/OrchardCore.Media.AmazonS3.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Media.Azure/OrchardCore.Media.Azure.csproj" />
+    <Project Path="src/OrchardCore.Modules/OrchardCore.Media.ImageSharp/OrchardCore.Media.ImageSharp.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Media.Indexing.OpenXML/OrchardCore.Media.Indexing.OpenXML.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Media.Indexing.Pdf/OrchardCore.Media.Indexing.Pdf.csproj" />
+    <Project Path="src/OrchardCore.Modules/OrchardCore.Media.NetVips/OrchardCore.Media.NetVips.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Media/OrchardCore.Media.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Menu/OrchardCore.Menu.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Placements/OrchardCore.Placements.csproj" />
@@ -170,6 +172,7 @@
     <Project Path="src/OrchardCore.Modules/OrchardCore.Google/OrchardCore.Google.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.HealthChecks/OrchardCore.HealthChecks.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Https/OrchardCore.Https.csproj" />
+    <Project Path="src/OrchardCore.Modules/OrchardCore.Jobs/OrchardCore.Jobs.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Localization/OrchardCore.Localization.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Microsoft.Authentication/OrchardCore.Microsoft.Authentication.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.MiniProfiler/OrchardCore.MiniProfiler.csproj" />
@@ -270,6 +273,7 @@
     <Project Path="src/OrchardCore/OrchardCore.Indexing.Core/OrchardCore.Indexing.Core.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Infrastructure.Abstractions/OrchardCore.Infrastructure.Abstractions.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Infrastructure/OrchardCore.Infrastructure.csproj" />
+    <Project Path="src/OrchardCore/OrchardCore.Jobs.Abstractions/OrchardCore.Jobs.Abstractions.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Liquid.Abstractions/OrchardCore.Liquid.Abstractions.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Localization.Abstractions/OrchardCore.Localization.Abstractions.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Localization.Analyzers/OrchardCore.Localization.Analyzers.csproj" />

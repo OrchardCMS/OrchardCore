@@ -1,8 +1,9 @@
 @model ImportJsonViewModel
 
-<div class="ocat-wrapper">
+<div class="ocat-wrapper" asp-validation-class-for="Json">
     <label asp-for="Json" class="ocat-label ocat-label-required">@T["JSON"]</label>
     <div class="ocat-end">
         <textarea asp-for="Json" class="form-control" rows="20"></textarea>
+        <span asp-validation-for="Json"></span>
     </div>
 </div>

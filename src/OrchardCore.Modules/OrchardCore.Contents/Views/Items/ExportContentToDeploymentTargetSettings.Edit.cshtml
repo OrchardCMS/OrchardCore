@@ -4,7 +4,7 @@
 
 @{
     var deploymentPlans = await DeploymentPlanService.GetAllDeploymentPlansAsync();
-    var exportContentToDeploymentTargetPlans = deploymentPlans.Where(x => x.DeploymentSteps.Any(x => x.Name == nameof(ExportContentToDeploymentTargetDeploymentStep)));
+    var exportContentToDeploymentTargetPlans = deploymentPlans.Where(x => x.DeploymentSteps.Any(x => x is ExportContentToDeploymentTargetDeploymentStep));
 }
 
 @if (!exportContentToDeploymentTargetPlans.Any())

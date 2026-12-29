@@ -23,7 +23,7 @@ public class ShellFeatureApplicationPart :
     private readonly Lock _lock = new();
 
     /// <summary>
-    /// Initalizes a new <see cref="AssemblyPart"/> instance.
+    /// Initializes a new <see cref="AssemblyPart"/> instance.
     /// </summary>
     public ShellFeatureApplicationPart()
     {

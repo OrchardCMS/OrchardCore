@@ -8,7 +8,8 @@ public interface IShellEvents
     ShellsEvent LoadingAsync { get; set; }
 
     /// <summary>
-    /// The <see cref="ShellEvent"/> delegate that will get called before releasing a given shell.
+    /// The <see cref="ShellEvent"/> delegate that will get called before releasing a given shell, or after updating its
+    /// options without releasing it, so that the other instances release it.
     /// </summary>
     ShellEvent ReleasingAsync { get; set; }
 

@@ -43,7 +43,7 @@ public class LocalizationManagerTests : IDisposable
         var dictionaryRecord = new CultureDictionaryRecord("ball", "míč", "míče", "míčů");
         _translationProvider
             .Setup(o => o.LoadTranslations(It.Is<string>(culture => culture == "cs"), It.IsAny<CultureDictionary>()))
-            .Callback<string, CultureDictionary>((culture, dictioanry) => dictioanry.MergeTranslations(new[] { dictionaryRecord }));
+            .Callback<string, CultureDictionary>((culture, dictionary) => dictionary.MergeTranslations(new[] { dictionaryRecord }));
 
         var manager = new LocalizationManager([_pluralRuleProvider.Object], [_translationProvider.Object], _memoryCache);
 

@@ -177,6 +177,12 @@ public class BlobFileStore : IFileStore
 
     public async Task<IFileStoreEntry> GetFileInfoAsync(string path)
     {
+        // A path with relative segments never identifies an item of this store.
+        if (this.HasRelativeSegments(path))
+        {
+            return null;
+        }
+
         try
         {
             var blob = GetBlobReference(path);
@@ -198,6 +204,12 @@ public class BlobFileStore : IFileStore
 
     public async Task<IFileStoreEntry> GetDirectoryInfoAsync(string path)
     {
+        // A path with relative segments never identifies an item of this store.
+        if (this.HasRelativeSegments(path))
+        {
+            return null;
+        }
+
         await EnsureCapabilitiesAsync();
 
         if (_capabilities?.HasHierarchicalNamespace == true)
@@ -209,7 +221,7 @@ public class BlobFileStore : IFileStore
                     return new BlobDirectory(path, _clock.UtcNow);
                 }
 
-                var prefix = this.Combine(_basePrefix, path);
+                var prefix = GetFullPath(path);
                 var directoryClient = _dataLakeFileSystemClient.GetDirectoryClient(prefix);
 
                 if (await directoryClient.ExistsAsync())
@@ -276,7 +288,7 @@ public class BlobFileStore : IFileStore
 
         path = this.NormalizePath(path);
 
-        var prefix = this.Combine(_basePrefix, path);
+        var prefix = GetFullPath(path);
         prefix = NormalizePrefix(prefix);
 
         var page = _blobContainer.GetBlobsByHierarchyAsync(BlobTraits.Metadata, BlobStates.None, "/", prefix, CancellationToken.None);
@@ -336,7 +348,7 @@ public class BlobFileStore : IFileStore
 
         path = this.NormalizePath(path);
 
-        var prefix = this.Combine(_basePrefix, path);
+        var prefix = GetFullPath(path);
         prefix = NormalizePrefix(prefix);
 
         if (_capabilities?.HasHierarchicalNamespace == true)
@@ -487,7 +499,7 @@ public class BlobFileStore : IFileStore
                     throw new FileStoreException("Cannot delete the root directory.");
                 }
 
-                var prefix = this.Combine(_basePrefix, path);
+                var prefix = GetFullPath(path);
                 var directoryClient = _dataLakeFileSystemClient.GetDirectoryClient(prefix);
 
                 if (!await directoryClient.ExistsAsync())
@@ -520,7 +532,7 @@ public class BlobFileStore : IFileStore
             }
 
             var blobsWereDeleted = false;
-            var prefix = this.Combine(_basePrefix, path);
+            var prefix = GetFullPath(path);
             prefix = NormalizePrefix(prefix);
 
             var page = _blobContainer.GetBlobsAsync(BlobTraits.Metadata, BlobStates.None, prefix, CancellationToken.None);
@@ -551,8 +563,8 @@ public class BlobFileStore : IFileStore
         {
             try
             {
-                var oldFullPath = this.Combine(_basePrefix, oldPath);
-                var newFullPath = this.Combine(_basePrefix, newPath);
+                var oldFullPath = GetFullPath(oldPath);
+                var newFullPath = GetFullPath(newPath);
 
                 var fileClient = _dataLakeFileSystemClient.GetFileClient(oldFullPath);
                 await fileClient.RenameAsync(newFullPath);
@@ -688,17 +700,29 @@ public class BlobFileStore : IFileStore
         }
     }
 
+    /// <summary>
+    /// Gets the full path of an item in the container, refusing a path that could leave the root of the store.
+    /// </summary>
+    private string GetFullPath(string path)
+    {
+        if (this.HasRelativeSegments(path))
+        {
+            throw new FileStoreException($"The path '{path}' can't contain relative segments.");
+        }
+
+        return this.Combine(_basePrefix, path);
+    }
+
     private BlobClient GetBlobReference(string path)
     {
-        var blobPath = this.Combine(_options.BasePath, path);
-        var blob = _blobContainer.GetBlobClient(blobPath);
+        var blob = _blobContainer.GetBlobClient(GetFullPath(path));
 
         return blob;
     }
 
     private async Task<BlobHierarchyItem> GetBlobDirectoryReference(string path)
     {
-        var prefix = this.Combine(_basePrefix, path);
+        var prefix = GetFullPath(path);
         prefix = NormalizePrefix(prefix);
 
         // Directory exists if path contains any files.
@@ -727,7 +751,7 @@ public class BlobFileStore : IFileStore
 
     private async Task<bool> TryCreateDataLakeDirectoryAsync(string path)
     {
-        var fullPath = this.Combine(_basePrefix, path);
+        var fullPath = GetFullPath(path);
         var segments = fullPath.Split('/', StringSplitOptions.RemoveEmptyEntries);
         var currentPath = string.Empty;
         var targetCreated = false;

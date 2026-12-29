@@ -7,6 +7,6 @@ using OrchardCore.Modules.Manifest;
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "The Archive Later module adds the ability to schedule content items to be archived at a given future date and time.",
     DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/scheduling/",
-    Dependencies = ["OrchardCore.Contents"],
+    Dependencies = ["OrchardCore.Contents", "OrchardCore.Jobs"],
     Category = "Content Management"
 )]
