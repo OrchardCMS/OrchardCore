@@ -1,4 +1,6 @@
 using GraphQL.Types;
+using Microsoft.Extensions.DependencyInjection;
+using OrchardCore.Infrastructure.Html;
 using OrchardCore.Menu.Models;
 
 namespace OrchardCore.Menu.GraphQL;
@@ -9,6 +11,10 @@ public class LinkMenuItemQueryObjectType : ObjectGraphType<LinkMenuItemPart>
     {
         Name = "LinkMenuItemPart";
 
-        Field(x => x.Url, nullable: true);
+        // The URL is stored as authored, so an unsafe one is replaced here like when the menu is rendered.
+        Field<StringGraphType>("url")
+            .Resolve(context => MenuShapes.IsSafeUrl(context.Source.Url, context.RequestServices.GetRequiredService<IHtmlSanitizerService>())
+                ? context.Source.Url
+                : string.Empty);
     }
 }

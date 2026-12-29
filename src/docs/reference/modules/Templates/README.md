@@ -2,6 +2,8 @@
 
 The templates module allows editors to create custom Liquid templates.
 
+Editing templates and using template preview requires both `ManageTemplates` and the security-critical `ManageLiquidTemplates` permission. Admin templates require both `ManageAdminTemplates` and `ManageLiquidTemplates`.
+
 ## Assisted Templates
 
 The **Assisted Templates** feature (`OrchardCore.Templates.Assisted`) adds the tools below to the **Templates** page, and to the **Admin Templates** page when the **Admin Templates** feature is enabled: the **Theme Templates** and **Feature Templates** lists. It is not enabled by default: enable it in **Tools → Features**.

@@ -18,6 +18,11 @@ public class ElasticsearchResult
 
 public class ElasticsearchRecord
 {
+    /// <summary>
+    /// Gets or sets the Elasticsearch document identifier (<c>_id</c>).
+    /// </summary>
+    public string Id { get; set; }
+
     public JsonObject Value { get; }
 
     public IReadOnlyDictionary<string, IReadOnlyCollection<string>> Highlights { get; set; }

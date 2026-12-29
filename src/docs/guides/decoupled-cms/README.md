@@ -69,7 +69,7 @@ The newly created website should be able to run, and look like this:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="OrchardCore.Application.Cms.Core.Targets" Version="3.0.1" />
+  <PackageReference Include="OrchardCore.Application.Cms.Core.Targets" Version="3.0.2" />
 </ItemGroup>
 ```
 

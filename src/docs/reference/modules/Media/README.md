@@ -471,6 +471,8 @@ Users need the existing media upload and folder permissions for all uploads. The
 !!! warning
     Permission-gating risky or active file types is defense in depth, not file sanitization. Validate file contents separately, use a restrictive content security policy, and configure the web server and storage provider appropriately for the file types you accept.
 
+### Recipe media imports
+
 Recipe media imports are trusted system operations and do not use an ambient HTTP user. They may import extensions from either configured list, but extensions absent from both lists are rejected.
 The `TargetPath` (or its `Path` alias) must be a relative file path within the media store. Rooted paths,
 drive prefixes, empty segments, and segments ending in a dot or space (including `.` and `..`) are rejected

@@ -168,7 +168,7 @@ public class MetaWeblogHandler : IXmlRpcHandler
         }
 
         var pathSegments = normalizedPath.Split('/', StringSplitOptions.RemoveEmptyEntries);
-        if (pathSegments.Any(segment => segment is "." or ".."))
+        if (pathSegments.Any(segment => string.IsNullOrWhiteSpace(segment) || segment is "." or ".."))
         {
             throw new InvalidOperationException(S["The media path is invalid."].Value);
         }
