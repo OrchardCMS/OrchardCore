@@ -166,13 +166,7 @@ public class MenuShapes : ShapeTableProvider
                 if (menuContentItem.TryGet<HtmlMenuItemPart>(out _))
                 {
                     var contentDefinitionManager = displaying.ServiceProvider.GetRequiredService<IContentDefinitionManager>();
-                    var contentTypeDefinition = await contentDefinitionManager.GetTypeDefinitionAsync(menuContentItem.ContentType);
-                    var typePartDefinition = contentTypeDefinition?.Parts.FirstOrDefault(part =>
-                        string.Equals(
-                            part.PartDefinition.Name,
-                            nameof(HtmlMenuItemPart),
-                            StringComparison.Ordinal));
-                    var settings = typePartDefinition?.GetSettings<HtmlMenuItemPartSettings>() ?? new();
+                    var settings = await GetHtmlMenuItemPartSettingsAsync(contentDefinitionManager, menuContentItem.ContentType);
                     var htmlSanitizerService = displaying.ServiceProvider.GetRequiredService<IHtmlSanitizerService>();
                     var htmlEncoder = displaying.ServiceProvider.GetRequiredService<HtmlEncoder>();
                     menuItem.Properties["ContentItem"] = CreateSafeContentItem(
@@ -202,6 +196,20 @@ public class MenuShapes : ShapeTableProvider
             });
 
         return ValueTask.CompletedTask;
+    }
+
+    internal static async Task<HtmlMenuItemPartSettings> GetHtmlMenuItemPartSettingsAsync(
+        IContentDefinitionManager contentDefinitionManager,
+        string contentType)
+    {
+        var contentTypeDefinition = await contentDefinitionManager.GetTypeDefinitionAsync(contentType);
+        var typePartDefinition = contentTypeDefinition?.Parts.FirstOrDefault(part =>
+            string.Equals(
+                part.PartDefinition.Name,
+                nameof(HtmlMenuItemPart),
+                StringComparison.Ordinal));
+
+        return typePartDefinition?.GetSettings<HtmlMenuItemPartSettings>() ?? new();
     }
 
     internal static ContentItem CreateSafeContentItem(
