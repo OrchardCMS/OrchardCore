@@ -575,24 +575,27 @@ public sealed class JobsTests
     [Theory]
     [InlineData(JobRunStatus.Succeeded, JobRunStatus.Succeeded)]
     [InlineData(JobRunStatus.Failed, JobRunStatus.Failed)]
-    public async Task TryCompleteParent_ChildRunEndedAfterTheClockOfTheParent_EndsNoEarlierThanIt(JobRunStatus childStatus, JobRunStatus expectedStatus)
+    public async Task TryCompleteParent_ChildRunsEndedAfterTheClockOfTheParent_EndsNoEarlierThanThem(JobRunStatus childStatus, JobRunStatus expectedStatus)
     {
         // Arrange
         using var context = await CreateContextAsync();
-        var childEndUtc = DateTime.UtcNow.AddHours(1);
+        var lastChildEndUtc = DateTime.UtcNow.AddHours(1);
         var runId = await CreateRunAsync(context, new TestJobParameters { Key = NewKey() }, run =>
         {
             run.Status = JobRunStatus.Waiting;
             run.Attempt = 1;
         });
 
-        await CreateRunAsync(context, new TestJobParameters { Key = NewKey() }, run =>
+        foreach (var childEndUtc in new[] { lastChildEndUtc.AddMinutes(-1), lastChildEndUtc })
         {
-            run.Status = childStatus;
-            run.ParentRunId = runId;
-            run.ParentAttempt = 1;
-            run.CompletedUtc = childEndUtc;
-        });
+            await CreateRunAsync(context, new TestJobParameters { Key = NewKey() }, run =>
+            {
+                run.Status = childStatus;
+                run.ParentRunId = runId;
+                run.ParentAttempt = 1;
+                run.CompletedUtc = childEndUtc;
+            });
+        }
 
         // Act
         await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<JobRunCoordinator>().TryCompleteParentAsync(runId));
@@ -601,9 +604,10 @@ public sealed class JobsTests
         // Assert
         Assert.Equal(expectedStatus, run.Status);
 
-        var child = Assert.Single(await ListChildrenAsync(context, runId));
+        var children = await ListChildrenAsync(context, runId);
 
-        Assert.True(child.CompletedUtc <= run.CompletedUtc);
+        Assert.Equal(2, children.Count);
+        Assert.All(children, child => Assert.True(child.CompletedUtc <= run.CompletedUtc));
     }
 
     [Fact]
