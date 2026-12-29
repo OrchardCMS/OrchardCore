@@ -55,7 +55,7 @@ From the root of the folder containing both projects, run this command:
 
 :::note
 
-If you are using the development branch of the templates, run `dotnet restore .\MySite\MySite.csproj --source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json` before running the application
+If you are using the development branch of the templates, run `dotnet restore .\MySite\MySite.csproj --source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json --source https://api.nuget.org/v3/index.json` before running the application
 
 :::
 

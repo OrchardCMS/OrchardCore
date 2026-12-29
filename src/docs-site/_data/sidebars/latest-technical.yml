@@ -4,6 +4,7 @@
   items:
     - { label: AI quick start, link: /en/latest/getting-started/ai-quick-start/ }
     - { label: Development tools, link: /en/latest/getting-started/development-tools/ }
+    - { label: Run with the Aspire host, link: /en/latest/getting-started/aspire-host/ }
     - { label: Create a CMS web application, link: /en/latest/getting-started/ }
     - { label: Test drive Orchard Core, link: /en/latest/getting-started/test-drive-orchard-core/ }
     - { label: Configure preview package source, link: /en/latest/getting-started/preview-package-source/ }

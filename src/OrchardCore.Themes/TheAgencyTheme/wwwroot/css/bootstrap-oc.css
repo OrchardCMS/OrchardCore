@@ -16,8 +16,13 @@ By Orchard Core Team
   position: relative;
   padding: 1rem 1rem;
   margin-bottom: 1rem;
-  border: 1px solid transparent;
+  color: var(--bs-alert-color);
+  background-color: var(--bs-alert-bg);
+  border: 1px solid var(--bs-alert-border-color, transparent);
   border-radius: 0.375rem;
+}
+.message a:not(.btn) {
+  color: inherit;
 }
 
 .message-primary {
@@ -48,21 +53,21 @@ By Orchard Core Team
 }
 
 .message-info {
-  --bs-alert-color: rgb(3.0588235294%, 47.5294117647%, 56.4705882353%);
+  --bs-alert-color: rgb(2.0392156863%, 31.6862745098%, 37.6470588235%);
   --bs-alert-bg: rgb(81.0196078431%, 95.8431372549%, 98.8235294118%);
   --bs-alert-border-color: rgb(71.5294117647%, 93.7647058824%, 98.2352941176%);
 }
 .message-info .alert-link {
-  color: rgb(2.4470588235%, 38.0235294118%, 45.1764705882%);
+  color: rgb(1.631372549%, 25.3490196078%, 30.1176470588%);
 }
 
 .message-warning {
-  --bs-alert-color: rgb(60%, 45.4117647059%, 1.6470588235%);
+  --bs-alert-color: rgb(40%, 30.2745098039%, 1.0980392157%);
   --bs-alert-bg: rgb(100%, 95.137254902%, 80.5490196078%);
   --bs-alert-border-color: rgb(100%, 92.7058823529%, 70.8235294118%);
 }
 .message-warning .alert-link {
-  color: rgb(48%, 36.3294117647%, 1.3176470588%);
+  color: rgb(32%, 24.2196078431%, 0.8784313725%);
 }
 
 .message-danger {
@@ -75,12 +80,12 @@ By Orchard Core Team
 }
 
 .message-light {
-  --bs-alert-color: rgb(58.3529411765%, 58.5882352941%, 58.8235294118%);
+  --bs-alert-color: rgb(38.9019607843%, 39.0588235294%, 39.2156862745%);
   --bs-alert-bg: rgb(99.4509803922%, 99.5294117647%, 99.6078431373%);
   --bs-alert-border-color: rgb(99.1764705882%, 99.2941176471%, 99.4117647059%);
 }
 .message-light .alert-link {
-  color: rgb(46.6823529412%, 46.8705882353%, 47.0588235294%);
+  color: rgb(31.1215686275%, 31.2470588235%, 31.3725490196%);
 }
 
 .message-dark {
@@ -90,6 +95,24 @@ By Orchard Core Team
 }
 .message-dark .alert-link {
   color: rgb(6.2117647059%, 6.9647058824%, 7.7176470588%);
+}
+
+.message-information {
+  --bs-alert-color: rgb(2.0392156863%, 31.6862745098%, 37.6470588235%);
+  --bs-alert-bg: rgb(81.0196078431%, 95.8431372549%, 98.8235294118%);
+  --bs-alert-border-color: rgb(71.5294117647%, 93.7647058824%, 98.2352941176%);
+}
+.message-information .alert-link {
+  color: rgb(1.631372549%, 25.3490196078%, 30.1176470588%);
+}
+
+.message-error {
+  --bs-alert-color: rgb(51.7647058824%, 12.4705882353%, 16.2352941176%);
+  --bs-alert-bg: rgb(97.2549019608%, 84.1568627451%, 85.4117647059%);
+  --bs-alert-border-color: rgb(95.8823529412%, 76.2352941176%, 78.1176470588%);
+}
+.message-error .alert-link {
+  color: rgb(41.4117647059%, 9.9764705882%, 12.9882352941%);
 }
 
 .widget-container {

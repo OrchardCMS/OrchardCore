@@ -60,7 +60,7 @@ From the `OrchardCore.Mvc` root folder containing both projects, run the followi
 
 :::note
 
-If you are using the development branch of the templates, run `dotnet restore .\MySite\MySite.csproj --source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json` before running the application
+If you are using the development branch of the templates, run `dotnet restore .\OrchardCore.Mvc.Web\OrchardCore.Mvc.Web.csproj --source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json --source https://api.nuget.org/v3/index.json` before running the application
 
 :::
 

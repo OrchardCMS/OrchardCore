@@ -20,7 +20,7 @@ jobs:
       shell: pwsh
       run: ./.github/scripts/tests/TranslationsPackage.Tests.ps1
   build_windows:
-    runs-on: windows-2022
+    runs-on: windows-2025
     name: Build (windows-2022)
     steps: &build_steps
     - &checkout
@@ -72,11 +72,11 @@ jobs:
             }
         }
   build_ubuntu:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Build (ubuntu-24.04)
     steps: *build_steps
   unit_test_windows:
-    runs-on: windows-2022
+    runs-on: windows-2025
     name: Unit Tests (windows-2022, ${{ matrix.part }} of 2)
     strategy: &unit_test_strategy
       fail-fast: false
@@ -115,12 +115,12 @@ jobs:
         esac
         dotnet test --project ./test/OrchardCore.Tests/OrchardCore.Tests.csproj -c Release --no-build $filter
   unit_test_ubuntu:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Unit Tests (ubuntu-24.04, ${{ matrix.part }} of 2)
     strategy: *unit_test_strategy
     steps: *unit_test_steps
   functional_test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Functional Tests (${{ matrix.leg }} of 3)
     strategy:
       fail-fast: false
@@ -225,7 +225,7 @@ jobs:
   # OS. They always run, because GitHub accepts a skipped check as successful, which would allow merging when one of these
   # jobs fails.
   build_test_windows_result:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Build & Test (windows-2022)
     needs: [build_windows, unit_test_windows]
     if: ${{ always() }}
@@ -239,7 +239,7 @@ jobs:
           [ "$result" = 'success' ] || exit 1
         done
   build_test_ubuntu_result:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Build & Test (ubuntu-24.04)
     needs: [build_ubuntu, unit_test_ubuntu, functional_test]
     if: ${{ always() }}

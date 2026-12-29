@@ -17,7 +17,9 @@ public class WorkflowTypeStore : IWorkflowTypeStore
     // The designer asks for the same workflow types for every task that runs one, and a background task resumes many
     // instances of the same types: they are loaded once per scope. A save or a delete clears them.
     private readonly Dictionary<string, WorkflowType> _byWorkflowTypeId = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, IList<WorkflowType>> _byStartActivity = new(StringComparer.Ordinal);
     private IList<WorkflowType> _all;
+    private HashSet<string> _startActivityNames;
 
     public WorkflowTypeStore(
         ISession session,
@@ -71,11 +73,30 @@ public class WorkflowTypeStore : IWorkflowTypeStore
 
     public async Task<IEnumerable<WorkflowType>> GetByStartActivityAsync(string activityName)
     {
-        return await _session
-            .Query<WorkflowType, WorkflowTypeStartActivitiesIndex>(index =>
-                index.StartActivityName == activityName &&
-                index.IsEnabled)
-            .ListAsync();
+        // Most events start no workflow, e.g. the ones of each imported content item, and don't query the workflow types.
+        _startActivityNames ??= (await _session
+            .QueryIndex<WorkflowTypeStartActivitiesIndex>(index => index.IsEnabled)
+            .ListAsync())
+            .Select(index => index.StartActivityName)
+            .ToHashSet();
+
+        if (!_startActivityNames.Contains(activityName))
+        {
+            return [];
+        }
+
+        if (!_byStartActivity.TryGetValue(activityName, out var workflowTypes))
+        {
+            workflowTypes = (await _session
+                .Query<WorkflowType, WorkflowTypeStartActivitiesIndex>(index =>
+                    index.StartActivityName == activityName &&
+                    index.IsEnabled)
+                .ListAsync()).ToList();
+
+            _byStartActivity[activityName] = workflowTypes;
+        }
+
+        return workflowTypes;
     }
 
     public async Task SaveAsync(WorkflowType workflowType)
@@ -123,6 +144,8 @@ public class WorkflowTypeStore : IWorkflowTypeStore
     private void Clear()
     {
         _byWorkflowTypeId.Clear();
+        _byStartActivity.Clear();
         _all = null;
+        _startActivityNames = null;
     }
 }
