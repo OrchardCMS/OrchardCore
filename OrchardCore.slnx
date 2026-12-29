@@ -325,8 +325,8 @@
     <Project Path="src/OrchardCore/OrchardCore.Sms.Core/OrchardCore.Sms.Core.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.SourceGenerators/OrchardCore.SourceGenerators.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Taxonomies.Core/OrchardCore.Taxonomies.Core.csproj" />
-    <Project Path="src/OrchardCore/OrchardCore.UrlRewriting.Abstractions/OrchardCore.UrlRewriting.Abstractions.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Templates.Core/OrchardCore.Templates.Core.csproj" />
+    <Project Path="src/OrchardCore/OrchardCore.UrlRewriting.Abstractions/OrchardCore.UrlRewriting.Abstractions.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.UrlRewriting.Core/OrchardCore.UrlRewriting.Core.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Users.Abstractions/OrchardCore.Users.Abstractions.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Users.Core/OrchardCore.Users.Core.csproj" />
