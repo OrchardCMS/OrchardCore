@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -8,6 +9,7 @@ using OrchardCore.ContentPreview;
 using OrchardCore.Entities;
 using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Indexing.Core.Models;
+using OrchardCore.Localization;
 using OrchardCore.Modules;
 
 namespace OrchardCore.Indexing.Core.Handlers;
@@ -118,6 +120,7 @@ public sealed class IndexingContentHandler : ContentHandlerBase
         }
 
         var contentManager = services.GetRequiredService<IContentManager>();
+        var localizationService = services.GetRequiredService<ILocalizationService>();
         var contentItemIndexHandlers = services.GetServices<IDocumentIndexHandler>();
 
         var logger = services.GetRequiredService<ILogger<IndexingContentHandler>>();
@@ -154,7 +157,11 @@ public sealed class IndexingContentHandler : ContentHandlerBase
                 {
                     if (!cultureAspects.TryGetValue(contentItem.ContentItemVersionId ?? contentItem.ContentItemId, out var cultureAspect))
                     {
-                        cultureAspect = await contentManager.PopulateAspectAsync<CultureAspect>(contentItem);
+                        // A content item without a culture is in the default culture of the site, whatever the culture of
+                        // the request.
+                        var defaultCulture = CultureInfo.GetCultureInfo(await localizationService.GetDefaultCultureAsync());
+
+                        cultureAspect = await contentManager.PopulateAspectAsync(contentItem, new CultureAspect { Culture = defaultCulture });
                         cultureAspects[contentItem.ContentItemVersionId ?? contentItem.ContentItemId] = cultureAspect;
                     }
 

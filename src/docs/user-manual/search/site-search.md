@@ -53,7 +53,7 @@ The index is created in the search engine and filled in the background, so it ca
 | --- | --- |
 | **Index name** | Required. The technical name of the index in the search engine. It must be unique and shorter than 255 characters, and you can't change it after the index is created. |
 | **Name** | Required. A unique name for the index, shorter than 255 characters. You pick the index by this name in the search settings, in the **Search Form** widget, in queries and in the index permission. |
-| **Culture** | **Any culture** indexes content in every language. Pick a culture to index only content in that language, useful for a multilingual site with one index per language. |
+| **Culture** | **Any culture** indexes content in every language. Pick a culture to index only content in that language, useful for a multilingual site with one index per language. Content without a culture of its own counts as content in the default culture of the site. On a site with a single language, keep **Any culture**. |
 | **Content types** | Required, at least one. The content types whose items are added to the index. **Select all** ticks them all. |
 | **Index latest version** | When ticked, the latest draft of an item is indexed if it has one. Otherwise only the published version is indexed, which is what visitors should find. |
 | **Analyzer** | How the text is split into words for searching. Lucene and Elasticsearch offer the analyzers your IT team set up (by default `standardanalyzer` for Lucene and `standard` for Elasticsearch). Azure AI Search offers a language analyzer for each language. |

@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Lucene.Net.Index;
 using Lucene.Net.Search;
+using OrchardCore.ContentLocalization.Models;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Metadata.Settings;
@@ -10,10 +11,12 @@ using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Indexing;
 using OrchardCore.Indexing.Core;
 using OrchardCore.Indexing.Models;
+using OrchardCore.Localization;
 using OrchardCore.Lucene;
 using OrchardCore.Lucene.Core;
 using OrchardCore.Lucene.Models;
 using OrchardCore.Tests.Apis.Context;
+using OrchardCore.Tests.Localization;
 
 namespace OrchardCore.Tests.Apis.Lucene;
 
@@ -21,6 +24,8 @@ public class ContentIndexingServiceTests
 {
     private const string PublishedIndexName = "ArticleIndex";
     private const string LatestIndexName = "LatestArticleIndex";
+    private const string FrenchIndexName = "FrenchArticleIndex";
+    private const string EnglishIndexName = "EnglishArticleIndex";
 
     [Fact]
     public async Task ProcessRecordsAsync_MissedDeletion_RemovesDocument()
@@ -116,6 +121,85 @@ public class ContentIndexingServiceTests
         Assert.True(await IsIndexedAsync(context, PublishedIndexName, contentItemId));
     }
 
+    [Theory]
+    [InlineData("fr-FR", "en-US")]
+    [InlineData("en-US", "fr-FR")]
+    public async Task ProcessRecordsAsync_ContentItemWithoutCulture_UsesDefaultCultureOfSite(string publishingCulture, string processingCulture)
+    {
+        using var context = await CreateContextAsync();
+
+        await TenantLocalizationTestHelper.EnableLocalizationAsync(context, ["fr-FR", "en-US"]);
+        await CreateIndexAsync(context, FrenchIndexName, new JsonObject { ["Culture"] = "fr-FR" });
+        await CreateIndexAsync(context, EnglishIndexName, new JsonObject { ["Culture"] = "en-US" });
+
+        string contentItemId;
+
+        using (CultureScope.Create(publishingCulture))
+        {
+            contentItemId = await CreateArticleAsync(context);
+        }
+
+        Assert.True(await IsIndexedAsync(context, FrenchIndexName, contentItemId));
+        Assert.False(await IsIndexedAsync(context, EnglishIndexName, contentItemId));
+
+        // The background task runs in the culture of the server.
+        using (CultureScope.Create(processingCulture))
+        {
+            await ProcessRecordsAsync(context, FrenchIndexName, EnglishIndexName);
+        }
+
+        Assert.True(await IsIndexedAsync(context, FrenchIndexName, contentItemId));
+        Assert.False(await IsIndexedAsync(context, EnglishIndexName, contentItemId));
+    }
+
+    [Fact]
+    public async Task ProcessRecordsAsync_SiteWithoutDefaultCulture_UsesCultureOfSystem()
+    {
+        using var context = await CreateContextAsync();
+
+        string systemCulture = null;
+        await context.UsingTenantScopeAsync(async scope =>
+            systemCulture = await scope.ServiceProvider.GetRequiredService<ILocalizationService>().GetDefaultCultureAsync());
+
+        await CreateIndexAsync(context, EnglishIndexName, new JsonObject { ["Culture"] = systemCulture });
+
+        using (CultureScope.Create("ja-JP"))
+        {
+            var contentItemId = await CreateArticleAsync(context);
+
+            Assert.True(await IsIndexedAsync(context, EnglishIndexName, contentItemId));
+
+            await ProcessRecordsAsync(context, EnglishIndexName);
+
+            Assert.True(await IsIndexedAsync(context, EnglishIndexName, contentItemId));
+        }
+    }
+
+    [Fact]
+    public async Task ProcessRecordsAsync_ContentItemWithCulture_UsesCultureOfContentItem()
+    {
+        using var context = await CreateContextAsync();
+
+        await TenantLocalizationTestHelper.EnableLocalizationAsync(context, ["fr-FR", "en-US"], "OrchardCore.ContentLocalization");
+        await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<IContentDefinitionManager>()
+            .AlterTypeDefinitionAsync("Article", type => type.WithPart(nameof(LocalizationPart))));
+        await CreateIndexAsync(context, FrenchIndexName, new JsonObject { ["Culture"] = "fr-FR" });
+        await CreateIndexAsync(context, EnglishIndexName, new JsonObject { ["Culture"] = "en-US" });
+
+        using (CultureScope.Create("fr-FR"))
+        {
+            var contentItemId = await CreateArticleAsync(context, culture: "en-US");
+
+            Assert.True(await IsIndexedAsync(context, EnglishIndexName, contentItemId));
+            Assert.False(await IsIndexedAsync(context, FrenchIndexName, contentItemId));
+
+            await ProcessRecordsAsync(context, FrenchIndexName, EnglishIndexName);
+
+            Assert.True(await IsIndexedAsync(context, EnglishIndexName, contentItemId));
+            Assert.False(await IsIndexedAsync(context, FrenchIndexName, contentItemId));
+        }
+    }
+
     [Fact]
     public async Task ProcessRecordsAsync_OnlyDeletions_ProcessesEachTaskOnce()
     {
@@ -173,24 +257,25 @@ public class ContentIndexingServiceTests
     }
 
     private static Task CreateLatestIndexAsync(LuceneContext context)
+        => CreateIndexAsync(context, LatestIndexName, new JsonObject { ["IndexLatest"] = true });
+
+    private static Task CreateIndexAsync(LuceneContext context, string indexName, JsonObject properties)
         => context.UsingTenantScopeAsync(async scope =>
         {
             var indexProfileManager = scope.ServiceProvider.GetRequiredService<IIndexProfileManager>();
 
-            var indexProfile = await indexProfileManager.NewAsync(LuceneConstants.ProviderName, IndexingConstants.ContentsIndexSource, new JsonObject
-            {
-                ["Name"] = LatestIndexName,
-                ["IndexName"] = LatestIndexName,
-                ["IndexLatest"] = true,
-                ["IndexedContentTypes"] = new JsonArray("Article"),
-            });
+            properties["Name"] = indexName;
+            properties["IndexName"] = indexName;
+            properties["IndexedContentTypes"] = new JsonArray("Article");
+
+            var indexProfile = await indexProfileManager.NewAsync(LuceneConstants.ProviderName, IndexingConstants.ContentsIndexSource, properties);
 
             await indexProfileManager.CreateAsync(indexProfile);
 
             Assert.True(await scope.ServiceProvider.GetRequiredKeyedService<IIndexManager>(LuceneConstants.ProviderName).CreateAsync(indexProfile));
         });
 
-    private static async Task<string> CreateArticleAsync(LuceneContext context, string contentItemId = null)
+    private static async Task<string> CreateArticleAsync(LuceneContext context, string contentItemId = null, string culture = null)
     {
         await context.UsingTenantScopeAsync(async scope =>
         {
@@ -199,6 +284,12 @@ public class ContentIndexingServiceTests
             var contentItem = await contentManager.NewAsync("Article");
             contentItem.ContentItemId = contentItemId ?? contentItem.ContentItemId;
             contentItem.DisplayText = "Article";
+
+            if (culture is not null)
+            {
+                contentItem.Alter<LocalizationPart>(part => part.Culture = culture);
+            }
+
             await contentManager.CreateAsync(contentItem, VersionOptions.Published);
 
             contentItemId = contentItem.ContentItemId;

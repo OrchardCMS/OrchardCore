@@ -34,6 +34,8 @@ Each content index stores its own cursor, the id of the last task it processed. 
 * The documents of the other content items are removed, for example those of the content items that were deleted, unpublished or whose culture changed. An index of the latest versions keeps the content items that were unpublished.
 * When documents can't be removed, the cursor stays before their tasks, so the next run processes these tasks again.
 
+An index with a `Culture` other than `any` only holds the content items in this culture. The culture of a content item is the one of its `LocalizationPart`. A content item without a culture is in the default culture of the site, whatever the culture of the request or of the server that updates the index. Without the **Localization** feature (`OrchardCore.Localization`), the default culture is the one of the system, `CultureInfo.InstalledUICulture`.
+
 This event-log-style system encourages loose coupling between the indexing infrastructure and content consumers.
 
 ### Keeping the Indexes up to Date on Several Servers
