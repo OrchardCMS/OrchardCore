@@ -278,6 +278,85 @@ public sealed class NavigationManagerTests
         Assert.Equal("/admin/email", email.Href);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task BuildMenuAsync_EqualPriorityLinkReplacesGroup_PreservesGroupIdAndUnionsClasses(bool linkedFirst)
+    {
+        var groupingProvider = CreateProvider(builder => builder
+            .Add(new LocalizedString("Search", "Search"), "2", item => item
+                .Id("search")
+                .AddClass("search")
+                .Add(new LocalizedString("Index", "Index"), "1", child => child
+                    .Url("/admin/search"))));
+
+        var linkedProvider = CreateProvider(builder => builder
+            .Add(new LocalizedString("Search", "Search"), item => item
+                .Id("custom-node")
+                .AddClass("icon-class-fas")
+                .Url("/admin/my-page")
+                .Permission(s_manageTemplates)));
+
+        INavigationProvider[] providers = linkedFirst
+            ? [linkedProvider, groupingProvider]
+            : [groupingProvider, linkedProvider];
+
+        var manager = CreateManager(providers);
+
+        var items = (await manager.BuildMenuAsync(NavigationConstants.AdminId, CreateActionContext())).ToList();
+
+        var search = Assert.Single(items);
+        Assert.Equal("search", search.Id);
+        Assert.Equal("/admin/my-page", search.Href);
+        Assert.Equal("2", search.Position);
+        Assert.Contains("search", search.Classes);
+        Assert.Contains("icon-class-fas", search.Classes);
+        Assert.Contains(s_manageTemplates, search.Permissions);
+        Assert.Single(search.Items);
+    }
+
+    [Theory]
+    [InlineData(0, 1, 2)]
+    [InlineData(0, 2, 1)]
+    [InlineData(1, 0, 2)]
+    [InlineData(1, 2, 0)]
+    [InlineData(2, 0, 1)]
+    [InlineData(2, 1, 0)]
+    public async Task BuildMenuAsync_ThreeEqualPriorityItems_PreservesExplicitlyPositionedLinkInAllOrders(int first, int second, int third)
+    {
+        INavigationProvider[] all =
+        [
+            CreateProvider(builder => builder
+                .Add(new LocalizedString("Templates", "Templates"), "2", item => item
+                    .Id("group-id")
+                    .AddClass("group-class")
+                    .Add(new LocalizedString("Email", "Email"), "1", child => child
+                        .Url("/admin/email")))),
+            CreateProvider(builder => builder
+                .Add(new LocalizedString("Templates", "Templates"), "5", item => item
+                    .Id("link-5-id")
+                    .AddClass("link-5-class")
+                    .Url("/admin/link-5"))),
+            CreateProvider(builder => builder
+                .Add(new LocalizedString("Templates", "Templates"), item => item
+                    .Id("link-unpos-id")
+                    .AddClass("link-unpos-class")
+                    .Url("/admin/link-unpos"))),
+        ];
+
+        var manager = CreateManager([all[first], all[second], all[third]]);
+
+        var items = (await manager.BuildMenuAsync(NavigationConstants.AdminId, CreateActionContext())).ToList();
+
+        var templates = Assert.Single(items);
+        Assert.Equal("/admin/link-5", templates.Href);
+        Assert.Equal("5", templates.Position);
+        Assert.Equal("group-id", templates.Id);
+        Assert.Contains("group-class", templates.Classes);
+        Assert.Contains("link-5-class", templates.Classes);
+        Assert.Single(templates.Items);
+    }
+
     private static INavigationProvider CreateProvider(Action<NavigationBuilder> build)
     {
         var provider = new Mock<INavigationProvider>();

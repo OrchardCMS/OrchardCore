@@ -79,6 +79,10 @@ public class NavigationManager : INavigationManager
         {
             var source = items[i];
             var merged = false;
+            string inheritedPosition = null;
+            string inheritedGroupId = null;
+            List<string> inheritedGroupClasses = null;
+
             for (var j = items.Count - 1; j > i; j--)
             {
                 var cursor = items[j];
@@ -98,6 +102,9 @@ public class NavigationManager : INavigationManager
                     if (cursor.Priority > source.Priority)
                     {
                         CopyProperties(source, cursor);
+                        inheritedPosition = null;
+                        inheritedGroupId = null;
+                        inheritedGroupClasses = null;
                     }
                     else if (cursor.Priority == source.Priority)
                     {
@@ -107,13 +114,12 @@ public class NavigationManager : INavigationManager
 
                         if (cursorHasLink && !sourceHasLink)
                         {
-                            var sourcePosition = source.Position;
+                            RecordGroupMetadata(source, ref inheritedPosition, ref inheritedGroupId, ref inheritedGroupClasses);
                             CopyProperties(source, cursor);
-                            source.Position ??= sourcePosition;
                         }
                         else if (sourceHasLink && !cursorHasLink)
                         {
-                            source.Position ??= cursor.Position;
+                            RecordGroupMetadata(cursor, ref inheritedPosition, ref inheritedGroupId, ref inheritedGroupClasses);
                         }
                         else if (cursor.Position != null && source.Position == null)
                         {
@@ -123,10 +129,55 @@ public class NavigationManager : INavigationManager
                 }
             }
 
+            // Apply deferred group metadata after all equal-priority links have been resolved.
+            source.Position ??= inheritedPosition;
+
+            if (!string.IsNullOrEmpty(inheritedGroupId))
+            {
+                source.Id = inheritedGroupId;
+            }
+
+            if (inheritedGroupClasses is not null)
+            {
+                foreach (var className in inheritedGroupClasses)
+                {
+                    if (!source.Classes.Contains(className))
+                    {
+                        source.Classes.Add(className);
+                    }
+                }
+            }
+
             // If some items have been merged, apply recursively.
             if (merged)
             {
                 Merge(source.Items);
+            }
+        }
+    }
+
+    private static void RecordGroupMetadata(
+        MenuItem group,
+        ref string inheritedPosition,
+        ref string inheritedGroupId,
+        ref List<string> inheritedGroupClasses)
+    {
+        inheritedPosition ??= group.Position;
+
+        if (string.IsNullOrEmpty(inheritedGroupId) && !string.IsNullOrEmpty(group.Id))
+        {
+            inheritedGroupId = group.Id;
+        }
+
+        if (group.Classes.Count > 0)
+        {
+            inheritedGroupClasses ??= [];
+            foreach (var className in group.Classes)
+            {
+                if (!inheritedGroupClasses.Contains(className))
+                {
+                    inheritedGroupClasses.Add(className);
+                }
             }
         }
     }

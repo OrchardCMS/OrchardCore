@@ -167,6 +167,20 @@ start  <  before  <  numbers  <  after  <  free-text (PrefixPosition)  <  end
 !!! tip
     For a **top-level** menu item you almost always want a deterministic slot, so prefer a numeric or `end`/`start` position over `PrefixPosition()`. Reserve `PrefixPosition()` for the leaf items inside a submenu, where alphabetical ordering is the goal.
 
+Then you have to register this service in the `Startup.cs` file of the module.
+
+At the top of the `Startup.cs` file, add this `using` statement:
+
+```csharp
+using OrchardCore.Navigation;
+```
+
+Add this line to the `ConfigureServices()` method:
+
+```csharp
+services.AddNavigationProvider<AdminMenu>();
+```
+
 ### Extending an existing menu item
 
 When multiple `INavigationProvider` implementations contribute items with the same caption (matched case-insensitively on `Text.Name`), `NavigationManager` merges them into a single node and combines their child items recursively.
@@ -193,23 +207,9 @@ protected override ValueTask BuildAsync(NavigationBuilder builder)
 How metadata is resolved during a merge:
 
 - **Priority wins**: Pass `priority` to `Add(...)` (default `0`) when you need to override an existing item's metadata (URL, route values, position, permissions, ID, or classes). A higher `priority` replaces the lower-priority item's properties, including replacing a link with a placeholder.
-- **Equal priority preserves links**: When merged items share the same `priority`, an item with a link (`RouteValues`, or a `Url` other than `"#"`) wins over a linkless grouping node regardless of provider registration order, and adopts the other item's `Position` if its own is `null`. When both or neither have a link, a positioned item replaces an unpositioned one.
+- **Equal priority preserves links**: When merged items share the same `priority`, an item with a link (`RouteValues`, or a `Url` other than `"#"`) wins over a linkless grouping node regardless of provider registration order. It adopts a grouping node's `Position` when no merged link specifies one, keeps the grouping node's `Id` when set (preserving admin menu icons), and unions CSS classes from both. When both or neither have a link, a positioned item replaces an unpositioned one.
 - **Permissions still apply**: Merging child items under an existing parent keeps the parent's permissions. Users without access to the parent item will not see the added child items either.
 - **Parent items with both a link and children**: When an item has its own page link and also contains child items (for example, **Templates** after adding **Email**), clicking the label navigates to the parent's page while clicking the chevron button expands or collapses the submenu.
-
-Then you have to register this service in the `Startup.cs` file of the module.
-
-At the top of the `Startup.cs` file, add this `using` statement:
-
-```csharp
-using OrchardCore.Navigation;
-```
-
-Add this line to the `ConfigureServices()` method:
-
-```csharp
-services.AddNavigationProvider<AdminMenu>();
-```
 
 ## Testing the resulting application
 

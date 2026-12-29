@@ -524,7 +524,7 @@ Examples of extending the admin navigation can be found in various OrchardCore m
 
 At this time, the Admin Menu is the only navigation with code dynamically adding items in the OrchardCore git repository. However, as the example above shows, the pattern can be used to control any named navigation.
 
-For how matching menu items are merged across providers (omitting `position`, `priority` overrides, equal-priority link preservation, permissions, and parent link + chevron behavior), see [Extending an existing menu item](../../guides/add-admin-menu/README.md#extending-an-existing-menu-item).
+For how matching menu items are merged across providers (omitting `position`, `priority` overrides, equal-priority link preservation, permissions, and parent link + chevron behavior), see [Extending an existing menu item](../../../guides/add-admin-menu/README.md#extending-an-existing-menu-item).
 
 ## Pager Code examples
 
