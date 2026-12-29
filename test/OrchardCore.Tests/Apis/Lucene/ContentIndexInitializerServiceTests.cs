@@ -15,8 +15,10 @@ public class ContentIndexInitializerServiceTests
 {
     private const string IndexName = "ArticleIndex";
 
-    [Fact]
-    public async Task TenantStart_UnprocessedIndexingTask_UpdatesIndex()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task TenantStart_UnprocessedIndexingTask_UpdatesIndex(bool startedByRequest)
     {
         using var context = new LuceneContext();
         await context.InitializeAsync();
@@ -53,13 +55,15 @@ public class ContentIndexInitializerServiceTests
 
         Assert.DoesNotContain(contentItemId, await GetIndexedContentItemIdsAsync(context));
 
-        await RestartTenantAsync(context);
+        await RestartTenantAsync(context, startedByRequest);
 
         Assert.Contains(contentItemId, await GetIndexedContentItemIdsAsync(context));
     }
 
-    [Fact]
-    public async Task TenantStart_MissingIndex_CreatesAndFillsIndex()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task TenantStart_MissingIndex_CreatesAndFillsIndex(bool startedByRequest)
     {
         using var context = new LuceneContext();
         await context.InitializeAsync();
@@ -69,24 +73,26 @@ public class ContentIndexInitializerServiceTests
 
         Assert.NotEmpty(contentItemIds);
 
-        // The files of the index and the id of its last task are local to a server, so a new server has neither.
+        // The id of the last task that the index processed isn't stored with the files of the index, so it remains.
         await context.UsingTenantScopeAsync(async scope =>
         {
             var indexProfile = await GetIndexProfileAsync(scope);
             var indexManager = scope.ServiceProvider.GetRequiredKeyedService<IIndexManager>(LuceneConstants.ProviderName);
 
+            await scope.ServiceProvider.GetRequiredService<ContentIndexingService>().ProcessRecordsForAllIndexesAsync();
             await indexManager.DeleteAsync(indexProfile);
-            await GetDocumentIndexManager(scope).SetLastTaskIdAsync(indexProfile, 0);
 
             Assert.False(await indexManager.ExistsAsync(indexProfile.IndexFullName));
+            Assert.NotEqual(0, await GetDocumentIndexManager(scope).GetLastTaskIdAsync(indexProfile));
         });
 
-        await RestartTenantAsync(context);
+        await RestartTenantAsync(context, startedByRequest);
 
         Assert.Equal(contentItemIds.Order(), (await GetIndexedContentItemIdsAsync(context)).Order());
     }
 
-    private static async Task RestartTenantAsync(LuceneContext context)
+    // Releases the tenant, then starts it with a request, or in the background as a background task does.
+    private static async Task RestartTenantAsync(LuceneContext context, bool startedByRequest)
     {
         await context.UsingTenantScopeAsync(scope =>
         {
@@ -94,6 +100,11 @@ public class ContentIndexInitializerServiceTests
 
             return shellHost.ReleaseShellContextAsync(scope.ShellContext.Settings);
         });
+
+        if (startedByRequest)
+        {
+            using var response = await context.Client.GetAsync("", TestContext.Current.CancellationToken);
+        }
 
         await context.WaitForHttpBackgroundJobsAsync(TestContext.Current.CancellationToken);
     }

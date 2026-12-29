@@ -58,9 +58,16 @@ public sealed class ContentIndexInitializerService : ModularTenantEvents
                 continue;
             }
 
-            if (!await indexManager.ExistsAsync(index.IndexFullName))
+            if (!await indexManager.ExistsAsync(index.IndexFullName) && await indexManager.CreateAsync(index))
             {
-                await indexManager.CreateAsync(index);
+                // Some providers don't store the id of the last task with the index, so the one of an index that was
+                // removed remains, and the new index would only get the next changes.
+                var documentIndexManager = serviceProvider.GetKeyedService<IDocumentIndexManager>(index.ProviderName);
+
+                if (documentIndexManager is not null)
+                {
+                    await documentIndexManager.SetLastTaskIdAsync(index, 0);
+                }
             }
 
             // Each server updates the indexes it keeps for itself. The indexes all the servers share are updated
