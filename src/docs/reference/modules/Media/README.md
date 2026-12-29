@@ -496,6 +496,8 @@ Permission-gating risky or active file types is defense in depth, not file sanit
 
 :::
 
+### Recipe media imports
+
 Recipe media imports are trusted system operations and do not use an ambient HTTP user. They may import extensions from either configured list, but extensions absent from both lists are rejected.
 The `TargetPath` (or its `Path` alias) must be a relative file path within the media store. Rooted paths,
 drive prefixes, empty segments, and segments ending in a dot or space (including `.` and `..`) are rejected

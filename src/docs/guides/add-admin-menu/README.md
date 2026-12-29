@@ -19,7 +19,7 @@ There are different ways to create sites and modules for Orchard Core. You can l
 
 You can install the latest released templates using this command:
 
-```dotnet new install OrchardCore.ProjectTemplates@3.0.1-*```
+```dotnet new install OrchardCore.ProjectTemplates@3.0.2-*```
 
 :::note
 
@@ -44,7 +44,7 @@ The next step is to reference the module from the application, by adding a proje
 
 We also need a reference to the `OrchardCore.Admin` package in order to be able to implement the required interfaces:
 
-```dotnet add .\MyModule\MyModule.csproj package OrchardCore.Admin --version 3.0.1-*```
+```dotnet add .\MyModule\MyModule.csproj package OrchardCore.Admin --version 3.0.2-*```
 
 :::note
 

@@ -18,7 +18,7 @@ There are different ways to create sites and modules for Orchard Core. You can l
 
 In this guide we will use our [Code generation templates](../../getting-started/templates/README.md). You can install the latest stable release of the templates using this command:
 
-```dotnet new install OrchardCore.ProjectTemplates@3.0.1-*```
+```dotnet new install OrchardCore.ProjectTemplates@3.0.2-*```
 
 :::note
 

@@ -49,12 +49,11 @@ jobs:
           exit 1
         }
     - name: Build
-      # We disable NuGet audit warnings, see https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu1901-nu1904.
-      # Security issues being discovered in NuGet packages we use can happen at any time, and thus all our CI builds that
-      # treat warnings as errors could break anytime, without us changing the code. This prevents that. Treating them as
-      # warnings and other better approaches don't work, see https://github.com/OrchardCMS/OrchardCore/pull/16317.
+      # NuGet audit warnings (see https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu1901-nu1904)
+      # are errors here like in release_ci.yml, so that vulnerable packages are addressed before a release. This means that
+      # the build can break without a code change, when a vulnerability is published for a package we use.
       run: |
-        dotnet build -c Release -p:TreatWarningsAsErrors=true --warnaserror -p:RunAnalyzers=true -p:NuGetAudit=false
+        dotnet build -c Release -p:TreatWarningsAsErrors=true --warnaserror -p:RunAnalyzers=true
     - name: Check published web root
       # Publishing only copies files, so the publish output has no web root unless the targets create an empty 'wwwroot'
       # folder. Without it, 'IWebHostEnvironment.WebRootPath' is null and static files are not served from it.
@@ -90,7 +89,7 @@ jobs:
     - name: Build
       # The build jobs build the whole solution, run the analyzers and report the warnings as errors.
       run: |
-        dotnet build ./test/OrchardCore.Tests/OrchardCore.Tests.csproj -c Release -p:NuGetAudit=false -p:RunAnalyzers=false
+        dotnet build ./test/OrchardCore.Tests/OrchardCore.Tests.csproj -c Release -p:RunAnalyzers=false
     - name: Unit Tests
       shell: bash
       env:
@@ -177,7 +176,7 @@ jobs:
     - name: Build
       # The build jobs build the whole solution, run the analyzers and report the warnings as errors.
       run: |
-        dotnet build test/OrchardCore.Tests.Functional/OrchardCore.Tests.Functional.csproj -c Release -p:NuGetAudit=false -p:RunAnalyzers=false
+        dotnet build test/OrchardCore.Tests.Functional/OrchardCore.Tests.Functional.csproj -c Release -p:RunAnalyzers=false
     - name: Cache Playwright Browsers
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
@@ -273,9 +272,8 @@ jobs:
     - name: Check translation templates
       shell: pwsh
       run: |
-        # See the Build step of the build_windows job for the reason why we disable NuGet audit warnings. That job also runs
-        # the analyzers.
-        dotnet build -c Release -p:UpdateLocalizationCatalogs=true -p:NuGetAudit=false -p:RunAnalyzers=false
+        # The build jobs run the analyzers.
+        dotnet build -c Release -p:UpdateLocalizationCatalogs=true -p:RunAnalyzers=false
         $changes = git status --porcelain -- '*.pot'
         if ($changes)
         {

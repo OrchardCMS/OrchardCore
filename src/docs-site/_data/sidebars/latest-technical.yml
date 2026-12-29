@@ -230,6 +230,7 @@
 - label: Release notes
   icon: history
   items:
+    - { label: 3.0.2, link: /en/latest/releases/3.0.2/ }
     - { label: 3.0.1, link: /en/latest/releases/3.0.1/ }
     - { label: 3.0.0, link: /en/latest/releases/3.0.0/ }
     - { label: 2.2.1, link: /en/latest/releases/2.2.1/ }

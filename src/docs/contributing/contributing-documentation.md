@@ -264,7 +264,7 @@ Before you push, run `dotnet douze -s .. -w douze.yml`: it fails on broken links
 
 The site shows the docs of the `main` branch, at `/en/latest/`. When a change to `src/docs` or `src/docs-site` is merged to `main`, the **Publish Documentation** workflow builds the site and publishes it. If the build fails, the docs that are online stay as they are.
 
-The site doesn't have the docs of each release. Their addresses, such as `/en/stable/` and `/en/2.2/`, open the same page of the docs of `main`. To read the docs of a release, open the `src/docs` folder of its tag on GitHub, such as [the one of 3.0.1](https://github.com/OrchardCMS/OrchardCore/tree/v3.0.1/src/docs).
+The site doesn't have the docs of each release. Their addresses, such as `/en/stable/` and `/en/2.2/`, open the same page of the docs of `main`. To read the docs of a release, open the `src/docs` folder of its tag on GitHub, such as [the one of 3.0.2](https://github.com/OrchardCMS/OrchardCore/tree/v3.0.2/src/docs).
 
 ## Submitting a pull request and gathering feedback
 

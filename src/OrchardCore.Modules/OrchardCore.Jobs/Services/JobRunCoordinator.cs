@@ -214,7 +214,7 @@ public sealed class JobRunCoordinator
 
             var failed = children.Count(child => child.Status != JobRunStatus.Succeeded);
 
-            run.CompletedUtc = now;
+            run.CompletedUtc = JobRunStore.GetEndUtc(now, children);
             run.HeartbeatUtc = now;
 
             if (failed == 0)
