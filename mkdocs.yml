@@ -57,6 +57,7 @@ validation:
 not_in_nav: |
   samples/
   llms.txt
+  releases/3.0.3.md
   releases/4.0.0.md
 
 # Extensions
