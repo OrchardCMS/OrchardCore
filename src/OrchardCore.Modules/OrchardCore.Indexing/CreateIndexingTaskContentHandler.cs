@@ -33,6 +33,9 @@ public sealed class CreateIndexingTaskContentHandler : ContentHandlerBase
     public override Task CreatedAsync(CreateContentContext context)
         => AddUpdateTaskAsync(context.ContentItem);
 
+    public override Task DraftSavedAsync(SaveDraftContentContext context)
+        => AddUpdateTaskAsync(context.ContentItem);
+
     public override Task PublishedAsync(PublishContentContext context)
         => AddUpdateTaskAsync(context.ContentItem);
 
@@ -40,7 +43,8 @@ public sealed class CreateIndexingTaskContentHandler : ContentHandlerBase
     {
         if (!context.NoActiveVersionLeft)
         {
-            return Task.CompletedTask;
+            // The draft was discarded, so the published version is the latest one again.
+            return AddUpdateTaskAsync(context.ContentItem);
         }
 
         return IndexingTaskManager.CreateTaskAsync(new CreateIndexingTaskContext(context.ContentItem.ContentItemId, IndexingConstants.ContentsIndexSource, RecordIndexingTaskTypes.Delete));
