@@ -123,6 +123,10 @@ public class LayersCoreFeatureTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         }
 
+        // Every request changing a rule needs an antiforgery token, which is only validated on POST requests.
+        var order = await context.Client.GetAsync("Admin/Layers/Rules/Order?name=Always&conditionId=always&toConditionId=always&toPosition=0", TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.MethodNotAllowed, order.StatusCode);
+
         await context.UsingTenantScopeAsync(async scope =>
         {
             var services = scope.ServiceProvider;

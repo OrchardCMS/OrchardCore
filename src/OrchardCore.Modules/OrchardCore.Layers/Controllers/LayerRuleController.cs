@@ -230,6 +230,7 @@ public sealed class LayerRuleController : Controller
         return RedirectToAction(nameof(Edit), "Admin", new { name });
     }
 
+    [HttpPost]
     [Admin("Layers/Rules/Order", "Layers.Rules.Order")]
     public async Task<IActionResult> UpdateOrder(string name, string conditionId, string toConditionId, int toPosition)
     {
