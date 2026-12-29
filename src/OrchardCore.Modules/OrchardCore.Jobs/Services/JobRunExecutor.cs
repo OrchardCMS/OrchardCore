@@ -271,8 +271,12 @@ public sealed class JobRunExecutor
             var key = JobRunIndexProvider.ToKey(candidate.ConcurrencyKey);
             var candidateId = candidate.RunId;
 
-            return await session.QueryIndex<JobRunIndex>(index => index.ConcurrencyKey == key && index.Status == running && index.RunId != candidateId, collection: JobRun.Collection)
-                .FirstOrDefaultAsync() is not null;
+            // Like in 'JobRunStore.QueryAsync()', 'FirstOrDefaultAsync()' could miss a run that another server just took.
+            var others = await session.QueryIndex<JobRunIndex>(index => index.ConcurrencyKey == key && index.Status == running && index.RunId != candidateId, collection: JobRun.Collection)
+                .Take(1)
+                .ListAsync();
+
+            return others.Count > 0;
         }
     }
 
