@@ -22,6 +22,12 @@ Starting with Orchard Core version 3, the module provides a unified user interfa
 
 While the infrastructure is generic, the module includes built-in support for Orchard Core content items via the `Content` category.
 
+The content indexes are updated at the end of the request that changes content items. Each index gets the current version of these content items from the database, whichever version was changed:
+
+* An index of the published versions keeps the published version when a draft is saved or discarded.
+* An index of the latest versions (`IndexLatest`) holds the draft, then the published version again when the draft is discarded.
+* Content items without a version that belongs in the index, for example unpublished or deleted ones, are removed from it.
+
 When enabled, content item indexing uses the append-only task log to track changes. Each entry in the log indicates an update or deletion of a content item. Other modules can consume this log using their own cursor positions, enabling them to:
 
 * Process changes at their own pace
