@@ -664,9 +664,18 @@ Your `Layout.cshtml` or `Layout.liquid` must make a call to the resource manager
 
 #### Head Resources
 
-These are generally rendered at the lower portion of the `<head>` section.
+These are generally rendered at the lower portion of the `<head>` section. Use `Header` as a shorthand to render `Meta`, `HeadLink`, `Stylesheet`, and `HeadScript` together, or render the individual types separately.
 
 === "Liquid"
+
+    ``` liquid
+    <head>
+        ...
+        {% resources type: "Header" %}
+    </head>
+    ```
+
+    Or individually:
 
     ``` liquid
     <head>
@@ -683,6 +692,15 @@ These are generally rendered at the lower portion of the `<head>` section.
     ``` html
     <head>
         ...
+        <resources type="Header" />
+    </head>
+    ```
+
+    Or individually:
+
+    ``` html
+    <head>
+        ...
         <resources type="Meta" />
         <resources type="HeadLink" />
         <resources type="HeadScript" />
@@ -692,9 +710,18 @@ These are generally rendered at the lower portion of the `<head>` section.
 
 #### Foot Resources
 
-These should be rendered at the bottom of the `<body>` section.
+These should be rendered at the bottom of the `<body>` section. Use `Footer` as a shorthand for `FootScript`.
 
 === "Liquid"
+
+    ``` liquid
+    <body>
+        ...
+        {% resources type: "Footer" %}
+    </body>
+    ```
+
+    Or directly:
 
     ``` liquid
     <body>
@@ -708,9 +735,21 @@ These should be rendered at the bottom of the `<body>` section.
     ``` html
     <body>
         ...
+        <resources type="Footer" />
+    </body>
+    ```
+
+    Or directly:
+
+    ``` html
+    <body>
+        ...
         <resources type="FootScript" />
     </body>
     ```
+
+!!! note
+    Do not combine `Header` with `Meta`, `HeadLink`, `Stylesheet`, or `HeadScript` (or `Footer` with `FootScript`) in the same layout. Overlapping or duplicate `<resources>` tags still render so resources registered later are not lost, and the default tag helper processor logs a warning once per duplicated slot per request.
 
 !!! note
     When using tag helpers in Razor, you must take a direct reference to the `OrchardCore.ResourceManagement` nuget package in each theme or module that uses the tag helpers. This is not required when using Liquid.
