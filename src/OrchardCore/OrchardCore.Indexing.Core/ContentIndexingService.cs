@@ -81,7 +81,7 @@ public sealed class ContentIndexingService : NamedIndexingService
         }
 
         // The versions in the database decide what to index, whatever the type of the task. A content item can still have an
-        // active version after a 'Delete' task, for example when importing its published version removed its draft.
+        // active version after a 'Delete' task, for example one that an earlier version created when an import removed its draft.
         var contentItemIds = tasks
             .Select(x => x.RecordId)
             .ToArray();
