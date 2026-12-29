@@ -156,7 +156,7 @@ A module can let users edit a `Rule` it stores itself with the editor the layers
 | `IDisplayManager<Condition>` | Builds and updates the editor of one condition. |
 | `ConditionGroupExtensions` | `FindCondition()`, `FindConditionGroup()`, `RemoveCondition()` and `MoveCondition()`, which find and edit the conditions of a rule by their `ConditionId`. |
 
-Reference the `OrchardCore.Rules.Core` package, depend on the `OrchardCore.Rules` feature, and give the rule a `ConditionId` when it is created. Then render both shapes with the route values of the controller. The dialog goes outside of the form, and a page can only hold one rule editor:
+Reference the `OrchardCore.Rules.Core` package, depend on the `OrchardCore.Rules` feature, and give the rule a `ConditionId` when it is created. Then render both shapes with the route values of the controller. The dialog goes outside of the form, if the page has one, and a page can only hold one rule editor. The dialog also renders the antiforgery token that deleting and reordering conditions need, so always render both shapes:
 
 ```cshtml
 @using Microsoft.AspNetCore.Routing

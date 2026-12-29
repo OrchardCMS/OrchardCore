@@ -74,6 +74,12 @@ public class RuleEditorTests
             Assert.Equal(["area", "controller", "name"], routeValues.Keys);
 
             var modal = await RenderAsync(scope.ServiceProvider, new RuleConditionsModalViewModel { RouteValues = routeValues });
+
+            // The dialog has the antiforgery token of the requests of the editor, as the page may have no form. The editor
+            // doesn't, since it can be in a form that has one.
+            Assert.Single(modal.QuerySelectorAll("input[name='__RequestVerificationToken']"));
+            Assert.Empty(editor.QuerySelectorAll("input[name='__RequestVerificationToken']"));
+
             var targets = modal.QuerySelectorAll(".condition-thumbnail").Select(link => link.GetAttribute("data-target-url")).ToArray();
 
             Assert.Equal(scope.ServiceProvider.GetServices<IConditionFactory>().Count(), targets.Length);
