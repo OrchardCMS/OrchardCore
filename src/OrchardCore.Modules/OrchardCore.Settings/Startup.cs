@@ -52,7 +52,6 @@ public sealed class Startup : StartupBase
 
         services.AddScoped<ITimeZoneSelector, DefaultTimeZoneSelector>();
 
-        services.AddScoped<IRecipeEnvironmentProvider, RecipeEnvironmentSiteNameProvider>();
         services.AddSignalOptionsChangeTokenSource<ShapeRenderingOptions>();
 
         services.AddTransient<IPostConfigureOptions<ResourceOptions>, ResourceOptionsConfiguration>();
@@ -69,6 +68,8 @@ public sealed class RecipesStartup : StartupBase
     public override void ConfigureServices(IServiceCollection services)
     {
         services.AddRecipeExecutionStep<SettingsStep>();
+
+        services.AddScoped<IRecipeEnvironmentProvider, RecipeEnvironmentSiteNameProvider>();
     }
 }
 

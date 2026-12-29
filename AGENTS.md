@@ -511,11 +511,11 @@ Register a service in DI only when its scope is global. For a service local to a
 
 ### Services Used by Optional Features
 
-Don't register a service that nothing can use. Recipe steps and recipe event handlers are only run by `OrchardCore.Recipes.Core`, and deployment services only by `OrchardCore.Deployment`, so register them only when that feature is enabled too:
+Don't register a service that nothing can use. Recipe steps, recipe event handlers and recipe environment providers are only used by `OrchardCore.Recipes.Core`, and deployment services only by `OrchardCore.Deployment`, so register them only when that feature is enabled too:
 
 | Registration | Feature that must be enabled |
 |---|---|
-| `AddRecipeExecutionStep`, any implementation of `IRecipeEventHandler` | `OrchardCore.Recipes.Core` |
+| `AddRecipeExecutionStep`, any implementation of `IRecipeEventHandler` or `IRecipeEnvironmentProvider` | `OrchardCore.Recipes.Core` |
 | `AddDeployment`, `AddDeploymentWithoutSource`, `AddDeploymentTargetHandler`, `AddSiteSettingsPropertyDeploymentStep` | `OrchardCore.Deployment` |
 
 - When the feature of the startup already depends on that feature in its manifest, directly or through another dependency, register in the feature's startup. A `[RequireFeatures]` would repeat what the dependency enforces.
@@ -544,7 +544,7 @@ public sealed class YourFeatureDeploymentStartup : StartupBase
 }
 ```
 
-The same applies to any other service that only an optional feature consumes. `OptionalServiceRegistrationTests` fails when a module startup registers a recipe step, a recipe event handler or a deployment service without its feature.
+The same applies to any other service that only an optional feature consumes. `OptionalServiceRegistrationTests` fails when a module startup registers a recipe step, a recipe event handler, a recipe environment provider or a deployment service without its feature.
 
 ### Event Handlers
 

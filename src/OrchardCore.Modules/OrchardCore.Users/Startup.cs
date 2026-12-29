@@ -151,7 +151,6 @@ public sealed class Startup : StartupBase
 
         // Builds the editor of the new password of a user.
         services.AddDisplayDriver<EditPasswordViewModel, EditPasswordDisplayDriver>();
-        services.AddScoped<IRecipeEnvironmentProvider, RecipeEnvironmentSuperUserProvider>();
 
         services.AddScoped<IUsersAdminListQueryService, DefaultUsersAdminListQueryService>();
 
@@ -278,6 +277,8 @@ public sealed class RecipesStartup : StartupBase
     {
         services.AddRecipeExecutionStep<UsersStep>();
         services.AddRecipeExecutionStep<CustomUserSettingsStep>();
+
+        services.AddScoped<IRecipeEnvironmentProvider, RecipeEnvironmentSuperUserProvider>();
     }
 }
 

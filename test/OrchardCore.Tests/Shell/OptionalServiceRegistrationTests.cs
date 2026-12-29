@@ -14,6 +14,7 @@ public class OptionalServiceRegistrationTests
     [Theory]
     [InlineData("OrchardCore.Recipes.Core", typeof(IRecipeStepHandler))]
     [InlineData("OrchardCore.Recipes.Core", typeof(IRecipeEventHandler))]
+    [InlineData("OrchardCore.Recipes.Core", typeof(IRecipeEnvironmentProvider))]
     [InlineData("OrchardCore.Deployment", typeof(IDeploymentSource))]
     [InlineData("OrchardCore.Deployment", typeof(IDeploymentStepFactory))]
     [InlineData("OrchardCore.Deployment", typeof(IDeploymentTargetHandler))]
