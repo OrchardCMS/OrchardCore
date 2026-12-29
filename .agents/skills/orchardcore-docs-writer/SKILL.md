@@ -185,7 +185,7 @@ Screenshots follow the specification in `AGENTS.md` (Screenshots) and `src/docs/
 
 ## Docs theme
 
-The site uses the docs theme of Douze. What differs from it is in `src/docs-site/_includes/` (`doc.html`, and a file in `theme/` for each part of the theme it replaces) and `src/docs-site/static/assets/` (`site.css`, `search.js`, icons and fonts); `dotnet douze theme` lists the files of the theme. Prefer a variable or a small part of the theme over a copy of a whole layout. `site.css` holds the tokens: every color and radius is a custom property defined at its top for the light and dark modes, and the rules use the tokens.
+The site uses the docs theme of Douze. What differs from it is in `src/docs-site/_includes/` (`doc.html`, the `version-*.liquid` files that hide the menu and the banner of the versions while the site has a single one, and a file in `theme/` for each part of the theme it replaces) and `src/docs-site/static/assets/` (`site.css`, `search.js`, icons and fonts); `dotnet douze theme` lists the files of the theme. Prefer a variable or a small part of the theme over a copy of a whole layout. `site.css` holds the tokens: every color and radius is a custom property defined at its top for the light and dark modes, and the rules use the tokens.
 
 When you change the theme, or the HTML of a page such as the cards on the home page, avoid the habits that make a design look generated:
 
