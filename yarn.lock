@@ -1812,52 +1812,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource/dm-sans@npm:6.0.0":
-  version: 6.0.0
-  resolution: "@fontsource/dm-sans@npm:6.0.0"
-  checksum: 10/3f3ec701886ca102e9884dedd526bb224bee391530d7eb95b60e2a8629d6dd197ba6adbda976655455cffde0c1e52051f621e9591eb857573f1cfbae951076ca
-  languageName: node
-  linkType: hard
-
 "@fontsource/lato@npm:5.3.0":
   version: 5.3.0
   resolution: "@fontsource/lato@npm:5.3.0"
   checksum: 10/c5be04b6868019d67218832ed92d8a8f087b21d1a4985867157bc61f420edb565252df9d99e0246fde5b0a4543edeabe27984c92d78b4ab5bc95e92a106417f3
-  languageName: node
-  linkType: hard
-
-"@fontsource/lora@npm:6.0.1":
-  version: 6.0.1
-  resolution: "@fontsource/lora@npm:6.0.1"
-  checksum: 10/39a299934d8dad98936a4350ddc395e13e2e4e73e473aed1216d8b57b73a3235faff9a48b25b2b0af1346b345b31cb936cd283f1f9f5e253ef6b8bb0778bfe7d
-  languageName: node
-  linkType: hard
-
-"@fontsource/montserrat@npm:6.0.1":
-  version: 6.0.1
-  resolution: "@fontsource/montserrat@npm:6.0.1"
-  checksum: 10/e644238d793ca13781b1bb86f994f7977171078c00bbb92dad7d3e3054f5e12b50ed8fbdaec34c4119dcdf79b9edc301fe09070b1ccc56b055121d7130ccc5b3
-  languageName: node
-  linkType: hard
-
-"@fontsource/open-sans@npm:6.0.1":
-  version: 6.0.1
-  resolution: "@fontsource/open-sans@npm:6.0.1"
-  checksum: 10/139e13a8b5a2c4c76dff8b324dd7604c7a088531f82471d32b28ab6021f29a2fb19f9a9ae48cf949e63e41860c64aeb7fa15d6aca48b0edc4779a837b04d1996
-  languageName: node
-  linkType: hard
-
-"@fontsource/roboto-slab@npm:6.0.1":
-  version: 6.0.1
-  resolution: "@fontsource/roboto-slab@npm:6.0.1"
-  checksum: 10/bb1df91ad3041161c8c417514053a6e22dd59ec7e3a4911911073166378a6a8ec27f435bb3edc2ab8963c2dc7e4e834806e745ac33c9a87f36808c5bcbdb6ede
-  languageName: node
-  linkType: hard
-
-"@fontsource/tinos@npm:6.0.1":
-  version: 6.0.1
-  resolution: "@fontsource/tinos@npm:6.0.1"
-  checksum: 10/aa8acdf4da24a308b0d47f944a2edb1157e96a93c875e9f5de7722a4761185b67b5e5f9e9da6558ce842446e0cd923e1a9c80d20ee9fff28909bca2fc01a5a6d
   languageName: node
   linkType: hard
 
@@ -14122,8 +14080,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "startbootstrap-agency@workspace:src/OrchardCore.Themes/TheAgencyTheme/Assets/TheAgencyTheme"
   dependencies:
-    "@fontsource/montserrat": "npm:6.0.1"
-    "@fontsource/roboto-slab": "npm:6.0.1"
     "@popperjs/core": "npm:^2.11.8"
     autoprefixer: "npm:10.4.14"
     bootstrap: "npm:5.2.3"
@@ -14143,8 +14099,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "startbootstrap-clean-blog@workspace:src/OrchardCore.Themes/TheBlogTheme/Assets/TheBlogTheme"
   dependencies:
-    "@fontsource/lora": "npm:6.0.1"
-    "@fontsource/open-sans": "npm:6.0.1"
     "@popperjs/core": "npm:2.11.8"
     autoprefixer: "npm:10.4.4"
     bootstrap: "npm:5.1.3"
@@ -14164,8 +14118,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "startbootstrap-coming-soon@workspace:src/OrchardCore.Themes/TheComingSoonTheme/Assets/TheComingSoonTheme"
   dependencies:
-    "@fontsource/dm-sans": "npm:6.0.0"
-    "@fontsource/tinos": "npm:6.0.1"
     "@popperjs/core": "npm:2.11.8"
     autoprefixer: "npm:10.4.4"
     bootstrap: "npm:5.1.3"

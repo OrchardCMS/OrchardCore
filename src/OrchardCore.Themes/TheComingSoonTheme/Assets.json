@@ -26,49 +26,5 @@
     "source": "Assets/TheComingSoonTheme/dist/js/scripts.js",
     "dest": "wwwroot/js/",
     "tags": ["theme", "js"]
-  },
-  {
-    "action": "copy",
-    "name": "theme-thecomingsoontheme-fonts",
-    "source": [
-      "node_modules/@fontsource/tinos/files/tinos-latin-400-normal.woff2",
-      "node_modules/@fontsource/tinos/files/tinos-latin-400-italic.woff2",
-      "node_modules/@fontsource/tinos/files/tinos-latin-700-normal.woff2",
-      "node_modules/@fontsource/tinos/files/tinos-latin-700-italic.woff2",
-      "node_modules/@fontsource/tinos/files/tinos-latin-ext-400-normal.woff2",
-      "node_modules/@fontsource/tinos/files/tinos-latin-ext-400-italic.woff2",
-      "node_modules/@fontsource/tinos/files/tinos-latin-ext-700-normal.woff2",
-      "node_modules/@fontsource/tinos/files/tinos-latin-ext-700-italic.woff2",
-      "node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2",
-      "node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-italic.woff2",
-      "node_modules/@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2",
-      "node_modules/@fontsource/dm-sans/files/dm-sans-latin-500-italic.woff2",
-      "node_modules/@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2",
-      "node_modules/@fontsource/dm-sans/files/dm-sans-latin-700-italic.woff2",
-      "node_modules/@fontsource/dm-sans/files/dm-sans-latin-ext-400-normal.woff2",
-      "node_modules/@fontsource/dm-sans/files/dm-sans-latin-ext-400-italic.woff2",
-      "node_modules/@fontsource/dm-sans/files/dm-sans-latin-ext-500-normal.woff2",
-      "node_modules/@fontsource/dm-sans/files/dm-sans-latin-ext-500-italic.woff2",
-      "node_modules/@fontsource/dm-sans/files/dm-sans-latin-ext-700-normal.woff2",
-      "node_modules/@fontsource/dm-sans/files/dm-sans-latin-ext-700-italic.woff2"
-    ],
-    "dest": "wwwroot/fonts/",
-    "tags": ["theme", "fonts"]
-  },
-  {
-    "action": "copy",
-    "name": "theme-thecomingsoontheme-tinos-license",
-    "source": "node_modules/@fontsource/tinos/LICENSE",
-    "dest": "wwwroot/fonts/",
-    "fileName": "tinos-LICENSE.txt",
-    "tags": ["theme", "fonts"]
-  },
-  {
-    "action": "copy",
-    "name": "theme-thecomingsoontheme-dm-sans-license",
-    "source": "node_modules/@fontsource/dm-sans/LICENSE",
-    "dest": "wwwroot/fonts/",
-    "fileName": "dm-sans-LICENSE.txt",
-    "tags": ["theme", "fonts"]
   }
 ]

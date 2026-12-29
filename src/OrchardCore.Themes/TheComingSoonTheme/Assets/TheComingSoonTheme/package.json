@@ -36,8 +36,6 @@
     "url": "https://github.com/StartBootstrap/startbootstrap-coming-soon.git"
   },
   "dependencies": {
-    "@fontsource/dm-sans": "6.0.0",
-    "@fontsource/tinos": "6.0.1",
     "@popperjs/core": "2.11.8",
     "bootstrap": "5.1.3"
   },
