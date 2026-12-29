@@ -36,7 +36,9 @@ layout: theme/doc.html
 {%- if manual == "technical" %}
 {%- assign source = titles.urls[version.url].inputPath | split: "/docs/" | last %}
 {%- capture guides %}
-{%- for guide in titles["user-manual"] %}
+{%- comment %} Without a sort, the pages are in the order of the dates of their files, which changes with each checkout. {% endcomment %}
+{%- assign user_pages = titles["user-manual"] | sort: "url" %}
+{%- for guide in user_pages %}
 {%- if guide.data.technical_manual contains source and guide.data.backlink != false and page_versions[guide.url].version.name == version.version.name %}
 <a href="{{ guide.url | replace: 'index.html', '' }}">{{ guide.data.title }}</a>, {%- endif %}
 {%- endfor %}
