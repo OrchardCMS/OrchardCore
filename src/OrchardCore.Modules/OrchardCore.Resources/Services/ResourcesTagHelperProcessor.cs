@@ -36,10 +36,15 @@ public class ResourcesTagHelperProcessor : IResourcesTagHelperProcessor
                 RenderSlot(RenderedSlots.FootScript, ResourceTagType.FootScript, context.Writer);
                 break;
             case ResourceTagType.Header:
-                RenderSlot(RenderedSlots.Meta, ResourceTagType.Meta, context.Writer);
-                RenderSlot(RenderedSlots.HeadLink, ResourceTagType.HeadLink, context.Writer);
-                RenderSlot(RenderedSlots.Stylesheet, ResourceTagType.Stylesheet, context.Writer);
-                RenderSlot(RenderedSlots.HeadScript, ResourceTagType.HeadScript, context.Writer);
+                WarnIfRendered(RenderedSlots.Meta, ResourceTagType.Meta);
+                WarnIfRendered(RenderedSlots.HeadLink, ResourceTagType.HeadLink);
+                WarnIfRendered(RenderedSlots.Stylesheet, ResourceTagType.Stylesheet);
+                WarnIfRendered(RenderedSlots.HeadScript, ResourceTagType.HeadScript);
+                _resourceManager.RenderMeta(context.Writer);
+                _resourceManager.RenderHeadLink(context.Writer);
+                _resourceManager.RenderStylesheet(context.Writer);
+                _resourceManager.RenderHeadScript(context.Writer);
+                _renderedSlots |= RenderedSlots.Meta | RenderedSlots.HeadLink | RenderedSlots.Stylesheet | RenderedSlots.HeadScript;
                 break;
             case ResourceTagType.Footer:
                 RenderSlot(RenderedSlots.FootScript, ResourceTagType.FootScript, context.Writer);
@@ -54,18 +59,7 @@ public class ResourcesTagHelperProcessor : IResourcesTagHelperProcessor
 
     private void RenderSlot(RenderedSlots slot, ResourceTagType tagType, TextWriter writer)
     {
-        if ((_renderedSlots & slot) != 0)
-        {
-            if ((_warnedSlots & slot) == 0)
-            {
-                _warnedSlots |= slot;
-                _logger.LogWarning(
-                    "Resource tag type '{ResourceTagType}' has already been rendered in this request and will be skipped. Remove duplicate or overlapping <resources> tags from your layout.",
-                    tagType);
-            }
-
-            return;
-        }
+        WarnIfRendered(slot, tagType);
 
         switch (slot)
         {
@@ -87,6 +81,17 @@ public class ResourcesTagHelperProcessor : IResourcesTagHelperProcessor
         }
 
         _renderedSlots |= slot;
+    }
+
+    private void WarnIfRendered(RenderedSlots slot, ResourceTagType tagType)
+    {
+        if ((_renderedSlots & slot) != 0 && (_warnedSlots & slot) == 0)
+        {
+            _warnedSlots |= slot;
+            _logger.LogWarning(
+                "Resource tag type '{ResourceTagType}' has already been rendered in this request. Remove duplicate or overlapping <resources> tags from your layout to avoid duplicate output.",
+                tagType);
+        }
     }
 
     [Flags]

@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Html;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Extensions.Logging;
 using OrchardCore.ResourceManagement;
 using OrchardCore.Resources.Services;
@@ -7,7 +9,7 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Resources;
 public sealed class ResourcesTagHelperProcessorTests
 {
     [Fact]
-    public async Task ProcessAsync_IndividualHeadTags_RendersEachSlotOnce()
+    public async Task ProcessAsync_IndividualHeadTags_RendersEachSlotOnceWithoutWarning()
     {
         // Arrange
         var resourceManager = new Mock<IResourceManager>();
@@ -33,7 +35,7 @@ public sealed class ResourcesTagHelperProcessorTests
     [InlineData(ResourceTagType.HeadLink)]
     [InlineData(ResourceTagType.Stylesheet)]
     [InlineData(ResourceTagType.HeadScript)]
-    public async Task ProcessAsync_HeaderAfterIndividualTag_SkipsAlreadyRenderedSlotAndLogsWarningOnce(ResourceTagType individualType)
+    public async Task ProcessAsync_HeaderAfterIndividualTag_RendersAllSlotsAndLogsWarningOncePerSlot(ResourceTagType individualType)
     {
         // Arrange
         var resourceManager = new Mock<IResourceManager>();
@@ -46,10 +48,10 @@ public sealed class ResourcesTagHelperProcessorTests
         await ProcessAsync(processor, ResourceTagType.Header);
 
         // Assert
-        resourceManager.Verify(x => x.RenderMeta(It.IsAny<TextWriter>()), Times.Once);
-        resourceManager.Verify(x => x.RenderHeadLink(It.IsAny<TextWriter>()), Times.Once);
-        resourceManager.Verify(x => x.RenderStylesheet(It.IsAny<TextWriter>()), Times.Once);
-        resourceManager.Verify(x => x.RenderHeadScript(It.IsAny<TextWriter>()), Times.Once);
+        resourceManager.Verify(x => x.RenderMeta(It.IsAny<TextWriter>()), Times.Exactly(individualType == ResourceTagType.Meta ? 3 : 2));
+        resourceManager.Verify(x => x.RenderHeadLink(It.IsAny<TextWriter>()), Times.Exactly(individualType == ResourceTagType.HeadLink ? 3 : 2));
+        resourceManager.Verify(x => x.RenderStylesheet(It.IsAny<TextWriter>()), Times.Exactly(individualType == ResourceTagType.Stylesheet ? 3 : 2));
+        resourceManager.Verify(x => x.RenderHeadScript(It.IsAny<TextWriter>()), Times.Exactly(individualType == ResourceTagType.HeadScript ? 3 : 2));
         Assert.Equal(4, logger.Warnings.Count);
     }
 
@@ -58,7 +60,7 @@ public sealed class ResourcesTagHelperProcessorTests
     [InlineData(ResourceTagType.HeadLink)]
     [InlineData(ResourceTagType.Stylesheet)]
     [InlineData(ResourceTagType.HeadScript)]
-    public async Task ProcessAsync_IndividualTagAfterHeader_SkipsSlotAndLogsWarningOnce(ResourceTagType individualType)
+    public async Task ProcessAsync_IndividualTagAfterHeader_RendersSlotAndLogsWarningOnce(ResourceTagType individualType)
     {
         // Arrange
         var resourceManager = new Mock<IResourceManager>();
@@ -71,16 +73,16 @@ public sealed class ResourcesTagHelperProcessorTests
         await ProcessAsync(processor, individualType);
 
         // Assert
-        resourceManager.Verify(x => x.RenderMeta(It.IsAny<TextWriter>()), Times.Once);
-        resourceManager.Verify(x => x.RenderHeadLink(It.IsAny<TextWriter>()), Times.Once);
-        resourceManager.Verify(x => x.RenderStylesheet(It.IsAny<TextWriter>()), Times.Once);
-        resourceManager.Verify(x => x.RenderHeadScript(It.IsAny<TextWriter>()), Times.Once);
+        resourceManager.Verify(x => x.RenderMeta(It.IsAny<TextWriter>()), Times.Exactly(individualType == ResourceTagType.Meta ? 3 : 1));
+        resourceManager.Verify(x => x.RenderHeadLink(It.IsAny<TextWriter>()), Times.Exactly(individualType == ResourceTagType.HeadLink ? 3 : 1));
+        resourceManager.Verify(x => x.RenderStylesheet(It.IsAny<TextWriter>()), Times.Exactly(individualType == ResourceTagType.Stylesheet ? 3 : 1));
+        resourceManager.Verify(x => x.RenderHeadScript(It.IsAny<TextWriter>()), Times.Exactly(individualType == ResourceTagType.HeadScript ? 3 : 1));
         var warning = Assert.Single(logger.Warnings);
         Assert.Contains(individualType.ToString(), warning, StringComparison.Ordinal);
     }
 
     [Fact]
-    public async Task ProcessAsync_HeaderCalledMultipleTimes_RendersEachSlotOnceAndWarnsOncePerSlot()
+    public async Task ProcessAsync_HeaderCalledMultipleTimes_RendersEveryTimeAndWarnsOncePerSlot()
     {
         // Arrange
         var resourceManager = new Mock<IResourceManager>();
@@ -93,10 +95,10 @@ public sealed class ResourcesTagHelperProcessorTests
         await ProcessAsync(processor, ResourceTagType.Header);
 
         // Assert
-        resourceManager.Verify(x => x.RenderMeta(It.IsAny<TextWriter>()), Times.Once);
-        resourceManager.Verify(x => x.RenderHeadLink(It.IsAny<TextWriter>()), Times.Once);
-        resourceManager.Verify(x => x.RenderStylesheet(It.IsAny<TextWriter>()), Times.Once);
-        resourceManager.Verify(x => x.RenderHeadScript(It.IsAny<TextWriter>()), Times.Once);
+        resourceManager.Verify(x => x.RenderMeta(It.IsAny<TextWriter>()), Times.Exactly(3));
+        resourceManager.Verify(x => x.RenderHeadLink(It.IsAny<TextWriter>()), Times.Exactly(3));
+        resourceManager.Verify(x => x.RenderStylesheet(It.IsAny<TextWriter>()), Times.Exactly(3));
+        resourceManager.Verify(x => x.RenderHeadScript(It.IsAny<TextWriter>()), Times.Exactly(3));
         Assert.Equal(4, logger.Warnings.Count);
     }
 
@@ -105,7 +107,7 @@ public sealed class ResourcesTagHelperProcessorTests
     [InlineData(ResourceTagType.Footer, ResourceTagType.FootScript)]
     [InlineData(ResourceTagType.Footer, ResourceTagType.Footer)]
     [InlineData(ResourceTagType.FootScript, ResourceTagType.FootScript)]
-    public async Task ProcessAsync_FootScriptAndFooterBothCalled_RendersFootScriptOnceAndWarnsOnce(ResourceTagType first, ResourceTagType second)
+    public async Task ProcessAsync_FootScriptAndFooterBothCalled_RendersEveryTimeAndWarnsOnce(ResourceTagType first, ResourceTagType second)
     {
         // Arrange
         var resourceManager = new Mock<IResourceManager>();
@@ -118,9 +120,68 @@ public sealed class ResourcesTagHelperProcessorTests
         await ProcessAsync(processor, second);
 
         // Assert
-        resourceManager.Verify(x => x.RenderFootScript(It.IsAny<TextWriter>()), Times.Once);
+        resourceManager.Verify(x => x.RenderFootScript(It.IsAny<TextWriter>()), Times.Exactly(3));
         var warning = Assert.Single(logger.Warnings);
         Assert.Contains(nameof(ResourceTagType.FootScript), warning, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ProcessAsync_ResourceRegisteredBetweenOverlappingCalls_EmitsLateRegisteredResourcesAndWarns()
+    {
+        // Arrange
+        var fileVersionProvider = new Mock<IFileVersionProvider>();
+        fileVersionProvider
+            .Setup(x => x.AddFileVersionToPath(It.IsAny<PathString>(), It.IsAny<string>()))
+            .Returns((PathString _, string path) => path);
+
+        var resourceManager = new ResourceManager(Options.Create(new ResourceManagementOptions()), fileVersionProvider.Object);
+        var logger = new CapturingLogger<ResourcesTagHelperProcessor>();
+        var processor = new ResourcesTagHelperProcessor(resourceManager, logger);
+
+        resourceManager.RegisterUrl("stylesheet", "/early.css", null);
+        resourceManager.RegisterUrl("script", "/early.js", null).AtFoot();
+
+        // Act
+        await ProcessAsync(processor, ResourceTagType.Header);
+        resourceManager.RegisterUrl("stylesheet", "/theme.css", null);
+        var stylesheetOutput = await ProcessAsync(processor, ResourceTagType.Stylesheet);
+
+        await ProcessAsync(processor, ResourceTagType.Footer);
+        resourceManager.RegisterUrl("script", "/theme.js", null).AtFoot();
+        resourceManager.RegisterFootScript(new HtmlString("<script>initWidget()</script>"));
+        var footScriptOutput = await ProcessAsync(processor, ResourceTagType.FootScript);
+
+        // Assert
+        Assert.Contains("/theme.css", stylesheetOutput, StringComparison.Ordinal);
+        Assert.Contains("/theme.js", footScriptOutput, StringComparison.Ordinal);
+        Assert.Contains("initWidget()", footScriptOutput, StringComparison.Ordinal);
+        Assert.Equal(2, logger.Warnings.Count);
+        Assert.Contains(logger.Warnings, w => w.Contains(nameof(ResourceTagType.Stylesheet), StringComparison.Ordinal));
+        Assert.Contains(logger.Warnings, w => w.Contains(nameof(ResourceTagType.FootScript), StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task ProcessAsync_HeaderThrowsInLaterSlot_DoesNotMarkAnyHeaderSlotAsRendered()
+    {
+        // Arrange
+        var resourceManager = new Mock<IResourceManager>();
+        resourceManager
+            .SetupSequence(x => x.RenderHeadScript(It.IsAny<TextWriter>()))
+            .Throws(new InvalidOperationException("Missing resource"))
+            .Pass();
+
+        var logger = new CapturingLogger<ResourcesTagHelperProcessor>();
+        var processor = new ResourcesTagHelperProcessor(resourceManager.Object, logger);
+
+        // Act & Assert
+        await Assert.ThrowsAsync<InvalidOperationException>(() => ProcessAsync(processor, ResourceTagType.Header));
+        await ProcessAsync(processor, ResourceTagType.Header);
+
+        resourceManager.Verify(x => x.RenderMeta(It.IsAny<TextWriter>()), Times.Exactly(2));
+        resourceManager.Verify(x => x.RenderHeadLink(It.IsAny<TextWriter>()), Times.Exactly(2));
+        resourceManager.Verify(x => x.RenderStylesheet(It.IsAny<TextWriter>()), Times.Exactly(2));
+        resourceManager.Verify(x => x.RenderHeadScript(It.IsAny<TextWriter>()), Times.Exactly(2));
+        Assert.Empty(logger.Warnings);
     }
 
     [Fact]
@@ -185,10 +246,11 @@ public sealed class ResourcesTagHelperProcessorTests
         Assert.Single(logger.Warnings);
     }
 
-    private static async Task ProcessAsync(ResourcesTagHelperProcessor processor, ResourceTagType type)
+    private static async Task<string> ProcessAsync(ResourcesTagHelperProcessor processor, ResourceTagType type)
     {
         using var writer = new StringWriter();
         await processor.ProcessAsync(new ResourcesTagHelperProcessorContext(type, writer));
+        return writer.ToString();
     }
 
     private sealed class CapturingLogger<T> : ILogger<T>

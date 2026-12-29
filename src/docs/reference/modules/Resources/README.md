@@ -749,7 +749,7 @@ These should be rendered at the bottom of the `<body>` section. Use `Footer` as 
     ```
 
 !!! note
-    Do not combine `Header` with `Meta`, `HeadLink`, `Stylesheet`, or `HeadScript` (or `Footer` with `FootScript`) in the same layout. Each resource slot is rendered only once per request by the default tag helper processor; duplicate or overlapping tags are skipped and logged as a warning once per slot per request.
+    Do not combine `Header` with `Meta`, `HeadLink`, `Stylesheet`, or `HeadScript` (or `Footer` with `FootScript`) in the same layout. Overlapping or duplicate `<resources>` tags still render so resources registered later are not lost, and the default tag helper processor logs a warning once per duplicated slot per request.
 
 !!! note
     When using tag helpers in Razor, you must take a direct reference to the `OrchardCore.ResourceManagement` nuget package in each theme or module that uses the tag helpers. This is not required when using Liquid.
