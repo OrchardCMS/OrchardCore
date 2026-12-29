@@ -143,6 +143,13 @@ public sealed class OpenIdValidationConfiguration : IConfigureOptions<Authentica
             // The server options also contain the keys that are not managed by the server service, such as the ones selected from secrets.
             var serverOptions = scope.ServiceProvider.GetRequiredService<IOptionsMonitor<OpenIddictServerOptions>>().CurrentValue;
 
+            // The keys are copied to these options, so they must be rebuilt when the server tenant is released.
+            if (!string.IsNullOrEmpty(settings.Tenant) &&
+                !string.Equals(settings.Tenant, _shellSettings.Name, StringComparison.Ordinal))
+            {
+                await scope.ShellContext.AddDependentShellAsync(await _shellHost.GetOrCreateShellContextAsync(_shellSettings));
+            }
+
             // Import the signing keys from the OpenID server configuration.
             foreach (var credentials in serverOptions.SigningCredentials)
             {
