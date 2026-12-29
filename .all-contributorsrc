@@ -3817,6 +3817,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "Sakthikarthick3107",
+      "name": "Sakthikarthick",
+      "avatar_url": "https://avatars.githubusercontent.com/u/117448824?v=4",
+      "profile": "https://sakthikarthick3107.netlify.app/",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "skipCi": true,

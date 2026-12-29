@@ -18,6 +18,11 @@ public sealed class ResourceManagementOptionsConfiguration : IConfigureOptions<R
             .SetVersion("1.0.0");
 
         s_manifest
+            .DefineScript("admin-cron-expression-editor")
+            .SetUrl("~/OrchardCore.Admin/Scripts/cron-expression-editor/cron-expression-editor.min.js", "~/OrchardCore.Admin/Scripts/cron-expression-editor/cron-expression-editor.js")
+            .SetVersion("1.0.0");
+
+        s_manifest
             .DefineScript("admin-list-split-button")
             .SetDependencies("bootstrap:5")
             .SetUrl("~/OrchardCore.Admin/Scripts/admin-list-split-button/admin-list-split-button.min.js", "~/OrchardCore.Admin/Scripts/admin-list-split-button/admin-list-split-button.js")

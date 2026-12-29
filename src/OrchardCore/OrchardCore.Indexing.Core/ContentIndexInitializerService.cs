@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using OrchardCore.BackgroundJobs;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Scope;
@@ -28,18 +29,19 @@ public sealed class ContentIndexInitializerService : ModularTenantEvents
 
         // The migrations of the tenant can create index profiles in their own deferred tasks, which run before this one.
         // The indexes can be on a remote server, so a background job initializes them without delaying the first request.
-        ShellScope.AddDeferredTask(_ => HttpBackgroundJob.ExecuteAfterEndOfRequestAsync("ContentIndexInitializerService", InitializeIndexesAsync));
+        ShellScope.AddDeferredTask(_ => HttpBackgroundJob.ExecuteAfterEndOfRequestAsync("ContentIndexInitializerService", scope => InitializeIndexesAsync(scope.ServiceProvider)));
 
         return Task.CompletedTask;
     }
 
-    private static async Task InitializeIndexesAsync(ShellScope scope)
+    internal static async Task InitializeIndexesAsync(IServiceProvider serviceProvider)
     {
-        var indexStore = scope.ServiceProvider.GetRequiredService<IIndexProfileStore>();
+        var indexStore = serviceProvider.GetRequiredService<IIndexProfileStore>();
+        var indexingOptions = serviceProvider.GetRequiredService<IOptions<IndexingOptions>>().Value;
 
         var indexes = await indexStore.GetAllAsync();
 
-        var createdIndexIds = new List<string>();
+        var localIndexIds = new List<string>();
 
         var indexManagers = new Dictionary<string, IIndexManager>();
 
@@ -47,7 +49,7 @@ public sealed class ContentIndexInitializerService : ModularTenantEvents
         {
             if (!indexManagers.TryGetValue(index.ProviderName, out var indexManager))
             {
-                indexManager = scope.ServiceProvider.GetKeyedService<IIndexManager>(index.ProviderName);
+                indexManager = serviceProvider.GetKeyedService<IIndexManager>(index.ProviderName);
                 indexManagers[index.ProviderName] = indexManager;
             }
 
@@ -61,14 +63,19 @@ public sealed class ContentIndexInitializerService : ModularTenantEvents
                 await indexManager.CreateAsync(index);
             }
 
-            createdIndexIds.Add(index.Id);
+            // Each server updates the indexes it keeps for itself. The indexes all the servers share are updated
+            // by a single server, as a run of the content indexing job that the indexing background task queues.
+            if (indexingOptions.IsLocalProvider(index.ProviderName))
+            {
+                localIndexIds.Add(index.Id);
+            }
         }
 
-        if (createdIndexIds.Count > 0)
+        if (localIndexIds.Count > 0)
         {
-            var indexingService = scope.ServiceProvider.GetRequiredService<ContentIndexingService>();
+            var indexingService = serviceProvider.GetRequiredService<ContentIndexingService>();
 
-            await indexingService.ProcessRecordsAsync(createdIndexIds);
+            await indexingService.ProcessRecordsAsync(localIndexIds);
         }
     }
 }

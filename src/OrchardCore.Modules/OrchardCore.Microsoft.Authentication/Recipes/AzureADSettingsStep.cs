@@ -21,13 +21,18 @@ public sealed class AzureADSettingsStep : NamedRecipeStepHandler
 
     protected override async Task HandleAsync(RecipeExecutionContext context)
     {
-        var model = context.Step.ToObject<AzureADSettingsStepModel>();
+        // Deployment plans export the settings in a nested object, while other recipes set them on the step itself.
+        var step = context.Step[nameof(AzureADSettings)] as JsonObject ?? context.Step;
+        var model = step.ToObject<AzureADSettingsStepModel>();
         var settings = await _azureADService.LoadSettingsAsync();
 
         settings.AppId = model.AppId;
         settings.TenantId = model.TenantId;
         settings.DisplayName = model.DisplayName;
         settings.CallbackPath = model.CallbackPath;
+
+        // Keep the current value when the recipe doesn't provide one.
+        settings.SaveTokens = model.SaveTokens ?? settings.SaveTokens;
 
         await _azureADService.UpdateSettingsAsync(settings);
     }
@@ -39,4 +44,5 @@ public sealed class AzureADSettingsStepModel
     public string AppId { get; set; }
     public string TenantId { get; set; }
     public string CallbackPath { get; set; }
+    public bool? SaveTokens { get; set; }
 }

@@ -33,6 +33,7 @@ public class MetaWeblogHandler : IXmlRpcHandler
     private readonly FileCreationService _fileCreationService;
     private readonly MediaOptions _mediaOptions;
     private readonly IMembershipService _membershipService;
+    private readonly IUserService _userService;
     private readonly IEnumerable<IMetaWeblogDriver> _metaWeblogDrivers;
     private readonly ISession _session;
     protected readonly IStringLocalizer S;
@@ -41,6 +42,7 @@ public class MetaWeblogHandler : IXmlRpcHandler
         IContentManager contentManager,
         IAuthorizationService authorizationService,
         IMembershipService membershipService,
+        IUserService userService,
         ISession session,
         IContentDefinitionManager contentDefinitionManager,
         IMediaFileStore mediaFileStore,
@@ -58,6 +60,7 @@ public class MetaWeblogHandler : IXmlRpcHandler
         _fileCreationService = fileCreationService;
         _mediaOptions = mediaOptions.Value;
         _membershipService = membershipService;
+        _userService = userService;
         S = localizer;
     }
 
@@ -472,19 +475,15 @@ public class MetaWeblogHandler : IXmlRpcHandler
 
     private async Task<ClaimsPrincipal> ValidateUserAsync(string userName, string password)
     {
-        if (!await _membershipService.CheckPasswordAsync(userName, password))
+        // Checks the password, and whether the user can log in: enabled, not locked out and local login allowed.
+        var user = await _userService.AuthenticateAsync(userName, password, (_, _) => { });
+
+        if (user == null)
         {
             throw new InvalidOperationException(S["The username, e-mail or password provided is incorrect."].Value);
         }
 
-        var storeUser = await _membershipService.GetUserAsync(userName);
-
-        if (storeUser == null)
-        {
-            return null;
-        }
-
-        return await _membershipService.CreateClaimsPrincipal(storeUser);
+        return await _membershipService.CreateClaimsPrincipal(user);
     }
 
     private async Task<XRpcStruct> CreateBlogStructAsync(XmlRpcContext context, ContentItem contentItem)

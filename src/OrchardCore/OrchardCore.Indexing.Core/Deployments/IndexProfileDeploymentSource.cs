@@ -61,7 +61,7 @@ public sealed class IndexProfileDeploymentSource : DeploymentSourceBase<IndexPro
 
         result.Steps.Add(new JsonObject
         {
-            ["name"] = step.Name,
+            ["name"] = IndexProfileDeploymentStep.Name,
             ["indexes"] = indexObjects,
         });
     }

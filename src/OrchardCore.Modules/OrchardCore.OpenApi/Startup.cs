@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Microsoft.OpenApi;
+using OrchardCore.Admin;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Modules;
@@ -176,7 +177,9 @@ public sealed class Startup : StartupBase
 
                             if (user?.Identity?.IsAuthenticated != true)
                             {
-                                context.Response.Redirect($"{context.Request.PathBase}/admin");
+                                var adminOptions = context.RequestServices.GetRequiredService<IOptions<AdminOptions>>().Value;
+
+                                await TypedResults.LocalRedirect($"~/{adminOptions.AdminUrlPrefix}").ExecuteAsync(context);
                                 return;
                             }
 

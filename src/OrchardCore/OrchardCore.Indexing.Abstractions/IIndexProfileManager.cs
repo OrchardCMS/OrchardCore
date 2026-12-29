@@ -124,7 +124,9 @@ public interface IIndexProfileManager
     ValueTask<IEnumerable<IndexProfile>> GetAsync(string providerName, string type);
 
     /// <summary>
-    /// Asynchronously synchronizes the specified index entity.
+    /// Asynchronously synchronizes the specified index entity. The synchronization happens in the background: as a
+    /// run of the index synchronization job when the Jobs feature is enabled, which replaces the synchronizations of
+    /// the index that didn't end, and after the current request otherwise.
     /// </summary>
     /// <param name="indexProfile">The index entity to synchronize.</param>
     /// <returns>

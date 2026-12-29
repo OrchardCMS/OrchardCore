@@ -95,7 +95,7 @@ Each turns on **Media Indexing** (`OrchardCore.Media.Indexing`), which you don't
 
 ## Keep an index up to date
 
-When someone creates, saves, publishes, unpublishes or deletes a content item, the indexes are updated at the end of that request.
+When someone creates, saves, publishes, unpublishes, deletes or imports a content item, the indexes are updated at the end of that request. Saving a draft of a published item doesn't change what visitors find: the index keeps the published version. An index with **Index latest version** ticked holds the draft instead, and goes back to the published version when you discard the draft. When a content type is not **Versionable**, saving a draft takes the item off the site, so it also leaves the index of the published versions, see [Drafts, published items and versions](../content/content-items.md#drafts-published-items-and-versions).
 
 When the site starts, the content indexes catch up in the background with the content items that were created or changed without being indexed. An index that doesn't exist, for example the Lucene index of a new server with its own files, is created and filled.
 

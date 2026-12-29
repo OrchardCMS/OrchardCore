@@ -34,7 +34,8 @@ public class MembershipService : IMembershipService
             return false;
         }
 
-        return await _userManager.CheckPasswordAsync(user, password);
+        // A disabled user can't log in, so their password isn't accepted here either.
+        return await _userManager.CheckPasswordAsync(user, password) && user is not User { IsEnabled: false };
     }
 
     public async Task<IUser> GetUserAsync(string userName)

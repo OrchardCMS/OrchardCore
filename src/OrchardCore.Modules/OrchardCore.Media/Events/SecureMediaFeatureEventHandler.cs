@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,8 +26,10 @@ internal sealed class SecureMediaFeatureEventHandler : FeatureEventHandler
     private async Task NotifyMediaSecurityFeatureEnabledAsync()
     {
         var notifier = ShellScope.Services.GetService<INotifier>();
+        var httpContext = ShellScope.Services.GetService<IHttpContextAccessor>()?.HttpContext;
 
-        if (notifier == null)
+        // A notification is only displayed by the response of a request.
+        if (notifier is null || httpContext is null)
         {
             return;
         }
@@ -34,9 +37,9 @@ internal sealed class SecureMediaFeatureEventHandler : FeatureEventHandler
         H ??= ShellScope.Services.GetRequiredService<IHtmlLocalizer<SecureMediaFeatureEventHandler>>();
 
         var linkGenerator = ShellScope.Services.GetRequiredService<LinkGenerator>();
-        var rolesUrl = linkGenerator.GetPathByAction("Index", "Admin", new { area = "OrchardCore.Roles" });
+        var rolesUrl = linkGenerator.GetPathByAction(httpContext, "Index", "Admin", new { area = "OrchardCore.Roles" });
 
-        var message = H["<p><strong>Secure Media</strong> is now enabled. Review and update role <strong>permissions</strong> to ensure users can access only the media they should.</p><p>Open the <a href=\"{0}\">Roles page</a> to configure permissions.<br />For guidance, see the <a href=\"https://docs.orchardcore.net/en/latest/reference/modules/Media/#secure-media\" target=\"_blank\" rel=\"noopener noreferrer\">secure media documentation</a>.</p>", rolesUrl];
+        var message = H["<p><strong>Secure Media</strong> is now enabled. Review and update role <strong>permissions</strong> to ensure users can access only the media they should.</p><p>Open the <a href=\"{0}\" class=\"text-reset text-decoration-underline\">Roles page</a> to configure permissions.<br />For guidance, see the <a href=\"https://docs.orchardcore.net/en/latest/reference/modules/Media/#secure-media\" class=\"text-reset text-decoration-underline\" target=\"_blank\" rel=\"noopener noreferrer\">secure media documentation</a>.</p>", rolesUrl];
 
         await notifier.WarningAsync(message);
     }

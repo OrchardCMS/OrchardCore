@@ -197,6 +197,26 @@ msgctxt "OrchardCore.Indexing.Drivers.IndexProfileDisplayDriver"
 msgid "There is already another index with the same name."
 msgstr ""
 
+#: IndexingJobsLocalizationSources.cs
+msgctxt "OrchardCore.Indexing.IndexingJobsLocalizationSources"
+msgid "Content indexing"
+msgstr ""
+
+#: IndexingJobsLocalizationSources.cs
+msgctxt "OrchardCore.Indexing.IndexingJobsLocalizationSources"
+msgid "Index synchronization"
+msgstr ""
+
+#: IndexingJobsLocalizationSources.cs
+msgctxt "OrchardCore.Indexing.IndexingJobsLocalizationSources"
+msgid "Synchronizes an index with its source, such as after it was reset or rebuilt."
+msgstr ""
+
+#: IndexingJobsLocalizationSources.cs
+msgctxt "OrchardCore.Indexing.IndexingJobsLocalizationSources"
+msgid "Updates the content indexes that all the servers share, such as the ones of a remote search service, with the content items that changed."
+msgstr ""
+
 #. Card name.
 #: IndexingLocalizationSources.cs
 msgctxt "OrchardCore.Indexing.IndexingLocalizationSources"

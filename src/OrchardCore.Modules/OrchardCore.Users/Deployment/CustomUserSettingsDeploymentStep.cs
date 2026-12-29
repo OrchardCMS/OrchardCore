@@ -1,18 +1,15 @@
-using System.Text.Json.Serialization;
 using OrchardCore.Deployment;
 using OrchardCore.Localization;
 
 namespace OrchardCore.Users.Deployment;
 
-public class CustomUserSettingsDeploymentStep : DeploymentStep
+public class CustomUserSettingsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public override string Name => "CustomUserSettings";
+    public static string Name => "CustomUserSettings";
 
-    [JsonIgnore]
-    public override LocalizationSource Category => CommonLocalizationSources.Security;
+    public static LocalizationSource Category => CommonLocalizationSources.Security;
 
-    [JsonIgnore]
-    public override LocalizationSource Title => UsersLocalizationSources.CustomUserSettings;
+    public static LocalizationSource Title => UsersLocalizationSources.CustomUserSettings;
 
     public bool IncludeAll { get; set; } = true;
 

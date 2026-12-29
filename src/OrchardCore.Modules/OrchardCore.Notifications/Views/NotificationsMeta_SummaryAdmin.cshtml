@@ -2,7 +2,8 @@
 
 @using OrchardCore.ContentManagement
 @using System.Globalization
+@inject OrchardCore.Modules.ILocalClock LocalClock
 
-<span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@await DisplayAsync(await New.DateTime(Utc: Model.Notification.CreatedUtc, Format: "g"))">
-    <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> <time datetime="@Model.Notification.CreatedUtc.ToString("yyyy-MM-ddTHH:mm:sszzz", CultureInfo.InvariantCulture)">@await DisplayAsync(await New.Timespan(Utc: Model.Notification.CreatedUtc))</time>
+<span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@((await LocalClock.ConvertToLocalAsync(Model.Notification.CreatedUtc)).ToString("g", CultureInfo.CurrentUICulture))">
+    <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> @await DisplayAsync(await New.TimeSpan(Utc: Model.Notification.CreatedUtc))
 </span>

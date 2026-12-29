@@ -5,4 +5,4 @@
 }
 
 
-<span class="badge ta-badge fw-normal" title="@T["Queued"]"><i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> <time datetime="@run.QueuedUtc.ToString("o")">@await DisplayAsync(await New.Timespan(Utc: run.QueuedUtc))</time></span>
+<span class="badge ta-badge fw-normal" title="@T["Queued"]"><i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> @await DisplayAsync(await New.TimeSpan(Utc: run.QueuedUtc))</span>
