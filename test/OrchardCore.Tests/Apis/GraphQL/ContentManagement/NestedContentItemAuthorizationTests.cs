@@ -2,6 +2,7 @@ using OrchardCore.Apis.GraphQL;
 using OrchardCore.ContentFields.Fields;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata;
+using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Contents.Security;
 using OrchardCore.Security.Permissions;
@@ -41,6 +42,67 @@ public class NestedContentItemAuthorizationTests
 
         Assert.NotEmpty(result["data"]["blogPost"].AsArray());
         Assert.Empty(result["data"]["blogPost"][0]["related"]["contentItems"].AsArray());
+    }
+
+    // Regression test for GHSA-36gf-w2x4-g8mm.
+    [Fact]
+    public async Task ContentPickerField_PrivateMemoPickedInViewableArticle_DoesNotReturnMemo()
+    {
+        using var context = CreateContext(
+            GraphQLPermissions.ExecuteGraphQL,
+            CommonPermissions.ViewOwnContent,
+            CreateViewPermission("Article"));
+        await context.InitializeAsync();
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var contentDefinitionManager = scope.ServiceProvider.GetRequiredService<IContentDefinitionManager>();
+
+            await contentDefinitionManager.AlterTypeDefinitionAsync("PrivateMemo", type => type.Creatable().Securable());
+            await contentDefinitionManager.AlterTypeDefinitionAsync("Article", type => type.Creatable().Securable().WithPart("Article"));
+            await contentDefinitionManager.AlterPartDefinitionAsync("Article", part => part
+                .WithField("Related", field => field.OfType(nameof(ContentPickerField))));
+        });
+
+        string articleId = null;
+        string memoId = null;
+        string viewableArticleId = null;
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var contentManager = scope.ServiceProvider.GetRequiredService<IContentManager>();
+
+            var memo = await contentManager.NewAsync("PrivateMemo");
+            memo.DisplayText = "Private memo";
+            memo.Owner = "another-user-id";
+            await contentManager.CreateAsync(memo, VersionOptions.Published);
+
+            var viewableArticle = await contentManager.NewAsync("Article");
+            viewableArticle.DisplayText = "Viewable article";
+            viewableArticle.Owner = "another-user-id";
+            await contentManager.CreateAsync(viewableArticle, VersionOptions.Published);
+
+            var article = await contentManager.NewAsync("Article");
+            article.DisplayText = "Article";
+            article.Owner = "another-user-id";
+            article.Alter<ContentPart>("Article", part => part
+                .Alter<ContentPickerField>("Related", field => field.ContentItemIds = [memo.ContentItemId, viewableArticle.ContentItemId]));
+            await contentManager.CreateAsync(article, VersionOptions.Published);
+
+            memoId = memo.ContentItemId;
+            viewableArticleId = viewableArticle.ContentItemId;
+            articleId = article.ContentItemId;
+        });
+
+        var result = await context.GraphQLClient.Content
+            .Query($"article(where: {{ contentItemId: \"{articleId}\" }}) {{ related {{ contentItems {{ contentItemId displayText }} }} }}");
+
+        // The picked article is still returned, so that the field is filtered per item.
+        var article = Assert.Single(result["data"]["article"].AsArray());
+        var item = Assert.Single(article["related"]["contentItems"].AsArray());
+        Assert.Equal(viewableArticleId, item["contentItemId"].ToString());
+        Assert.DoesNotContain(memoId, result.ToString());
+        Assert.DoesNotContain("Private memo", result.ToString());
     }
 
     [Fact]

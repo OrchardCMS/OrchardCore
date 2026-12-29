@@ -147,6 +147,8 @@ public class FileSystemStoreTests : IDisposable
         var info = await store.GetFileInfoAsync("folder/../file.txt");
 
         Assert.Equal("file.txt", info.Path);
+        Assert.Equal("media", await File.ReadAllTextAsync(Path.Combine(_root, "file.txt"), TestContext.Current.CancellationToken));
+        Assert.False(Directory.Exists(Path.Combine(_root, "folder")));
         Assert.NotNull(await store.GetDirectoryInfoAsync(null));
         Assert.NotNull(await store.GetDirectoryInfoAsync("."));
         Assert.NotNull(await store.GetDirectoryInfoAsync("folder/.."));
