@@ -199,6 +199,21 @@ catch
 }
 ```
 
+## Moving a document type to another assembly
+
+YesSql stores a document with the name of its type, which includes its assembly. When a document type moves to another assembly, or is renamed, set its original name with `StoredTypeNameAttribute` from `OrchardCore.Data.YesSql.Abstractions`, so that the existing documents are still found without a migration:
+
+```csharp
+using OrchardCore.Data;
+
+[StoredTypeName("MyModule.Models.MyDocument, MyModule")]
+public class MyDocument : Document
+{
+}
+```
+
+The name isn't inherited: a type deriving from the document is stored with its own name.
+
 ## Video
 
 This video explains how Orchard Core stores data: databases, YesSql and documents.
