@@ -122,6 +122,7 @@ public class ManageMediaFolderAuthorizationHandlerTests
     [InlineData("_Users/other-user-folder/victim-private.svg")]
     [InlineData("_USERS/user-folder/own-private.svg")]
     [InlineData("_users/USER-FOLDER/own-private.svg")]
+    [InlineData("_Users/new-folder")]
     [InlineData("mediafields/article/item-id/file.svg")]
     [InlineData("MediaFields/article/item-id/file.svg")]
     [InlineData("MEDIAFIELDS/temp/other-user-folder/file.svg")]
@@ -147,7 +148,8 @@ public class ManageMediaFolderAuthorizationHandlerTests
     [InlineData("_users/user-folder/new-folder/new-file.svg")]
     [InlineData("_users")]
     [InlineData("_USERS")]
-    public async Task HandleAsync_OwnMediaOnlyWithOwnFolder_Succeeds(string resource)
+    [InlineData("new-folder/new-file.svg")]
+    public async Task HandleAsync_OwnMediaOnlyWithOwnOrUnprotectedFolder_Succeeds(string resource)
     {
         // Arrange
         var handler = CreateHandler();

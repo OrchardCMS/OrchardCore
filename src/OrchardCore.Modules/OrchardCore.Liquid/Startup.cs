@@ -18,7 +18,6 @@ using OrchardCore.Liquid.Filters;
 using OrchardCore.Liquid.Fields;
 using OrchardCore.Liquid.Handlers;
 using OrchardCore.Liquid.Indexing;
-using OrchardCore.Liquid.DataMigrations;
 using OrchardCore.Liquid.Models;
 using OrchardCore.Liquid.Services;
 using OrchardCore.Liquid.Security;

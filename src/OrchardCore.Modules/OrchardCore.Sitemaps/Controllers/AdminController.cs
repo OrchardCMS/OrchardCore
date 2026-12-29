@@ -283,7 +283,11 @@ public sealed class AdminController : Controller
 
         model.Editor = await _editSitemapDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
-        ValidateName(model.Name);
+        // A sitemap that was named before the names were validated can still be edited without renaming it.
+        if (!string.Equals(model.Name, sitemap.Name, StringComparison.Ordinal))
+        {
+            ValidateName(model.Name);
+        }
 
         if (ModelState.IsValid)
         {

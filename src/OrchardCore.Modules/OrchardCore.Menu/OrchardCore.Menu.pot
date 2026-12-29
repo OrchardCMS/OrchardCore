@@ -161,6 +161,11 @@ msgstr ""
 
 #: Views/HtmlMenuItemPart.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.HtmlMenuItemPart.Edit"
+msgid "This field is rendered in place of the name inside the anchor tag and is sanitized when HTML sanitization is enabled."
+msgstr ""
+
+#: Views/HtmlMenuItemPart.Edit.cshtml
+msgctxt "OrchardCore.Menu.Views.HtmlMenuItemPart.Edit"
 msgid "URL"
 msgstr ""
 
