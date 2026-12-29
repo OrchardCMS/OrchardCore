@@ -1,19 +1,21 @@
+using System;
+using System.Runtime.Versioning;
 using Aspire.Hosting;
-using Aspire.Hosting.ApplicationModel;
-using OrchardCore.AspireHost;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
-var clamAv = builder.AddClamAV("antivirus")
-    .WithDataVolume("clamavdb");
+var cms = builder.AddDotnetProject("OrchardCoreCms", "../OrchardCore.Cms.Web/OrchardCore.Cms.Web.csproj")
+    .WithExternalHttpEndpoints();
 
-builder.AddDotnetProject("OrchardCoreCms", "../OrchardCore.Cms.Web/OrchardCore.Cms.Web.csproj")
-    .WithExternalHttpEndpoints()
-    .WithReference(clamAv)
-    .WithEnvironment("OrchardCore__Antivirus__ClamAV__Host", clamAv.Resource.PrimaryEndpoint.Property(EndpointProperty.Host))
-    .WithEnvironment("OrchardCore__Antivirus__ClamAV__Port", clamAv.Resource.PrimaryEndpoint.Property(EndpointProperty.Port))
-    .WithEnvironment("OrchardCore__Antivirus__ClamAV__ConnectTimeoutSeconds", "5")
-    .WithEnvironment("OrchardCore__Antivirus__ClamAV__TransferTimeoutSeconds", "30");
+// Without an IDE, Aspire asks MSBuild how to run the web project, which fails for a cross-targeting project
+// unless it's given a target framework, so use the one of this host. An IDE launches the project itself, and
+// Aspire refuses to use some of them when a build environment is set.
+if (builder.Configuration["DEBUG_SESSION_PORT"] is null)
+{
+    var hostFramework = new FrameworkName(AppContext.TargetFrameworkName);
+
+    cms.WithBuildEnvironment("TargetFramework", $"net{hostFramework.Version}");
+}
 
 var app = builder.Build();
 

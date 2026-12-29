@@ -21,7 +21,7 @@
     <PackageVersion Include="Azure.Storage.Files.DataLake" Version="12.28.1" />
     <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
     <PackageVersion Include="Castle.Core" Version="5.2.1" />
-    <PackageVersion Include="CronExpressionDescriptor" Version="2.53.0" />
+    <PackageVersion Include="CronExpressionDescriptor" Version="3.16.0" />
     <PackageVersion Include="Cyqwel" Version="0.5.0" />
     <PackageVersion Include="DocumentFormat.OpenXml" Version="3.5.1" />
     <PackageVersion Include="Elastic.Clients.Elasticsearch" Version="8.19.30" />
@@ -154,5 +154,6 @@
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
     <PackageVersion Include="System.Security.Cryptography.Xml" Version="11.0.1" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 </Project>
