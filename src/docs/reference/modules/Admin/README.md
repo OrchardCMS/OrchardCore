@@ -532,6 +532,29 @@ The actions sit beside the whole row, centred on it, and everything else is stac
 
 Items of the `ActionsMenu` zone are **bare** `<a>` or `<button>` elements with `.dropdown-item`. Wrapping them in `<li>` breaks the row: the dropdown lives inside the `<li>` of the row in the `List` layout, and the HTML parser hoists a nested `<li>` out of it, taking the rest of the row with it.
 
+The `List` and `Grid` layouts render the values of a row with the same templates. Mark what only one of them shows with a class, instead of checking the display type in the template:
+
+| Class | Use it for | Hidden in |
+| ----- | ---------- | --------- |
+| `admin-list-label` | The name of a value, e.g. **Last run**, which the header of its column already tells. | `Grid` |
+| `admin-list-no-value` | What stands for a missing value, e.g. a dash, so that its column isn't left empty. | `List` |
+
+```cshtml
+@if (Model.Value.LastRunUtc is { } lastRunUtc)
+{
+    <span class="badge ta-badge fw-normal">
+        <span class="fw-bold admin-list-label">@T["Last run"]</span>
+        @await DisplayAsync(await New.TimeSpan(Utc: lastRunUtc))
+    </span>
+}
+else
+{
+    <span class="admin-list-no-value text-muted">&mdash;</span>
+}
+```
+
+To leave a whole shape out of a layout, don't give it a location for its display type.
+
 ### Sortable lists
 
 A list whose order is data, e.g. the URL rewriting rules, marks the element wrapping its rows with `RowsAttributes` so its script can find it, whichever layout renders it:

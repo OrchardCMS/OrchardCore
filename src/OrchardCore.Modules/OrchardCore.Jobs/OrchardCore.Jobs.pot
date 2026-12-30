@@ -874,17 +874,7 @@ msgstr ""
 
 #: Views/JobSchedule.Job.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.Job.SummaryAdmin"
-msgid "The job is not available, such as when its feature is disabled. The schedule doesn't queue runs."
-msgstr ""
-
-#: Views/JobSchedule.Job.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Job.SummaryAdmin"
 msgid "The job the schedule runs"
-msgstr ""
-
-#: Views/JobSchedule.Job.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Job.SummaryAdmin"
-msgid "Unavailable"
 msgstr ""
 
 #: Views/JobSchedule.LastRun.SummaryAdmin.cshtml
@@ -905,6 +895,16 @@ msgstr ""
 #: Views/JobSchedule.NextRun.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.NextRun.SummaryAdmin"
 msgid "When the schedule queues its next run"
+msgstr ""
+
+#: Views/JobSchedule.Unavailable.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobSchedule.Unavailable.SummaryAdmin"
+msgid "The job is not available, such as when its feature is disabled. The schedule doesn't queue runs."
+msgstr ""
+
+#: Views/JobSchedule.Unavailable.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobSchedule.Unavailable.SummaryAdmin"
+msgid "Unavailable"
 msgstr ""
 
 #: Views/JobScheduleJob.Edit.cshtml

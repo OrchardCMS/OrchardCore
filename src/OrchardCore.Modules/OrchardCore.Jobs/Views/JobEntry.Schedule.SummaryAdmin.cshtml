@@ -2,10 +2,6 @@
 
 @model ShapeViewModel<JobEntry>
 
-@{
-    var inGrid = Model.Metadata.DisplayType == OrchardCoreConstants.DisplayType.SummaryAdminGrid;
-}
-
 @foreach (var schedule in Model.Value.Schedules)
 {
     <span class="badge ta-badge fw-normal">
@@ -21,7 +17,7 @@
     </span>
 }
 
-@if (Model.Value.Schedules.Count == 0 && inGrid)
+@if (Model.Value.Schedules.Count == 0)
 {
-    <span class="text-muted">&mdash;</span>
+    <span class="admin-list-no-value text-muted">&mdash;</span>
 }

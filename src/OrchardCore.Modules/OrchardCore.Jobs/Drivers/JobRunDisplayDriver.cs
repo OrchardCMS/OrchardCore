@@ -47,7 +47,6 @@ internal sealed class JobRunDisplayDriver : DisplayDriver<JobRun>
 
         // The job of the run may ask for a permission of its own.
         var canManage = _canManage.Value && await _authorizationService.CanManageJobAsync(_httpContextAccessor.HttpContext?.User, job);
-        var inGrid = context.DisplayType == OrchardCoreConstants.DisplayType.SummaryAdminGrid;
 
         void Populate(JobRunRowViewModel model)
         {
@@ -56,7 +55,6 @@ internal sealed class JobRunDisplayDriver : DisplayDriver<JobRun>
             model.IsJobRegistered = job is not null;
             model.CanManage = canManage;
             model.CanRerun = canManage && job is { CanRunManually: true };
-            model.InGrid = inGrid;
         }
 
         var results = new List<IDisplayResult>

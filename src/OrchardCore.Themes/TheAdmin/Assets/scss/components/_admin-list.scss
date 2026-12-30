@@ -87,6 +87,16 @@ $oc-admin-list-stack-width: 48rem;
     color: var(--ta-muted);
 }
 
+/*
+ The two layouts render the values of a row with the same templates, so a template marks what only one of them shows
+ instead of checking the layout: .admin-list-label names a value, which the header of its column does in the Grid
+ layout, and .admin-list-no-value stands for a missing value, e.g. a dash, which only a column needs.
+*/
+.admin-list-grid .admin-list-label,
+.admin-list-list .admin-list-no-value {
+    display: none;
+}
+
 /* The toolbar strip carries the layout selector beside the count, so the count takes the space left. */
 .admin-list-toolbar-content,
 .admin-list .admin-list-toolbar-content {

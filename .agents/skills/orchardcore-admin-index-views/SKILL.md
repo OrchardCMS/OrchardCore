@@ -118,6 +118,11 @@ same structure, so the lists look alike:
 | `Description` | `<div class="admin-list-secondary">`, its own line under the title | A second full-width row running under the actions |
 | `Actions`, `ActionsMenu` | Through `AdminListActions` (`CreateAdminListActionsAsync`), so the Buttons/Menu setting applies | A hand-written button group, or `ActionsMenu` items wrapped in `<li>` |
 
+Both layouts share the templates of the values, so never check the display type in a view. Mark what only one layout
+shows: `admin-list-label` on the name of a value (`<span class="fw-bold admin-list-label">@T["Last run"]</span>`),
+hidden in the grid, whose header already names it, and `admin-list-no-value` on the dash of a missing value, hidden
+in the list. To leave a whole shape out of a layout, don't give it a location for its display type.
+
 ### 3. Supply the items from the controller
 
 ```csharp

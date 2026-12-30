@@ -11,10 +11,7 @@
 
     <a href="@runUrl" class="badge ta-badge fw-normal text-decoration-none" title="@((await LocalClock.ConvertToLocalAsync(last)).ToString("G", CultureInfo.CurrentUICulture))">
         <i class="fa-regular fa-clock" aria-hidden="true"></i>
-        @if (!Model.InGrid)
-        {
-            <span class="fw-bold">@T["Last run"]</span>
-        }
+        <span class="fw-bold admin-list-label">@T["Last run"]</span>
         @await DisplayAsync(await New.TimeSpan(Utc: last))
     </a>
 }
@@ -22,10 +19,7 @@ else
 {
     <span class="badge ta-badge fw-normal">
         <i class="fa-solid fa-circle-minus text-secondary" aria-hidden="true"></i>
-        @if (!Model.InGrid)
-        {
-            <span class="fw-bold">@T["Last run"]</span>
-        }
+        <span class="fw-bold admin-list-label">@T["Last run"]</span>
         @T["Never"]
     </span>
 }

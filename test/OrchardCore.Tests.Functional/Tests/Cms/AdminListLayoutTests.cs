@@ -351,6 +351,31 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         await page.CloseAsync();
     }
 
+    [Theory]
+    [InlineData("List", true)]
+    [InlineData("Grid", false)]
+    public async Task SharedTemplates_LabelsAndMissingValues_AreShownInTheirLayoutOnly(string layout, bool showsLabels)
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+        var consoleErrors = page.CollectConsoleErrors();
+        await page.SetAdminListSettingsAsync(layout, allowUserSelection: false);
+
+        // The job that executes recipes has no schedule.
+        await page.GotoAndAssertOkAsync("/Admin/Jobs");
+        var row = page.Locator(".admin-list-grid-row, ul.admin-list-list > li.list-group-item")
+            .Filter(new() { Has = page.Locator(".admin-list-no-value") })
+            .First;
+
+        await Assertions.Expect(row).ToBeVisibleAsync();
+        await Assertions.Expect(row.Locator(".admin-list-label")).ToHaveTextAsync("Last run");
+        await Assertions.Expect(row.Locator(".admin-list-label")).ToBeVisibleAsync(new() { Visible = showsLabels });
+        await Assertions.Expect(row.Locator(".admin-list-no-value")).ToBeVisibleAsync(new() { Visible = !showsLabels });
+
+        Assert.Empty(consoleErrors);
+        await page.CloseAsync();
+    }
+
     [Fact]
     public async Task ColumnsProvider_ViewDefaults_AddsRemovesReordersAndRestylesColumns()
     {
