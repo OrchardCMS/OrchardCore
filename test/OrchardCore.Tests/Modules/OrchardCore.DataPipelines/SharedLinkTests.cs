@@ -268,11 +268,13 @@ public sealed class SharedLinkTests
             // Act
             var (byTitle, _) = await manager.ListAsync("REPORT", 0, 10, TestContext.Current.CancellationToken);
             var (bySource, _) = await manager.ListAsync("orders", 0, 10, TestContext.Current.CancellationToken);
+            var (wildcard, _) = await manager.ListAsync("_rders", 0, 10, TestContext.Current.CancellationToken);
             var (all, count) = await manager.ListAsync(null, 0, 10, TestContext.Current.CancellationToken);
 
             // Assert
             Assert.Equal(["report"], byTitle.Select(link => link.LinkId));
             Assert.Equal(["orders"], bySource.Select(link => link.LinkId));
+            Assert.Empty(wildcard);
             Assert.Equal(["orders", "report"], all.Select(link => link.LinkId));
             Assert.Equal(2, count);
         });

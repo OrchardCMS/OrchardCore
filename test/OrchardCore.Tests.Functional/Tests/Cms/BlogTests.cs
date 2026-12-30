@@ -25,4 +25,15 @@ public sealed class BlogTests : CmsTestBase<BlogFixture>, IClassFixture<BlogFixt
         await Assertions.Expect(page.Locator(".menu-admin")).ToHaveAttributeAsync("id", "adminMenu");
         await page.CloseAsync();
     }
+
+    // PostgreSQL compares texts with their case by default.
+    [Fact]
+    public async Task ContentItemsSearch_OtherCase_FindsArticle()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems?q=ABOUT");
+        await Assertions.Expect(page.GetByRole(AriaRole.Link, new() { Name = "About", Exact = true })).ToBeVisibleAsync();
+        await page.CloseAsync();
+    }
 }

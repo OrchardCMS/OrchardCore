@@ -129,6 +129,24 @@ The query filters on the index table with regular SQL, then loads the matching J
 
 For content items specifically, prefer the higher-level `IContentManager` (or `IOrchardHelper` extensions like `QueryContentItemsAsync`), which handle loading, versioning, and handlers; drop down to `ISession` when you need to query your own indexes.
 
+### Ignoring the case of a text
+
+`Contains()`, `NotContains()`, `StartsWith()` and `EndsWith()` compare texts the way the database does: PostgreSQL considers the case, SQLite ignores it, and SQL Server and MySQL follow the collation of the column. Pass a `StringComparison` to choose whether the case is ignored, whatever the database is, for example in the search of an admin list:
+
+```csharp
+var products = await _session
+    .Query<ContentItem, ProductIndex>(index => index.Name.Contains(text, StringComparison.OrdinalIgnoreCase))
+    .ListAsync();
+```
+
+- `%` and `_` in the text are then matched literally instead of being wildcards.
+- The text can't be null, nor another column.
+- SQLite only ignores the case of the letters A to Z, so `éclair` doesn't find "Éclair".
+- Accents are ignored on MySQL, but not on the other databases.
+- The condition can't seek a regular index on most databases.
+
+For an exact match that ignores the case, store a normalized value in the index instead and compare it with a normalized text, as `UserIndex.NormalizedUserName` does. It can be found with a database index.
+
 ## Configuration
 
 The database provider, connection string, and table prefix are chosen per tenant at setup time. `YesSqlOptions` (command page size, isolation level, custom serializer...) and table naming presets are configurable: see [Data (`OrchardCore.Data`)](../../reference/modules/Data/README.md). For raw SQL against the same database, use `IDbConnectionAccessor` as described in that page, or the [SQL queries](../../reference/modules/Queries/README.md) module.

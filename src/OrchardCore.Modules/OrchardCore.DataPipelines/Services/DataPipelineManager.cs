@@ -71,9 +71,13 @@ public sealed class DataPipelineManager
     /// <returns>The pipelines, and the number of pipelines that match.</returns>
     public async Task<(IReadOnlyList<DataPipeline> Pipelines, int Count)> ListAsync(string search, int skip, int take)
     {
-        var query = string.IsNullOrWhiteSpace(search)
-            ? _session.Query<DataPipeline, DataPipelineIndex>()
-            : _session.Query<DataPipeline, DataPipelineIndex>(index => index.Name.Contains(search.Trim()));
+        var query = _session.Query<DataPipeline, DataPipelineIndex>();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var text = search.Trim();
+            query = query.Where(index => index.Name.Contains(text, StringComparison.OrdinalIgnoreCase));
+        }
 
         var count = await query.CountAsync();
         var pipelines = await query.OrderBy(index => index.Name).Skip(skip).Take(take).ListAsync();
@@ -88,7 +92,9 @@ public sealed class DataPipelineManager
     /// <returns>The identifiers.</returns>
     public async Task<IReadOnlyList<string>> FindIdsAsync(string search)
     {
-        return (await _session.QueryIndex<DataPipelineIndex>(index => index.Name.Contains(search.Trim())).ListAsync())
+        var text = search.Trim();
+
+        return (await _session.QueryIndex<DataPipelineIndex>(index => index.Name.Contains(text, StringComparison.OrdinalIgnoreCase)).ListAsync())
             .Select(index => index.PipelineId)
             .ToList();
     }

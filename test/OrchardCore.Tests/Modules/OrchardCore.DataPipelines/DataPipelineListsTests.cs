@@ -30,11 +30,14 @@ public sealed class DataPipelineListsTests
 
             // Act
             var (orders, ordersCount) = await manager.ListAsync("orders", 0, 10);
+            var (wildcard, _) = await manager.ListAsync("_rders", 0, 10);
             var (firstPage, allCount) = await manager.ListAsync(null, 0, 2);
 
             // Assert
             Assert.Equal(["Orders cleanup", "Orders export"], orders.Select(pipeline => pipeline.Name));
             Assert.Equal(2, ordersCount);
+            Assert.Empty(wildcard);
+            Assert.Empty(await manager.FindIdsAsync("_rders"));
             Assert.Equal(["Customers export", "Orders cleanup"], firstPage.Select(pipeline => pipeline.Name));
             Assert.Equal(3, allCount);
         });

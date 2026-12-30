@@ -295,8 +295,8 @@ public sealed class DefaultContentsAdminListFilterProvider : IContentsAdminListF
             )
             .WithDefaultTerm(ContentsAdminListFilterOptions.DefaultTermName, builder => builder
                 .ManyCondition(
-                    (val, query) => SearchDisplayText(query).With<ContentItemIndex>(x => x.DisplayText.Contains(val)),
-                    (val, query) => SearchDisplayText(query).With<ContentItemIndex>(x => x.DisplayText.NotContains(val))
+                    (val, query) => SearchDisplayText(query).With<ContentItemIndex>(x => x.DisplayText.Contains(val, StringComparison.OrdinalIgnoreCase)),
+                    (val, query) => SearchDisplayText(query).With<ContentItemIndex>(x => x.DisplayText.NotContains(val, StringComparison.OrdinalIgnoreCase))
                 )
             );
     }

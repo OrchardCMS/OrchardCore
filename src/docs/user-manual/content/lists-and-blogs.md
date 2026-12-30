@@ -38,7 +38,7 @@ The screen shows a bar with **Edit ...** (edit the list item itself) and the but
 
 ### Search and filter the items
 
-- Type in **Search** and press Enter to find items by their title.
+- Type in **Search** and press Enter to find items by their title. Upper and lower case don't matter.
 - Use the filter button next to it: **Only draft items**, **Only published items** or **Owned by me**.
 
 ## Add an item to a list

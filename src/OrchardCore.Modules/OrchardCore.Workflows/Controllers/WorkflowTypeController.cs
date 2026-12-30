@@ -113,7 +113,7 @@ public sealed class WorkflowTypeController : Controller
 
         if (!string.IsNullOrWhiteSpace(options.Search))
         {
-            query = query.Where(x => x.Name.Contains(options.Search));
+            query = query.Where(x => x.Name.Contains(options.Search, StringComparison.OrdinalIgnoreCase));
         }
 
         switch (options.Order)

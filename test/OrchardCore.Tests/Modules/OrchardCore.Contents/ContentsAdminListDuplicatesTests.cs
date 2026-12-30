@@ -207,6 +207,33 @@ public class ContentsAdminListDuplicatesTests : IAsyncLifetime
         Assert.Contains("[Document]", result.CountQuery, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("Orchard", "ORCHARD")]
+    [InlineData("ORCHARD", "orch")]
+    [InlineData("100% cotton_shirt", "100% COTTON_")]
+    public async Task QueryAsync_Search_IgnoresCase(string displayText, string search)
+    {
+        await SaveAsync("X", displayText);
+
+        Assert.Equal(["X"], (await ListAsync($"\"{search}\"")).Items);
+
+        var others = await ListAsync($"NOT \"{search}\"");
+        Assert.Equal(5, others.Count);
+        Assert.Equal(["A", "B", "C", "D", "E"], others.Items);
+    }
+
+    // Without a StringComparison, these are wildcards.
+    [Theory]
+    [InlineData("O_chard")]
+    [InlineData("O%d")]
+    public async Task QueryAsync_SearchWithSpecialCharacters_MatchesThemLiterally(string search)
+    {
+        await SaveAsync("X", "Orchard");
+
+        Assert.Empty((await ListAsync($"\"{search}\"")).Items);
+        Assert.Contains("X", (await ListAsync($"NOT \"{search}\"")).Items);
+    }
+
     [Fact]
     public async Task QueryAsync_FilterJoiningSingleRecordIndex_IsNotGrouped()
     {
@@ -271,6 +298,21 @@ public class ContentsAdminListDuplicatesTests : IAsyncLifetime
 
         Assert.Equal(["A", "B", "C", "D"], result.Items);
         Assert.True(result.Grouped);
+    }
+
+    private async Task SaveAsync(string name, string displayText)
+    {
+        await using var session = _store.CreateSession();
+        await session.SaveAsync(new ContentItem
+        {
+            ContentItemId = name,
+            ContentItemVersionId = name,
+            ContentType = "Article",
+            DisplayText = displayText,
+            Latest = true,
+            ModifiedUtc = new DateTime(2027, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+        }, cancellationToken: TestContext.Current.CancellationToken);
+        await session.SaveChangesAsync(TestContext.Current.CancellationToken);
     }
 
     private async Task<ListResult> ListAsync(

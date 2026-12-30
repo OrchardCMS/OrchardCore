@@ -67,7 +67,7 @@ public sealed class LocalizationSetContentPickerAdminController : Controller
         {
             // Grouped, a text that few items contain is searched in the matches of the types, instead of in every document in order.
             dbQuery.NoIndexOptimizations();
-            dbQuery.With<ContentItemIndex>(x => x.DisplayText.Contains(query) || x.ContentType.Contains(query));
+            dbQuery.With<ContentItemIndex>(x => x.DisplayText.Contains(query, StringComparison.OrdinalIgnoreCase) || x.ContentType.Contains(query, StringComparison.OrdinalIgnoreCase));
         }
 
         var contentItems = await dbQuery.Take(40).ListAsync();

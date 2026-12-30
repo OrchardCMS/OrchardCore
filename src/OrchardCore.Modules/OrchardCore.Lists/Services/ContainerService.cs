@@ -397,7 +397,7 @@ public class ContainerService : IContainerService
     {
         if (!string.IsNullOrEmpty(containedItemOptions.DisplayText))
         {
-            query.With<ContentItemIndex>(i => i.DisplayText.Contains(containedItemOptions.DisplayText));
+            query.With<ContentItemIndex>(i => i.DisplayText.Contains(containedItemOptions.DisplayText, StringComparison.OrdinalIgnoreCase));
         }
 
         switch (containedItemOptions.Status)

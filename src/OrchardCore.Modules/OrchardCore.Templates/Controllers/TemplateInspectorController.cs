@@ -136,7 +136,7 @@ public sealed class TemplateInspectorController : Controller
             {
                 var latestQuery = string.IsNullOrWhiteSpace(query)
                     ? _session.Query<ContentItem, ContentItemIndex>(index => index.Latest)
-                    : _session.Query<ContentItem, ContentItemIndex>(index => index.Latest && index.DisplayText.Contains(query));
+                    : _session.Query<ContentItem, ContentItemIndex>(index => index.Latest && index.DisplayText.Contains(query, StringComparison.OrdinalIgnoreCase));
 
                 var latest = (await latestQuery
                     .OrderByDescending(index => index.ModifiedUtc)
