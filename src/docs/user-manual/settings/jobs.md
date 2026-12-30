@@ -21,7 +21,7 @@ Without these permissions, you can still open the page of a run that does someth
 
 ## Follow the runs
 
-Open **Tools → Jobs → Runs**. Each row shows a run of a job: its title, its **Status** (**Queued**, **Running**, **Waiting for child runs**, **Succeeded**, **Failed** or **Canceled**), its **Trigger**, when it **Started**, its **Duration**, and the **Server** that executes it. The list stays up to date while it is open.
+Open **Tools → Jobs → Runs**. Each row shows a run of a job: its title, its **Status** (**Queued**, **Running**, **Waiting for child runs**, **Succeeded**, **Failed** or **Canceled**), its **Trigger**, when it **Started**, its **Duration**, and the **Server** that executes it. The list stays up to date while it is open. A job that runs very often, such as **Workflow timers**, only keeps the runs that didn't succeed and its last run that did.
 
 Use **Filter by status** and **Filter by job** to find runs. Click **Details** to see the timeline of a run, its attempts, its error and its child runs, and, with the permission to manage jobs, its parameters, its result and its log.
 

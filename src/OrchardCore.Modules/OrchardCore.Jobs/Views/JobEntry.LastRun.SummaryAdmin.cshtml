@@ -1,4 +1,7 @@
+@using System.Globalization
 @using OrchardCore.DisplayManagement.Views
+
+@inject OrchardCore.Modules.ILocalClock LocalClock
 
 @model ShapeViewModel<JobEntry>
 
@@ -9,14 +12,16 @@
 
 @if (lastRun is not null)
 {
+    var lastRunUtc = lastRun.StartedUtc ?? lastRun.CreatedUtc;
+
     <partial name="_JobRunStatus" model="lastRun" />
-    <a asp-action="Details" asp-controller="JobRun" asp-route-area="OrchardCore.Jobs" asp-route-runId="@lastRun.RunId" class="badge ta-badge fw-normal text-decoration-none" title="@await DisplayAsync(await New.DateTime(Utc: lastRun.StartedUtc ?? lastRun.CreatedUtc, Format: "G"))">
+    <a asp-action="Details" asp-controller="JobRun" asp-route-area="OrchardCore.Jobs" asp-route-runId="@lastRun.RunId" class="badge ta-badge fw-normal text-decoration-none" title="@((await LocalClock.ConvertToLocalAsync(lastRunUtc)).ToString("G", CultureInfo.CurrentUICulture))">
         <i class="fa-regular fa-clock" aria-hidden="true"></i>
         @if (!inGrid)
         {
             <span class="fw-bold">@T["Last run"]</span>
         }
-        @await DisplayAsync(await New.TimeSpan(Utc: lastRun.StartedUtc ?? lastRun.CreatedUtc))
+        @await DisplayAsync(await New.TimeSpan(Utc: lastRunUtc))
     </a>
 }
 else
