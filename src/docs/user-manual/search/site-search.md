@@ -53,7 +53,7 @@ The index is created in the search engine and filled in the background, so it ca
 | --- | --- |
 | **Index name** | Required. The technical name of the index in the search engine. It must be unique and shorter than 255 characters, and you can't change it after the index is created. |
 | **Name** | Required. A unique name for the index, shorter than 255 characters. You pick the index by this name in the search settings, in the **Search Form** widget, in queries and in the index permission. |
-| **Culture** | **Any culture** indexes content in every language. Pick a culture to index only content in that language, useful for a multilingual site with one index per language. |
+| **Culture** | **Any culture** indexes content in every language. Pick a culture to index only content in that language, useful for a multilingual site with one index per language. Content without a culture of its own counts as content in the default culture of the site. On a site with a single language, keep **Any culture**. |
 | **Content types** | Required, at least one. The content types whose items are added to the index. **Select all** ticks them all. |
 | **Index latest version** | When ticked, the latest draft of an item is indexed if it has one. Otherwise only the published version is indexed, which is what visitors should find. |
 | **Analyzer** | How the text is split into words for searching. Lucene and Elasticsearch offer the analyzers your IT team set up (by default `standardanalyzer` for Lucene and `standard` for Elasticsearch). Azure AI Search offers a language analyzer for each language. |
@@ -97,14 +97,14 @@ Each turns on **Media Indexing** (`OrchardCore.Media.Indexing`), which you don't
 
 When someone creates, saves, publishes, unpublishes, deletes or imports a content item, the indexes are updated at the end of that request. Saving a draft of a published item doesn't change what visitors find: the index keeps the published version. An index with **Index latest version** ticked holds the draft instead, and goes back to the published version when you discard the draft. When a content type is not **Versionable**, saving a draft takes the item off the site, so it also leaves the index of the published versions, see [Drafts, published items and versions](../content/content-items.md#drafts-published-items-and-versions).
 
-**Indexing Worker** (`OrchardCore.Indexing.Worker`) adds a background task, **Indexes Content Updater**, that runs every minute and catches up with any change the indexes missed, for example when the site runs on several servers. **Lucene Worker** (`OrchardCore.Search.Lucene.Worker`) and **Elasticsearch Worker** (`OrchardCore.Search.Elasticsearch.Worker`) are kept for older sites; on a site that uses them, **Indexing Worker** is turned on and does this work. See [Background tasks](../settings/background-tasks.md).
+**Indexing Worker** (`OrchardCore.Indexing.Worker`) adds a background task, **Indexes Content Updater**, that runs every minute and catches up with any change the indexes missed, for example when the site runs on several servers. It also removes the content items that were deleted, and those that were unpublished unless the index has **Index latest version** ticked. **Lucene Worker** (`OrchardCore.Search.Lucene.Worker`) and **Elasticsearch Worker** (`OrchardCore.Search.Elasticsearch.Worker`) are kept for older sites; on a site that uses them, **Indexing Worker** is turned on and does this work. See [Background tasks](../settings/background-tasks.md).
 
 To fix an index by hand, open **Search → Indexes** and use the row's **Actions** menu:
 
 | Action | What it does |
 | --- | --- |
-| **Synchronize** | Adds the changes made since the index was last updated. Use it when a few items are missing. |
-| **Reset** | Starts indexing every content item again, without deleting the index first. |
+| **Synchronize** | Applies the changes made since the index was last updated: adds or updates content items, and removes those that no longer belong in the index, such as deleted ones. Use it when a few items are missing or out of date. |
+| **Reset** | Starts indexing every content item again, without deleting the index first. Use it when the index still finds content items that were deleted a while ago. |
 | **Rebuild** | Deletes the index in the search engine, creates it again and indexes every content item. Use it after changing the analyzer, the index settings of a content type, or media indexing. Search results are incomplete until it finishes. |
 | **Force delete** | Deletes the index even when the search engine can't be reached. |
 | **Query index** | Lucene and Elasticsearch: opens **Run Lucene Query** or **Run Elasticsearch Query** for this index, see [Queries](queries.md). |

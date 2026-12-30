@@ -39,6 +39,9 @@ public sealed class CreateIndexingTaskContentHandler : ContentHandlerBase
     public override Task PublishedAsync(PublishContentContext context)
         => AddUpdateTaskAsync(context.ContentItem);
 
+    public override Task UnpublishedAsync(PublishContentContext context)
+        => AddUpdateTaskAsync(context.ContentItem);
+
     public override Task RemovedAsync(RemoveContentContext context)
     {
         if (!context.NoActiveVersionLeft)
