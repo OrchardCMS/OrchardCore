@@ -50,7 +50,7 @@ The Technical Manual is for **developers and IT teams** who install, configure, 
 
     What changed in each version, and what to do when you upgrade.
 
-    [Latest release notes](../releases/3.0.1.md)
+    [Latest release notes](../releases/3.0.2.md)
 
 -   __Contributing__
 

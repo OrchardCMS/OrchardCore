@@ -64,9 +64,15 @@ internal static class JobRunStore
     /// <summary>
     /// Reads a run with a session.
     /// </summary>
-    public static Task<JobRun> QueryAsync(ISession session, string runId)
+    /// <remarks>
+    /// Don't use <c>FirstOrDefaultAsync()</c>: with query gating it can return the result of an identical query that started earlier, so
+    /// the run as it was before the last change was committed. <c>ListAsync()</c> always queries the database.
+    /// </remarks>
+    public static async Task<JobRun> QueryAsync(ISession session, string runId)
     {
-        return session.Query<JobRun, JobRunIndex>(index => index.RunId == runId, collection: JobRun.Collection).FirstOrDefaultAsync();
+        var runs = await session.Query<JobRun, JobRunIndex>(index => index.RunId == runId, collection: JobRun.Collection).ListAsync();
+
+        return runs.Count > 0 ? runs[0] : null;
     }
 
     /// <summary>
@@ -103,6 +109,15 @@ internal static class JobRunStore
     public static bool IsOfAttempt(JobRun child, int attempt)
     {
         return child.ParentAttempt == 0 || child.ParentAttempt == attempt;
+    }
+
+    /// <summary>
+    /// Tells when a run that ends along with its child runs ended: now, unless one of them ended later, such as after
+    /// the clock was read, or on a server whose clock is ahead. So such a run never ends before its child runs.
+    /// </summary>
+    public static DateTime GetEndUtc(DateTime utcNow, IEnumerable<JobRun> children)
+    {
+        return children.Max(child => child.CompletedUtc) is { } lastEndUtc && lastEndUtc > utcNow ? lastEndUtc : utcNow;
     }
 
     /// <summary>

@@ -291,6 +291,8 @@ public class HttpRequestTaskAllowedHostsTests
     [InlineData("OrchardCore_Workflows:HttpRequestTask:AllowedHosts:0", "api.example.com")]
     [InlineData("Workflows:HttpRequestTask:AllowedHosts", "api.example.com")]
     [InlineData("Workflows:HttpRequestTask:AllowedHosts", "other.example.com; api.example.com")]
+    [InlineData("OrchardCore_Workflows:HttpRequestTask:AllowedHosts", "api.example.com")]
+    [InlineData("OrchardCore_Workflows:HttpRequestTask:AllowedHosts", "other.example.com; api.example.com")]
     public async Task Configuration_SupportedFormats_RestrictTheHosts(string key, string value)
     {
         // Arrange
@@ -314,15 +316,19 @@ public class HttpRequestTaskAllowedHostsTests
     [InlineData("null", new string[0])]
     public async Task Configuration_Json_KeepsEveryEntry(string json, string[] expected)
     {
-        // Arrange
-        using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes($$"""{ "Workflows": { "HttpRequestTask": { "AllowedHosts": {{json}} } } }"""));
-        await using var services = CreateServicesFrom(new ConfigurationBuilder().AddJsonStream(stream).Build());
+        // The deprecated 'OrchardCore_Workflows' section has to restrict the hosts in the same way.
+        foreach (var section in new[] { "Workflows", "OrchardCore_Workflows" })
+        {
+            // Arrange
+            using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes($$"""{ "{{section}}": { "HttpRequestTask": { "AllowedHosts": {{json}} } } }"""));
+            await using var services = CreateServicesFrom(new ConfigurationBuilder().AddJsonStream(stream).Build());
 
-        // Act
-        var options = services.GetRequiredService<IOptions<HttpRequestTaskOptions>>().Value;
+            // Act
+            var options = services.GetRequiredService<IOptions<HttpRequestTaskOptions>>().Value;
 
-        // Assert
-        Assert.Equal(expected, options.AllowedHosts);
+            // Assert
+            Assert.Equal(expected, options.AllowedHosts);
+        }
     }
 
     private static async Task AssertSentAsync(ServiceProvider services, RecordingHandler handler, string url, string headers, bool isAllowed)
