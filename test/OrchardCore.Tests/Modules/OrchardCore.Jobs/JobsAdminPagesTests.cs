@@ -150,7 +150,7 @@ public sealed class JobsAdminPagesTests
         // Assert: the date shapes render an element, which would end the attribute it is written in.
         Assert.All([runs, jobs, schedules], document =>
         {
-            Assert.Empty(document.QuerySelectorAll("[title]").Where(element => element.GetAttribute("title").Contains('<', StringComparison.Ordinal)));
+            Assert.DoesNotContain(document.QuerySelectorAll("[title]"), element => element.GetAttribute("title").Contains('<', StringComparison.Ordinal));
             Assert.DoesNotContain("\">", document.Body.TextContent, StringComparison.Ordinal);
         });
 
@@ -197,6 +197,7 @@ public sealed class JobsAdminPagesTests
         var row = GetScheduleRow(document, schedule);
 
         Assert.DoesNotContain("/Jobs/Runs/Details/", row.InnerHtml, StringComparison.Ordinal);
+        Assert.Null(row.QuerySelector("a.badge[href]"));
         Assert.Contains("Last run", row.TextContent, StringComparison.Ordinal);
         Assert.DoesNotContain("Never", row.TextContent, StringComparison.Ordinal);
     }

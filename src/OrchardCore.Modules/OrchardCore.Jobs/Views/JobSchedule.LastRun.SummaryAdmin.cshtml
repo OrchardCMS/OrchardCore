@@ -6,30 +6,17 @@
 
 @if (Model.Schedule.LastOccurrenceUtc is { } last && !string.IsNullOrEmpty(Model.Schedule.LastRunId))
 {
-    var lastLocal = (await LocalClock.ConvertToLocalAsync(last)).ToString("G", CultureInfo.CurrentUICulture);
+    // The run may have been deleted since: without a URL, the 'href' attribute isn't rendered.
+    var runUrl = Model.HasLastRun ? Url.Action("Details", "JobRun", new { area = "OrchardCore.Jobs", runId = Model.Schedule.LastRunId }) : null;
 
-    if (Model.HasLastRun)
-    {
-        <a asp-action="Details" asp-controller="JobRun" asp-route-area="OrchardCore.Jobs" asp-route-runId="@Model.Schedule.LastRunId" class="badge ta-badge fw-normal text-decoration-none" title="@lastLocal">
-            <i class="fa-regular fa-clock" aria-hidden="true"></i>
-            @if (!Model.InGrid)
-            {
-                <span class="fw-bold">@T["Last run"]</span>
-            }
-            @await DisplayAsync(await New.TimeSpan(Utc: last))
-        </a>
-    }
-    else
-    {
-        <span class="badge ta-badge fw-normal" title="@lastLocal">
-            <i class="fa-regular fa-clock" aria-hidden="true"></i>
-            @if (!Model.InGrid)
-            {
-                <span class="fw-bold">@T["Last run"]</span>
-            }
-            @await DisplayAsync(await New.TimeSpan(Utc: last))
-        </span>
-    }
+    <a href="@runUrl" class="badge ta-badge fw-normal text-decoration-none" title="@((await LocalClock.ConvertToLocalAsync(last)).ToString("G", CultureInfo.CurrentUICulture))">
+        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+        @if (!Model.InGrid)
+        {
+            <span class="fw-bold">@T["Last run"]</span>
+        }
+        @await DisplayAsync(await New.TimeSpan(Utc: last))
+    </a>
 }
 else
 {
