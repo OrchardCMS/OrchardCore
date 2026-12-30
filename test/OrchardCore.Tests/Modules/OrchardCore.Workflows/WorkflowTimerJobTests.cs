@@ -75,7 +75,7 @@ public sealed class WorkflowTimerJobTests
         Assert.Equal(WorkflowStatus.Halted, workflow.Status);
     }
 
-    // Runs the timers job and waits for its run to end. A run that succeeded is not kept, a run that failed is.
+    // Runs the timers job and waits for its run to end. Only the last run that succeeded is kept, a run that failed is.
     private static async Task RunAsync(SiteContext context)
     {
         string runId = null;
@@ -88,7 +88,7 @@ public sealed class WorkflowTimerJobTests
         {
             await context.UsingTenantScopeAsync(async scope => run = await scope.ServiceProvider.GetRequiredService<IJobManager>().GetAsync(runId));
 
-            // The run is deleted right after it succeeded, so it may still be seen as succeeded.
+            // The run is deleted once a later one succeeded.
             if (run is null || run.Status == JobRunStatus.Succeeded)
             {
                 return;

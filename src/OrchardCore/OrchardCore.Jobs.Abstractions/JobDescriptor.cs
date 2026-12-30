@@ -92,8 +92,8 @@ public sealed class JobDescriptor
 
     /// <summary>
     /// Gets or sets a value indicating whether the runs that succeeded are kept. Turn it off for a job that runs
-    /// very often, whose succeeded runs are of no interest: they are deleted as they complete, and the failed ones
-    /// are kept.
+    /// very often, whose succeeded runs are of no interest: only the last one of each of its schedules, and the last
+    /// one queued without a schedule, are kept, to tell when the job last ran. The failed ones are kept.
     /// </summary>
     public bool KeepSucceededRuns { get; set; } = true;
 

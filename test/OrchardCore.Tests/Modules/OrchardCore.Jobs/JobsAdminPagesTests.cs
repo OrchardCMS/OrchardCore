@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 using OrchardCore.Admin;
@@ -131,6 +132,73 @@ public sealed class JobsAdminPagesTests
         // Only a job that declares a schedule, or allows it, can be run from the admin.
         Assert.NotNull(document.QuerySelector($"a[href*='/Jobs/Run/{TestJob.DeclaredScheduleName}']"));
         Assert.Null(document.QuerySelector($"a[href*='/Jobs/Run/{TestJob.Name}?']"));
+    }
+
+    [Fact]
+    public async Task ListPages_RunThatEnded_ShowTheDateOfTheRunInTheTooltipAndLinkToTheRun()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var run = await RunAsync(context, new TestJobParameters { Key = Guid.NewGuid().ToString("n") }, "Tooltip", TestJob.TransientManualName);
+        var schedule = await CreateScheduleAsync(context, run.RunId);
+
+        // Act
+        using var runs = await GetPageAsync(context, "Admin/Jobs/Runs");
+        using var jobs = await GetPageAsync(context, $"Admin/Jobs?search={TestJob.TransientManualName}");
+        using var schedules = await GetPageAsync(context, "Admin/Jobs/Schedules");
+
+        // Assert: the date shapes render an element, which would end the attribute it is written in.
+        Assert.All([runs, jobs, schedules], document =>
+        {
+            Assert.Empty(document.QuerySelectorAll("[title]").Where(element => element.GetAttribute("title").Contains('<', StringComparison.Ordinal)));
+            Assert.DoesNotContain("\">", document.Body.TextContent, StringComparison.Ordinal);
+        });
+
+        var runBadge = runs.QuerySelector($"[data-job-run-id='{run.RunId}'] .badge > time")?.ParentElement;
+        var jobLink = jobs.QuerySelector($"a.badge[href*='/Jobs/Runs/Details/{run.RunId}']");
+        var scheduleLink = GetScheduleRow(schedules, schedule).QuerySelector($"a.badge[href*='/Jobs/Runs/Details/{run.RunId}']");
+
+        Assert.All([runBadge, jobLink, scheduleLink], element =>
+        {
+            Assert.NotNull(element);
+            Assert.True(DateTime.TryParse(element.GetAttribute("title"), CultureInfo.InvariantCulture, out _), $"The tooltip '{element.GetAttribute("title")}' isn't a date.");
+        });
+    }
+
+    [Fact]
+    public async Task JobsPage_JobNotKeepingSucceededRunsThatSucceededAfterAFailure_ShowsThatItSucceeded()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var failed = await RunAsync(context, new TestJobParameters { Key = Guid.NewGuid().ToString("n"), FailCount = 1 }, "Failed", TestJob.TransientManualName);
+        var succeeded = await RunAsync(context, new TestJobParameters { Key = Guid.NewGuid().ToString("n") }, "Succeeded", TestJob.TransientManualName);
+
+        // Act
+        using var document = await GetPageAsync(context, $"Admin/Jobs?search={TestJob.TransientManualName}");
+
+        // Assert
+        Assert.NotNull(document.QuerySelector($"a.badge[href*='/Jobs/Runs/Details/{succeeded.RunId}']"));
+        Assert.Null(document.QuerySelector($"a.badge[href*='/Jobs/Runs/Details/{failed.RunId}']"));
+        Assert.NotNull(document.QuerySelector("[data-job-run-status='Succeeded']"));
+        Assert.Null(document.QuerySelector("[data-job-run-status='Failed']"));
+    }
+
+    [Fact]
+    public async Task SchedulesPage_RunThatDoesNotExistAnymore_ShowsWhenItRanWithoutALink()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var schedule = await CreateScheduleAsync(context, "deletedrun");
+
+        // Act
+        using var document = await GetPageAsync(context, "Admin/Jobs/Schedules");
+
+        // Assert
+        var row = GetScheduleRow(document, schedule);
+
+        Assert.DoesNotContain("/Jobs/Runs/Details/", row.InnerHtml, StringComparison.Ordinal);
+        Assert.Contains("Last run", row.TextContent, StringComparison.Ordinal);
+        Assert.DoesNotContain("Never", row.TextContent, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -430,6 +498,32 @@ public sealed class JobsAdminPagesTests
         }
 
         throw new TimeoutException($"The run didn't end; its status is {run?.Status}.");
+    }
+
+    // Creates a schedule whose last occurrence queued a run.
+    private static async Task<JobSchedule> CreateScheduleAsync(SiteContext context, string lastRunId)
+    {
+        var schedule = new JobSchedule
+        {
+            Name = "Nightly",
+            JobName = TestJob.TransientManualName,
+            Cron = "0 3 * * *",
+            LastOccurrenceUtc = DateTime.UtcNow.AddMinutes(-5),
+            LastRunId = lastRunId,
+        };
+
+        await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<IJobScheduleManager>().SaveAsync(schedule));
+
+        return schedule;
+    }
+
+    private static IElement GetScheduleRow(IDocument document, JobSchedule schedule)
+    {
+        var row = document.QuerySelector($"a[href*='/Jobs/Schedules/Edit/{schedule.ScheduleId}']")?.Closest("li");
+
+        Assert.NotNull(row);
+
+        return row;
     }
 
     private static async Task<IDocument> GetPageAsync(SiteContext context, string path)
