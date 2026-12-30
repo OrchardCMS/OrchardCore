@@ -293,6 +293,7 @@ public sealed class NavigationManagerTests
         var linkedProvider = CreateProvider(builder => builder
             .Add(new LocalizedString("Search", "Search"), item => item
                 .Id("custom-node")
+                .MenuName("Custom")
                 .AddClass("icon-class-fas")
                 .Url("/admin/my-page")
                 .Permission(s_manageTemplates)));
@@ -351,10 +352,47 @@ public sealed class NavigationManagerTests
         var templates = Assert.Single(items);
         Assert.Equal("/admin/link-5", templates.Href);
         Assert.Equal("5", templates.Position);
-        Assert.Equal("group-id", templates.Id);
+        Assert.Equal("link-5-id", templates.Id);
         Assert.Contains("group-class", templates.Classes);
         Assert.Contains("link-5-class", templates.Classes);
         Assert.Single(templates.Items);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task BuildMenuAsync_PlaceholderWithGeneratedIdOverLinkedItem_PreservesLinkedItemIdAndUnionsClasses(bool placeholderFirst)
+    {
+        var linkedProvider = CreateProvider(builder => builder
+            .Add(new LocalizedString("General", "General"), "1", item => item
+                .Id("general")
+                .AddClass("general-class")
+                .Url("/admin/settings/general")));
+
+        var placeholderProvider = CreateProvider(builder => builder
+            .Add(new LocalizedString("General", "General"), item => item
+                .Id("generated-placeholder-id")
+                .MenuName("Custom")
+                .AddClass("placeholder-class")
+                .Add(new LocalizedString("Custom Child", "Custom Child"), "1", child => child
+                    .Url("/admin/custom-child"))));
+
+        INavigationProvider[] providers = placeholderFirst
+            ? [placeholderProvider, linkedProvider]
+            : [linkedProvider, placeholderProvider];
+
+        var manager = CreateManager(providers);
+
+        var items = (await manager.BuildMenuAsync(NavigationConstants.AdminId, CreateActionContext())).ToList();
+
+        var general = Assert.Single(items);
+        Assert.Equal("general", general.Id);
+        Assert.Equal("/admin/settings/general", general.Href);
+        Assert.Equal("1", general.Position);
+        Assert.Contains("general-class", general.Classes);
+        Assert.Contains("placeholder-class", general.Classes);
+        var child = Assert.Single(general.Items);
+        Assert.Equal("/admin/custom-child", child.Href);
     }
 
     private static INavigationProvider CreateProvider(Action<NavigationBuilder> build)

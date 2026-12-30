@@ -132,7 +132,8 @@ public class NavigationManager : INavigationManager
             // Apply deferred group metadata after all equal-priority links have been resolved.
             source.Position ??= inheritedPosition;
 
-            if (!string.IsNullOrEmpty(inheritedGroupId))
+            // Keep a built-in group's Id only when the winning link has no Id or is a custom admin menu node.
+            if (!string.IsNullOrEmpty(inheritedGroupId) && (string.IsNullOrEmpty(source.Id) || source.MenuName is not null))
             {
                 source.Id = inheritedGroupId;
             }
@@ -164,7 +165,8 @@ public class NavigationManager : INavigationManager
     {
         inheritedPosition ??= group.Position;
 
-        if (string.IsNullOrEmpty(inheritedGroupId) && !string.IsNullOrEmpty(group.Id))
+        // Ignore generated Ids from custom admin menu nodes (which set MenuName).
+        if (group.MenuName is null && string.IsNullOrEmpty(inheritedGroupId) && !string.IsNullOrEmpty(group.Id))
         {
             inheritedGroupId = group.Id;
         }
@@ -187,6 +189,7 @@ public class NavigationManager : INavigationManager
         target.Culture = source.Culture;
         target.Href = source.Href;
         target.Id = source.Id;
+        target.MenuName = source.MenuName;
         target.LinkToFirstChild = source.LinkToFirstChild;
         target.LocalNav = source.LocalNav;
         target.Position = source.Position;
