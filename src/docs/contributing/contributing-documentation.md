@@ -214,7 +214,7 @@ A code group shows the same sample in several languages, each in its own tab. Th
 
 ### Tabs
 
-When a tab needs more than one sample, such as text or a list, use tabs. The outer block has one more colon than the blocks inside:
+When a tab holds text, a list or more than one sample, use tabs. The outer block has one more colon than the blocks inside:
 
 ````markdown
 ::::tabs

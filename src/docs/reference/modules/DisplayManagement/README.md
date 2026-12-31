@@ -23,6 +23,14 @@ You can use the `<shape>` tag helper to render any shape, even pass properties.
 
 :::code-group
 
+```liquid title="Liquid"
+{% assign customShape = "MyShape" | shape_new %}
+{% shape_add_properties customShape my_string: "String Test 3", my_int: 1 %}
+{{ customShape | shape_render }}
+
+{% "MyShape" | shape_new | shape_properties: my_int: 3, my_string: "String Test 3" | shape_render %}
+```
+
 ```razor title="Razor"
 @{
     var intValue = 1;
@@ -38,14 +46,6 @@ You can use the `<shape>` tag helper to render any shape, even pass properties.
 <shape type="MyShape" prop-foo="@intValue" prop-bar="@stringValue" />
 ```
 
-```liquid title="Liquid"
-{% assign customShape = "MyShape" | shape_new %}
-{% shape_add_properties customShape my_string: "String Test 3", my_int: 1 %}
-{{ customShape | shape_render }}
-
-{% "MyShape" | shape_new | shape_properties: my_int: 3, my_string: "String Test 3" | shape_render %}
-```
-
 :::
 
 For rendering content items, you could also use the following tag helper.
@@ -53,12 +53,12 @@ Note: you need to add `@addTagHelper *, OrchardCore.Contents.TagHelpers` to your
 
 :::code-group
 
-```razor title="Razor"
-<contentitem alias="alias:main-menu" display-type="Detail" />
-```
-
 ```liquid title="Liquid"
 {% contentitem alias: "alias:main-menu", display_type: "Detail" %}
+```
+
+```razor title="Razor"
+<contentitem alias="alias:main-menu" display-type="Detail" />
 ```
 
 :::
@@ -77,12 +77,12 @@ The project file must also have a direct reference to `OrchardCore.Contents.TagH
 
 :::code-group
 
-```razor title="Razor"
-<a display-for="@Model.ContentItem">View content</a>
-```
-
 ```liquid title="Liquid"
 {% a display_for: Model.ContentItem %}View content{% enda %}
+```
+
+```razor title="Razor"
+<a display-for="@Model.ContentItem">View content</a>
 ```
 
 :::

@@ -859,17 +859,17 @@ This morphing behavior allows you to customize the icon and text independently b
 
 :::code-group
 
-```razor title="Razor"
-<span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@Model.Title">
-    @await DisplayAsAsync(Model, "UserDisplayNameIcon")
-    @await DisplayAsAsync(Model, "UserDisplayNameText")
-</span>
-```
-
 ```liquid title="Liquid"
 <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="{{ Model.Title }}">
     {{ "UserDisplayNameIcon" | shape_new | shape_render }}
     {{ "UserDisplayNameText" | shape_new | shape_render }}
+</span>
+```
+
+```razor title="Razor"
+<span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@Model.Title">
+    @await DisplayAsAsync(Model, "UserDisplayNameIcon")
+    @await DisplayAsAsync(Model, "UserDisplayNameText")
 </span>
 ```
 
@@ -879,11 +879,11 @@ This morphing behavior allows you to customize the icon and text independently b
 
 :::code-group
 
-```razor title="Razor"
+```liquid title="Liquid"
 <i class="fa-solid fa-user text-secondary" aria-hidden="true"></i>
 ```
 
-```liquid title="Liquid"
+```razor title="Razor"
 <i class="fa-solid fa-user text-secondary" aria-hidden="true"></i>
 ```
 
@@ -893,12 +893,12 @@ This morphing behavior allows you to customize the icon and text independently b
 
 :::code-group
 
-```razor title="Razor"
-@Model.UserName
-```
-
 ```liquid title="Liquid"
 {{ Model.UserName }}
+```
+
+```razor title="Razor"
+@Model.UserName
 ```
 
 :::
@@ -907,14 +907,14 @@ This morphing behavior allows you to customize the icon and text independently b
 
 :::code-group
 
-```razor title="Razor"
-@await DisplayAsAsync(Model, "UserDisplayNameIcon")
-@await DisplayAsAsync(Model, "UserDisplayNameText")
-```
-
 ```liquid title="Liquid"
 {{ "UserDisplayNameIcon" | shape_new | shape_render }}
 {{ "UserDisplayNameText" | shape_new | shape_render }}
+```
+
+```razor title="Razor"
+@await DisplayAsAsync(Model, "UserDisplayNameIcon")
+@await DisplayAsAsync(Model, "UserDisplayNameText")
 ```
 
 :::
@@ -942,11 +942,11 @@ Create `UserDisplayNameIcon.cshtml` or `UserDisplayNameIcon.liquid` in your them
 
 :::code-group
 
-```razor title="Razor"
+```liquid title="Liquid"
 <i class="fa-solid fa-user-circle text-primary" aria-hidden="true"></i>
 ```
 
-```liquid title="Liquid"
+```razor title="Razor"
 <i class="fa-solid fa-user-circle text-primary" aria-hidden="true"></i>
 ```
 
@@ -1020,6 +1020,24 @@ Create `UserDisplayNameText.cshtml` or `UserDisplayNameText.liquid` to display a
 
 :::code-group
 
+```liquid title="Liquid"
+{% assign user = Model.UserName | users_by_name %}
+{% assign display_name = Model.UserName %}
+
+{% if user %}
+    {# Example: Access a custom ProfilePart with FirstName and LastName fields #}
+    {# Replace ProfilePart with your actual custom part name #}
+    {% assign first_name = user.Content.ProfilePart.FirstName.Text %}
+    {% assign last_name = user.Content.ProfilePart.LastName.Text %}
+
+    {% if first_name != blank or last_name != blank %}
+        {% assign display_name = first_name | append: " " | append: last_name | strip %}
+    {% endif %}
+{% endif %}
+
+{{ display_name }}
+```
+
 ```razor title="Razor"
 @using Microsoft.AspNetCore.Identity
 @using OrchardCore.Users
@@ -1045,24 +1063,6 @@ Create `UserDisplayNameText.cshtml` or `UserDisplayNameText.liquid` to display a
     }
 }
 @displayName
-```
-
-```liquid title="Liquid"
-{% assign user = Model.UserName | users_by_name %}
-{% assign display_name = Model.UserName %}
-
-{% if user %}
-    {# Example: Access a custom ProfilePart with FirstName and LastName fields #}
-    {# Replace ProfilePart with your actual custom part name #}
-    {% assign first_name = user.Content.ProfilePart.FirstName.Text %}
-    {% assign last_name = user.Content.ProfilePart.LastName.Text %}
-
-    {% if first_name != blank or last_name != blank %}
-        {% assign display_name = first_name | append: " " | append: last_name | strip %}
-    {% endif %}
-{% endif %}
-
-{{ display_name }}
 ```
 
 :::
