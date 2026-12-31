@@ -38,8 +38,10 @@
             <label class="form-check-label" asp-for="AllowPasswordFlow">@T["Allow password flow"]</label>
             <span class="hint dashed">@T["Click <a href=\"{0}\" target=\"_blank\">here</a> for more information about the Password Flow.", "https://tools.ietf.org/html/rfc6749#section-1.3.3"]</span>
         </div>
-        <div class="alert alert-warning mt-2 mb-0" role="alert">
-            @T["Low security. Avoid using this flow except when required for backward compatibility. Prefer the Authorization Code Flow for improved security."]
+        <div id="AllowPasswordFlowWarning" class="collapse @(Model.AllowPasswordFlow ? "show" : null)">
+            <div class="alert alert-warning mt-2 mb-0" role="alert">
+                @T["Password flow is low security. Avoid using this flow except when required for backward compatibility. Prefer the Authorization Code Flow for improved security."]
+            </div>
         </div>
     </div>
 </div>

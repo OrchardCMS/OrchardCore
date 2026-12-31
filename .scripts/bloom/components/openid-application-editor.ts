@@ -271,10 +271,16 @@ const refreshRedirectSettings = () => {
     }
 };
 
+const refreshPasswordFlowWarning = () => {
+    const allowPasswordFlow = getElement<HTMLInputElement>("AllowPasswordFlow");
+    setCollapse(getElement("AllowPasswordFlowWarning"), allowPasswordFlow?.checked ? "show" : "hide");
+};
+
 const refreshFlows = () => {
     refreshRoleGroup();
     refreshAllowRefreshTokenFlowVisibility();
     refreshRedirectSettings();
+    refreshPasswordFlowWarning();
 };
 
 export interface OpenIdApplicationEditorOptions {

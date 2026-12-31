@@ -725,7 +725,7 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationFlows.Edit"
-msgid "Low security. Avoid using this flow except when required for backward compatibility. Prefer the Authorization Code Flow for improved security."
+msgid "Password flow is low security. Avoid using this flow except when required for backward compatibility. Prefer the Authorization Code Flow for improved security."
 msgstr ""
 
 #: Views/CreateOpenIdApplicationFlows.Edit.cshtml
@@ -964,7 +964,7 @@ msgstr ""
 
 #: Views/EditOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationFlows.Edit"
-msgid "Low security. Avoid using this flow except when required for backward compatibility. Prefer the Authorization Code Flow for improved security."
+msgid "Password flow is low security. Avoid using this flow except when required for backward compatibility. Prefer the Authorization Code Flow for improved security."
 msgstr ""
 
 #: Views/EditOpenIdApplicationFlows.Edit.cshtml
@@ -1613,7 +1613,7 @@ msgstr ""
 
 #: Views/OpenIdServerSettings-Flows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Flows.Edit"
-msgid "Low security. Avoid using this flow except when required for backward compatibility. Prefer the Authorization Code Flow for improved security."
+msgid "Password flow is low security. Avoid using this flow except when required for backward compatibility. Prefer the Authorization Code Flow for improved security."
 msgstr ""
 
 #: Views/OpenIdServerSettings-Requirements.Edit.cshtml
