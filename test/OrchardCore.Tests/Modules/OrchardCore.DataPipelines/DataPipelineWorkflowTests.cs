@@ -198,7 +198,7 @@ public sealed class DataPipelineWorkflowTests
     }
 
     /// <summary>
-    /// Waits for a run of the cleanup to succeed, which deletes it, as only its failures are kept.
+    /// Waits for a run of the cleanup to succeed. It is deleted once a later one succeeded.
     /// </summary>
     private static async Task WaitForCleanupAsync(SiteContext context, string jobRunId)
     {
@@ -214,7 +214,7 @@ public sealed class DataPipelineWorkflowTests
             await context.UsingTenantScopeAsync(async scope => jobRun = await scope.ServiceProvider.GetRequiredService<IJobManager>().GetAsync(jobRunId));
             Assert.False(jobRun?.Status is JobRunStatus.Failed or JobRunStatus.Canceled, jobRun?.Error);
         }
-        while (jobRun is not null);
+        while (jobRun is not null && jobRun.Status != JobRunStatus.Succeeded);
     }
 
     private static ActivityRecord RunActivity(string pipelineId)

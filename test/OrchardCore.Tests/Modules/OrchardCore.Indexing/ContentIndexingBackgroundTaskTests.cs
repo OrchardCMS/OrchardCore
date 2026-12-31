@@ -229,6 +229,7 @@ public sealed class ContentIndexingBackgroundTaskTests
                 store.Object,
                 store: null,
                 contentManager: null,
+                localizationService: null,
                 serviceProvider,
                 [],
                 serviceProvider.GetRequiredService<ILogger<ContentIndexingService>>()));

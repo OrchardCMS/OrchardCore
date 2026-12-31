@@ -553,6 +553,64 @@ public sealed class JobsTests
     }
 
     [Fact]
+    public async Task Execute_ChildRunsEndedAfterTheClockOfTheRun_EndsNoEarlierThanThem()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var childrenEndUtc = DateTime.UtcNow.AddHours(1);
+
+        // Act: the child runs already ended when the run that queued them ends.
+        var runId = await EnqueueAsync(context, new TestJobParameters { Key = NewKey(), Children = 2, ChildrenEndUtc = childrenEndUtc });
+        var run = await WaitForRunAsync(context, runId);
+
+        // Assert
+        Assert.True(run.Status == JobRunStatus.Succeeded, run.Error);
+
+        var children = await ListChildrenAsync(context, runId);
+
+        Assert.Equal(2, children.Count);
+        Assert.All(children, child => Assert.True(child.CompletedUtc <= run.CompletedUtc));
+    }
+
+    [Theory]
+    [InlineData(JobRunStatus.Succeeded, JobRunStatus.Succeeded)]
+    [InlineData(JobRunStatus.Failed, JobRunStatus.Failed)]
+    public async Task TryCompleteParent_ChildRunsEndedAfterTheClockOfTheParent_EndsNoEarlierThanThem(JobRunStatus childStatus, JobRunStatus expectedStatus)
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var lastChildEndUtc = DateTime.UtcNow.AddHours(1);
+        var runId = await CreateRunAsync(context, new TestJobParameters { Key = NewKey() }, run =>
+        {
+            run.Status = JobRunStatus.Waiting;
+            run.Attempt = 1;
+        });
+
+        foreach (var childEndUtc in new[] { lastChildEndUtc.AddMinutes(-1), lastChildEndUtc })
+        {
+            await CreateRunAsync(context, new TestJobParameters { Key = NewKey() }, run =>
+            {
+                run.Status = childStatus;
+                run.ParentRunId = runId;
+                run.ParentAttempt = 1;
+                run.CompletedUtc = childEndUtc;
+            });
+        }
+
+        // Act
+        await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<JobRunCoordinator>().TryCompleteParentAsync(runId));
+        var run = await GetRunAsync(context, runId);
+
+        // Assert
+        Assert.Equal(expectedStatus, run.Status);
+
+        var children = await ListChildrenAsync(context, runId);
+
+        Assert.Equal(2, children.Count);
+        Assert.All(children, child => Assert.True(child.CompletedUtc <= run.CompletedUtc));
+    }
+
+    [Fact]
     public async Task Enqueue_JobWithFailingChild_Fails()
     {
         // Arrange
@@ -1217,30 +1275,67 @@ public sealed class JobsTests
     }
 
     [Fact]
-    public async Task Enqueue_JobNotKeepingSucceededRuns_DeletesTheRun()
+    public async Task Enqueue_JobNotKeepingSucceededRuns_OnlyKeepsTheLastOneAndTheFailedOnes()
     {
         // Arrange
         using var context = await CreateContextAsync();
-        var key = NewKey();
-        string runId = null;
+        var firstId = await EnqueueTransientAsync(context, new TestJobParameters { Key = NewKey() });
+        var first = await WaitForRunAsync(context, firstId);
+        var failed = await WaitForRunAsync(context, await EnqueueTransientAsync(context, new TestJobParameters { Key = NewKey(), FailCount = 1 }));
 
         // Act
-        await context.UsingTenantScopeAsync(async scope =>
-        {
-            runId = (await scope.ServiceProvider.GetRequiredService<IJobManager>().EnqueueAsync(TestJob.TransientName, new TestJobParameters { Key = key })).RunId;
-        });
-
-        var stopwatch = Stopwatch.StartNew();
-        JobRun run;
-
-        while ((run = await GetRunAsync(context, runId)) is not null && stopwatch.Elapsed < TimeSpan.FromSeconds(60))
-        {
-            await Task.Delay(100, TestContext.Current.CancellationToken);
-        }
+        var lastId = await EnqueueTransientAsync(context, new TestJobParameters { Key = NewKey() });
+        var last = await WaitForRunAsync(context, lastId);
+        await WaitForDeletionAsync(context, firstId);
 
         // Assert
-        Assert.Null(run);
-        Assert.Equal(1, TestJob.GetState(key).Executions);
+        Assert.Equal(JobRunStatus.Succeeded, first.Status);
+        Assert.Equal(JobRunStatus.Failed, failed.Status);
+        Assert.Equal(JobRunStatus.Succeeded, last.Status);
+        Assert.NotNull(await GetRunAsync(context, failed.RunId));
+        Assert.NotNull(await GetRunAsync(context, lastId));
+    }
+
+    [Fact]
+    public async Task Enqueue_JobNotKeepingSucceededRunsWithASchedule_KeepsTheRunTheScheduleRefersTo()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var schedule = new JobSchedule { JobName = TestJob.TransientManualName, Cron = "0 3 * * *" };
+
+        await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<IJobScheduleManager>().SaveAsync(schedule));
+
+        var withoutScheduleId = await RunTransientAsync(scheduleId: null);
+        var occurrenceId = await RunTransientAsync(schedule.ScheduleId);
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var manager = scope.ServiceProvider.GetRequiredService<IJobScheduleManager>();
+            var saved = await manager.GetAsync(schedule.ScheduleId);
+
+            saved.LastRunId = occurrenceId;
+            await manager.SaveAsync(saved);
+        });
+
+        // Act: the schedule is run by hand, twice, which doesn't change the run of its last occurrence.
+        var firstManualId = await RunTransientAsync(schedule.ScheduleId);
+        var lastManualId = await RunTransientAsync(schedule.ScheduleId);
+        await WaitForDeletionAsync(context, firstManualId);
+
+        // Assert
+        Assert.NotNull(await GetRunAsync(context, withoutScheduleId));
+        Assert.NotNull(await GetRunAsync(context, occurrenceId));
+        Assert.NotNull(await GetRunAsync(context, lastManualId));
+
+        async Task<string> RunTransientAsync(string scheduleId)
+        {
+            var runId = await EnqueueTransientAsync(context, new TestJobParameters { Key = NewKey() }, TestJob.TransientManualName, request => request.ScheduleId = scheduleId);
+            var run = await WaitForRunAsync(context, runId);
+
+            Assert.True(run.Status == JobRunStatus.Succeeded, run.Error);
+
+            return runId;
+        }
     }
 
     [Fact]
@@ -1359,6 +1454,37 @@ public sealed class JobsTests
         });
 
         return runId;
+    }
+
+    // Queues a run of a job that doesn't keep its succeeded runs.
+    private static async Task<string> EnqueueTransientAsync(SiteContext context, TestJobParameters parameters, string jobName = TestJob.TransientName, Action<JobRequest> configure = null)
+    {
+        string runId = null;
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            runId = (await scope.ServiceProvider.GetRequiredService<IJobManager>().EnqueueAsync(jobName, parameters, configure)).RunId;
+        });
+
+        return runId;
+    }
+
+    // The previous runs are deleted once the end of the run is saved.
+    private static async Task WaitForDeletionAsync(SiteContext context, string runId)
+    {
+        var stopwatch = Stopwatch.StartNew();
+
+        while (stopwatch.Elapsed < TimeSpan.FromSeconds(60))
+        {
+            if (await GetRunAsync(context, runId) is null)
+            {
+                return;
+            }
+
+            await Task.Delay(100, TestContext.Current.CancellationToken);
+        }
+
+        throw new TimeoutException("The run wasn't deleted.");
     }
 
     // Saves a run without telling this server to execute it, as if another server had queued it.

@@ -26,6 +26,12 @@ public sealed class TestJobParameters
     public int FailingChildren { get; set; }
 
     /// <summary>
+    /// Gets or sets when the child runs are recorded as succeeded as soon as they are queued, without executing, such
+    /// as by a server whose clock is ahead.
+    /// </summary>
+    public DateTime? ChildrenEndUtc { get; set; }
+
+    /// <summary>
     /// Gets or sets the number of executions that fail once their child runs, which then wait to be canceled, are saved.
     /// </summary>
     public int FailAfterChildrenCount { get; set; }
@@ -133,6 +139,16 @@ public sealed class TestJob : IJob
                     Key = $"{parameters.Key}/{i}",
                     FailCount = i < parameters.FailingChildren ? 1 : 0,
                     WaitForCancellation = failsAfterChildren,
+                }, request =>
+                {
+                    if (parameters.ChildrenEndUtc is { } endUtc)
+                    {
+                        request.Alter = run =>
+                        {
+                            run.Status = JobRunStatus.Succeeded;
+                            run.CompletedUtc = endUtc;
+                        };
+                    }
                 });
             }
 
