@@ -12,8 +12,3 @@
         @T[run.Status.ToString()] · @await DisplayAsync(await New.TimeSpan(Utc: run.QueuedUtc))
     </a>
 }
-else
-{
-    @* The pipeline never ran, as the empty cell of its column tells. *@
-    <span class="admin-list-no-value text-body-secondary">&mdash;</span>
-}

@@ -373,6 +373,19 @@ View("IndexProfile_Statistics", indexProfile)
     .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Statistics:1");
 ```
 
+When a value needs other markup in a column, give each layout a shape of its own instead of checking the display
+type in a shared template. For example, a column has no label, as its header already names the value, and shows a
+dash for a missing value:
+
+```csharp
+View("IndexProfile_LastRun_SummaryAdmin", indexProfile)
+    .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:5"),
+View("IndexProfile_LastRun_SummaryAdminGrid", indexProfile)
+    .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "LastRun:5");
+```
+
+`List` renders `IndexProfile.LastRun.SummaryAdmin.cshtml`, and `Grid` renders `IndexProfile.LastRun.SummaryAdminGrid.cshtml`.
+
 Controllers query the items and supply the other shapes. They do not build the list or row shapes.
 An `AdminListContext<TModel>` carries a typed source collection and region shapes. Its generic argument
 selects the display model type, so no `ItemType` assignment is needed:
@@ -531,29 +544,6 @@ The actions sit beside the whole row, centred on it, and everything else is stac
 | `Actions`, `ActionsMenu` | Through `AdminListActions`, never a hand-written button group. |
 
 Items of the `ActionsMenu` zone are **bare** `<a>` or `<button>` elements with `.dropdown-item`. Wrapping them in `<li>` breaks the row: the dropdown lives inside the `<li>` of the row in the `List` layout, and the HTML parser hoists a nested `<li>` out of it, taking the rest of the row with it.
-
-The `List` and `Grid` layouts render the values of a row with the same templates. Mark what only one of them shows with a class, instead of checking the display type in the template:
-
-| Class | Use it for | Hidden in |
-| ----- | ---------- | --------- |
-| `admin-list-label` | The name of a value, e.g. **Last run**, which the header of its column already tells. | `Grid` |
-| `admin-list-no-value` | What stands for a missing value, e.g. a dash, so that its column isn't left empty. | `List` |
-
-```cshtml
-@if (Model.Value.LastRunUtc is { } lastRunUtc)
-{
-    <span class="badge ta-badge fw-normal">
-        <span class="fw-bold admin-list-label">@T["Last run"]</span>
-        @await DisplayAsync(await New.TimeSpan(Utc: lastRunUtc))
-    </span>
-}
-else
-{
-    <span class="admin-list-no-value text-muted">&mdash;</span>
-}
-```
-
-To leave a whole shape out of a layout, don't give it a location for its display type.
 
 ### Sortable lists
 

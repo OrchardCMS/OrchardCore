@@ -363,8 +363,18 @@ msgctxt "OrchardCore.Jobs.Views.JobEntry.LastRun.SummaryAdmin"
 msgid "Never"
 msgstr ""
 
+#: Views/JobEntry.LastRun.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobEntry.LastRun.SummaryAdminGrid"
+msgid "Never"
+msgstr ""
+
 #: Views/JobEntry.Schedule.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobEntry.Schedule.SummaryAdmin"
+msgid "Disabled"
+msgstr ""
+
+#: Views/JobEntry.Schedule.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobEntry.Schedule.SummaryAdminGrid"
 msgid "Disabled"
 msgstr ""
 
@@ -608,6 +618,11 @@ msgctxt "OrchardCore.Jobs.Views.JobRun.Duration.SummaryAdmin"
 msgid "How long the last attempt of the run took"
 msgstr ""
 
+#: Views/JobRun.Duration.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobRun.Duration.SummaryAdminGrid"
+msgid "How long the last attempt of the run took"
+msgstr ""
+
 #: Views/JobRun/Index.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobRun.Index"
 msgid "<strong>Nothing here!</strong> There are no runs for the moment."
@@ -663,6 +678,11 @@ msgctxt "OrchardCore.Jobs.Views.JobRun.Node.SummaryAdmin"
 msgid "The server that executes the run, or executed its last attempt"
 msgstr ""
 
+#: Views/JobRun.Node.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobRun.Node.SummaryAdminGrid"
+msgid "The server that executes the run, or executed its last attempt"
+msgstr ""
+
 #: Views/JobRun.Started.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobRun.Started.SummaryAdmin"
 msgid "Due"
@@ -676,6 +696,11 @@ msgstr ""
 #: Views/JobRun.Started.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobRun.Started.SummaryAdmin"
 msgid "Started"
+msgstr ""
+
+#: Views/JobRun.Started.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobRun.Started.SummaryAdminGrid"
+msgid "Due"
 msgstr ""
 
 #. Format arguments: {0}: Model.Run.Attempt; {1}: Model.Run.MaxAttempts
@@ -874,7 +899,32 @@ msgstr ""
 
 #: Views/JobSchedule.Job.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.Job.SummaryAdmin"
+msgid "The job is not available, such as when its feature is disabled. The schedule doesn't queue runs."
+msgstr ""
+
+#: Views/JobSchedule.Job.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobSchedule.Job.SummaryAdmin"
 msgid "The job the schedule runs"
+msgstr ""
+
+#: Views/JobSchedule.Job.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobSchedule.Job.SummaryAdmin"
+msgid "Unavailable"
+msgstr ""
+
+#: Views/JobSchedule.Job.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobSchedule.Job.SummaryAdminGrid"
+msgid "The job is not available, such as when its feature is disabled. The schedule doesn't queue runs."
+msgstr ""
+
+#: Views/JobSchedule.Job.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobSchedule.Job.SummaryAdminGrid"
+msgid "The job the schedule runs"
+msgstr ""
+
+#: Views/JobSchedule.Job.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobSchedule.Job.SummaryAdminGrid"
+msgid "Unavailable"
 msgstr ""
 
 #: Views/JobSchedule.LastRun.SummaryAdmin.cshtml
@@ -884,6 +934,11 @@ msgstr ""
 
 #: Views/JobSchedule.LastRun.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.LastRun.SummaryAdmin"
+msgid "Never"
+msgstr ""
+
+#: Views/JobSchedule.LastRun.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobSchedule.LastRun.SummaryAdminGrid"
 msgid "Never"
 msgstr ""
 
@@ -897,14 +952,9 @@ msgctxt "OrchardCore.Jobs.Views.JobSchedule.NextRun.SummaryAdmin"
 msgid "When the schedule queues its next run"
 msgstr ""
 
-#: Views/JobSchedule.Unavailable.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Unavailable.SummaryAdmin"
-msgid "The job is not available, such as when its feature is disabled. The schedule doesn't queue runs."
-msgstr ""
-
-#: Views/JobSchedule.Unavailable.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Unavailable.SummaryAdmin"
-msgid "Unavailable"
+#: Views/JobSchedule.NextRun.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobSchedule.NextRun.SummaryAdminGrid"
+msgid "When the schedule queues its next run"
 msgstr ""
 
 #: Views/JobScheduleJob.Edit.cshtml

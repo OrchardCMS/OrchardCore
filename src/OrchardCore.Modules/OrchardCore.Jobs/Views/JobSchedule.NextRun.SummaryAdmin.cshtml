@@ -4,11 +4,7 @@
 {
     <span class="badge ta-badge fw-normal" title="@T["When the schedule queues its next run"]">
         <i class="fa-solid fa-forward" aria-hidden="true"></i>
-        <span class="fw-bold admin-list-label">@T["Next run"]</span>
+        <span class="fw-bold">@T["Next run"]</span>
         @await DisplayAsync(await New.DateTime(Utc: next, Format: "g"))
     </span>
-}
-else
-{
-    <span class="admin-list-no-value text-muted">&mdash;</span>
 }

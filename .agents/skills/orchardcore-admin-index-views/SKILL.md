@@ -85,6 +85,9 @@ public override Task<IDisplayResult> DisplayAsync(IndexProfile profile, BuildDis
   one, unless the zone name is also a column name (e.g. `Actions`).
 - Display types do not inherit placement: a shape placed only for `SummaryAdmin`, by a driver or by
   `placement.json`, does not appear in the grid. A grid-only shape declares only a `SummaryAdminGrid` location.
+- Never check the display type in a template. When a value needs other markup in its column, e.g. no label, as the
+  header names it, or a dash for a missing value, declare two shapes, each with one location and its own template:
+  `YourModel_LastRun_SummaryAdmin` for `SummaryAdmin` and `YourModel_LastRun_SummaryAdminGrid` for `SummaryAdminGrid`.
 - `placement.json` rules filtered by `"displayType": "SummaryAdminGrid"` move a shape to another column zone
   (`Source:10`), hide it (`-`), change its template or add wrappers and alternates.
 - Do not use editor `|Column` groupings for cells.
@@ -117,11 +120,6 @@ same structure, so the lists look alike:
 | `Tags`, `Meta` | `<span class="badge ta-badge fw-normal">` per fact, leading icon, `title` tooltip | Plain text or a `<span class="hint">` |
 | `Description` | `<div class="admin-list-secondary">`, its own line under the title | A second full-width row running under the actions |
 | `Actions`, `ActionsMenu` | Through `AdminListActions` (`CreateAdminListActionsAsync`), so the Buttons/Menu setting applies | A hand-written button group, or `ActionsMenu` items wrapped in `<li>` |
-
-Both layouts share the templates of the values, so never check the display type in a view. Mark what only one layout
-shows: `admin-list-label` on the name of a value (`<span class="fw-bold admin-list-label">@T["Last run"]</span>`),
-hidden in the grid, whose header already names it, and `admin-list-no-value` on the dash of a missing value, hidden
-in the list. To leave a whole shape out of a layout, don't give it a location for its display type.
 
 ### 3. Supply the items from the controller
 

@@ -475,6 +475,11 @@ msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.LastRun.SummaryAd
 msgid "never"
 msgstr ""
 
+#: Views/BackgroundTaskEntry.LastRun.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.LastRun.SummaryAdminGrid"
+msgid "never"
+msgstr ""
+
 #: Views/BackgroundTaskEntry.NextRun.SummaryAdmin.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.NextRun.SummaryAdmin"
 msgid "Next run"
@@ -492,6 +497,21 @@ msgstr ""
 
 #: Views/BackgroundTaskEntry.NextRun.SummaryAdmin.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.NextRun.SummaryAdmin"
+msgid "not scheduled"
+msgstr ""
+
+#: Views/BackgroundTaskEntry.NextRun.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.NextRun.SummaryAdminGrid"
+msgid "due"
+msgstr ""
+
+#: Views/BackgroundTaskEntry.NextRun.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.NextRun.SummaryAdminGrid"
+msgid "never"
+msgstr ""
+
+#: Views/BackgroundTaskEntry.NextRun.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.NextRun.SummaryAdminGrid"
 msgid "not scheduled"
 msgstr ""
 
