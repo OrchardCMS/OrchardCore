@@ -725,6 +725,11 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationFlows.Edit"
+msgid "Low security. Avoid using this flow except when required for backward compatibility. Prefer the Authorization Code Flow for improved security."
+msgstr ""
+
+#: Views/CreateOpenIdApplicationFlows.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationFlows.Edit"
 msgid "Recommended parameters:"
 msgstr ""
 
@@ -955,6 +960,11 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationFlows.Edit"
 msgid "Click <a href=\"{0}\" target=\"_blank\">here</a> for more information about the Refresh Token Flow."
+msgstr ""
+
+#: Views/EditOpenIdApplicationFlows.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationFlows.Edit"
+msgid "Low security. Avoid using this flow except when required for backward compatibility. Prefer the Authorization Code Flow for improved security."
 msgstr ""
 
 #: Views/EditOpenIdApplicationFlows.Edit.cshtml
