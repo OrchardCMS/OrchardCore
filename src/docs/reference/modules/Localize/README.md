@@ -797,7 +797,19 @@ Use them sparingly, only where translators could not otherwise understand a mess
 
 In C# and Razor, name a format argument with the `Arg(name, value)` helper, which returns its value unchanged. It is a static method of `OrchardCore.Localization.LocalizationMetadata`, provided by `OrchardCore.Abstractions`, and of the Orchard Core Razor base page, so views can call it directly. Pass a note with the `note` parameter of the `Plural` extensions, or call `Note(note)` on the localizer, which returns the same localizer, for the indexer and the other methods:
 
-```csharp
+In Liquid, the `t` filter accepts named arguments, which are passed as format arguments in their order and whose names describe their placeholders, and a `note` argument, which is not a format argument:
+
+:::code-group
+
+```liquid title="Liquid"
+{{ "in {0} years" | t: years: time.years, note: "Relative date shown for future dates." }}
+```
+
+```razor title="Razor"
+<p>@T.Note("Greeting shown on the dashboard.")["Hello {0}", Arg("user name", user.Name)]</p>
+```
+
+```csharp title="C#"
 using static OrchardCore.Localization.LocalizationMetadata;
 
 return H.Plural(
@@ -809,17 +821,9 @@ return H.Plural(
 return S.Note("Greeting shown on the dashboard.")["Hello {0}", Arg("user name", user.Name)];
 ```
 
-```razor
-<p>@T.Note("Greeting shown on the dashboard.")["Hello {0}", Arg("user name", user.Name)]</p>
-```
+:::
 
-In Liquid, the `t` filter accepts named arguments, which are passed as format arguments in their order and whose names describe their placeholders, and a `note` argument, which is not a format argument:
-
-```liquid
-{{ "in {0} years" | t: years: time.years, note: "Relative date shown for future dates." }}
-```
-
-Both examples produce the same template entry, besides its context:
+The Liquid example and the first C# one produce the same template entry, besides its context:
 
 ```text
 #. Relative date shown for future dates.

@@ -760,21 +760,15 @@ The `Zone__Content` alternate is for the Layout zone called "Content", which (de
 | `Model.Parent`   | A zone shape that's the parent of the current zone. For root-level zones this will be the Layout shape.                                                                                                                                   |
 | `Model.ZoneName` | The `string` name of the zone, e.g. "Footer" and "Content".                                                                                                                                                                               |
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% for shape in Model.Items %}
     {{ shape | shape_render }}
 {% endfor %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```csharp
+```razor title="Razor"
 @foreach (var shape in Model)
 {
     @await DisplayAsync(shape);
@@ -782,8 +776,6 @@ The `Zone__Content` alternate is for the Layout zone called "Content", which (de
 ```
 
 :::
-
-::::
 
 ## User templates
 
@@ -865,22 +857,16 @@ This morphing behavior allows you to customize the icon and text independently b
 
 ##### `UserDisplayName.SummaryAdmin.cshtml` / `UserDisplayName.SummaryAdmin.liquid` {#userdisplaynamesummaryadmincshtml-userdisplaynamesummaryadminliquid}
 
-::::tabs
+:::code-group
 
-:::tab[Razor]
-
-```cshtml
+```razor title="Razor"
 <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@Model.Title">
     @await DisplayAsAsync(Model, "UserDisplayNameIcon")
     @await DisplayAsAsync(Model, "UserDisplayNameText")
 </span>
 ```
 
-:::
-
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="{{ Model.Title }}">
     {{ "UserDisplayNameIcon" | shape_new | shape_render }}
     {{ "UserDisplayNameText" | shape_new | shape_render }}
@@ -889,75 +875,49 @@ This morphing behavior allows you to customize the icon and text independently b
 
 :::
 
-::::
-
 ##### `UserDisplayNameIcon.cshtml` / `UserDisplayNameIcon.liquid` {#userdisplaynameiconcshtml-userdisplaynameiconliquid}
 
-::::tabs
+:::code-group
 
-:::tab[Razor]
+```razor title="Razor"
+<i class="fa-solid fa-user text-secondary" aria-hidden="true"></i>
+```
 
-```cshtml
+```liquid title="Liquid"
 <i class="fa-solid fa-user text-secondary" aria-hidden="true"></i>
 ```
 
 :::
-
-:::tab[Liquid]
-
-```liquid
-<i class="fa-solid fa-user text-secondary" aria-hidden="true"></i>
-```
-
-:::
-
-::::
 
 ##### `UserDisplayNameText.cshtml` / `UserDisplayNameText.liquid` {#userdisplaynametextcshtml-userdisplaynametextliquid}
 
-::::tabs
+:::code-group
 
-:::tab[Razor]
-
-```cshtml
+```razor title="Razor"
 @Model.UserName
 ```
 
-:::
-
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {{ Model.UserName }}
 ```
 
 :::
 
-::::
-
 ##### `UserDisplayName.cshtml` / `UserDisplayName.liquid` (base template) {#userdisplaynamecshtml-userdisplaynameliquid-base-template}
 
-::::tabs
+:::code-group
 
-:::tab[Razor]
-
-```cshtml
+```razor title="Razor"
 @await DisplayAsAsync(Model, "UserDisplayNameIcon")
 @await DisplayAsAsync(Model, "UserDisplayNameText")
 ```
 
-:::
-
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {{ "UserDisplayNameIcon" | shape_new | shape_render }}
 {{ "UserDisplayNameText" | shape_new | shape_render }}
 ```
 
 :::
-
-::::
 
 #### Available shape properties
 
@@ -980,25 +940,17 @@ The shape uses a dynamic `IShape` type, not a strongly-typed model. Additional p
 
 Create `UserDisplayNameIcon.cshtml` or `UserDisplayNameIcon.liquid` in your theme to customize the icon:
 
-::::tabs
+:::code-group
 
-:::tab[Razor]
+```razor title="Razor"
+<i class="fa-solid fa-user-circle text-primary" aria-hidden="true"></i>
+```
 
-```cshtml
+```liquid title="Liquid"
 <i class="fa-solid fa-user-circle text-primary" aria-hidden="true"></i>
 ```
 
 :::
-
-:::tab[Liquid]
-
-```liquid
-<i class="fa-solid fa-user-circle text-primary" aria-hidden="true"></i>
-```
-
-:::
-
-::::
 
 ##### Loading user object to access custom properties
 
@@ -1066,11 +1018,9 @@ Use the `users_by_name` filter to load the user:
 
 Create `UserDisplayNameText.cshtml` or `UserDisplayNameText.liquid` to display a full name:
 
-::::tabs
+:::code-group
 
-:::tab[Razor]
-
-```cshtml
+```razor title="Razor"
 @using Microsoft.AspNetCore.Identity
 @using OrchardCore.Users
 @using OrchardCore.Users.Models
@@ -1097,11 +1047,7 @@ Create `UserDisplayNameText.cshtml` or `UserDisplayNameText.liquid` to display a
 @displayName
 ```
 
-:::
-
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% assign user = Model.UserName | users_by_name %}
 {% assign display_name = Model.UserName %}
 
@@ -1120,8 +1066,6 @@ Create `UserDisplayNameText.cshtml` or `UserDisplayNameText.liquid` to display a
 ```
 
 :::
-
-::::
 
 ##### Per-user template override
 

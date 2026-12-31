@@ -87,11 +87,9 @@ The `Menu` shape is used to render a Menu.
 
 #### Menu example
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 <nav>
     <ul class="nav navbar-nav {{ Model.Classes | join: " " }}">
         {% for item in Model.Items %}
@@ -101,11 +99,7 @@ The `Menu` shape is used to render a Menu.
 </nav>
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @{
     TagBuilder tag = Tag(Model, "ul");
     tag.AddCssClass("nav navbar-nav");
@@ -120,8 +114,6 @@ The `Menu` shape is used to render a Menu.
 ```
 
 :::
-
-::::
 
 ### `MenuItem`
 
@@ -149,11 +141,9 @@ The `MenuItem` shape is used to render a menu item.
 
 #### MenuItem example
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 <li class="nav-item{% if Model.HasItems %} dropdown{% endif %}">
     {% shape_clear_alternates Model %}
     {% shape_type Model "MenuItemLink" %}
@@ -168,11 +158,7 @@ The `MenuItem` shape is used to render a menu item.
 </li>
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @{
     TagBuilder tag = Tag(Model, "li");
 
@@ -207,8 +193,6 @@ The `MenuItem` shape is used to render a menu item.
 
 :::
 
-::::
-
 ### `MenuItemLink`
 
 The `MenuItemLink` shape is used to render a menu item link.
@@ -237,11 +221,9 @@ available on the `MenuItem` shape are still available.
 
 #### `MenuItemLink` example
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% assign link = Model.ContentItem.Content.LinkMenuItemPart %}
 
 {% if Model.HasItems %}
@@ -251,11 +233,7 @@ available on the `MenuItem` shape are still available.
 {% endif %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @using OrchardCore.ContentManagement
 
 @{
@@ -274,8 +252,6 @@ else
 ```
 
 :::
-
-::::
 
 ## Editing menu items
 
@@ -303,11 +279,9 @@ function activateLinks(options,cb)
 
 ### `activateLinks` usage in `Layout` file
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 ...
 {% script at:"Foot", src:"~/OrchardCore.Menu/Scripts/activate-links.min.js", debug_src:"~/OrchardCore.Menu/Scripts/activate-links.js" %}
 ...
@@ -324,11 +298,7 @@ function activateLinks(options,cb)
 ...
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 ...
 <script at="Foot" asp-src="~/OrchardCore.Menu/Scripts/activate-links.min.js" debug-src="~/OrchardCore.Menu/Scripts/activate-links.js"></script>
 ...
@@ -346,8 +316,6 @@ function activateLinks(options,cb)
 ```
 
 :::
-
-::::
 
 ## CREDITS
 

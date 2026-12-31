@@ -581,36 +581,24 @@ You can create a media profile from the **Media → Profiles** menu.
 
 When specifying a media profile with either the Liquid, Razor helper, or tag helper, you provide the profile name and any additional commands which you want to apply to the media item.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% resize_url profile: 'medium' %}
 {% resize_url profile: 'medium', mode: 'crop' %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @await Orchard.AssetProfileUrlAsync(Model.Paths[0], "medium");
 @await Orchard.AssetProfileUrlAsync(Model.Paths[0], "medium", resizeMode: ResizeMode.Crop);
 ```
 
-:::
-
-:::tab[Tag]
-
-```html
+```razor title="Razor"
 <img asset-src="Model.Paths[0]" img-profile="medium" />
 <img asset-src="Model.Paths[0]" img-profile="medium" img-resize-mode="Crop"/>
 ```
 
 :::
-
-::::
 
 ## Media text
 
@@ -636,26 +624,18 @@ When the setting is enabled the template must read and provide the value to the 
 
 The `Anchors[]` is a less well known property of a `MediaField` and can be accessed via the `GetAnchors()` extension, or directly.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% assign anchor = Model.ContentItem.Content.Blog.Image.Anchors.first %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 var anchors = @Model.Field.GetAnchors();
 var anchors = (Anchor[])Model.ContentItem.Content.Blog.Image.Anchors.ToObject<Anchor[]>();
 ```
 
 :::
-
-::::
 
 The `Anchors[]` is kept in sync with the `Paths[]` array and the index for a given path represents the index of a `Anchor` value.
 

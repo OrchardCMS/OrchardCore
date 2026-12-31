@@ -64,25 +64,17 @@ The zones that are listed can be set in the **Design → Settings → Zones** ad
 
 You must have declared the corresponding zones as sections in your theme:
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% render_section "Header", required: false %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @await RenderSectionAsync("Header", required: false)
 ```
 
 :::
-
-::::
 
 ## Videos
 

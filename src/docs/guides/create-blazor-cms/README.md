@@ -183,11 +183,9 @@ Now, your project explorer should look like the image below.
 - Add New Item -> Stylesheet -> `App.razor.css`
 - Update `App.razor`, `App.razor.css`, and `_Imports.razor` with the following code.
 
-::::tabs
+:::code-group
 
-:::tab[App.razor]
-
-```razor
+```razor title="App.razor"
     <!DOCTYPE html>
     <html lang="en">
 
@@ -207,11 +205,7 @@ Now, your project explorer should look like the image below.
     </html>
 ```
 
-:::
-
-:::tab[App.razor.css]
-
-```css
+```css title="App.razor.css"
     html, body {
         font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     }
@@ -265,11 +259,7 @@ Now, your project explorer should look like the image below.
     }
 ```
 
-:::
-
-:::tab[_Imports.razor]
-
-```csharp
+```razor title="_Imports.razor"
     @using System.Net.Http
     @using System.Net.Http.Json
     @using Microsoft.AspNetCore.Components.Forms
@@ -283,15 +273,11 @@ Now, your project explorer should look like the image below.
 
 :::
 
-::::
-
 - Now create a Layout for our Blazor application in `OCBlazorLib`. Create a folder `Layout` and add new files `MainLayout.razor` and `MainLayout.razor.css` with the following content.
 
-::::tabs
+:::code-group
 
-:::tab[MainLayout.razor]
-
-```razor
+```razor title="MainLayout.razor"
     @inherits LayoutComponentBase
 
     <div class="page">
@@ -317,11 +303,7 @@ Now, your project explorer should look like the image below.
     </div>
 ```
 
-:::
-
-:::tab[MainLayout.razor.css]
-
-```css
+```css title="MainLayout.razor.css"
     .page {
         position: relative;
         display: flex;
@@ -422,15 +404,11 @@ Now, your project explorer should look like the image below.
 
 :::
 
-::::
-
 - Let's create the navigation component. Add new files `NavMenu.razor` and `NavMenu.razor.css` in the `Layout` folder and add the following code.
 
-::::tabs
+:::code-group
 
-:::tab[NavMenu.razor]
-
-```razor
+```razor title="NavMenu.razor"
     <div class="top-row ps-3 navbar navbar-dark">
         <div class="container-fluid">
             <a class="navbar-brand" href="">BlazorCMS</a>
@@ -451,11 +429,7 @@ Now, your project explorer should look like the image below.
     </div>
 ```
 
-:::
-
-:::tab[NavMenu.razor.css]
-
-```css
+```css title="NavMenu.razor.css"
     .navbar-toggler {
         appearance: none;
         cursor: pointer;
@@ -566,8 +540,6 @@ Now, your project explorer should look like the image below.
 
 :::
 
-::::
-
 - Now, let's create a router. Select `OCBlazorLib` project, add a new Item -> Razor component -> `Routes.razor` at same level as `App.razor` and add following code.
 
 ```razor
@@ -584,11 +556,9 @@ Our blazor application's basic structure is finished. Now we are ready to create
 - Let's create new folder `Pages` and add a home page. To add home page, Add New Item -> Razor Component -> `Home.razor`
 - Also create Content Page `Content.razor`. Replace the page content with following code:
 
-::::tabs
+:::code-group
 
-:::tab[Home.razor]
-
-```razor
+```razor title="Home.razor"
     @page "/"
 
     <PageTitle>Home</PageTitle>
@@ -598,11 +568,7 @@ Our blazor application's basic structure is finished. Now we are ready to create
     Welcome to your new Blazor CMS app.
 ```
 
-:::
-
-:::tab[Content.razor]
-
-```razor
+```razor title="Content.razor"
     @page "/content"
     <h3>Content</h3>
 
@@ -621,8 +587,6 @@ Our blazor application's basic structure is finished. Now we are ready to create
 ```
 
 :::
-
-::::
 
 - Next, let's add a link to our `/content` page in `NavMenu.razor`. Use the following code to add a new NavLink in `NavMenu.razor` to our content page below `Home` link.
 
@@ -775,11 +739,9 @@ A solution is to replace `@page "/"` with `@page "/home"` in our `home.razor` fi
 
 :::
 
-::::tabs
+:::code-group
 
-:::tab[Home.razor]
-
-```razor
+```razor title="Home.razor"
      @page "/home"
 
      <PageTitle>Home</PageTitle>
@@ -789,11 +751,7 @@ A solution is to replace `@page "/"` with `@page "/home"` in our `home.razor` fi
      Welcome to your new Blazor CMS app.
 ```
 
-:::
-
-:::tab[NavMenu.razor]
-
-```razor
+```razor title="NavMenu.razor"
     <div class="top-row ps-3 navbar navbar-dark">
         <div class="container-fluid">
             <a class="navbar-brand" href="">BlazorCMS</a>
@@ -820,8 +778,6 @@ A solution is to replace `@page "/"` with `@page "/home"` in our `home.razor` fi
 ```
 
 :::
-
-::::
 
 ## Enable the tenant feature.
 

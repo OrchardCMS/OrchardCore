@@ -144,26 +144,18 @@ The page sizes are passed as `PageSizes` rather than `Items`: every shape alread
 
 In order to block search engines from crawling all your pagers links, it is possible to override the Pager anchors "rel" attributes with "no-follow". To achieve this, you can simply do this:
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% shape_pager Model.Pager attributes: "{\"rel\": \"no-follow\"}" %}
 ```
 
-:::
-
-:::tab[C#]
-
-```html
-Model.Pager.Attributes["rel"] = "no-follow;
+```razor title="Razor"
+@{ Model.Pager.Attributes["rel"] = "no-follow"; }
 @await DisplayAsync(Model.Pager)
 ```
 
 :::
-
-::::
 
 ## Breadcrumbs
 
@@ -537,11 +529,9 @@ At this time, the Admin Menu is the only navigation with code dynamically adding
 
 ## Pager code examples
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% assign previousText = "← Newer Posts" | t %}
 {% assign nextText = "Older Posts →" | t %}
 {% assign previousClass = "previous" | t %}
@@ -554,11 +544,7 @@ At this time, the Admin Menu is the only navigation with code dynamically adding
 {{ Model.Pager | shape_render }}
 ```
 
-:::
-
-:::tab[C#]
-
-```html
+```csharp title="C#"
 public async Task<IActionResult> List(MyViewModel viewModel, PagerParameters pagerParameters)
 {
     var siteSettings = await _siteService.GetSiteSettingsAsync();
@@ -583,8 +569,6 @@ public async Task<IActionResult> List(MyViewModel viewModel, PagerParameters pag
 ```
 
 :::
-
-::::
 
 ## Video
 

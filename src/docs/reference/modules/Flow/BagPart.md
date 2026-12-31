@@ -60,22 +60,16 @@ When the blocks editor is enabled for a BagPart, additional settings become avai
 
 When templating in a decoupled manner the content items are accessed directly through the name of the BagPart.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% for service in Model.ContentItem.Content.Services.ContentItems %}
     <h4 class="service-heading">{{ service.DisplayText }}</h4>
     <p class="text-muted">{{ service.HtmlBodyPart.Html | raw }}</p>
 {% endfor %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @foreach (var item in Model.ContentItem.Content.Services.ContentItems)
 {
     <h4 class="service-heading">@item.DisplayText</h4>
@@ -84,8 +78,6 @@ When templating in a decoupled manner the content items are accessed directly th
 ```
 
 :::
-
-::::
 
 In this example Services is a Named BagPart.
 
@@ -97,11 +89,9 @@ the display shapes for the content items, then the `shape_render` filter is used
 When templating with Razor the `IContentItemDisplayManager` is used on the contained items to call `BuildDisplayAsync`
 to build the display shapes for the content items, then `DisplayAsync` is used to render these shapes.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 <section class="flow">
     {% for item in Model.ContentItems %}
         {{ item | shape_build_display: "Detail" | shape_render }}
@@ -109,11 +99,7 @@ to build the display shapes for the content items, then `DisplayAsync` is used t
 </section>
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @using OrchardCore.Flows.ViewModels
 
 @model BagPartViewModel
@@ -130,8 +116,6 @@ to build the display shapes for the content items, then `DisplayAsync` is used t
 ```
 
 :::
-
-::::
 
 ## Template alternates
 

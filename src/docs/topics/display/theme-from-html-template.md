@@ -103,11 +103,9 @@ Take the template's main HTML page (usually `index.html`), copy it to `Views/Lay
 
 A typical result looks like this:
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 <!DOCTYPE html>
 <html lang="{{ Culture.Name }}">
 <head>
@@ -143,11 +141,7 @@ A typical result looks like this:
 </html>
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <!DOCTYPE html>
 <html lang="@Orchard.CultureName()">
 <head>
@@ -184,8 +178,6 @@ A typical result looks like this:
 ```
 
 :::
-
-::::
 
 Some notable replacements:
 
@@ -224,22 +216,16 @@ For Razor, use the same file names with the `.cshtml` extension (e.g. `Content-B
 
 Copy the corresponding markup from the HTML template into these files, then replace the sample text and images with the content item's fields and parts:
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 <article>
     <h1>{{ Model.ContentItem.DisplayText }}</h1>
     {{ Model.Content.HtmlBodyPart | shape_render }}
 </article>
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <article>
     <h1>@Model.ContentItem.DisplayText</h1>
     @await DisplayAsync(Model.Content.HtmlBodyPart)
@@ -247,8 +233,6 @@ Copy the corresponding markup from the HTML template into these files, then repl
 ```
 
 :::
-
-::::
 
 Use the [placement](../../reference/modules/Placement/README.md) file (`placement.json`) to control which shapes are rendered, in which order, and to hide the ones the design doesn't need.
 

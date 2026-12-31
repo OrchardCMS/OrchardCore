@@ -53,25 +53,17 @@ The ReCaptcha API uses the data-callback attribute to return the token generated
 
 Display for a reCaptcha challenge if the service is configured.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% shape "ReCaptcha", language: "en-US" %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <shape type="ReCaptcha" language="en-US" />
 ```
 
 :::
-
-::::
 
 ## Recipe configuration
 

@@ -13,7 +13,15 @@ without changing the module.
 
 In a Razor shape template, `New` creates shapes and `DisplayAsync` renders them:
 
-```cshtml
+:::code-group
+
+```liquid title="Liquid"
+{% assign car = "Car" | shape_new %}
+{% shape_add_properties car Brand: "Toyota", Color: "Blue" %}
+{{ car | shape_render }}
+```
+
+```razor title="Razor"
 @{
     dynamic car = await New.Car(Brand: "Toyota", Color: "Blue");
 }
@@ -21,7 +29,9 @@ In a Razor shape template, `New` creates shapes and `DisplayAsync` renders them:
 @await DisplayAsync(car)
 ```
 
-`New.Car(...)` creates a shape whose type is `Car` and whose properties include
+:::
+
+In Razor, `New.Car(...)` creates a shape whose type is `Car` and whose properties include
 `Brand` and `Color`. Orchard Core looks for a binding for that shape type. The
 simplest binding is a Razor file named `Views/Car.cshtml`:
 
@@ -29,14 +39,8 @@ simplest binding is a Razor file named `Views/Car.cshtml`:
 <div>A @Model.Color @Model.Brand car.</div>
 ```
 
-The same operation in Liquid uses `shape_new`, `shape_add_properties`, and
-`shape_render`:
-
-```liquid
-{% assign car = "Car" | shape_new %}
-{% shape_add_properties car Brand: "Toyota", Color: "Blue" %}
-{{ car | shape_render }}
-```
+Liquid does the same with `shape_new`, `shape_add_properties`, and
+`shape_render`.
 
 From a service, inject `IShapeFactory` and `IDisplayHelper`:
 

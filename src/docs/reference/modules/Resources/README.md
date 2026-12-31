@@ -366,144 +366,96 @@ From your module, in the `_ViewImports.cshtml` or your view, add `@addTagHelper 
 
 This example registers the script named `bootstrap` and all its dependencies (jquery).
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% script name:"bootstrap" %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <script asp-name="bootstrap"></script>
 ```
 
 :::
 
-::::
-
 And for a stylesheet:
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% style name:"bootstrap" %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <style asp-name="bootstrap"></style>
 ```
 
 :::
 
-::::
-
 ##### Force the CDN
 
 You can force a resource to be used from its CDN. By default the behavior is defined by configuration.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% script name:"bootstrap", use_cdn:"true" %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <script asp-name="bootstrap" use-cdn="true"></script>
 ```
 
 :::
-
-::::
 
 ##### Use specific version
 
 This example will use the latest available version with a Major version of `3`, like `3.4.0`. If the version is not specified
 the latest one is always used.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% script name:"bootstrap", version:"4" %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <script asp-name="bootstrap" version="3"></script>
 ```
 
 :::
 
-::::
-
 ##### Append a version hash
 
 You can append a version hash that will be calculated, and calculation cached, and appended in the format ?v=eER9OO6zWGKaIq1RlNjImsrWN9y2oTgQKg2TrJnDUWk
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% script name:"bootstrap", append_version:"true" %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <script asp-name="bootstrap" asp-append-version="true"></script>
 ```
 
 :::
 
-::::
-
 ##### Specify location
 
 Specify a location the script should load using `at`, for example `Foot` to rendered wherever the `FootScript` helper is located or `Head` to render with the `HeadScript` [See Foot Resources](#foot-resources). If the location is not specified, or specified as `Inline`, the script will be inserted wherever it is placed (inline).
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% script name:"bootstrap", at:"Foot" %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <script asp-name="bootstrap" at="Foot"></script>
 ```
 
 :::
-
-::::
 
 Link and styles tag helpers always inject into the header section of the HTML document, unless the `at` location is set to `Inline`.
 
@@ -511,27 +463,19 @@ Link and styles tag helpers always inject into the header section of the HTML do
 
 You can declare a new resource directly from a view, and it will be injected only once even if the view is called multiple time.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% script name:"foo", src:"~/TheTheme/js/foo.min.js", debug_src:"~/TheTheme/js/foo.js", depends_on:"jQuery", version:"1.0" %}
 {% script name:"bar", src:"~/TheTheme/js/bar.min.js", debug_src:"~/TheTheme/js/bar.js", depends_on:"foo:1.0", version:"1.0" %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <script asp-name="foo" asp-src="~/TheTheme/js/foo.min.js?v=1.0" debug-src="~/TheTheme/js/foo.js?v=1.0" depends-on="jQuery" version="1.0"></script>
 <script asp-name="bar" asp-src="~/TheTheme/js/bar.min.js?v=1.0" debug-src="~/TheTheme/js/bar.js?v=1.0" depends-on="foo:1.0" version="1.0"></script>
 ```
 
 :::
-
-::::
 
 We define a script named `foo` with a dependency on `jQuery` with the version `1.0`.
 
@@ -547,27 +491,19 @@ When rendering the scripts the resource manager will order the output based on t
 
 You can also do the same for a stylesheet:
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% style name:"bar", src:"~/TheTheme/css/bar.min.css", debug_src:"~/TheTheme/css/bar.css", depends_on:"foo" %}
 {% style name:"foo", src:"~/TheTheme/css/foo.min.css", debug_src:"~/TheTheme/css/foo.css", depends_on:"bootstrap" %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <style asp-name="bar" asp-src="~/TheTheme/css/bar.min.css" debug-src="~/TheTheme/css/bar.css" depends-on="foo"></style>
 <style asp-name="foo" asp-src="~/TheTheme/css/foo.min.css" debug-src="~/TheTheme/css/foo.css" depends-on="bootstrap"></style>
 ```
 
 :::
-
-::::
 
 In this example define a style named `bar` with a dependency on the style named `foo`
 
@@ -589,21 +525,15 @@ You do not have to define a name for your script or style unless you want to ref
 
 The following example demonstrates how to inject a custom script in the footer section.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% scriptblock at: "Foot" %}
     document.write('<!-- some script -->');
 {% endscriptblock %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <script at="Foot">
     document.write('<!-- some script -->');
 </script>
@@ -611,33 +541,23 @@ The following example demonstrates how to inject a custom script in the footer s
 
 :::
 
-::::
-
 You can also inject a named custom script.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% scriptblock name: "Carousel", at: "Foot", depends_on:"jQuery" %}
     document.write('<!-- some script -->');
 {% endscriptblock %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <script asp-name="Carousel" at="Foot" depends-on="jQuery">
     document.write('<!-- some script -->');
 </script>
 ```
 
 :::
-
-::::
 
 Named script will only be injected once and can optionally specify dependencies.
 
@@ -646,11 +566,9 @@ Named script will only be injected once and can optionally specify dependencies.
 The following example demonstrates how to inject a custom style in the head section.
 The style block will be injected after all stylesheet resources.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% styleblock at: "Head" %}
     .my-class {
         /* some style */
@@ -658,11 +576,7 @@ The style block will be injected after all stylesheet resources.
 {% endstyleblock %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <style at="Head">
     .my-class {
         /* some style */
@@ -672,16 +586,12 @@ The style block will be injected after all stylesheet resources.
 
 :::
 
-::::
-
 You can also inject a named style block.
 The style block will only be injected once based on its name and can optionally specify dependencies.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% styleblock name: "my-style", depends_on:"the-theme" %}
     .my-class {
         /* some style */
@@ -689,11 +599,7 @@ The style block will only be injected once based on its name and can optionally 
 {% endstyleblock %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <style asp-name="my-style" depends-on="the-theme">
     .my-class {
         /* some style */
@@ -703,31 +609,21 @@ The style block will only be injected once based on its name and can optionally 
 
 :::
 
-::::
-
 #### Link tag
 
 A link tag is used to define the relationship between the current document and an external resource such as a favicon or stylesheet. For a stylesheet, however, use the [style helper](#register-a-named-script-or-stylesheet).
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% link rel:"icon", type:"image/png", sizes:"16x16", src:"~/MyTheme/favicon/favicon-16x16.png" %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <link asp-src="~/MyTheme/favicon/favicon-16x16.png" rel="icon" type="image/png" sizes="16x16" />
 ```
 
 :::
-
-::::
 
 Output
 
@@ -739,48 +635,32 @@ Output
 
 If you wish to use files contained in the media library when using the link tag helper, you can use the `AssetUrl` helper directly in razor but in liquid you will need to first assign the filter result to a variable like so to generate the correct URL:
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% assign image_url = 'favicon/favicon-16x16.png' | asset_url %}
 {% link rel:"icon", type:"image/png", sizes:"16x16", src:image_url %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <link asp-src=@Orchard.AssetUrl("favicon/favicon-16x16.png") rel="icon" type="image/png" sizes="16x16" />
 ```
 
 :::
 
-::::
-
 #### Meta tags
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% meta name:"description", content:"This is a website" %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <meta asp-name="description" content="This is a website" />
 ```
 
 :::
-
-::::
 
 These properties are available:
 

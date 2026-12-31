@@ -152,19 +152,19 @@ These are also rendered as shapes and have specific templates that can be custom
 
 The __Title__ part can be customized by creating a template for the `TitlePart` shape. See [`Title`](../Title/README.md)
 
-Changing how the title is rendered for every content items would mean creating one of these files:
+Changing how the title is rendered for every content items would mean creating one of these files, `TitlePart.liquid` or `TitlePart.cshtml`:
 
-#### TitlePart.cshtml
+:::code-group
 
-```html
+```liquid title="Liquid"
+<h1>{{ Model.Title }}</h1>
+```
+
+```razor title="Razor"
 <h1>@Model.Title</h1>
 ```
 
-#### TitlePart.liquid
-
-```liquid
-<h1>{{ Model.Title }}</h1>
-```
+:::
 
 Assuming only the title of __Portfolio__ content items should be customized, alternates can be used to create a specialized template. Content part shapes have alternates specific to their parent's content type, in this case `Portfolio__TitlePart`. see [Content type, display type, part type](../Templates/README.md#contenttype_displaytype__parttype)
 
@@ -182,19 +182,19 @@ The model accessible from this field is described here [Available fields](../Con
 
 This page explains that the __Text__ field contains a property `Text` that contains the value of the field.
 
-To create a link for this field we can create these templates:
+To create a link for this field we can create one of these templates, `Project-Url.liquid` or `Project-Url.cshtml`:
 
-#### `Project-Url.cshtml`
+:::code-group
 
-```razor
+```liquid title="Liquid"
+<a href="{{ Model.Text }}">External url</a>
+```
+
+```razor title="Razor"
 <a href="@Model.Text">External url</a>
 ```
 
-#### `Project-Url.liquid`
-
-```liquid
-<a href="{{ Model.Text }}">External url</a>
-```
+:::
 
 ### Display types
 
@@ -228,35 +228,11 @@ This is necessary, as multiple identical shape types can be added to content zon
 
 For the `Url` text field the differentiator is `Project-Url`. For the __Markdown__ part it is `MarkdownPart`.
 
-This lets us customize the __Content__ shape template for __Project__.
+This lets us customize the __Content__ shape template for __Project__, in `Content-Project.liquid` or `Content-Project.cshtml`.
 
-#### `Content-Project.cshtml`
+:::code-group
 
-```razor
-<article>
-    <header>
-        @await DisplayAsync(Model.Header.TitlePart)
-        @{ Model.Header.Remove("TitlePart") }
-
-        @await DisplayAsync(Model.Header)
-    </header>
-
-        @await DisplayAsync(Model.Content["Project-Url"])
-        @{ Model.Content.Remove("Project-Url") }
-
-        @await DisplayAsync(Model.Content.MarkdownPart)
-        @{ Model.Content.Remove("MarkdownPart") }
-
-        @await DisplayAsync(Model.Content)
-    <footer>
-        @await DisplayAsync(Model.Footer)
-    </footer>
-</article>
-```
-
-#### `Content-Project.liquid`
-
-```liquid
+```liquid title="Liquid"
 <article>
     <header>
         {{ Model.Header.TitlePart | shape_render }}
@@ -278,6 +254,30 @@ This lets us customize the __Content__ shape template for __Project__.
     </footer>
 </article>
 ```
+
+```razor title="Razor"
+<article>
+    <header>
+        @await DisplayAsync(Model.Header.TitlePart)
+        @{ Model.Header.Remove("TitlePart") }
+
+        @await DisplayAsync(Model.Header)
+    </header>
+
+        @await DisplayAsync(Model.Content["Project-Url"])
+        @{ Model.Content.Remove("Project-Url") }
+
+        @await DisplayAsync(Model.Content.MarkdownPart)
+        @{ Model.Content.Remove("MarkdownPart") }
+
+        @await DisplayAsync(Model.Content)
+    <footer>
+        @await DisplayAsync(Model.Footer)
+    </footer>
+</article>
+```
+
+:::
 
 Here the known shapes are extracted from their respective zones, then rendered explicitly.  
 Finally the rest of the shapes in each of the zones are rendered, in case more content fields or parts are added to the content type later on.  

@@ -52,25 +52,17 @@ Content with **Markdown**.
 
 ## Tabs
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {{ Model.ContentItem | display_text }}
 ```
 
-:::
-
-:::tab[Razor]
-
-```cshtml
+```razor title="Razor"
 @Model.ContentItem.DisplayText
 ```
 
 :::
-
-::::
 
 A tab can hold more than code. It needs one more colon outside for each level of blocks inside:
 

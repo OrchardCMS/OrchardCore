@@ -66,21 +66,23 @@ To customize this template
 
 This template will only render the `LiquidPart`, and will override the default widget template.
 
-You could also choose to render the widget sizing classes.
+You could also choose to render the widget sizing classes. A Razor template would be named `Widget-LiquidWidget.cshtml`.
 
-```liquid
+:::code-group
+
+```liquid title="Liquid"
 <article class="{{ Model.Classes | join: " " }}">
     {{ Model.Content.LiquidPart | shape_render }}
 </article>
 ```
 
-A Razor template would be named `Widget-LiquidWidget.cshtml`
-
-```html
+```razor title="Razor"
 <article class="@String.Join(" ", Model.Classes.ToArray())">
     @await DisplayAsync(Model.Content.LiquidPart)
 </article>
 ```
+
+:::
 
 ## Notes
 

@@ -213,47 +213,31 @@ Shortcodes are automatically rendered when using a `Shape` produced by a display
 - `MarkdownBodyPart`
 - `MarkdownField`
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {{ Model.Content.HtmlBodyPart | shape_render }}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @await DisplayAsync(Model.Content.HtmlBodyPart)
 ```
 
 :::
 
-::::
-
 Shortcodes can also be rendered via a liquid filter or html helper
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {{ Model.ContentItem.Content.RawHtml.Content.Html | shortcode | raw }}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @Html.Raw(await Orchard.ShortcodesToHtmlAsync((string)Model.ContentItem.Content.RawHtml.Content.Html))
 ```
 
 :::
-
-::::
 
 ## Videos
 

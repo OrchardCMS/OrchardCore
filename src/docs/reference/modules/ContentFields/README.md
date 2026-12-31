@@ -67,25 +67,17 @@ The `MediaField`'s `Attached` editor is documented in the [Media module](../Medi
 From a `Content` template, you can reference a field's value like this
 (if the content type is `Article` and has a Text Field named `MyField`):
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {{ Model.ContentItem.Content.Article.MyField.Text }}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 var fieldValue = Model.ContentItem.Content.Article.MyField.Text;
 ```
 
 :::
-
-::::
 
 From a field shape (see Shape Type in the table listing all the fields) you can also access properties specific to each view model.
 
@@ -189,22 +181,16 @@ This renders the display text of the content item followed by its culture code i
 
 #### ContentPicker field example
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% assign contentItems = Model.ContentItemIds | content_item_id %}
 {% for contentItem in contentItems %}
     {{ contentItem.DisplayText }}
 {% endfor %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @foreach (var contentItem in await Orchard.GetContentItemsByIdAsync(Model.ContentItemIds))
 {
     @contentItem.DisplayText
@@ -213,26 +199,18 @@ This renders the display text of the content item followed by its culture code i
 
 :::
 
-::::
-
 Or to render the referenced content item:
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% assign contentItems = Model.ContentItemIds | content_item_id %}
 {% for contentItem in contentItems %}
     {{ contentItem | shape_build_display: "Detail" | shape_render }}
 {% endfor %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @foreach (var contentItem in await Orchard.GetContentItemsByIdAsync(Model.ContentItemIds))
 {
     @await Orchard.DisplayAsync(contentItem, "Detail")
@@ -240,8 +218,6 @@ Or to render the referenced content item:
 ```
 
 :::
-
-::::
 
 ### `LinkField`
 
@@ -261,31 +237,19 @@ By default the http and https are the only URIs permitted. In order to use other
 
 :::
 
-#### Link field example 
+#### Link field example
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-:::
-
-::::
-
-```liquid
-<a href='{{Model.Url}}' Target={{Model.Target}}>{{Model.Text}}</a>
+```liquid title="Liquid"
+<a href="{{ Model.Url }}" target="{{ Model.Target }}">{{ Model.Text }}</a>
 ```
 
-::::tabs
-
-:::tab[Razor]
-
-:::
-
-::::
-
-```html
+```razor title="Razor"
 <a href="@Model.Url" target="@Model.Target">@Model.Text</a>
 ```
+
+:::
 
 ### `LocalizationSetContentPickerField`
 
@@ -297,22 +261,16 @@ per set based on the request culture, if no culture is specified.
 
 #### LocalizationSet ContentPicker field example
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% assign contentItems = Model.LocalizationSets | localization_set %}
 {% for contentItem in contentItems %}
     {{ contentItem.DisplayText }}
 {% endfor %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @model OrchardCore.ContentFields.ViewModels.DisplayLocalizationSetContentPickerFieldViewModel
 @using Microsoft.AspNetCore.Localization
 
@@ -334,8 +292,6 @@ foreach (var contentItem in contentItems)
 
 :::
 
-::::
-
 ### `UserPickerField`
 
 The User Picker field allows you to relate users to a content item.
@@ -347,22 +303,16 @@ When adding the field to a content type, use the settings to specify whether to
 
 #### UserPicker field example
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% assign users = Model.UserIds | users_by_id %}
 {% for user in users %}
     {{ user.UserName }} - {{ user.Email }}
 {% endfor %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @model OrchardCore.ContentFields.ViewModels.DisplayUserPickerFieldViewModel
 @using OrchardCore.Mvc.Utilities
 
@@ -393,8 +343,6 @@ When adding the field to a content type, use the settings to specify whether to
 ```
 
 :::
-
-::::
 
 #### Video
 

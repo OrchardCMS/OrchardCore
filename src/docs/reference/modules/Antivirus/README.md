@@ -23,9 +23,11 @@ The scanner is wired through Orchard Core's file event handling abstractions, so
 
 ### Configuration
 
-Configure the ClamAV connection in application configuration, under the `OrchardCore:Antivirus:ClamAV` section:
+Configure the ClamAV connection in application configuration, under the `OrchardCore:Antivirus:ClamAV` section, or with environment variables:
 
-```json
+:::code-group
+
+```json title="appsettings.json"
 {
   "OrchardCore": {
     "Antivirus": {
@@ -40,14 +42,14 @@ Configure the ClamAV connection in application configuration, under the `Orchard
 }
 ```
 
-The same settings can be provided with environment variables:
-
-```text
+```text title="Environment variables"
 OrchardCore__Antivirus__ClamAV__Host=localhost
 OrchardCore__Antivirus__ClamAV__Port=3310
 OrchardCore__Antivirus__ClamAV__ConnectTimeoutSeconds=5
 OrchardCore__Antivirus__ClamAV__TransferTimeoutSeconds=30
 ```
+
+:::
 
 ### Usage
 

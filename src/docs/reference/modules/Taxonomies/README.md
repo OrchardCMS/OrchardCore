@@ -34,47 +34,31 @@ It is a reusable shape which may also be called from a content item, similar to 
 
 You might invoke the `TermShape` from a content template to render a sidebar of associated taxonomy terms.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% shape "term", alias: "alias:Categories" %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <shape type="Term" alias="alias:Categories" />
 ```
 
 :::
 
-::::
-
 You can also specify a `TermContentItemId` to render a part of the term hierarchy.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% shape "term", TaxonomyContentItemId: "taxonomyContentItemId" TermContentItemId: "termContentItemId" %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <shape type="Term" TaxonomyContentItemId="taxonomyContentItemId" TermContentItemId="termContentItemId" />
 ```
 
 :::
-
-::::
 
 | Property                      | Description                                                                                        |
 |-------------------------------|----------------------------------------------------------------------------------------------------|
@@ -92,11 +76,9 @@ You can also specify a `TermContentItemId` to render a part of the term hierarch
 
 #### Term examples
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 <ul class="list-group list-group-flush {{ Model.Classes | join: " " }}">
     {% for item in Model.Items %}
         {% shape_add_classes item "list-group-item border-0 pb-0" %}
@@ -105,11 +87,7 @@ You can also specify a `TermContentItemId` to render a part of the term hierarch
 </ul>
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @model dynamic
 @if ((bool)Model.HasItems)
 {
@@ -129,8 +107,6 @@ else
 ```
 
 :::
-
-::::
 
 ### TermItem
 
@@ -166,11 +142,9 @@ When rendering a partial hierarchy of terms using the `TermContentItemId` proper
 
 #### TermItem example
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 <li class="list-group-item border-0 pb-0">
     {% shape_clear_alternates Model %}
     {% shape_type Model "TermContentItem" %}
@@ -186,11 +160,7 @@ When rendering a partial hierarchy of terms using the `TermContentItemId` proper
 </li>
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @model dynamic
 @{
     // Morphing the shape to keep Model untouched
@@ -212,8 +182,6 @@ When rendering a partial hierarchy of terms using the `TermContentItemId` proper
 ```
 
 :::
-
-::::
 
 ### TermContentItem
 
@@ -245,27 +213,19 @@ available on the `TermItem` shape are still available.
 
 #### TermContentItem example
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {{ Model.TermContentItem | shape_build_display: "Summary" | shape_render }}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @model dynamic
 
 @await Orchard.DisplayAsync(Model.TermContentItem as ContentItem, "Summary")
 ```
 
 :::
-
-::::
 
 ### TaxonomyField
 
@@ -412,11 +372,9 @@ When using the `Tags` mode the display text property of the tag is stored as wel
 
 You can access the `TagNames` property directly with the following accessor:
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% for tagName in Model.ContentItem.Content.BlogPost.Tags.TagNames %}
     <span class="badge text-bg-secondary">
         <i class="fa-solid fa-tag fa-xs fa-rotate-90 align-middle" aria-hidden="true"></i>
@@ -425,11 +383,7 @@ You can access the `TagNames` property directly with the following accessor:
 {% endfor %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @foreach (var tagName in Model.ContentItem.Content.BlogPost.Tags.TagNames)
 {
     <span class="taxonomy-tag-term">@tagName</span>
@@ -437,8 +391,6 @@ You can access the `TagNames` property directly with the following accessor:
 ```
 
 :::
-
-::::
 
 :::note
 

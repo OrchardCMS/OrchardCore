@@ -62,11 +62,9 @@ You can also use this shape to define admin favicon.
 
 Here are samples using logo and favicon from media module.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {% assign favicon_url = 'favicon.ico' | asset_url %}
 {% zone "HeadMeta" %}
     {% link rel:'shortcut icon', type:'image/x-icon', src:favicon_url %}
@@ -79,11 +77,7 @@ Here are samples using logo and favicon from media module.
 {% enda %}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <zone name="HeadMeta">
     <link asp-src="~/media/favicon.ico" type="image/x-icon" rel="shortcut icon" />
 </zone>
@@ -96,8 +90,6 @@ Here are samples using logo and favicon from media module.
 ```
 
 :::
-
-::::
 
 ## Quick navigation
 
@@ -174,11 +166,9 @@ The endpoint combines stored and request-specific identifiers, deduplicates them
 
 The navigation bar shape is available in two display types: `Detail` for the frontend and `DetailAdmin` for the backend admin. The `Navbar` shape is composed and used by the `TheAdmin` and `TheTheme` themes. If you wish to compose and use the `Navbar` shape in other themes, you may create it using two steps
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 // Construct the shape at the beginning of the layout.liquid file to enable navbar items to potentially contribute to the resources output as necessary.
 {% assign navbar = Navbar() | shape_render %}
 
@@ -186,11 +176,7 @@ The navigation bar shape is available in two display types: `Detail` for the fro
 {{ navbar }}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @inject IDisplayManager<Navbar> DisplayManager
 @inject IUpdateModelAccessor UpdateModelAccessor
 @{
@@ -203,8 +189,6 @@ The navigation bar shape is available in two display types: `Detail` for the fro
 ```
 
 :::
-
-::::
 
 If you wish to add a menu item to the navbar, simply create a display driver for `Navbar`.
 
@@ -223,11 +207,9 @@ public class VisitSiteNavbarDisplayDriver : DisplayDriver<Navbar>
 
 You can change it by overriding 'VisitSiteNavbarItem' shape, either from a [custom admin theme](../../../guides/create-admin-theme/README.md) or using the Admin Templates feature.
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 <li class="nav-item">
     <a href="{{ '~' | absolute_url }}" class="nav-link" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{{ "Visit Site" | t }}" role="button">
         <i class="fa-solid fa-external-link" aria-hidden="true"></i>
@@ -235,11 +217,7 @@ You can change it by overriding 'VisitSiteNavbarItem' shape, either from a [cust
 </li>
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <li class="nav-item">
     <a href="@Url.Content("~/")" class="nav-link" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@T["Visit Site"]" role="button">
         <i class="fa-solid fa-external-link" aria-hidden="true"></i>
@@ -248,8 +226,6 @@ You can change it by overriding 'VisitSiteNavbarItem' shape, either from a [cust
 ```
 
 :::
-
-::::
 
 ## Cron expressions
 

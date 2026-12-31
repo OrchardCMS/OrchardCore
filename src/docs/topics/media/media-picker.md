@@ -42,20 +42,22 @@ The shortcode is converted to a full `<img>` tag pointing to the media file when
 
 ## Displaying the selected media
 
-The selected assets are stored in the field as relative paths (`Paths`), together with the optional media texts (`MediaTexts`). To render them in a custom template, combine them with the [media Liquid filters](../../reference/modules/Media/README.md#html-filters):
+The selected assets are stored in the field as relative paths (`Paths`), together with the optional media texts (`MediaTexts`). To render them in a custom template, combine them with the [media Liquid filters](../../reference/modules/Media/README.md#html-filters), or with the media tag helpers in Razor:
 
-```liquid
+:::code-group
+
+```liquid title="Liquid"
 {% assign field = Model.ContentItem.Content.Article.Image %}
 {% for path in field.Paths %}
     <img src="{{ path | asset_url | resize_url: width: 480 }}" alt="{{ field.MediaTexts[forloop.index0] }}" />
 {% endfor %}
 ```
 
-Or in Razor with the media tag helpers:
-
-```html
+```razor title="Razor"
 <img asset-src="@Model.Field.Paths[0]" img-width="480" alt="@Model.Field.MediaTexts[0]" />
 ```
+
+:::
 
 See the [Media module documentation](../../reference/modules/Media/README.md) for the full list of filters, tag helpers, and resizing options.
 

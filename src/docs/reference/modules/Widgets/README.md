@@ -63,11 +63,9 @@ be able to render a title, and uses it as a container for both the title and the
 
 The actual template for the `Widget` shape can be found in `src/OrchardCore.Modules/OrchardCore.Widgets/Views/Widgets.cshtml` but can be simplified to this:
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 <div class="{{ Model.Classes | join " "}}">
     <div class="widget-body">
     {{ Model.Content | shape_render }}
@@ -75,11 +73,7 @@ The actual template for the `Widget` shape can be found in `src/OrchardCore.Modu
 </div>
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 <div class="@String.Join(" ", Model.Classes.ToArray())">
     <div class="widget-body">
     @await DisplayAsync(Model.Content)
@@ -88,8 +82,6 @@ The actual template for the `Widget` shape can be found in `src/OrchardCore.Modu
 ```
 
 :::
-
-::::
 
 Alternates are available per Content Type.
 
@@ -105,25 +97,17 @@ The actual template for this wrapper shape can be found in `src/OrchardCore.Modu
 
 A common requirement is to remove these tags, which can be done by creating this template instead:
 
-::::tabs
+:::code-group
 
-:::tab[Liquid]
-
-```liquid
+```liquid title="Liquid"
 {{ Model.Content | shape_render }}
 ```
 
-:::
-
-:::tab[Razor]
-
-```html
+```razor title="Razor"
 @await DisplayAsync(Model.Content)
 ```
 
 :::
-
-::::
 
 Optionally, you can change these alternates:
 
