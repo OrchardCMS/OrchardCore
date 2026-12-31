@@ -1601,6 +1601,11 @@ msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Flows.Edit"
 msgid "Click <a href=\"{0}\" target=\"_blank\">here</a> for more information about the Refresh Token Flow."
 msgstr ""
 
+#: Views/OpenIdServerSettings-Flows.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Flows.Edit"
+msgid "Low security. Avoid using this flow except when required for backward compatibility. Prefer the Authorization Code Flow for improved security."
+msgstr ""
+
 #: Views/OpenIdServerSettings-Requirements.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Requirements.Edit"
 msgid "A global setting that enforces PAR for all registered clients, regardless of whether the 'Require PAR' option is enabled for individual client applications."
