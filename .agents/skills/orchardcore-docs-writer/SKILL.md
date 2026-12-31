@@ -145,35 +145,40 @@ Something that can bite.
 
 Types: `note`, `tip`, `info`, `warning`, `danger`.
 
-### Tabbed content
+### Samples in several languages
 
-The outer block needs more colons than the blocks inside:
+A code group shows each sample in a tab named by its `title`. Use the labels `Liquid` and `Razor`, in this order: a choice applies to every group with the same labels.
 
 ````markdown
-::::tabs
+:::code-group
 
-:::tab[App.razor]
+```liquid title="Liquid"
+{{ Model.ContentItem | display_text }}
+```
 
-```razor
-<!DOCTYPE html>
+```razor title="Razor"
+@Model.ContentItem.DisplayText
 ```
 
 :::
-
-:::tab[_Imports.razor]
-
-```csharp
-@using System.Net.Http
-```
-
-:::
-
-::::
 ````
+
+Use `::::tabs` with `:::tab[Label]` blocks only when a tab holds more than one sample.
+
+### Code of the repository
+
+Import a sample that is code of the repository instead of copying it, on a line of its own. `@/` is the root of the repository, `[Razor]` the title or the label of the tab, and `#name` a region between `// begin-snippet: name` and `// end-snippet` comments:
+
+```markdown
+<<< @/src/OrchardCore.Modules/OrchardCore.Taxonomies/Views/TermItem.cshtml[Razor]
+<<< @/test/OrchardCore.Tests.Modules/WorkflowsSample/UpperCaseExpressionProvider.cs#expression-provider
+```
+
+Import files of `src/OrchardCore*` and `test/OrchardCore.Tests.Modules` only, as a change to these folders builds the docs again, and add regions only to the sample modules of `test/OrchardCore.Tests.Modules`. Read the file first, and make the text around the import match what it does.
 
 ### Code fences
 
-Always tag the language: ` ```csharp `, ` ```json `, ` ```bash `, ` ```liquid `. `title="Startup.cs"` shows a file name and `{2,4-6}` highlights lines.
+Always tag the language: ` ```csharp `, ` ```json `, ` ```bash `, ` ```liquid `. `title="Startup.cs"` shows a file name and `{2,4-6}` highlights lines. The build checks the JSON, XML, YAML and command line samples: use `jsonc` for JSON with comments, and ` ```json nocheck ` for an excerpt that isn't complete, such as one with `...`.
 
 ### YouTube embeds
 

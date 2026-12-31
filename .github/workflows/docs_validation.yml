@@ -7,12 +7,18 @@ on:
     paths:
       - 'src/docs/**'
       - 'src/docs-site/**'
+      # The pages import samples from the code.
+      - 'src/OrchardCore*/**'
+      - 'test/OrchardCore.Tests.Modules/**'
       - '.github/workflows/docs_validation.yml'
     branches: [ release/** ]
   pull_request:
     paths:
       - 'src/docs/**'
       - 'src/docs-site/**'
+      # The pages import samples from the code.
+      - 'src/OrchardCore*/**'
+      - 'test/OrchardCore.Tests.Modules/**'
       - '.github/workflows/docs_validation.yml'
 
 concurrency:
@@ -34,7 +40,8 @@ jobs:
 
     - uses: ./.github/actions/setup-dotnet
 
-    # Fails on broken links and anchors, and on pages that are missing from the navigation.
+    # Fails on broken links and anchors, on samples that are not well formed or whose imported code is missing, and on
+    # pages that are missing from the navigation.
     - name: Build Documentation
       run: |
         dotnet tool restore

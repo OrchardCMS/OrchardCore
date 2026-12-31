@@ -7,6 +7,9 @@
 <meta property="og:image" content="{{ '/assets/social-card.png' | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="help" type="text/plain" href="/llms.txt">
+{%- if page_url contains '/en/' %}
+<link rel="alternate" type="text/markdown" href="{{ page_url }}index.html.md">
+{%- endif %}
 <link rel="preload" href="/assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Orchard Core Documentation","url":"https://docs.orchardcore.net/","publisher":{"@type":"Organization","name":"Orchard Core","url":"https://orchardcore.net/","sameAs":["https://github.com/OrchardCMS/OrchardCore","https://twitter.com/OrchardCMS","https://www.youtube.com/@OrchardCore"]}}</script>
 {%- assign crumbs = sidebars[sidebar] | nav_breadcrumbs: url %}

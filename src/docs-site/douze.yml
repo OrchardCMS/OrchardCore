@@ -41,7 +41,16 @@ steps:
   versions: { needs: permalink, uses: versions }
 
   check-markdown: { needs: permalink, uses: check-markdown, match: "en/latest/**/*.md" }
-  markdown: { needs: [check-markdown, collections], uses: markdown }
+  # A Markdown copy of each page next to it, for AI tools, with the imported code and with links to the other copies.
+  copies:
+    needs: [check-markdown, collections]
+    uses: fork
+    match: "en/**/*.md"
+    with:
+      permalink: "{{ url | replace: 'index.html', 'index.html.md' }}"
+      links: "{{ link }}index.html.md"
+      data: { markdown: false }
+  markdown: { needs: copies, uses: markdown }
   headings: { needs: markdown, uses: headings, with: { anchors: true } }
   # Checks the samples. `nocheck` after the language of a sample leaves it out, such as an excerpt with "...".
   # Not the Liquid ones, as they use the tags of Orchard Core.
@@ -66,14 +75,15 @@ steps:
   redirects: { needs: layout, uses: redirects, with: { data: docs-site/_data/redirects.yml } }
   # The images and the downloads of a version, at its aliases.
   aliases: { needs: layout, uses: version-aliases, match: ["**", "!**/*.html"] }
-  # The index of the docs for AI tools, at the root of the site, with links to the pages on GitHub.
+  # The index of the docs for AI tools, at the root of the site, with links to the Markdown copies.
   llms:
     needs: aliases
     uses: fork
     match: en/latest/llms.txt
     with:
       permalink: /llms.txt
-      content: "{{ content | replace: '](', '](https://github.com/OrchardCMS/OrchardCore/blob/main/src/docs/' | replace: 'src/docs/https:', 'https:' }}"
+      # a/README.md and a.md are both the page a/.
+      content: "{% assign root = '](' | append: site.url | append: '/en/latest/' %}{{ content | replace: '](', root | replace: '/README.md)', '.md)' | replace: '.md)', '/index.html.md)' }}"
   links: { needs: llms, uses: links }
   theme-nav-check: { inputs: docs-site/_includes/theme/theme_nav.html, needs: [site-data, collections], uses: liquid }
   theme-nav-links: { needs: theme-nav-check, uses: links }

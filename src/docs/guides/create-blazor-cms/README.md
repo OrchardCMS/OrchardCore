@@ -17,7 +17,7 @@ In this article, you will learn how to use Orchard CMS as a decoupled CMS with t
 
 ### Create Orchard Core CMS application
  
-- Create a new Orchard Core CMS application and set up the default site using a `headless` recipe. Follow the [Create an Orchard Core CMS website guide](https://docs.orchardcore.net/en/latest/docs/guides/create-cms-application/) to create a new Orchard Core website.
+- Create a new Orchard Core CMS application and set up the default site using a `headless` recipe. Follow the [Create an Orchard Core CMS website guide](../create-cms-application/README.md) to create a new Orchard Core website.
 - Alternatively, you can run the following commands to create a new Orchard Core application. 
 
 ```shell

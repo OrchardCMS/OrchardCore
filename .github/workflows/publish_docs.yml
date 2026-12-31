@@ -7,6 +7,9 @@ on:
     paths:
       - 'src/docs/**'
       - 'src/docs-site/**'
+      # The pages import samples from the code.
+      - 'src/OrchardCore*/**'
+      - 'test/OrchardCore.Tests.Modules/**'
       - '.github/workflows/publish_docs.yml'
     branches: [ main ]
   workflow_dispatch:

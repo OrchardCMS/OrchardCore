@@ -194,26 +194,40 @@ Something that can bite.
 :::
 ```
 
+### Samples in several languages
+
+A code group shows the same sample in several languages, each in its own tab. The `title` of a sample is the label of its tab. Choosing a tab chooses it in every group with the same tabs, on every page, so always use the labels `Liquid` and `Razor`, in this order:
+
+````markdown
+:::code-group
+
+```liquid title="Liquid"
+{{ Model.ContentItem | display_text }}
+```
+
+```razor title="Razor"
+@Model.ContentItem.DisplayText
+```
+
+:::
+````
+
 ### Tabs
 
-Tabs show the same thing for several languages or platforms. Choosing a tab chooses it in every group with the same tabs, on every page. The outer block has one more colon than the blocks inside:
+When a tab needs more than one sample, such as text or a list, use tabs. The outer block has one more colon than the blocks inside:
 
 ````markdown
 ::::tabs
 
-:::tab[Liquid]
+:::tab[Windows]
 
-```liquid
-{{ Model.ContentItem | display_text }}
-```
+Install the SDK with the installer.
 
 :::
 
-:::tab[Razor]
+:::tab[Linux]
 
-```cshtml
-@Model.ContentItem.DisplayText
-```
+Install the SDK with the package manager.
 
 :::
 
@@ -245,6 +259,37 @@ public override void ConfigureServices(IServiceCollection services)
 ```
 ````
 
+The build checks that the JSON, XML, YAML and command line samples are well formed. Use `jsonc` for JSON with comments, and add `nocheck` after the language of a sample that isn't complete on purpose, such as one with `...`:
+
+````markdown
+```json nocheck
+{ "name": "content", "data": [ ... ] }
+```
+````
+
+### Code of the repository
+
+When a sample is code of the repository, such as the default template of a shape or an interface, import it instead of copying it, so that it can't become out of date. Write `<<<` and the path of the file on a line of its own. The path starts with `@/`, which is the root of the repository:
+
+```markdown
+<<< @/src/OrchardCore.Modules/OrchardCore.Taxonomies/Views/TermItem.cshtml
+```
+
+A label after the path, such as `[Razor]`, is the title of the sample. It names the tab in a code group. `{2,4-6}` highlights lines, like for the other samples.
+
+To import a part of a file, put it between two comments and add the name of the region to the path, such as `UpperCaseExpressionProvider.cs#expression-provider`. The comments aren't shown in the sample:
+
+```csharp
+// begin-snippet: expression-provider
+services.AddWorkflowExpressionProvider<UpperCaseExpressionProvider>();
+// end-snippet
+```
+
+- Import files of `src/OrchardCore*` and `test/OrchardCore.Tests.Modules`: a change to these folders builds the docs again, and the build fails when an imported file or region is missing.
+- Add regions to the sample modules of `test/OrchardCore.Tests.Modules` only, not to the code of Orchard Core.
+- Write the sample in the page when it's simpler than the real code, or when it's explained line by line.
+- GitHub shows the path instead of the code when you read the page there.
+
 ### Links
 
 Link to another page by its file, such as `[Placement](../Placement/README.md#format)`: the build checks that the page and the heading exist. The id of a heading is its text in lower case, with hyphens for spaces and without punctuation.
@@ -258,11 +303,13 @@ You can get the full docs.orchardcore.net experience locally too. If you are loo
 3. Run `dotnet tool restore`, which installs Douze in the version of the site.
 4. Run `dotnet douze serve -s .. -w douze.yml`, and open `http://localhost:8080/en/latest/`. The site shows your changes as you save them, and errors such as a broken link in the command line.
 
-Before you push, run `dotnet douze -s .. -w douze.yml`: it fails on broken links, missing images and pages that aren't in the navigation, like the check of your pull request.
+Before you push, run `dotnet douze -s .. -w douze.yml`: it fails on broken links, missing images, samples that aren't well formed and pages that aren't in the navigation, like the check of your pull request.
 
 ## Publishing
 
-The site shows the docs of the `main` branch, at `/en/latest/`. When a change to `src/docs` or `src/docs-site` is merged to `main`, the **Publish Documentation** workflow builds the site and publishes it. If the build fails, the docs that are online stay as they are.
+The site shows the docs of the `main` branch, at `/en/latest/`. When a change to the docs, or to the code they import samples from, is merged to `main`, the **Publish Documentation** workflow builds the site and publishes it. If the build fails, the docs that are online stay as they are.
+
+For AI tools, the site has a Markdown copy of each page, at the address of the page followed by `index.html.md`, and `https://docs.orchardcore.net/llms.txt` lists the main ones. That list is `src/docs/llms.txt`.
 
 The site doesn't have the docs of each release. Their addresses, such as `/en/stable/` and `/en/2.2/`, open the same page of the docs of `main`. To read the docs of a release, open the `src/docs` folder of its tag on GitHub, such as [the one of 3.0.2](https://github.com/OrchardCMS/OrchardCore/tree/v3.0.2/src/docs).
 

@@ -61,7 +61,7 @@ The `Widget` shape is used to render a Widget. The default template will render 
 If the HTML contains `<div class="widget-container">` then your widget has been rendered by the `Layers` modules which will add this automatically, as it needs to
 be able to render a title, and uses it as a container for both the title and the widget's actual content.
 
-The actual template for the `Widget` shape can be found in `src/OrchardCore.Modules/OrchardCore.Widgets/Views/Widgets.cshtml` but can be simplified to this:
+The actual template for the `Widget` shape can be found in `src/OrchardCore.Modules/OrchardCore.Widgets/Views/Widget.cshtml` but can be simplified to this:
 
 :::code-group
 
