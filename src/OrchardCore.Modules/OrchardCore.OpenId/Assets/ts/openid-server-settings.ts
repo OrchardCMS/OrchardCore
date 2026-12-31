@@ -188,12 +188,17 @@ function refreshAllowRefreshTokenFlowVisibility() {
     }
 }
 
+function refreshAllowPasswordFlowWarning() {
+    setCollapse(document.getElementById("AllowPasswordFlowWarning"), allowPasswordFlow?.checked ? "show" : "hide");
+}
+
 function refreshEndpoints() {
     refreshEnableTokenEndpoint();
     refreshAllowAuthorizationCodeFlowVisibility();
     refreshEnableAuthorizationEndpoint();
     refreshAllowHybridFlowVisibility();
     refreshAllowRefreshTokenFlowVisibility();
+    refreshAllowPasswordFlowWarning();
 }
 
 refreshEncryptionCertificates();
