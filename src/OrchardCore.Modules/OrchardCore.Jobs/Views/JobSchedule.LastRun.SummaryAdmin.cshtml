@@ -1,8 +1,15 @@
+@using System.Globalization
+
+@inject OrchardCore.Modules.ILocalClock LocalClock
+
 @model JobScheduleRowViewModel
 
 @if (Model.Schedule.LastOccurrenceUtc is { } last && !string.IsNullOrEmpty(Model.Schedule.LastRunId))
 {
-    <a asp-action="Details" asp-controller="JobRun" asp-route-area="OrchardCore.Jobs" asp-route-runId="@Model.Schedule.LastRunId" class="badge ta-badge fw-normal text-decoration-none" title="@await DisplayAsync(await New.DateTime(Utc: last, Format: "G"))">
+    // The run may have been deleted since: without a URL, the 'href' attribute isn't rendered.
+    var runUrl = Model.HasLastRun ? Url.Action("Details", "JobRun", new { area = "OrchardCore.Jobs", runId = Model.Schedule.LastRunId }) : null;
+
+    <a href="@runUrl" class="badge ta-badge fw-normal text-decoration-none" title="@((await LocalClock.ConvertToLocalAsync(last)).ToString("G", CultureInfo.CurrentUICulture))">
         <i class="fa-regular fa-clock" aria-hidden="true"></i>
         @if (!Model.InGrid)
         {

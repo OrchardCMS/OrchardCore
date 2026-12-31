@@ -199,7 +199,7 @@ The job is not added to the service container, and keeps no state between runs. 
 | `ScheduleEnabled` | `true` | Whether the declared schedule is created enabled. |
 | `AllowManualRun` | `false` | Whether the job can be run and scheduled from the admin, and run by a workflow. A job that declares a schedule always can. |
 | `Permission` | `null` | The permission a user needs, in addition to **Manage jobs**, to run the job from the admin, manage its schedules and its runs, and read the parameters, the result and the log of its runs, such as **Execute workflows** for the **Run workflow** job. |
-| `KeepSucceededRuns` | `true` | Whether the runs that succeeded are kept. Turn it off for a job that runs very often, to only keep its failures. |
+| `KeepSucceededRuns` | `true` | Whether the runs that succeeded are kept. Turn it off for a job that runs very often, to only keep its failures and its last succeeded run. The last one of each of its schedules is kept, and the last one queued without a schedule. |
 
 ## Queuing runs
 

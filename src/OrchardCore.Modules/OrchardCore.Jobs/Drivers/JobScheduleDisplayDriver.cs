@@ -2,9 +2,13 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Jobs.Indexes;
 using OrchardCore.Jobs.Models;
 using OrchardCore.Jobs.Services;
 using OrchardCore.Jobs.ViewModels;
+using YesSql;
+using YesSql.Services;
+using ISession = YesSql.ISession;
 
 namespace OrchardCore.Jobs.Drivers;
 
@@ -14,16 +18,22 @@ namespace OrchardCore.Jobs.Drivers;
 /// </summary>
 internal sealed class JobScheduleDisplayDriver : DisplayDriver<JobSchedule>
 {
+    private const int RunsBatchSize = 500;
+
+    private readonly ISession _session;
     private readonly JobDisplayService _displayService;
     private readonly IAuthorizationService _authorizationService;
     private readonly IHttpContextAccessor _httpContextAccessor;
     private bool? _canManage;
+    private HashSet<string> _lastRunIds;
 
     public JobScheduleDisplayDriver(
+        ISession session,
         JobDisplayService displayService,
         IAuthorizationService authorizationService,
         IHttpContextAccessor httpContextAccessor)
     {
+        _session = session;
         _displayService = displayService;
         _authorizationService = authorizationService;
         _httpContextAccessor = httpContextAccessor;
@@ -32,6 +42,7 @@ internal sealed class JobScheduleDisplayDriver : DisplayDriver<JobSchedule>
     public override async Task<IDisplayResult> DisplayAsync(JobSchedule schedule, BuildDisplayContext context)
     {
         _canManage ??= await _authorizationService.AuthorizeAsync(_httpContextAccessor.HttpContext?.User, JobsPermissions.ManageJobs);
+        _lastRunIds ??= await GetLastRunIdsAsync();
 
         var job = _displayService.Find(schedule.JobName);
 
@@ -48,6 +59,7 @@ internal sealed class JobScheduleDisplayDriver : DisplayDriver<JobSchedule>
 
             // The schedule a registered job declares would be created again.
             model.CanDelete = !(schedule.IsDeclared && job?.Schedule is not null);
+            model.HasLastRun = !string.IsNullOrEmpty(schedule.LastRunId) && _lastRunIds.Contains(schedule.LastRunId);
             model.InGrid = inGrid;
         }
 
@@ -81,5 +93,21 @@ internal sealed class JobScheduleDisplayDriver : DisplayDriver<JobSchedule>
         }
 
         return Combine(results);
+    }
+
+    // Finds the runs the schedules refer to that still exist, at once for all the rows of the list.
+    private async Task<HashSet<string>> GetLastRunIdsAsync()
+    {
+        var schedules = await _session.Query<JobSchedule, JobScheduleIndex>(collection: JobRun.Collection).ListAsync();
+        var lastRunIds = new HashSet<string>(StringComparer.Ordinal);
+
+        foreach (var batch in schedules.Select(schedule => schedule.LastRunId).Where(runId => !string.IsNullOrEmpty(runId)).Distinct(StringComparer.Ordinal).Chunk(RunsBatchSize))
+        {
+            var runs = await _session.QueryIndex<JobRunIndex>(index => index.RunId.IsIn(batch), collection: JobRun.Collection).ListAsync();
+
+            lastRunIds.UnionWith(runs.Select(index => index.RunId));
+        }
+
+        return lastRunIds;
     }
 }

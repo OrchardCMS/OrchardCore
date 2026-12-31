@@ -11,8 +11,8 @@ namespace OrchardCore.Jobs.Services;
 
 /// <summary>
 /// Does what follows the end of a run, whichever way it ended: tells the handlers, completes its parent run once
-/// all its child runs ended, starts the next run that waited for it, and deletes it when its job doesn't keep
-/// succeeded runs.
+/// all its child runs ended, starts the next run that waited for it, and deletes the previous ones when its job
+/// doesn't keep succeeded runs.
 /// </summary>
 public sealed class JobRunCoordinator
 {
@@ -20,6 +20,10 @@ public sealed class JobRunCoordinator
     /// The error of a run that a more recent run replaced.
     /// </summary>
     internal const string SupersededError = "The run was superseded by a more recent run.";
+
+    // How many succeeded runs are looked at when a run ends. There are more only when a job used to keep them: the others
+    // are deleted as its next runs end.
+    private const int SucceededRunsBatchSize = 20;
 
     private readonly JobRunDispatcher _dispatcher;
     private readonly JobRunTracker _tracker;
@@ -64,7 +68,7 @@ public sealed class JobRunCoordinator
         else if (run.Status == JobRunStatus.Succeeded && _jobOptions.Find(run.JobName) is { KeepSucceededRuns: false })
         {
             // A child run is kept with its parent, which is what tells how the whole work went.
-            await DeleteWithChildrenAsync(run.RunId);
+            await DeletePreviousSucceededAsync(run);
         }
 
         if (!string.IsNullOrEmpty(run.ConcurrencyKey))
@@ -257,6 +261,49 @@ public sealed class JobRunCoordinator
         if (next is not null)
         {
             _dispatcher.Dispatch(next.RunId, jobName: next.JobName);
+        }
+    }
+
+    // Deletes the succeeded runs of a job that doesn't keep them, except the last one of the same schedule, or the last one
+    // queued without a schedule: it is what tells when the job last ran, and that it succeeded since it last failed. When
+    // several runs end at once, the last one to look sees them all, so a single one is left.
+    private static async Task DeletePreviousSucceededAsync(JobRun run)
+    {
+        var jobName = JobRunIndexProvider.Truncate(run.JobName, JobRunIndex.MaxJobNameLength);
+        var scheduleId = JobRunIndexProvider.Truncate(run.ScheduleId, JobRunIndex.MaxKeyLength);
+        var succeeded = nameof(JobRunStatus.Succeeded);
+        string[] previousIds = [];
+
+        await ShellScope.UsingChildScopeAsync(async scope =>
+        {
+            var session = scope.ServiceProvider.GetRequiredService<ISession>();
+            var query = session.QueryIndex<JobRunIndex>(index => index.JobName == jobName && index.Status == succeeded && index.ParentRunId == null, collection: JobRun.Collection);
+
+            query = scheduleId is null
+                ? query.Where(index => index.ScheduleId == null)
+                : query.Where(index => index.ScheduleId == scheduleId);
+
+            var runs = await query
+                .OrderByDescending(index => index.CreatedUtc)
+                .ThenByDescending(index => index.DocumentId)
+                .Take(SucceededRunsBatchSize)
+                .ListAsync();
+
+            previousIds = runs.Skip(1).Select(index => index.RunId).ToArray();
+
+            if (previousIds.Length > 0 && scheduleId is not null)
+            {
+                // The schedule refers to the run of its last occurrence, also once it was run by hand since.
+                var schedules = await session.Query<JobSchedule, JobScheduleIndex>(index => index.ScheduleId == scheduleId, collection: JobRun.Collection).ListAsync();
+                var lastRunIds = schedules.Select(schedule => schedule.LastRunId).ToHashSet(StringComparer.Ordinal);
+
+                previousIds = previousIds.Where(runId => !lastRunIds.Contains(runId)).ToArray();
+            }
+        });
+
+        foreach (var previousId in previousIds)
+        {
+            await DeleteWithChildrenAsync(previousId);
         }
     }
 
