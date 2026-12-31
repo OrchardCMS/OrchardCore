@@ -1,4 +1,9 @@
-# Home Route (`OrchardCore.HomeRoute`)
+---
+features:
+  OrchardCore.HomeRoute: Home Route
+---
+
+# Home route
 
 The `OrchardCore.HomeRoute` module defines the route that the homepage (the URL `/`) maps to. It registers a dynamic route on `/` that is resolved at request time from the configured home route, so any controller action or content item can act as the site's homepage.
 

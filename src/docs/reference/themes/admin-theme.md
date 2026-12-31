@@ -1,16 +1,16 @@
-# Admin Theme Conventions
+# Admin theme conventions
 
 Orchard Core provides specific attributes and services to manage Admin Themes within your modules.
 
-## OCAT CSS Classes for Admin Editors
+## OCAT CSS classes for admin editors
 
 The Admin Theme uses a set of CSS classes prefixed with `ocat-` (Orchard Core Admin Theme) to style form editors. These classes decouple the HTML structure from any specific CSS framework, allowing theme authors to restyle the admin without modifying Razor views.
 
 By default, the `ocat-*` classes render a stacked (vertical) form layout equivalent to Bootstrap's default form styling. To create alternative layouts (e.g., horizontal forms), override the `ocat-*` classes in your custom admin theme's SCSS/CSS.
 
-### Available OCAT Classes
+### Available OCAT classes
 
-| CSS Class | Purpose | Default Style |
+| CSS class | Purpose | Default style |
 |-----------|---------|---------------|
 | `ocat-wrapper` | Outer wrapper for each form field group | `margin-bottom: 1rem` |
 | `ocat-label` | Label element styling: a `<label>` for one control, or a `<span>` captioning a group of controls or a value | Same as Bootstrap `.form-label` |
@@ -30,7 +30,7 @@ Every admin form groups its fields in cards, each a logical section of the form 
 
 The admin theme renders a card (the `Card` shape) as a `<fieldset>`, the HTML element grouping related form fields, styled as a Bootstrap card: `card` with its `card-header` legend and `card-body`, always expanded: cards group fields, they don't hide them. In a tab, which already frames them (e.g. the general, email and SMS settings), the cards render as plain fieldsets titled by their legends, except the ones holding a table, such as the events of the audit trail. The legend titles the card for assistive technologies, and the card carries the `ocat-card`, `ocat-card-title` and `ocat-card-body` classes as hooks. A card whose shapes render nothing is not shown. To render cards differently, override the `Card` and `CardContainer` shapes in a custom admin theme.
 
-### Using OCAT Classes in Custom Views
+### Using OCAT classes in custom views
 
 When building custom admin editor views, use the `ocat-*` classes so your views work with any admin theme.
 
@@ -104,7 +104,7 @@ A `<label>` labels a single control, whose id matches its `for`. When the captio
 </div>
 ```
 
-### Customizing Content Field Hints
+### Customizing content field hints
 
 Content field editors render their configured hint with the `Hint_Admin` shape. The default
 `Hint.Admin.cshtml` template displays the hint as text:
@@ -131,11 +131,11 @@ tooltip:
 The shape exposes the configured hint through `Model.Hint`. The default admin theme initializes
 Bootstrap tooltips for elements with the `data-bs-toggle="tooltip"` attribute.
 
-### Creating a Horizontal Form Layout
+### Creating a horizontal form layout
 
 **TheAdmin** has this layout built in, and it is off by default: the forms are stacked. It is an option of a [scheme](#admin-schemes), so it follows the scheme of the site, or the one a user picks. Check **Horizontal form layout** when you edit a scheme, or set `HorizontalFormLayout` to `true` on the scheme in the `AdminSchemes` recipe step. Its rules are written in `~/TheAdmin/schemes.css`, under the selector of the scheme, from screens as wide as a tablet (768 pixels) up; no other stylesheet is added to the pages. It is also the way to check that a new view builds its forms from the `ocat-*` classes: a view that doesn't keeps its stacked layout when the option is on.
 
-### Content Width
+### Content width
 
 On a wide screen the admin's content takes the whole width by default. A [scheme](#admin-schemes) can set a **Content width** instead (1140, 1320 or 1600 pixels in the editor, 960 to 2560 with `ContentWidth` in the `AdminSchemes` recipe step): on a wider screen the page's column (its breadcrumbs, title, messages and content) is centered at that width, and the buttons of the bottom action bar end where the column ends, with the menu expanded or collapsed. Below that width nothing changes.
 
@@ -208,7 +208,7 @@ With these styles applied, admin editors display with a horizontal form layout:
 
 ![The editor of a new blog post with the horizontal form layout, each label beside its editor.](images/horizontal-form-layout.webp)
 
-### Content Part & Field Wrapper Classes
+### Content part & field wrapper classes {#content-part-field-wrapper-classes}
 
 For content parts and fields, render the wrapper classes directly in the view instead of using helper methods:
 
@@ -222,7 +222,7 @@ If the part or field is a named part, also append the named-part-specific class:
 
 These classes enable targeted styling of specific content type editors without relying on C# helper extensions.
 
-## Admin Schemes
+## Admin schemes
 
 The look of **TheAdmin** comes from a scheme: its colors, typefaces, base font size, density and corners. Admins manage the schemes from the **Schemes** button on **Design > Themes** (they need the `ApplyTheme` permission). The button is on the card of TheAdmin and on the cards of the themes built on it (`BaseTheme = "TheAdmin"`, at any depth), which use the same schemes. It shows while TheAdmin or a theme built on it is the admin theme: the button and the schemes screens are shapes of TheAdmin, so they don't exist with another admin theme. The default scheme is set with the **Set as default** action of the list and shown with a **Default** badge; it can't be deleted. Each user can pick another scheme from the theme menu of the top bar, under the light and dark modes, where the default scheme is marked "(default)": picking it follows the site's choice again. A user's pick is kept in a `{tenant}-TheAdmin-scheme` cookie, whose name can be configured with `OrchardCore:Cookies:TheAdmin:Scheme` (see [Cookie names](../modules/Configuration/README.md#cookie-names)).
 
@@ -294,7 +294,7 @@ Schemes are exported with the **Admin schemes** deployment step and imported wit
 
 The schemes are served as one stylesheet, `~/TheAdmin/schemes.css`, built once per change and versioned by a short hash of its text.
 
-### Design Tokens
+### Design tokens
 
 Every component of the theme reads the same tokens, so a theme that depends on **TheAdmin** can restyle the admin by overriding them, without rebuilding its stylesheets:
 
@@ -329,7 +329,7 @@ To use it, make it the current admin theme on **Design > Themes**, or set it in 
 }
 ```
 
-An admin theme can build on it with `BaseTheme = "TheOldAdmin"` in its manifest, the same way as on TheAdmin (see [Creating an Admin Theme](../../guides/create-admin-theme/README.md)). Its templates have the same shape names as TheAdmin's, so a template that overrides one of TheAdmin's overrides it in TheOldAdmin too.
+An admin theme can build on it with `BaseTheme = "TheOldAdmin"` in its manifest, the same way as on TheAdmin (see [Creating an admin theme](../../guides/create-admin-theme/README.md)). Its templates have the same shape names as TheAdmin's, so a template that overrides one of TheAdmin's overrides it in TheOldAdmin too.
 
 TheOldAdmin keeps the views and stylesheets TheAdmin had before admin schemes, and changes to TheAdmin don't apply to it:
 
@@ -337,7 +337,7 @@ TheOldAdmin keeps the views and stylesheets TheAdmin had before admin schemes, a
 - Its resources have names of their own, so both themes can be enabled together: the scripts `the-old-admin` and `the-old-admin-main` and the style `the-old-admin`, served from `~/TheOldAdmin/`. A view that asks for TheAdmin's resources (`the-admin`, `admin-main`) or links to `~/TheAdmin/` files gets TheAdmin's.
 - The admin pages of the modules are shared by both themes. Where a page uses markup styled by TheAdmin only, such as the icon tile of the dashboard cards, TheOldAdmin shows it with Bootstrap's own styles.
 
-## The `[Admin]` Attribute
+## The `[Admin]` attribute
 
 To ensure a controller or a specific action uses the Admin Theme, decorate it with the `[Admin]` attribute. This is essential when creating custom administration pages.
 
@@ -373,7 +373,7 @@ public sealed class SettingsController : Controller
 }
 ```
 
-## AdminController Base Class
+## AdminController base class
 
 For convenience, inheriting from AdminController (in the OrchardCore.Admin namespace) automatically applies the [Admin] attribute to your entire controller.
 

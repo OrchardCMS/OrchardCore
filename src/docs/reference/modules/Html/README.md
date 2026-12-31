@@ -1,4 +1,9 @@
-# Body (`OrchardCore.Html`)
+---
+features:
+  OrchardCore.Html: Html
+---
+
+# Body
 
 ## Theming
 
@@ -6,7 +11,7 @@
 
 The following shapes are rendered when the `HtmlBodyPart` is attached to a content type:
 
-| Name           | Display Type | Default Location | Model Type              |
+| Name           | Display type | Default location | Model type              |
 |----------------|--------------|------------------|-------------------------|
 | `HtmlBodyPart` | `Detail`     | `Content:5`      | `HtmlBodyPartViewModel` |
 | `HtmlBodyPart` | `Summary`    | `Content:10`     | `HtmlBodyPartViewModel` |
@@ -30,14 +35,14 @@ The following properties are available on `HtmlBodyPart`:
 | Name          | Type                                   | Description                                                                                                                                                          |
 |---------------|----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `Body`        | `string`                               | The exact authored HTML source. Liquid syntax is not executed. |
-| `Content`     | The raw content of the part.           |
-| `ContentItem` | The content item containing this part. |
+| `Content`     | `dynamic` | The raw content of the part. |
+| `ContentItem` | `ContentItem` | The content item containing this part. |
 
 ## Sanitization
 
 By default, rendered HTML is sanitized after shortcodes are processed. The authored source is persisted unchanged.
 
-You can disable final-output sanitization for trusted content by unchecking the `Sanitize HTML` setting, or further configure the [HTML Sanitizer](../Sanitizer/README.md).
+You can disable final-output sanitization for trusted content by unchecking the `Sanitize HTML` setting, or further configure the [HTML sanitizer](../Sanitizer/README.md).
 
 ## Editors
 
@@ -50,11 +55,11 @@ There are three predefined editor names:
 - `Wysiwyg` is the editor that provides a WYSIWYG experience.
 - `Monaco` is the editor that provides a source code experience.
 
-#### Video
+### Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lnjdRildsL8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lnjdRildsL8" title="Monaco Editor - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-### Custom Editors
+### Custom editors
 
 Customizing the editor can mean to replace the predefined one with different experiences, or to provide
 new options for the user to choose from.
@@ -77,7 +82,7 @@ Sample content:
 <option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["WYSIWYG editor"]</option>
 ```
 
-#### HTML Editor
+#### HTML editor
 
 To define what HTML to render when the editor is selected from the settings, a shape named `HtmlBodyPart_Edit__{Name}` corresponding to a file `HtmlBodyPart-{Name}.Edit.cshtml` can be created.
 
@@ -100,7 +105,7 @@ You can override the HTML editor for the `Default` editor by creating a shape fi
 `HtmlBodyPart.Edit.cshtml`. The WYSIWYG editor is defined by using the file named  
 `HtmlBodyPart-Wysiwyg.Edit.cshtml`.
 
-## Video
+## Video {#video_1}
 
 This video writes the body of a content item with the Html and Markdown editors.
 

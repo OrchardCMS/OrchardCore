@@ -1,12 +1,17 @@
-# Spatial (OrchardCore.Spatial)
+---
+features:
+  OrchardCore.Spatial: Spatial
+---
+
+# Spatial
 
 This modules provides a **GeoPointField** which can be used to give a geographic position to content.
 
-## Lucene Geo Queries
+## Lucene geo queries
 
 See <https://www.elastic.co/guide/en/elasticsearch/reference/current/geo-queries.html> for details.
 
-## Terms Specifications
+## Terms specifications
 
 `geo_bounding_box`: Finds documents within a top, left, bottom, right coordinates given. Does not evaluate a distance between a central point and it's borders.
 
@@ -18,14 +23,14 @@ See:
 <https://en.wikipedia.org/wiki/As_the_crow_flies>  
 <https://en.wikipedia.org/wiki/Haversine_formula>
 
-## Geo Bounding Box
+## Geo bounding box
 
 A filtered query returning documents based on a point location using a bounding box. The `geo_bounding_box` is commonly used to retrieve records quick without taking care of precision.
 
 Assuming a BlogPost content item has a `GeoPointField` named Location with the value `[Lat:-33, Long:138]`.  
 Here is an example lucene query for finding all BlogPost content items with a Location field added within an area.
 
-```json
+```jsonc nocheck
 // Example lucene query parameters
 // { "top": -33, "left": 137, "bottom" :-35, "right" : 139 }
 
@@ -59,7 +64,7 @@ This will return a result assuming that you have a content item with a **GeoPoin
 See Elasticsearch documentation for more details :
 <https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-geo-bounding-box-query.html>
 
-## Geo Distance
+## Geo distance
 
 A filtered query returning documents that exist within a specific distance from a geo point.
 
@@ -94,7 +99,7 @@ Visual representation:
 
 ![lucene geo queries](images/lucene-geo-queries.jpg)
 
-```json
+```json nocheck
 {
   "query": {
     "bool": {

@@ -1,4 +1,4 @@
-# Jean-Thierry Kéchichian Community Award
+# Jean-Thierry Kéchichian Community Award {#jean-thierry-kechichian-community-award}
 
 After the passing of our beloved [Jean-Thierry](../jean-thierry/README.md) to honor him, keep his memory alive, and foremost, inspire people to do good work for the community, we launched an award named after him for exceptional community members.
 
@@ -6,7 +6,7 @@ Every year, the community votes on who has done the most for Orchard Core. This 
 
 After a public round of nominations, the community votes on the nominees secretly. The winner is then announced at the annual Orchard Harvest conference.
 
-## Perks of winning the Jean-Thierry Kéchichian Community Award
+## Perks of winning the Jean-Thierry Kéchichian Community Award {#perks-of-winning-the-jean-thierry-kechichian-community-award}
 
 The award is foremost about recognition. However, the community provides some perks too:
 
@@ -16,7 +16,7 @@ The award is foremost about recognition. However, the community provides some pe
 
 If your company works with Orchard Core and would like to incentivize community members, please let us know what else you can add!
 
-## Winners of the Jean-Thierry Kéchichian Community Award
+## Winners of the Jean-Thierry Kéchichian Community Award {#winners-of-the-jean-thierry-kechichian-community-award}
 
 - 2024: [Hisham Bin Ateya](https://github.com/hishamco)
 
@@ -24,7 +24,7 @@ If your company works with Orchard Core and would like to incentivize community 
 
 - 2026: [Georg von Kries](https://github.com/gvkries)
 
-## Organizing the Jean-Thierry Kéchichian Community Award
+## Organizing the Jean-Thierry Kéchichian Community Award {#organizing-the-jean-thierry-kechichian-community-award}
 
 This is how we organize the Jean-Thierry Kéchichian Community Award:
 

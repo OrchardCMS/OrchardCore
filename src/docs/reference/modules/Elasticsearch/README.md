@@ -1,4 +1,12 @@
-# Elasticsearch (`OrchardCore.Elasticsearch`)
+---
+features:
+  OrchardCore.Elasticsearch: Elasticsearch
+  OrchardCore.Search.Elasticsearch: Elasticsearch (Obsolete)
+  OrchardCore.Search.Elasticsearch.Worker: Elasticsearch Worker
+  OrchardCore.Search.Elasticsearch.ContentPicker: Elasticsearch Content Picker
+---
+
+# Elasticsearch
 
 The Elasticsearch module allows you to manage Elasticsearch indices.
 
@@ -23,26 +31,32 @@ kernelCommandLine = "sysctl.vm.max_map_count=262144"
 
 Then exit any WSL instance, `wsl --shutdown`, and restart.
 
-```cmd
+```batch
 > sysctl vm.max_map_count
 vm.max_map_count = 262144
 ```
 
-Elasticsearch Docker Compose file (check the current Elasticsearch version in the file if you need to run a specific version): [docker-compose.yml](`docker-compose.yml`).
+Elasticsearch Docker Compose file (check the current Elasticsearch version in the file if you need to run a specific version): [docker-compose.yml](docker-compose.yml).
 
 1. Copy this file in a folder named Elasticsearch somewhere safe.
 2. Open up a Terminal or Command Shell in this folder.
 3. Execute `docker-compose up` to deploy Elasticsearch containers.
 
-!!! tip
-    Don't remove this file from its folder if you want to remove all their containers at once later on in Docker desktop.
+:::tip
+
+Don't remove this file from its folder if you want to remove all their containers at once later on in Docker desktop.
+
+:::
 
 You should get this result in Docker Desktop app:
 
 ![Elasticsearch docker containers](images/elasticsearch-docker.png)
 
-!!! failure
-    If you've done this previously with an older `elasticsearch` Docker image, you might get errors similar to "The index [.geoip_databases/Zgrk5UXCRhmCFz98BImAHg] created in version [7.17.5] with current compatibility version [7.17.5] must be marked as read-only using the setting [index.blocks.write] set to [true] before upgrading to 9.0.0." While you can do what the error message says, if you just use the Elasticsearch instance for local development, instead, we recommend you to just remove the volume where it stores its data and start over. `docker volume ls` will show you which volumes exist, and you can then run `docker volume rm elasticsearchdocker_data01` or similar to remove the volumes used by Elasticsearch.
+:::danger[Failure]
+
+If you've done this previously with an older `elasticsearch` Docker image, you might get errors similar to "The index [.geoip_databases/Zgrk5UXCRhmCFz98BImAHg] created in version [7.17.5] with current compatibility version [7.17.5] must be marked as read-only using the setting [index.blocks.write] set to [true] before upgrading to 9.0.0." While you can do what the error message says, if you just use the Elasticsearch instance for local development, instead, we recommend you to just remove the volume where it stores its data and start over. `docker volume ls` will show you which volumes exist, and you can then run `docker volume rm elasticsearchdocker_data01` or similar to remove the volumes used by Elasticsearch.
+
+:::
 
 ### Set up Elasticsearch in Orchard Core
 
@@ -52,7 +66,7 @@ You should get this result in Docker Desktop app:
 
 ## Recipe step
 
-### Create Index Step
+### Create index step
 
 Elasticsearch indices can be created during recipe execution using the `ElasticIndexSettings` step.  
 Here is a sample step:
@@ -79,12 +93,15 @@ Here is a sample step:
 }
 ```
 
-!!! note
-     It's recommended to use the `CreateOrUpdateIndexProfile` recipe step instead as the `ElasticIndexSettings` step is obsolete. 
+:::note
+
+ It's recommended to use the `CreateOrUpdateIndexProfile` recipe step instead as the `ElasticIndexSettings` step is obsolete. 
+
+:::
 
 Here is an example of how to create `Elasticsearch` index profile using the `IndexProfile` for Content items.
 
-```json
+```jsonc
 {
   "steps":[
     {
@@ -121,7 +138,7 @@ Here is an example of how to create `Elasticsearch` index profile using the `Ind
 }
 ```
 
-### Reset Elasticsearch Index Step
+### Reset Elasticsearch index step
 
 This Reset Index Step resets an Elasticsearch index.
 Restarts the indexing process from the beginning in order to update current content items.
@@ -154,10 +171,13 @@ To reset all indices:
 }
 ```
 
-!!! note
-    It's recommended to use the `ResetIndex` recipe step instead as the `elastic-index-reset` step is obsolete. 
+:::note
 
-### Rebuild Elasticsearch Index Step
+It's recommended to use the `ResetIndex` recipe step instead as the `elastic-index-reset` step is obsolete. 
+
+:::
+
+### Rebuild Elasticsearch index step
 
 This Rebuild Index Step rebuilds an Elasticsearch index.
 Deletes and recreates the full index content.
@@ -189,14 +209,17 @@ To rebuild all indices:
 }
 ```
 
-!!! note
-    It's recommended to use the `RebuildIndex` recipe step instead as the `elastic-index-rebuild` step is obsolete. 
+:::note
+
+It's recommended to use the `RebuildIndex` recipe step instead as the `elastic-index-rebuild` step is obsolete. 
+
+:::
 
 ### Queries recipe step
 
 Here is an example for creating a Elasticsearch query from a Queries recipe step:
 
-```json
+```jsonc
 {
   "steps":[
     {
@@ -254,13 +277,16 @@ Verbs: `POST` and `GET`
 | `query`      | `{ "query": { "match_all": {} }, "size": 10 }` | A JSON object representing the query.                   |
 | `parameters` | `{ size: 3}`                                   | A JSON object representing the parameters of the query. |
 
-## Elasticsearch Queries
+## Elasticsearch queries
 
 The Elasticsearch module provides a management UI and APIs for querying Elasticsearch data using Elasticsearch Queries.
 See: <https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html>
 
-!!! note
-    When a query has `ReturnContentItems` enabled on an index without source data (`StoreSourceData` disabled, or when the query turns off or filters `_source` so `ContentItemVersionId` is missing), Orchard Core falls back to `ContentItemId` (from `_source`, or from the document `_id` for content indexes) and loads the current `Published` version (or `Latest` version when **Index latest version** is enabled on the index profile). Between a content update and the next indexing run, the returned version may differ from the exact indexed version.
+:::note
+
+When a query has `ReturnContentItems` enabled on an index without source data (`StoreSourceData` disabled, or when the query turns off or filters `_source` so `ContentItemVersionId` is missing), Orchard Core falls back to `ContentItemId` (from `_source`, or from the document `_id` for content indexes) and loads the current `Published` version (or `Latest` version when **Index latest version** is enabled on the index profile). Between a content update and the next indexing run, the returned version may differ from the exact indexed version.
+
+:::
 
 ## Elasticsearch configuration
 
@@ -268,7 +294,7 @@ See: <https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.
 
 The Elasticsearch module connection configuration can be set globally in the `appsettings.json` file or other configuration sources, globally for the whole app or per tenant (see [Configuration](../Configuration/README.md)).
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "Search": {
@@ -301,8 +327,11 @@ The Elasticsearch module connection configuration can be set globally in the `ap
 }
 ```
 
-!!! note
-    When `CloudConnectionPool` connection type is used, `CertificateFingerprint` is not needed.
+:::note
+
+When `CloudConnectionPool` connection type is used, `CertificateFingerprint` is not needed.
+
+:::
 
 The connection types documentation and examples can be found [in the official Elasticsearch documentation](https://www.elastic.co/guide/en/elasticsearch/client/net-api/7.17/connection-pooling.html).
 
@@ -316,7 +345,7 @@ Under the Elasticsearch-specific settings, the following configuration options a
 - Search type: Determines how the index will be searched.
   - Multi-Match Query: The default search type that uses the [`multi_match` query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-multi-match-query) to search across multiple fields, as configured.
   - Query String Query: Uses the [`query_string` query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-query-string-query), which allows for more complex queries using a query syntax.
-  - Custom Query: Allows you to define a custom Elasticsearch query for each search request. Liquid is supported, so use the `{{ term }}` template in place of the user-provided search term. An example query that utilizes **search highlights** is shown below:
+  - Custom query: Allows you to define a custom Elasticsearch query for each search request. Liquid is supported, so use the `{{ term }}` template in place of the user-provided search term. An example query that utilizes **search highlights** is shown below:
 
 ```json
 {
@@ -348,10 +377,13 @@ Under the Elasticsearch-specific settings, the following configuration options a
 
 With this feature, Elasticsearch will return highlighted fragments wrapped in `<span class="search-highlight">` HTML tags, which can then be displayed in the Search module or other components. This enables the presentation of more relevant content that directly matches the search term.
 
-!!! note
-    Highlight requests only work when the content item is stored in the Elasticsearch service, i.e., the "Store Source Data" checkbox under the index settings is checked.
+:::note
 
-## Elasticsearch Analyzers
+Highlight requests only work when the content item is stored in the Elasticsearch service, i.e., the "Store Source Data" checkbox under the index settings is checked.
+
+:::
+
+## Elasticsearch analyzers
 
 As of version 1.6, [built-in](https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-analyzers.html) and custom analyzers are supported. By default, only the `standard` analyzer is available. You may update the Elasticsearch configurations to enable any built-in or custom analyzers. For example, to enable the built-in `stop` and `standard` analyzers, you may add the following to the [appsettings.json](../Configuration/README.md) file:
 
@@ -412,7 +444,7 @@ At the same time, you may define custom analyzers using the [appsettings.json](.
 }
 ```
 
-## Elasticsearch Token-Filters
+## Elasticsearch token-filters
 
 As of version 2.1, you can define custom [token filters](https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-tokenfilters.html) in your Elasticsearch configuration. To add new custom token filters, update your Elasticsearch settings accordingly. 
 
@@ -475,7 +507,7 @@ Elasticsearch will do an automatic mapping based on CLR Types. Every data field 
 
 There may be differences between Lucene and Elasticsearch indexed fields. Lucene allows to `store` and set a field as a `keyword` explicitly. Elasticsearch, for now, is not affected by the `stored` or `keyword` options on a ContentField index settings. We may allow it eventually by executing manual mapping on the indices. So, right now, this can result in having fields that are `text` in Lucene and `keyword` in Elasticsearch when using the same Field name in a Query. You then need to adapt your Queries to use the proper type of Queries.
 
-### Indexed vs Stored
+### Indexed vs stored
 
 For indexing, Elasticsearch uses the `analyzer` specified in a `text` field's mapping first. Text fields without a field-level analyzer, such as `Content.ContentItem.FullText`, use the index default.
 
@@ -493,7 +525,7 @@ The equivalent of a `StringField` that will behave the same way as a `keyword` i
 
 Here is a small table to compare Lucene and Elasticsearch (string) types:
 
-| Lucene      | Elasticsearch                              | Description                                                                              | When Stored                | Search Query type                                                                                                                           |
+| Lucene      | Elasticsearch                              | Description                                                                              | When stored                | Search query type                                                                                                                           |
 |-------------|--------------------------------------------|------------------------------------------------------------------------------------------|----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
 | StringField | Keyword                                    | A field that is indexed but not tokenized: the entire value is indexed as a single token | original value AND indexed | [stored fields](https://www.elastic.co/guide/en/elasticsearch/reference/current/term-level-queries.html) because indexed as a single token. |
 | TextField   | Text                                       | A field that is indexed and tokenized, without term vectors                              | original value AND indexed | [analyzed fields](https://www.elastic.co/guide/en/elasticsearch/reference/current/full-text-queries.html). Also known as full-text search   |
@@ -501,7 +533,7 @@ Here is a small table to compare Lucene and Elasticsearch (string) types:
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/7Mx1Vjsy3Xw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/7Mx1Vjsy3Xw" title="Elasticsearch feature - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 This video relates content items to each other and to users with the Content Picker and User Picker fields.
 

@@ -1,4 +1,9 @@
-# Orchard Core Theming explained (`OrchardCore.Themes`)
+---
+features:
+  OrchardCore.Themes: Themes
+---
+
+# Orchard Core theming explained
 
 This article explains how a Content Item is rendered, and the many ways in which the HTML that is rendered can be customized.  
 It also explains the fundamental theming concepts, namely __Shapes__, __Alternates__, __Templates__, __Differentiators__, __Content Zones__ and __Display Types__.
@@ -62,7 +67,7 @@ Take the time to drag and drop the __Title__ part at the top of the list such th
 
 ![The Project content type editor, with its Url field and its parts.](images/project-type.webp)
 
-## Creating the Portfolio
+## Creating the portfolio
 
 Click on __New__, then __Portfolio__.
 
@@ -89,7 +94,7 @@ The URL is associated with the portfolio thanks to the __Autoroute__ part that p
 The autoroute registers a custom URL and stores the associated content item ID.
 At this point the action will issue a database request to load the portfolio in its entirety, including the projects, as this is how it was modeled with the __Bag__ part.
 
-### How a Content Item is displayed
+### How a content item is displayed
 
 With the portfolio in memory, the theming engine is invoked to render the content item.  
 What happens at that moment is that all the components which want to participate in the rendering of a content item are invoked (the Display Drivers), and each component can return an object representing what to render (the Shapes).
@@ -140,32 +145,32 @@ This file can be created by copying the original `Content.cshtml` file or by cre
 Many other alternates are available to be able to selectively create templates for a content item.  
 See [Content templates](../Templates/README.md#content-templates)
 
-### Customizing Part templates
+### Customizing part templates
 
 It might not be necessary to change the __Content__ template, but only to change how a single part or field is rendered.  
 These are also rendered as shapes and have specific templates that can be customized.
 
 The __Title__ part can be customized by creating a template for the `TitlePart` shape. See [`Title`](../Title/README.md)
 
-Changing how the title is rendered for every content items would mean creating one of these files:
+Changing how the title is rendered for every content items would mean creating one of these files, `TitlePart.liquid` or `TitlePart.cshtml`:
 
-#### TitlePart.cshtml
+:::code-group
 
-```html
-<h1>@Model.Title</h1>
-```
-
-#### TitlePart.liquid
-
-```liquid
+```liquid title="Liquid"
 <h1>{{ Model.Title }}</h1>
 ```
 
-Assuming only the title of __Portfolio__ content items should be customized, alternates can be used to create a specialized template. Content part shapes have alternates specific to their parent's content type, in this case `Portfolio__TitlePart`. see [Content type, Display type, Part type](../Templates/README.md#contenttype_displaytype__parttype)
+```razor title="Razor"
+<h1>@Model.Title</h1>
+```
+
+:::
+
+Assuming only the title of __Portfolio__ content items should be customized, alternates can be used to create a specialized template. Content part shapes have alternates specific to their parent's content type, in this case `Portfolio__TitlePart`. see [Content type, display type, part type](../Templates/README.md#contenttype_displaytype__parttype)
 
 The template file name for this shape is `Portfolio-TitlePart.cshtml`.
 
-### Customizing Field templates
+### Customizing field templates
 
 Because multiple fields of the same type can be added to the same content type or even the same content part, their shape type is not the optimal way to customize the template. Fortunately different alternates based on their name are available.
 
@@ -177,19 +182,19 @@ The model accessible from this field is described here [Available fields](../Con
 
 This page explains that the __Text__ field contains a property `Text` that contains the value of the field.
 
-To create a link for this field we can create these templates:
+To create a link for this field we can create one of these templates, `Project-Url.liquid` or `Project-Url.cshtml`:
 
-#### `Project-Url.cshtml`
+:::code-group
 
-```razor
+```liquid title="Liquid"
+<a href="{{ Model.Text }}">External url</a>
+```
+
+```razor title="Razor"
 <a href="@Model.Text">External url</a>
 ```
 
-#### `Project-Url.liquid`
-
-```liquid
-<a href="{{ Model.Text }}">External url</a>
-```
+:::
 
 ### Display types
 
@@ -223,35 +228,11 @@ This is necessary, as multiple identical shape types can be added to content zon
 
 For the `Url` text field the differentiator is `Project-Url`. For the __Markdown__ part it is `MarkdownPart`.
 
-This lets us customize the __Content__ shape template for __Project__.
+This lets us customize the __Content__ shape template for __Project__, in `Content-Project.liquid` or `Content-Project.cshtml`.
 
-#### `Content-Project.cshtml`
+:::code-group
 
-```razor
-<article>
-    <header>
-        @await DisplayAsync(Model.Header.TitlePart)
-        @{ Model.Header.Remove("TitlePart") }
-
-        @await DisplayAsync(Model.Header)
-    </header>
-
-        @await DisplayAsync(Model.Content["Project-Url"])
-        @{ Model.Content.Remove("Project-Url") }
-
-        @await DisplayAsync(Model.Content.MarkdownPart)
-        @{ Model.Content.Remove("MarkdownPart") }
-
-        @await DisplayAsync(Model.Content)
-    <footer>
-        @await DisplayAsync(Model.Footer)
-    </footer>
-</article>
-```
-
-#### `Content-Project.liquid`
-
-```liquid
+```liquid title="Liquid"
 <article>
     <header>
         {{ Model.Header.TitlePart | shape_render }}
@@ -274,6 +255,30 @@ This lets us customize the __Content__ shape template for __Project__.
 </article>
 ```
 
+```razor title="Razor"
+<article>
+    <header>
+        @await DisplayAsync(Model.Header.TitlePart)
+        @{ Model.Header.Remove("TitlePart") }
+
+        @await DisplayAsync(Model.Header)
+    </header>
+
+        @await DisplayAsync(Model.Content["Project-Url"])
+        @{ Model.Content.Remove("Project-Url") }
+
+        @await DisplayAsync(Model.Content.MarkdownPart)
+        @{ Model.Content.Remove("MarkdownPart") }
+
+        @await DisplayAsync(Model.Content)
+    <footer>
+        @await DisplayAsync(Model.Footer)
+    </footer>
+</article>
+```
+
+:::
+
 Here the known shapes are extracted from their respective zones, then rendered explicitly.  
 Finally the rest of the shapes in each of the zones are rendered, in case more content fields or parts are added to the content type later on.  
 If the zones weren't being rendered, the new elements would not show up automatically.
@@ -285,15 +290,15 @@ The `TitlePart` however could easily be ignored and the __Content__ template dir
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/yMzqwvr6Lgo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/yMzqwvr6Lgo" title="Plugins in Orchard Core: modules and themes - Dojo Course 3 (05)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/yDtUyQpormU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/yDtUyQpormU" title="Understanding the Orchard Core Layout and Shapes - Dojo Course 3 (20)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8Hm9HeZMsDA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8Hm9HeZMsDA" title="Overriding the Layout shape and localizing templates in Orchard Core - Dojo Course 3 (21)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pfPkPH7PN5w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pfPkPH7PN5w" title="Modularizing your layout with ad-hoc Orchard Core shapes - Dojo Course 3 (23)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/jlv60tte8UE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/jlv60tte8UE" title="Using static resources like stylesheets and scripts in Orchard Core - Dojo Course 3 (24)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video compares the starter recipes you can choose from when you set up a site.
 

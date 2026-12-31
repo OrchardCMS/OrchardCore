@@ -1,4 +1,4 @@
-# File Upload Security
+# File upload security
 
 When your feature accepts a user-uploaded file and stores it outside Orchard Core's built-in media flow, use `FileCreationService` to run the shared pre-storage security pipeline.
 
@@ -12,8 +12,11 @@ Use `FileCreationService` in custom controllers, admin endpoints, APIs, recipe i
 - write that file to disk, cloud storage, or another permanent store; and
 - do **not** already go through `IMediaFileStore.CreateFileFromStreamAsync()`.
 
-!!! note
-    `DefaultMediaFileStore` already uses `FileCreationService` internally. If your code uploads through `IMediaFileStore`, do not call the service a second time.
+:::note
+
+`DefaultMediaFileStore` already uses `FileCreationService` internally. If your code uploads through `IMediaFileStore`, do not call the service a second time.
+
+:::
 
 ## Core types
 

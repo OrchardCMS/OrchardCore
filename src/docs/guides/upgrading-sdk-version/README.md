@@ -1,4 +1,4 @@
-# Upgrading the .NET SDK Version
+# Upgrading the .NET SDK version
 
 This guide explains how to upgrade the .NET SDK version used by Orchard Core and the related changes needed, particularly regarding Roslyn and CodeAnalysis packages.
 
@@ -10,7 +10,7 @@ Orchard Core specifies a minimum .NET SDK version in `global.json`. When upgradi
 2. Update CodeAnalysis packages to versions compatible with the new SDK's Roslyn compiler (optional)
 3. Update other framework-specific packages as needed
 
-## Understanding the Relationship
+## Understanding the relationship
 
 The .NET SDK includes a specific version of the Roslyn compiler. The CodeAnalysis packages (analyzers and code style checkers) must be **equal to or lower than** the version of Roslyn included in the SDK. This is critical for compatibility.
 
@@ -19,7 +19,7 @@ The .NET SDK includes a specific version of the Roslyn compiler. The CodeAnalysi
 - .NET SDK 10.0.3xx+ includes Roslyn 5.6+ → CodeAnalysis packages must be ≤ Roslyn version
 - .NET SDK 10.0.4xx+ includes Roslyn 5.9 → CodeAnalysis packages must be ≤ 5.9
 
-## Step-by-Step Upgrade Process
+## Step-by-step upgrade process
 
 ### Step 1: Update global.json
 
@@ -27,13 +27,13 @@ Update the SDK `version` in `global.json`.
 
 **Note:** Use `rollForward: latestMajor` to allow patch updates within the same major version, giving developers flexibility to use newer patches.
 
-### Step 2: Determine Compatible CodeAnalysis Versions
+### Step 2: Determine compatible CodeAnalysis versions
 
 Look up the Roslyn version included in the new SDK:
 - Check [.NET SDK releases](https://github.com/dotnet/sdk/releases) for the Roslyn version included in the SDK version you are upgrading to
 - Check [Roslyn](https://github.com/dotnet/roslyn) for additional Roslyn version details
 
-### Step 3: Update CodeAnalysis Packages (Optional)
+### Step 3: Update CodeAnalysis packages (optional)
 
 Updating CodeAnalysis packages is **optional**. You may choose to update them to newer compatible versions when upgrading the SDK, but it is not required.
 
@@ -49,7 +49,7 @@ If you decide to update them, use `Directory.Packages.props` to update the CodeA
 </ItemGroup>
 ```
 
-### Step 4: Update Framework-Specific Packages
+### Step 4: Update framework-specific packages
 
 When upgrading to a new SDK major version, you may need to update other packages:
 
@@ -58,14 +58,14 @@ When upgrading to a new SDK major version, you may need to update other packages
 - Update package versions that have SDK-specific dependencies
 - See [target frameworks checklist](https://github.com/OrchardCMS/OrchardCore/blob/main/.github/ISSUE_TEMPLATE/target_frameworks.md) for full details
 
-### Step 5: Update CI/CD and Documentation
+### Step 5: Update CI/CD and documentation
 
 - Update Docker base images in `Dockerfile`s
 - Update `.github/workflows` to test with the new SDK version
 - Update any documentation that mentions specific .NET versions
 - Add a release note about the new SDK version requirement
 
-### Step 6: Verify the Build
+### Step 6: Verify the build
 
 Run the full build to ensure everything compiles:
 
@@ -78,7 +78,7 @@ The CI pipeline will also automatically:
 - Run all unit and functional tests
 - Verify there are no compilation errors
 
-## Renovate Configuration
+## Renovate configuration
 
 Automatic updates of CodeAnalysis packages are **disabled** in `renovate.json5` to prevent accidental version mismatches. These packages should only be updated manually during SDK upgrades.
 

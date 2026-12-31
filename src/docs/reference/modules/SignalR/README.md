@@ -1,4 +1,9 @@
-# SignalR (`OrchardCore.SignalR`)
+---
+features:
+  OrchardCore.SignalR: SignalR
+---
+
+# SignalR
 
 The SignalR module provides the shared infrastructure required to host and consume [SignalR](https://learn.microsoft.com/aspnet/core/signalr/introduction) hubs in Orchard Core. Any module that declares a hub can depend on this module instead of registering SignalR itself, which keeps hub hosting, client resources, authentication, and scale-out backplanes consistent across the application.
 

@@ -20,8 +20,11 @@ A **content type** is the template for a kind of content: *Article*, *Blog Post*
 
 ![The Content Types list](images/content-types.webp)
 
-!!! warning "Changes apply to every content item of the type"
-    Changing a content type changes the editor and the display of all its content items at once. Try big changes on a test site first.
+:::warning[Changes apply to every content item of the type]
+
+Changing a content type changes the editor and the display of all its content items at once. Try big changes on a test site first.
+
+:::
 
 ## Find a content type
 
@@ -60,7 +63,7 @@ Open **Design → Content definition → Content types** and click **Edit** on t
 | **Display name** | Required. The name shown on screens. |
 | **Description** | Optional. A short explanation shown under the type in the content type list and in pickers. |
 | **Creatable** | Editors can create content items of this type from the admin: the type appears in the **New** menu and has a **Create** button. Untick it for types that are only created inside another item, such as blog posts inside a blog. |
-| **Listable** | Content items of this type appear in **Content → Content Items** and in its content type filter. |
+| **Listable** | Content items of this type appear in **Content → Content items** and in its content type filter. |
 | **Draftable** | Editors can save a draft without publishing. When it is off, the editor has no **Save draft** button. |
 | **Versionable** | The site keeps the earlier versions of a content item when it is published again. The [audit trail](audit-trail.md) uses these versions to compare and restore. |
 | **Securable** | The type gets its own permissions in the role editor (for example *Publish or unpublish Event for others*), so you can let a role edit one type but not another. See [Roles](../users/roles.md). |
@@ -69,8 +72,11 @@ Open **Design → Content definition → Content types** and click **Edit** on t
 | **Thumbnail** | Optional. The path of a small picture shown for the type in content type pickers. |
 | **Full-text** | Decides which text of the content items is used for free-text searches: the display text, the body parts, and an optional Liquid template. See [Site search](../search/site-search.md). |
 
-!!! note
-    When the **Templates** or **Placements** features are on, the editor also shows **Edit templates** and **Edit placements** buttons. They open the matching designer screens, see [Templates and placements](../design/templates-and-placements.md).
+:::note
+
+When the **Templates** or **Placements** features are on, the editor also shows **Edit templates** and **Edit placements** buttons. They open the matching designer screens, see [Templates and placements](../design/templates-and-placements.md).
+
+:::
 
 ## Add parts to a content type
 

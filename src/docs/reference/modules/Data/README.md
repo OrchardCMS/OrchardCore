@@ -1,4 +1,11 @@
-# Data (`OrchardCore.Data`)
+---
+packages:
+  - OrchardCore.Data
+aliases: ../core/Data/
+moved_from: /reference/core/Data/
+---
+
+# Data
 
 Orchard Core uses [YesSql](https://github.com/sebastienros/yessql) to store documents and indexes in a relational database. The Data services configure YesSql for each tenant and provide access to the tenant's database connection, SQL dialect, schema, and table naming conventions.
 
@@ -112,8 +119,11 @@ The `OrchardCore:Data:TableOptions` section defines presets that Orchard Core co
 }
 ```
 
-!!! warning
-    Configure these presets before setting up a tenant. Changing them later doesn't rename existing tables or alter existing identity columns.
+:::warning
+
+Configure these presets before setting up a tenant. Changing them later doesn't rename existing tables or alter existing identity columns.
+
+:::
 
 The examples above show the root web application's `appsettings.json` shape. In a tenant-local `App_Data/Sites/{tenant}/appsettings.json` file, omit the outer `OrchardCore` section. See [Configuration](../Configuration/README.md) for the complete configuration source hierarchy.
 

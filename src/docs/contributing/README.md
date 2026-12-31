@@ -1,3 +1,8 @@
+---
+aliases: guides/contributing/
+moved_from: /guides/contributing/
+---
+
 # Contributing to Orchard Core
 
 First of all, thank you for thinking about contributing to Orchard Core!

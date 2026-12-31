@@ -10,16 +10,16 @@ Rendering in Orchard Core is built around a few concepts:
 - **Placement** controls which shapes are displayed, in what order, and in which zone or tab.
 - **Zones** are regions of the layout (header, footer, sidebars) in which widgets can be placed, per page, using layers.
 
-## Customize your Display
+## Customize your display
 
-- [Create a Theme](../../getting-started/theme.md)
-- [Create a Theme from an HTML Template](theme-from-html-template.md)
-- [Learn about Shapes](shapes.md)
-- [Edit your Templates](../../reference/modules/Templates/README.md)
-- [Learn the Liquid Syntax](../../reference/modules/Liquid/README.md)
-- [Define the Placement](../../reference/modules/Placement/README.md)
-- [Place Widgets with Layers](../../reference/modules/Layers/README.md)
-- [Manage your Stylesheets and Scripts](../../reference/modules/Resources/README.md)
+- [Create a theme](../../getting-started/theme.md)
+- [Create a theme from an HTML template](theme-from-html-template.md)
+- [Learn about shapes](shapes.md)
+- [Edit your templates](../../reference/modules/Templates/README.md)
+- [Learn the Liquid syntax](../../reference/modules/Liquid/README.md)
+- [Define the placement](../../reference/modules/Placement/README.md)
+- [Place widgets with layers](../../reference/modules/Layers/README.md)
+- [Manage your stylesheets and scripts](../../reference/modules/Resources/README.md)
 
 ## Video
 

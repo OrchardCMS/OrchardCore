@@ -12,7 +12,7 @@ A **taxonomy** is a list of words used to classify content: *Categories* (*News*
 
 | | |
 | --- | --- |
-| **Menu** | **Content → Content Items** (taxonomies are content items of the **Taxonomy** type), **Settings → Taxonomy filters** |
+| **Menu** | **Content → Content items** (taxonomies are content items of the **Taxonomy** type), **Settings → Taxonomy filters** |
 | **Permission** | *Manage taxonomies* (add, edit, delete terms; settings) and the usual content permissions on the **Taxonomy** type |
 | **Feature** | **Taxonomies** (`OrchardCore.Taxonomies`), **Taxonomies Contents List Filters** (`OrchardCore.Taxonomies.ContentsAdminList`) |
 
@@ -31,7 +31,7 @@ To give each term a page, open the **Autoroute** part settings on the term type 
 
 ## Create a taxonomy
 
-1. Open **Content → Content Items**, click **New** (or the create button) and choose **Taxonomy**.
+1. Open **Content → Content items**, click **New** (or the create button) and choose **Taxonomy**.
 2. Type the **Title**, for example *Regions*.
 3. Pick the **Term content type**, for example **Region**. This field is required. Only content types without a stereotype are offered.
 4. Tick **Route contained items** if the terms should have their own pages (the term type also needs **Autoroute**).
@@ -39,22 +39,28 @@ To give each term a page, open the **Autoroute** part settings on the term type 
 
 The taxonomy also has an **Alias** and a **Permalink**, both generated from the title when you leave them empty.
 
-!!! note
-    You can add terms only after the taxonomy is saved once. Until then the **Add ...** button doesn't show.
+:::note
+
+You can add terms only after the taxonomy is saved once. Until then the **Add ...** button doesn't show.
+
+:::
 
 ## Add terms
 
 ![The editor of a taxonomy, with its terms](images/taxonomy.webp)
 
-1. Open the taxonomy's editor (**Content → Content Items**, then **Edit** on the taxonomy).
+1. Open the taxonomy's editor (**Content → Content items**, then **Edit** on the taxonomy).
 2. Click **Add ...** (for example **Add Region**) above the list of terms.
 3. Fill in the term's editor (**New ...**), at least its **Title**, and click **Save term**.
 4. You are back in the taxonomy editor. Click **Publish** on the taxonomy to make the new terms live.
 
 To add a child term, click **Add** on the row of the parent term instead.
 
-!!! warning "Publish the taxonomy after changing terms"
-    The **Taxonomy** type is draftable: adding, editing or deleting a term changes a draft of the taxonomy. The Taxonomy fields in editors already offer the draft terms, but the site keeps showing the published taxonomy until you click **Publish** on it. While the taxonomy has unpublished changes, the editor of a term shows a warning saying so.
+:::warning[Publish the taxonomy after changing terms]
+
+The **Taxonomy** type is draftable: adding, editing or deleting a term changes a draft of the taxonomy. The Taxonomy fields in editors already offer the draft terms, but the site keeps showing the published taxonomy until you click **Publish** on it. While the taxonomy has unpublished changes, the editor of a term shows a warning saying so.
+
+:::
 
 ## Edit, move and delete terms
 
@@ -66,7 +72,7 @@ Each term row has three buttons:
 
 To reorder terms or change their parent, drag a term up, down, or to the right under another term in the tree. Then click **Publish** (or **Save draft**) on the taxonomy. If you leave the page without saving, the screen warns you that you reordered the taxonomy.
 
-## Add a Taxonomy field to a content type
+## Add a taxonomy field to a content type
 
 1. Open **Design → Content definition → Content types** and click **Edit** on the type, for example **Article**.
 2. Click **Add field**, type a **Display name** (for example *Region*), pick **Taxonomy Field** and click **Save and configure**.
@@ -101,7 +107,7 @@ When the taxonomy has **Route contained items** ticked and the term type has an 
 
 ## Filter the content list by term
 
-With the **Taxonomies Contents List Filters** feature on, you can filter **Content → Content Items** by term.
+With the **Taxonomies Contents List Filters** feature on, you can filter **Content → Content items** by term.
 
 1. Open **Settings → Taxonomy filters**.
 2. Under **Taxonomies**, tick the taxonomies to offer as filters, for example **Tags** and **Categories**.
@@ -109,8 +115,11 @@ With the **Taxonomies Contents List Filters** feature on, you can filter **Conte
 
 The content items list now has one drop-down per taxonomy. Pick a term to show the items classified with it, **Show all** to show every item that has any term of that taxonomy, or **Clear filter** to remove the filter. When you filter the list by a content type, only the taxonomies used by a field of that type are offered.
 
-!!! example "See it in practice"
-    [Build a blog](../use-cases/build-a-blog.md) walks through this step by step.
+:::info[See it in practice]
+
+[Build a blog](../use-cases/build-a-blog.md) walks through this step by step.
+
+:::
 
 ## Videos
 

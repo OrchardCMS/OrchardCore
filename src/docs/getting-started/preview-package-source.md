@@ -4,8 +4,11 @@ In this article, we are going to add a new package source pointing to the previe
 
 The preview packages are the most up-to-date versions but not the most stable and can contain breaking changes. Only use them if you want to work with the latest development version of Orchard Core, e.g. to try out a fix for a bug you reported.
 
-!!! warning
-    We do not suggest you use the preview packages in production. Preview packages are not kept forever, and there's no guarantee on how long a given preview package will be available. (You can assume something like 1-1.5 months, but then again, there's no guarantee.)
+:::warning
+
+We do not suggest you use the preview packages in production. Preview packages are not kept forever, and there's no guarantee on how long a given preview package will be available. (You can assume something like 1-1.5 months, but then again, there's no guarantee.)
+
+:::
 
 ## Available preview feeds
 
@@ -20,7 +23,7 @@ Both feeds receive the same packages from each successful preview build. Choose 
 In order to be able to use the __preview__ feed from Visual Studio, open the Tools menu under NuGet Package Manager --> Package Manager Settings.
 Use either NuGet v3 source URL from the table above.
 
-![image](assets/add-preview-package-source.png)
+![The Package Sources page of the Visual Studio options, with the OrchardCorePreview source added and selected](assets/add-preview-package-source.png)
 
 ## Adding Orchard Core preview feed with NuGet.config
 

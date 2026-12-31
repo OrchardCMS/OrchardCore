@@ -1,4 +1,9 @@
-# Mini Profiler (`OrchardCore.MiniProfiler`)
+---
+features:
+  OrchardCore.MiniProfiler: Mini Profiler
+---
+
+# Mini Profiler
 
 The Mini Profiler module integrates [MiniProfiler](https://miniprofiler.com/) with an Orchard Core tenant. It records request timings, MVC filters and views, rendered shapes, and YesSql database commands, then adds the MiniProfiler widget to authorized HTML pages.
 
@@ -133,7 +138,7 @@ YesSql timings are produced only for database work executed through the tenant's
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/tFLZ4Ha7PZE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/tFLZ4Ha7PZE" title="Optimizing an Orchard Core app’s performance - Dojo Course 3 (40)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video finds what makes a page slow with the Mini Profiler.
 

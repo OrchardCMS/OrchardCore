@@ -1,6 +1,11 @@
-# Data Migrations (`OrchardCore.Data.Migration.DataMigration`)
+---
+packages:
+  - OrchardCore.Data.YesSql.Abstractions
+---
 
-## Configuring Data Migration
+# Data migrations
+
+## Configuring data migration
 
 Data Migration classes can be used to alter the content type definitions (like by adding new __types__, or configuring their __parts__ and __fields__),
 initializing recipes or creating indices.
@@ -90,14 +95,14 @@ public sealed class Migrations : DataMigration
 
 Please refer to separate sections for more details on data migrations:
 
-- [Data Migration of Content Types](../ContentTypes/README.md#migrations)
-- [Data Migration of Recipes](../Recipes/README.md#recipe-migrations)
+- [Data migration of content types](../ContentTypes/README.md#migrations)
+- [Data migration of recipes](../Recipes/README.md#recipe-migrations)
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bayT58i7DVY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bayT58i7DVY" title="Developing the basics of an Orchard Core content part and content type  - Dojo Course 3 (28)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/mN4H6hIBzWI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/mN4H6hIBzWI" title="Creating a custom Orchard Core widget - Dojo Course 3 (31)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 This video defines content types in code, with migrations and recipes.
 

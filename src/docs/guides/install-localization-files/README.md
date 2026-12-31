@@ -1,4 +1,4 @@
-# Installing Localization Files
+# Installing localization files
 
 In this guide you will download and install community managed localization files to localize the Admin of Orchard Core CMS.
 
@@ -12,7 +12,7 @@ In this guide you will download and install community managed localization files
 
 Localization files are managed by the community on the [Crowdin](https://crowdin.com/project/orchard-core) website. Anyone can provide custom languages or contribute to existing ones.
 
-![image](assets/crowdin-languages.jpg)
+![The languages of the Orchard Core project on Crowdin, each with its flag and its percentage translated](assets/crowdin-languages.jpg)
 
 For this guide we will download the French language.
 
@@ -20,7 +20,7 @@ For this guide we will download the French language.
 - Click on the __Download or Upload__ button on the top right of the page.
 - Select __Download__, a zip file named `fr.zip` will be downloaded by your browser.
 
-![image](assets/crowdin-download.jpg)
+![The French translation on Crowdin, with the Download or Upload menu open](assets/crowdin-download.jpg)
 
 ## Extracting the localization files
 
@@ -31,7 +31,7 @@ The zip file that you downloaded needs to be extracted in the `Localization` fol
 
 The result should look like this:
 
-![image](assets/localization-folder.jpg)
+![The Localization/fr folder in File Explorer, with one .po file per Orchard Core project](assets/localization-folder.jpg)
 
 ## Configuring the supported cultures
 
@@ -52,7 +52,7 @@ At that point most texts should be displayed in French.
 From now on if a browser is configured with French as its default culture, the Admin will be displayed using the French text translations we downloaded.  
 The `?culture=fr` is just one way to simulate that the current request should use French as the UI culture.
 
-![image](assets/localized-french.jpg)
+![The admin in French: the menu starts with Nouveau, and the page is titled Fonctionnalités](assets/localized-french.jpg)
 
 ## Summary
 

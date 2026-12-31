@@ -62,8 +62,11 @@ Open **Design → Widgets**. The page is titled **Widgets and layers** and has t
 
 The layer is created without rules. **A layer without rules never shows its widgets**, so add at least one rule next.
 
-!!! tip
-    The **Blog** and **Agency** recipes create two layers for you: **Always** (every page, with a rule that is always true) and **Homepage** (only the home page).
+:::tip
+
+The **Blog** and **Agency** recipes create two layers for you: **Always** (every page, with a rule that is always true) and **Homepage** (only the home page).
+
+:::
 
 ## Add rules to a layer
 
@@ -147,8 +150,11 @@ On the content item's editor, each zone is a box with a **+** button (**Add widg
 
 These widgets show only on that content item's page, and only if the theme shows those zones.
 
-!!! example "See it in practice"
-    [Build a landing page](../use-cases/landing-page-with-widgets.md) walks through this step by step.
+:::info[See it in practice]
+
+[Build a landing page](../use-cases/landing-page-with-widgets.md) walks through this step by step.
+
+:::
 
 ## Videos
 

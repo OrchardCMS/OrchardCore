@@ -39,18 +39,21 @@ Open **Content → Menus**. It is the content items list, filtered to the **Menu
 4. Fill in the fields and click **Publish** at the bottom of the item's form. You return to the menu.
 5. On the menu, click **Publish** to show the change on the site.
 
-!!! warning "Publish the menu after changing its items"
-    The **Publish** button of a menu item only saves the item into a draft of the menu. The same goes for editing or deleting an item. Visitors keep seeing the published menu until you click **Publish** on the menu itself.
+:::warning[Publish the menu after changing its items]
+
+The **Publish** button of a menu item only saves the item into a draft of the menu. The same goes for editing or deleting an item. Visitors keep seeing the published menu until you click **Publish** on the menu itself.
+
+:::
 
 ### Menu item types
 
 | Type | Use it for |
 | --- | --- |
 | **Link menu item** | *Links to a custom URL.* Any address: a page of your site such as `~/about`, a section such as `~/blog`, or another website such as `https://example.com`. |
-| **Content menu item** | *Links to a Content URL.* A content item that you pick. The link follows the item if its address changes. |
+| **Content menu item** | *Links to a content URL.* A content item that you pick. The link follows the item if its address changes. |
 | **HTML menu item** | *Links to a custom URL with HTML.* Like a link, but the text can contain HTML, such as an icon. |
 
-#### Link Menu Item
+#### Link menu item
 
 | Field | What it does |
 | --- | --- |
@@ -59,7 +62,7 @@ Open **Content → Menus**. It is the content items list, filtered to the **Menu
 | **Target** | Where the link opens. *Opens the linked document in the same frame as it was clicked (this is default).* or *Opens the linked document in a new window or tab.* are the usual choices. |
 | **Permissions** | Optional. See [Show a menu item only to some people](#show-a-menu-item-only-to-some-people). |
 
-#### Content Menu Item
+#### Content menu item
 
 | Field | What it does |
 | --- | --- |
@@ -67,7 +70,7 @@ Open **Content → Menus**. It is the content items list, filtered to the **Menu
 | **Check content permissions** | Ticked: the item is shown only to visitors allowed to view the picked content item. This makes the menu slower to build, so leave it off unless you need it. |
 | **Selected Content Item** | Required. Pick the content item to link to. |
 
-#### Html Menu Item
+#### HTML menu item
 
 It has the same **Name**, **URL**, **Target** and **Permissions** fields as a link, plus **HTML**: the HTML shown instead of the name, inside the link. By default the HTML is cleaned to remove scripts; the **Sanitize HTML** setting of the **HTML menu item** part in the content type editor controls this.
 
@@ -95,8 +98,11 @@ The theme decides where a menu appears and how it looks. The Blog, Agency and De
 
 These themes keep the built menu in a cache, separately for each combination of roles, and refresh it when you publish the menu. Items with permissions are therefore shown correctly to each visitor.
 
-!!! example "See it in practice"
-    [Build a blog](../use-cases/build-a-blog.md) walks through this step by step.
+:::info[See it in practice]
+
+[Build a blog](../use-cases/build-a-blog.md) walks through this step by step.
+
+:::
 
 ## Videos
 

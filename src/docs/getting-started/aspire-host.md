@@ -2,8 +2,11 @@
 
 The Orchard Core repository includes `OrchardCore.AspireHost`, an [Aspire](https://aspire.dev/) app host for local development. It runs the `OrchardCore.Cms.Web` project with the Aspire dashboard, which shows its endpoints, console output, traces, metrics and structured logs. You can add the services your work depends on to the host, such as Redis, so that they start with the application.
 
-!!! warning
-    `OrchardCore.AspireHost` is a development tool, not a template for production deployments.
+:::warning
+
+`OrchardCore.AspireHost` is a development tool, not a template for production deployments.
+
+:::
 
 ## Prerequisites
 

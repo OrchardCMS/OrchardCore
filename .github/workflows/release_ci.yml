@@ -3,7 +3,7 @@ on:
   push:
     paths-ignore:
       - '**/*.md'
-      - 'mkdocs.yml'
+      - 'src/docs-site/**/*'
       - 'src/docs/**/*'
     tags: 
       - 'v*.*.*'

@@ -2,7 +2,6 @@
   "projectTitle": "Orchard Core",
   "description": "Orchard Core is an open-source, modular, multi-tenant application framework and CMS for ASP.NET Core, made of Orchard Core Framework and Orchard Core CMS.",
   "folders": ["src/docs"],
-  "excludeFolders": ["src/docs/assets", "src/docs/theme"],
   "rules": [
     "The default (latest) version is built from the main branch: it documents Orchard Core 4.0.0-preview, which is still in development.",
     "For the current stable release, use version 3.0.1. Pick the version that matches the OrchardCore NuGet packages the project references."

@@ -1,4 +1,9 @@
-# Admin Dashboard (`OrchardCore.AdminDashboard`)
+---
+features:
+  OrchardCore.AdminDashboard: Admin Dashboard
+---
+
+# Admin dashboard
 
 The `OrchardCore.AdminDashboard` module lets you compose the landing page of the admin area (`/admin`) from widgets. Each widget is a regular content item, so it can be edited, secured, versioned and localized like any other content.
 
@@ -21,7 +26,7 @@ Admin widgets are created using content items and can be secured like any other 
 
 Adding the `DashboardPart` to the type is optional: the module attaches it automatically to every type whose stereotype is `DashboardWidget`. `DashboardPart` is what stores the position and size of the widget.
 
-### Creating a New Widget
+### Creating a new widget
 
 To create a new widget of the recently created content type, perform the following steps:
 
@@ -44,7 +49,7 @@ The module ships with a few widget types you can use out of the box:
 
 You can create your own widget types at any time by adding a content type with the `DashboardWidget` stereotype.
 
-### Widget Configuration
+### Widget configuration
 
 Each widget has the following customizable settings, stored on the `DashboardPart`:
 
@@ -171,9 +176,9 @@ A ready-to-use `dashboard-widgets-samples` recipe is included with the module.
 
 ### Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MQuiXEnyEBw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MQuiXEnyEBw" title="Admin Dashboard Widgets - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/c7aiCPi2-BM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/c7aiCPi2-BM" title="Resize, Drag and Drop Dashboard Widgets - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video builds a start page for your editors with the admin dashboard.
 

@@ -1,4 +1,9 @@
-# CORS (`OrchardCore.Cors`)
+---
+features:
+  OrchardCore.Cors: CORS Configuration
+---
+
+# CORS
 
 The CORS Configuration module configures [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) policies for a tenant. CORS controls whether a browser can make a cross-origin request to the tenant and expose the response to client-side code.
 
@@ -8,7 +13,7 @@ CORS is enforced by browsers. It is not an authentication mechanism, an authoriz
 
 Enable the **CORS Configuration** feature (`OrchardCore.Cors`) for each tenant that needs CORS. In the admin, go to **Tools → Features**.
 
-After enabling the feature, go to **Settings → Security → Cross-origin resource sharing**. Access to this page requires the security-critical **Managing CORS Settings** permission (`ManageCorsSettings`), which is granted to the Administrator role by default.
+After enabling the feature, go to **Settings → Security → Cross-origin resource sharing**. Access to this page requires the security-critical **Managing CORS settings** permission (`ManageCorsSettings`), which is granted to the Administrator role by default.
 
 CORS settings are stored in the current tenant's site settings. Policies are isolated between tenants, and the module does not define an `appsettings.json` configuration section.
 
@@ -54,8 +59,11 @@ Use `[DisableCors]` on an endpoint that must not use the global default policy. 
 
 An empty allowed-origins, allowed-methods, or allowed-headers list permits none of those categories when the corresponding **Allow any** option is disabled.
 
-!!! warning
-    Using **Allow credentials** and **Allow any origin** together is insecure. The admin rejects this combination, including an `AllowedOrigins` entry of `*`, and does not save the settings. At runtime, a policy configured with both **AllowCredentials** and **AllowAnyOrigin** is not loaded.
+:::warning
+
+Using **Allow credentials** and **Allow any origin** together is insecure. The admin rejects this combination, including an `AllowedOrigins` entry of `*`, and does not save the settings. At runtime, a policy configured with both **AllowCredentials** and **AllowAnyOrigin** is not loaded.
+
+:::
 
 ## Recipe and deployment support
 
@@ -140,7 +148,7 @@ For protocol details, see [Cross-Origin Resource Sharing (CORS) on MDN](https://
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OYXFvKWyVGo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OYXFvKWyVGo" title="CORS - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video lets other sites call your APIs with CORS policies.
 

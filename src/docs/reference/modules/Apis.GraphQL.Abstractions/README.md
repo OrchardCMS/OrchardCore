@@ -1,10 +1,15 @@
+---
+aliases: ../core/Apis.GraphQL.Abstractions/
+moved_from: /reference/core/Apis.GraphQL.Abstractions/
+---
+
 # GraphQL
 
 ## Queries
 
 Queries are made up of three areas, the `type`, `arguments` and `return values`, an example would be;
 
-```json
+```graphql
 {
   blog {
     displayText
@@ -14,7 +19,7 @@ Queries are made up of three areas, the `type`, `arguments` and `return values`,
 
 In this example, the `blog` is the type, and the `displayText` is the return value. You could expand this, to add an argument. An argument is used for filtering a query, for example;
 
-```json
+```graphql
 {
   blog(where: {contentItemId: "4k5df0kadp9asy1n2ejzs1rz4r"}) {
     displayText
@@ -126,7 +131,7 @@ The main thing to take away from this class is that all Input Types must inherit
 
 When an input part is registered, it adds in that part as the parent query, in this instance the autoroutePart, as shown below:
 
-```json
+```graphql
 {
   blog(autoroutePart: { path: "somewhere" }) {
     displayText
@@ -173,7 +178,7 @@ The first thing we notice is
 
 Shown in the example above, we have an autoroutePart argument, this is registered when we register an input type. From there we can deserialize and perform the query;
 
-```json
+```graphql
 {
   blog(autoroutePart: { path: "somewhere" }) {
     displayText
@@ -183,7 +188,7 @@ Shown in the example above, we have an autoroutePart argument, this is registere
 
 Done.
 
-### Using default Content-Type query filters
+### Using default content-type query filters
 
 In the previous section, we demonstrated how to create filters for complex requirements, allowing you to create custom filtration methods. However, in case you need to add a simple filter on Content-Type queries, there is also a simpler solution.
 
@@ -203,25 +208,9 @@ We will cover:
 
 The `WhereInputObjectGraphType` enhances the `InputObjectGraphType` by introducing methods to define filters such as equality, substrings, or array filters. Inheriting from `WhereInputObjectGraphType` is essential since it's the expected type for the `ContentItemsFieldType` that is responsible for the filtering logic.
 
-Here is an example implementation:
+Don't inherit from `InputObjectGraphType`, as the default `ContentItem` queries don't handle it. This is the implementation for the `AutoroutePart`, which uses `AddScalarFilterFields` of the base class:
 
-```csharp
-// Assuming we've added the necessary using directives. 
-// It is essential to inherit from WhereInputObjectGraphType. 
-// Do not use the InputObjectGraphType type as it will not be 
-// handled by default ContentItem queries.
-public class AutorouteInputObjectType : WhereInputObjectGraphType<AutoroutePart>
-{
-    // Binds the filter fields to the GraphQL type representing AutoroutePart
-    public AutorouteInputObjectType()
-    {
-        Name = "AutoroutePartInput";
-
-        // Utilize the method for adding scalar fields from the base class.
-        AddScalarFilterFields<StringGraphType>("path", S["Filter by the path of the content item"]);
-    }
-}
-```
+<<< @/src/OrchardCore.Modules/OrchardCore.Autoroute/GraphQL/AutorouteInputObjectType.cs[AutorouteInputObjectType.cs]
 
 This method will add scalar filters to all ContentItem queries, including your own custom Content Types. Scalar filters include following:
 
@@ -236,54 +225,23 @@ These filters are checked against an index that is bound to the given ```Content
 
 To bind ```ContentPart``` to an Index, you have to implement ```IIndexAliasProvider```. Ensure that field names in your filter object are the same as fields in the index. It is needed for filter automatching.
 
-```csharp
-public class AutoroutePartIndexAliasProvider : IIndexAliasProvider
-{
-    private static readonly IndexAlias[] s_aliases =
-    [
-        new IndexAlias
-        {
-            Alias = "autoroutePart", // alias of graphql ContentPart. You may also use nameof(AutoroutPart).ToFieldName()
-            Index = nameof(AutoroutePartIndex), // name of index bound to part - keep in mind, that fields need to correspond. E.g. 'path' has the same name in the index and part.
-            IndexType = typeof(AutoroutePartIndex)
-        }
-    ];
+<<< @/src/OrchardCore.Modules/OrchardCore.Autoroute/GraphQL/AutoroutePartIndexAliasProvider.cs[AutoroutePartIndexAliasProvider.cs]
 
-    public ValueTask<IEnumerable<IndexAlias>> GetAliasesAsync()
-    {
-        return ValueTask.FromResult<IEnumerable<IndexAlias>>(s_aliases);
-    }
-}
-```
+`Alias` is the GraphQL name of the content part, which `nameof(AutoroutePart).ToFieldName()` returns too. `Index` is the name of the index bound to the part, whose fields need to correspond: `path` has the same name in the index and in the part.
 
-#### Updating the Startup Class
+#### Updating the startup class
 
-Update Startup class like below.
+Register the input type, the alias provider and the index in the `Startup` class of the feature. `AddObjectGraphType` registers the output type of the part, which the filters don't need.
 
-```csharp
-[RequireFeatures("OrchardCore.Apis.GraphQL")]
-public sealed class Startup : StartupBase
-{
-    // Assuming we've added the necessary using directives.
-    public override void ConfigureServices(IServiceCollection services)
-    {
-        // Code to register the AutoroutePart and AutorouteQueryObjectType is assumed to be present.
-        // Register WhereInputObjectGraphType
-        services.AddInputObjectGraphType<AutoroutePart, AutorouteInputObjectType>();
+<<< @/src/OrchardCore.Modules/OrchardCore.Autoroute/GraphQL/Startup.cs[Startup.cs]
 
-        // Register IIndexAliasProvider
-        services.AddTransient<IIndexAliasProvider, AutoroutePartIndexAliasProvider>();
-        services.AddWhereInputIndexPropertyProvider<AutoroutePartIndex>();
-    }
-}
-```
 With these configurations, you can navigate to your GraphQL interface, and you should see the new filters available for use in all Content type queries.
 
-#### Example Query Filters
+#### Example query filters
 
 Below are the resulting query filters applied to an autoroutePart:
 
-```json
+```graphql
 {
   person(where: {path: {path_contains: "", path: "", path_ends_with: "", path_in: "", path_not: "", path_not_contains: "", path_not_ends_with: "", path_not_in: "", path_not_starts_with: "", path_starts_with: ""}}) {
     name
@@ -293,7 +251,7 @@ Below are the resulting query filters applied to an autoroutePart:
 
 Alternatively, if you register the part with ```collapse = true```, fields will not be nested inside object:
 
-```json
+```graphql
 {
   person(where: {path_contains: "", path: "", path_ends_with: "", path_in: "", path_not: "", path_not_contains: "", path_not_ends_with: "", path_not_in: "", path_not_starts_with: "", path_starts_with: ""}) {
     name
@@ -327,7 +285,7 @@ Imagine we have the following Content Types: Movie (with name and ReleaseYear as
 
 Now, if we would want to get the Favorite Movies of the Person items we query, the following query will throw an error:
 
-```json
+```graphql
 {
   person {
     name
@@ -349,7 +307,7 @@ The ´inline fragment´ the error hints about, is a construct to tell the query 
 
 The following query gives us the results we want:
 
-```json
+```graphql
 {
   person {
     name
@@ -365,11 +323,11 @@ The following query gives us the results we want:
 }
 ```
 
-### Retrieve the parent content item using the List Part
+### Retrieve the parent content item using the list part
 
 When utilizing the List Part, you can also access the parent list content item. The following query demonstrates how to retrieve the parent blog content item for a blog post:
 
-```json
+```graphql
 {
   blogPost {
     blog {
@@ -385,7 +343,7 @@ When utilizing the List Part, you can also access the parent list content item. 
 
 This query will return the displayText of the parent blog content item associated with a specific blog post.
 
-## More Info
+## More info
 
 For more information on GraphQL you can visit the following links:
 

@@ -1,4 +1,10 @@
-# Taxonomies (`OrchardCore.Taxonomies`)
+---
+features:
+  OrchardCore.Taxonomies: Taxonomies
+  OrchardCore.Taxonomies.ContentsAdminList: Taxonomies Contents List Filters
+---
+
+# Taxonomies
 
 This module provides a Taxonomy content type that is used to define managed vocabularies (categories) of any type.  
 Taxonomy content items are made of terms organized as a hierarchy. Using the Taxonomy Field allows any content item
@@ -20,7 +26,7 @@ The `TermPart` is rendered when a `Term` is displayed with the `Container routin
 
 It renders a list of all content items that have been categorized by the `TaxonomyField` as part of that `Term` hierarchy.
 
-### Term Shape
+### Term shape
 
 The `TermShape` is used by the `TaxonomyPart` display to render the list of term hierarchies for the `Taxonomy`.
 
@@ -28,31 +34,31 @@ It is a reusable shape which may also be called from a content item, similar to 
 
 You might invoke the `TermShape` from a content template to render a sidebar of associated taxonomy terms.
 
-=== "Liquid"
+:::code-group
 
-    ``` liquid
-    {% shape "term", alias: "alias:Categories" %}
-    ```
+```liquid title="Liquid"
+{% shape "term", alias: "alias:Categories" %}
+```
 
-=== "Razor"
+```razor title="Razor"
+<shape type="Term" alias="alias:Categories" />
+```
 
-    ``` html
-    <shape type="Term" alias="alias:Categories" />
-    ```
+:::
 
 You can also specify a `TermContentItemId` to render a part of the term hierarchy.
 
-=== "Liquid"
+:::code-group
 
-    ``` liquid
-    {% shape "term", TaxonomyContentItemId: "taxonomyContentItemId" TermContentItemId: "termContentItemId" %}
-    ```
+```liquid title="Liquid"
+{% shape "term", TaxonomyContentItemId: "taxonomyContentItemId" TermContentItemId: "termContentItemId" %}
+```
 
-=== "Razor"
+```razor title="Razor"
+<shape type="Term" TaxonomyContentItemId="taxonomyContentItemId" TermContentItemId="termContentItemId" />
+```
 
-    ``` html
-    <shape type="Term" TaxonomyContentItemId="taxonomyContentItemId" TermContentItemId="termContentItemId" />
-    ```
+:::
 
 | Property                      | Description                                                                                        |
 |-------------------------------|----------------------------------------------------------------------------------------------------|
@@ -61,46 +67,29 @@ You can also specify a `TermContentItemId` to render a part of the term hierarch
 | `Model.Differentiator`        | If defined, contains the formatted name of the taxonomy (display text). For instance `Categories`. |
 | `Model.TermContentItemId`     | If defined, contains the content item identifier of the term to start rendering the hierarchy.     |
 
-#### Term Alternates
+#### Term alternates
 
 | Definition               | Template           | Filename                 |
 |--------------------------|--------------------|--------------------------|
 | `Term__[Differentiator]` | `Term__Categories` | `Term-Categories.cshtml` |
 | `Term__[ContentType]`    | `Term__Category`   | `Term-Category.cshtml`   |
 
-#### Term Examples
+#### Term examples
 
-=== "Liquid"
+:::code-group
 
-    ``` liquid
-    <ul class="list-group list-group-flush {{ Model.Classes | join: " " }}">
-        {% for item in Model.Items %}
-            {% shape_add_classes item "list-group-item border-0 pb-0" %}
-            {{ item | shape_render }}
-        {% endfor %}
-    </ul>
-    ```
+```liquid title="Liquid"
+<ul class="list-group list-group-flush {{ Model.Classes | join: " " }}">
+    {% for item in Model.Items %}
+        {% shape_add_classes item "list-group-item border-0 pb-0" %}
+        {{ item | shape_render }}
+    {% endfor %}
+</ul>
+```
 
-=== "Razor"
+<<< @/src/OrchardCore.Modules/OrchardCore.Taxonomies/Views/Term.cshtml[Razor]
 
-    ``` html
-    @model dynamic
-    @if ((bool)Model.HasItems)
-    {
-        TagBuilder tag = Tag(Model, "ul");
-
-        foreach (var item in Model.Items)
-        {
-            tag.InnerHtml.AppendHtml(await DisplayAsync(item));
-        }
-
-        @tag
-    }
-    else
-    {
-        <p class="alert alert-warning">@T["The list is empty"]</p>
-    }
-    ```
+:::
 
 ### TermItem
 
@@ -116,10 +105,13 @@ The `TermItem` shape is used to render a term item.
 | `Model.Terms`               | The list of term content items for the lower items in the hierarchy.                |
 | `Model.Differentiator`      | If defined, contains the formatted name of the taxonomy. For instance `Categories`. |
 
-!!! note
-    When rendering a partial hierarchy of terms using the `TermContentItemId` property, the level is always based of the taxonomy root.
+:::note
 
-#### TermItem Alternates
+When rendering a partial hierarchy of terms using the `TermContentItemId` property, the level is always based of the taxonomy root.
+
+:::
+
+#### TermItem alternates
 
 | Definition                                                  | Template                                      | Filename                                      |
 |-------------------------------------------------------------|-----------------------------------------------|-----------------------------------------------|
@@ -131,48 +123,29 @@ The `TermItem` shape is used to render a term item.
 | `TermItem__[Differentiator]__[ContentType]`                 | `TermItem__Categories__Category`              | `TermItem-Categories-Category.cshtml`         |
 | `TermItem__[Differentiator]__[ContentType]__level__[level]` | `TermItem__Categories__ContentType__level__2` | `TermItem-Categories-Category-level-2.cshtml` |
 
-#### TermItem Example
+#### TermItem example
 
-=== "Liquid"
+:::code-group
 
-    ``` liquid
-    <li class="list-group-item border-0 pb-0">
-        {% shape_clear_alternates Model %}
-        {% shape_type Model "TermContentItem" %}
-        {{ Model | shape_render }}
-        {% if Model.HasItems %}
-            <ul class="list-group list-group-flush">
-                {% for item in Model.Items %}
-                    {% shape_add_classes item "list-group-item border-0 pb-0" %}
-                    {{ item | shape_render }}
-                {% endfor %}
-            </ul>
-        {% endif %}
-    </li>
-    ```
+```liquid title="Liquid"
+<li class="list-group-item border-0 pb-0">
+    {% shape_clear_alternates Model %}
+    {% shape_type Model "TermContentItem" %}
+    {{ Model | shape_render }}
+    {% if Model.HasItems %}
+        <ul class="list-group list-group-flush">
+            {% for item in Model.Items %}
+                {% shape_add_classes item "list-group-item border-0 pb-0" %}
+                {{ item | shape_render }}
+            {% endfor %}
+        </ul>
+    {% endif %}
+</li>
+```
 
-=== "Razor"
+<<< @/src/OrchardCore.Modules/OrchardCore.Taxonomies/Views/TermItem.cshtml[Razor]
 
-    ``` html
-    @model dynamic
-    @{
-        // Morphing the shape to keep Model untouched
-        Model.Metadata.Alternates.Clear();
-        Model.Metadata.Type = "TermContentItem";
-    }
-    <li>
-        @await DisplayAsync(Model)
-        @if ((bool)Model.HasItems)
-        {
-            <ul>
-                @foreach (var item in Model.Items)
-                {
-                    @await DisplayAsync(item)
-                }
-            </ul>
-        }
-    </li>
-    ```
+:::
 
 ### TermContentItem
 
@@ -190,7 +163,7 @@ available on the `TermItem` shape are still available.
 | `Model.Terms`               | The list of term content items for the lower items in the hierarchy.        |
 | `Model.Differentiator`      | If defined, contains the formatted name of the term. For instance `Travel`. |
 
-#### TermContentItem Alternates
+#### TermContentItem alternates
 
 | Definition                                                         | Template                                          | Filename                                             |
 |--------------------------------------------------------------------|---------------------------------------------------|------------------------------------------------------|
@@ -202,21 +175,17 @@ available on the `TermItem` shape are still available.
 | `TermContentItem__[Differentiator]__[ContentType]`                 | `TermContentItem__Categories__Category`           | `TermContentItem-Categories-Category.cshtml`         |
 | `TermContentItem__[Differentiator]__[ContentType]__level__[level]` | `TermContentItem__Categories__Category__level__2` | `TermContentItem-Categories-Category-level-2.cshtml` |
 
-#### TermContentItem Example
+#### TermContentItem example
 
-=== "Liquid"
+:::code-group
 
-    ``` liquid
-    {{ Model.TermContentItem | shape_build_display: "Summary" | shape_render }}
-    ```
+```liquid title="Liquid"
+{{ Model.TermContentItem | shape_build_display: "Summary" | shape_render }}
+```
 
-=== "Razor"
+<<< @/src/OrchardCore.Modules/OrchardCore.Taxonomies/Views/TermContentItem.cshtml[Razor]
 
-    ``` html
-    @model dynamic
-
-    @await Orchard.DisplayAsync(Model.TermContentItem as ContentItem, "Summary")
-    ```
+:::
 
 ### TaxonomyField
 
@@ -242,7 +211,7 @@ The following properties are available on the `DisplayTaxonomyFieldViewModel` cl
 | `Part`                | `ContentPart`                | The part this field attached to |
 | `PartFieldDefinition` | `ContentPartFieldDefinition` | The part field definition       |
 
-## Orchard Helpers
+## Orchard helpers
 
 ### GetTaxonomyTermAsync
 
@@ -275,7 +244,7 @@ Returns the list of terms including their parents.
 
 Provides a way to query content items that are categorized with specific terms.
 
-#### QueryCategorizedContentItemsAsync Example
+#### QueryCategorizedContentItemsAsync example
 
 The following example queries content items that are related to the current content item
 by the term category, but excluding the current content item.
@@ -295,13 +264,13 @@ by the term category, but excluding the current content item.
 }
 ```
 
-## Liquid Tags
+## Liquid tags
 
 ### taxonomy_terms
 
 The `taxonomy_terms` filter loads the specified term content items.
 
-#### taxonomy_terms Example
+#### taxonomy_terms example
 
 The following example lists all the terms related to the **Colors** field on the **BlogPost**
 content type, then renders them.
@@ -339,7 +308,7 @@ The `inherited_terms` filter loads all the parents of a given term.
 The input must be a term content item or content item id.  
 The first argument must be the taxonomy content item or content item id.
 
-## Taxonomy Index
+## Taxonomy index
 
 The `TaxonomyIndex` SQL table contains a list of all content items that are associated with a Taxonomy field.  
 Each record corresponds to a selected term for a field.
@@ -363,28 +332,31 @@ When using the `Tags` mode the display text property of the tag is stored as wel
 
 You can access the `TagNames` property directly with the following accessor:
 
-=== "Liquid"
+:::code-group
 
-    ``` liquid
-    {% for tagName in Model.ContentItem.Content.BlogPost.Tags.TagNames %}
-        <span class="badge text-bg-secondary">
-            <i class="fa-solid fa-tag fa-xs fa-rotate-90 align-middle" aria-hidden="true"></i>
-            <span class="align-middle"> {{ tagName }} </span> 
-        </span>
-    {% endfor %}
-    ```
+```liquid title="Liquid"
+{% for tagName in Model.ContentItem.Content.BlogPost.Tags.TagNames %}
+    <span class="badge text-bg-secondary">
+        <i class="fa-solid fa-tag fa-xs fa-rotate-90 align-middle" aria-hidden="true"></i>
+        <span class="align-middle"> {{ tagName }} </span> 
+    </span>
+{% endfor %}
+```
 
-=== "Razor"
+```razor title="Razor"
+@foreach (var tagName in Model.ContentItem.Content.BlogPost.Tags.TagNames)
+{
+    <span class="taxonomy-tag-term">@tagName</span>
+}
+```
 
-    ``` html
-    @foreach (var tagName in Model.ContentItem.Content.BlogPost.Tags.TagNames)
-    {
-        <span class="taxonomy-tag-term">@tagName</span>
-    }
-    ```
+:::
 
-!!! note
-    If the display text property of the term is updated any content items will need to be republished to reflect this change.
+:::note
+
+If the display text property of the term is updated any content items will need to be republished to reflect this change.
+
+:::
 
 ## Editing terms
 
@@ -392,15 +364,15 @@ A term is not a content item of its own: it is stored in the content of its taxo
 
 The actions of the editor of a term are rendered by the `TermEditorActions` shape, which replaces the actions of a content item, such as **Publish** or **Delete**. Override `TermEditorActions.cshtml` to change them.
 
-## Taxonomies Contents List Filters
+## Taxonomies contents list filters
 
 Provides taxonomy filters in the admin contents list.
 
-## Listing Taxonomy Items
+## Listing taxonomy items
 
 When listing taxonomy items in the front end, you can use the `IContentTaxonomyListFilter` to filter content items by taxonomy terms or manipulate the query.
 
-## Recipe Configuration
+## Recipe configuration
 
 Taxonomy admin list settings can be configured using the `Settings` recipe step:
 
@@ -425,15 +397,15 @@ Taxonomy admin list settings can be configured using the `Settings` recipe step:
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/DpaN02c2sDI" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/DpaN02c2sDI" title="Routing for taxonomies and contained content items - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nyPgQMwizbU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nyPgQMwizbU" title="Contained item routing options for Autoroute Part - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/G9lkGRD9G_E" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/G9lkGRD9G_E" title="Open Tags - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NVjRz5ru7N4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NVjRz5ru7N4" title="Tags using taxonomies - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/0pmrmmqF8-4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/0pmrmmqF8-4" title="Categorizing Orchard Core content With Taxonomies - Dojo Course 3 (07)" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video explains how taxonomies categorize your content.
 

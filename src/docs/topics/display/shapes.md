@@ -13,7 +13,15 @@ without changing the module.
 
 In a Razor shape template, `New` creates shapes and `DisplayAsync` renders them:
 
-```cshtml
+:::code-group
+
+```liquid title="Liquid"
+{% assign car = "Car" | shape_new %}
+{% shape_add_properties car Brand: "Toyota", Color: "Blue" %}
+{{ car | shape_render }}
+```
+
+```razor title="Razor"
 @{
     dynamic car = await New.Car(Brand: "Toyota", Color: "Blue");
 }
@@ -21,7 +29,9 @@ In a Razor shape template, `New` creates shapes and `DisplayAsync` renders them:
 @await DisplayAsync(car)
 ```
 
-`New.Car(...)` creates a shape whose type is `Car` and whose properties include
+:::
+
+In Razor, `New.Car(...)` creates a shape whose type is `Car` and whose properties include
 `Brand` and `Color`. Orchard Core looks for a binding for that shape type. The
 simplest binding is a Razor file named `Views/Car.cshtml`:
 
@@ -29,14 +39,8 @@ simplest binding is a Razor file named `Views/Car.cshtml`:
 <div>A @Model.Color @Model.Brand car.</div>
 ```
 
-The same operation in Liquid uses `shape_new`, `shape_add_properties`, and
-`shape_render`:
-
-```liquid
-{% assign car = "Car" | shape_new %}
-{% shape_add_properties car Brand: "Toyota", Color: "Blue" %}
-{{ car | shape_render }}
-```
+Liquid does the same with `shape_new`, `shape_add_properties`, and
+`shape_render`.
 
 From a service, inject `IShapeFactory` and `IDisplayHelper`:
 
@@ -74,7 +78,7 @@ the zone is empty. Both methods take an optional `CancellationToken`, such as
 `HttpContext.RequestAborted`; it is checked before rendering starts, since a
 shape can't be stopped once it renders.
 
-The [Display Management](../../reference/modules/DisplayManagement/README.md)
+The [Display management](../../reference/modules/DisplayManagement/README.md)
 reference also describes the `<shape>` tag helper and the equivalent Liquid
 filters.
 
@@ -275,10 +279,13 @@ Template filenames use punctuation that is converted to canonical shape names:
 For example, `Content-BlogPost.Summary.cshtml` is harvested as the binding
 `Content_Summary__BlogPost`, not `Content__BlogPost_Summary`.
 
-!!! note
-    Use canonical names such as `Content_Summary__BlogPost` in C# APIs,
-    `placement.json`, and shape metadata. Use the filename form such as
-    `Content-BlogPost.Summary.cshtml` only for template files.
+:::note
+
+Use canonical names such as `Content_Summary__BlogPost` in C# APIs,
+`placement.json`, and shape metadata. Use the filename form such as
+`Content-BlogPost.Summary.cshtml` only for template files.
+
+:::
 
 See [Templates](../../reference/modules/Templates/README.md) for the complete
 list of content, part, field, widget, and editor alternates.
@@ -732,8 +739,8 @@ This video shows how Orchard Core builds a page from shapes.
 
 ## Related topics
 
-- [Customize the Display](README.md)
-- [Display Management](../../reference/modules/DisplayManagement/README.md)
-- [Templates and Alternates](../../reference/modules/Templates/README.md)
+- [Customize the display](README.md)
+- [Display management](../../reference/modules/DisplayManagement/README.md)
+- [Templates and alternates](../../reference/modules/Templates/README.md)
 - [Placement](../../reference/modules/Placement/README.md)
 - [Liquid](../../reference/modules/Liquid/README.md)

@@ -19,7 +19,7 @@ export default [
             ".parcel-cache/**/*",
             "**/vite-env.d.ts",
             "**/eslintrc.cjs",
-            "**/docs/assets/js/**",
+            "**/docs-site/**",
             // TODO: large, jQuery-heavy legacy codebases; deferred to a dedicated follow-up.
             "**/OrchardCore.Resources/**",
             "**/OrchardCore.Media/**",

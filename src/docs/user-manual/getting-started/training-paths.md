@@ -5,7 +5,7 @@ description: Ordered reading lists, with time estimates, to train editors, conte
 
 # Training paths
 
-Use these paths to train the people who work on your site, or to train yourself. Each path is an ordered checklist of User Manual pages, with what you learn on each one and a rough time. It ends with a list of things the person should be able to do, so a trainer can check they are ready.
+Use these paths to train the people who work on your site, or to train yourself. Each path is an ordered checklist of user manual pages, with what you learn on each one and a rough time. It ends with a list of things the person should be able to do, so a trainer can check they are ready.
 
 ## How to use a path
 

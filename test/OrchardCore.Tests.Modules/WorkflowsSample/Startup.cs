@@ -9,7 +9,10 @@ public sealed class Startup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
+        // begin-snippet: expression-provider
         services.AddWorkflowExpressionProvider<UpperCaseExpressionProvider>();
+        // end-snippet
+
         services.AddActivity<TransientFailureTask, TransientFailureTaskDisplayDriver>();
     }
 }

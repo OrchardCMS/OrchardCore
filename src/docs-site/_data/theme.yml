@@ -1,0 +1,9 @@
+title: Orchard Core Documentation
+logo: /assets/logo.png
+icon: /assets/favicon.png
+repo: https://github.com/OrchardCMS/OrchardCore
+edit: https://github.com/OrchardCMS/OrchardCore/edit/main/src/{path}
+stylesheets: [/assets/site.css]
+# After the links to the two manuals, see _includes/theme/nav.html.
+nav:
+  - { label: Community extensions, link: "https://gallery.orchardcore.net/" }

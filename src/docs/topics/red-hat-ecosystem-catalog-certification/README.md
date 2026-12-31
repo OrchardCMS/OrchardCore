@@ -14,7 +14,7 @@ To begin, set up the basics on the [Certified Technology Portal](https://connect
 2. Connect with [MobaXterm](https://mobaxterm.mobatek.net/) or your terminal of choice, using the VM's public IP, “azureuser” as the user, and the private key PEM file Azure lets you download when creating the VM.
 3. Open up port 80:
 
-    ```console
+    ```bash
     sudo systemctl status firewalld
     sudo firewall-cmd --zone=public --add-port=80/tcp --permanent
     sudo firewall-cmd --reload
@@ -23,7 +23,7 @@ To begin, set up the basics on the [Certified Technology Portal](https://connect
 4. Open the full OC source that was released, and publish it. Use Release Configuration, self-contained, with the Target Runtime `linux-x64`. You can do this with right click, then "Publish" from Visual Studio as well. Upload the publish folder to the VM (what you can do from the file browser of MobaXterm).
 5. Test running the app with:
 
-    ```console
+    ```bash
     sudo mkdir -m 777 App_Data
     sudo mkdir -m 777 wwwroot
     sudo chmod 777  ./OrchardCore.Cms.Web

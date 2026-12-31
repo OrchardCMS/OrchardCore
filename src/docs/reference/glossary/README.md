@@ -1,3 +1,8 @@
+---
+aliases: ../glossary/
+moved_from: /glossary/
+---
+
 # Glossary
 
 A list of terms and concepts that you can find in Orchard Core.
@@ -6,33 +11,33 @@ They are grouped by roles: user, theme designer, administrator.
 
 ## Authenticated users
 
-### Content Item
+### Content item
 
 A single document containing some content of a specific content type, that can be versioned and localized. Examples of content items are pages, blog posts and products. They are often associated with a unique URL (address) on the site.
 
-### Content Item Version
+### Content item version
 
 A single document that represents a specific version of a content item. These can be draft, published, or past versions.
 
-### Content Type
+### Content type
 
 Defines the list of Content Parts and Content Fields a content item can be made of. An analogy is to compare them to classes, whose instances are the content items.
 
-### Content Part
+### Content part
 
 Content parts are atoms of content that are enough to build a specific coherent behavior and that can be reused across content types.
-See [Content Parts](../modules/ContentParts/README.md)
+See [Content parts](../modules/ContentParts/README.md)
 
-### Content Field
+### Content field
 
 A content field extends a content type with a named piece of data. There can be multiple fields of the same kind attached to a content type or a content part. For instance __Description__ could be a field defined on a __Product__ content type.
-See [Content Fields](../modules/ContentFields/README.md)
+See [Content fields](../modules/ContentFields/README.md)
 
-### Display Type
+### Display type
 
 A way to specify in which context a content element is rendered (ex: Details, Summary, SummaryAdmin). A template can be defined for each display type.
 
-### Field Editor
+### Field editor
 
 A field can have different Editors (Ex: The value of a Numeric Field can be set by an input or a slider).
 
@@ -65,10 +70,10 @@ See [Admin menu](../modules/AdminMenu/README.md)
 A part that allows you to specify an alias. A way to identify an item with a key that you can call to retrieve it, instead of an ID.
 See [Alias](../modules/Alias/README.md)
 
-### Content Preview
+### Content preview
 
 Allows content preview and live editing.
-See [Content Preview](../modules/ContentPreview/README.md)
+See [Content preview](../modules/ContentPreview/README.md)
 
 ### Indexing
 
@@ -87,7 +92,7 @@ One instance can have multiple tenants.
 They can only be managed in the Default one.  
 See [Tenants](../modules/Tenants/README.md)
 
-## Theme Designer
+## Theme designer
 
 ### Theme
 
@@ -162,7 +167,7 @@ See [Shortcodes](../modules/Shortcodes/README.md)
 
 A json file used to execute different import and configuration steps.
 
-### Setup Recipe
+### Setup recipe
 
 Import steps like Set theme, Define types, Import data, ... executed during setup.
 
@@ -170,11 +175,11 @@ Import steps like Set theme, Define types, Import data, ... executed during setu
 
 Allow Users in a Role to have access to a specific action.
 
-### Deployment Step
+### Deployment step
 
 An export of a specific set of information (Configuration or Data).
 
-### Deployment Plan
+### Deployment plan
 
 A batch Export that executes multiple deployment steps.
 

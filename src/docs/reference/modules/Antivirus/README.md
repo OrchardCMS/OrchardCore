@@ -1,8 +1,15 @@
-# Antivirus (`OrchardCore.Antivirus`)
+---
+features:
+  OrchardCore.Antivirus.ClamAV: ClamAV Antivirus Scanner
+---
+
+# Antivirus
 
 The Antivirus module provides features that inspect uploaded files before Orchard Core stores or imports them permanently.
 
-## ClamAV feature (`OrchardCore.Antivirus.ClamAV`)
+## ClamAV feature {#clamav-feature-orchardcoreantivirusclamav}
+
+**Feature ID:** `OrchardCore.Antivirus.ClamAV`
 
 The ClamAV feature scans files with a `clamd` service before Orchard Core stores or imports them.
 
@@ -16,9 +23,11 @@ The scanner is wired through Orchard Core's file event handling abstractions, so
 
 ### Configuration
 
-Configure the ClamAV connection in application configuration, under the `OrchardCore:Antivirus:ClamAV` section:
+Configure the ClamAV connection in application configuration, under the `OrchardCore:Antivirus:ClamAV` section, or with environment variables:
 
-```json
+:::code-group
+
+```json title="appsettings.json"
 {
   "OrchardCore": {
     "Antivirus": {
@@ -33,14 +42,14 @@ Configure the ClamAV connection in application configuration, under the `Orchard
 }
 ```
 
-The same settings can be provided with environment variables:
-
-```text
+```text title="Environment variables"
 OrchardCore__Antivirus__ClamAV__Host=localhost
 OrchardCore__Antivirus__ClamAV__Port=3310
 OrchardCore__Antivirus__ClamAV__ConnectTimeoutSeconds=5
 OrchardCore__Antivirus__ClamAV__TransferTimeoutSeconds=30
 ```
+
+:::
 
 ### Usage
 
@@ -52,7 +61,7 @@ If the feature is enabled without a valid ClamAV connection, uploads are rejecte
 
 This feature integrates with the shared file upload security pipeline through `IFileEventHandler`, so uploads can be rejected before Orchard Core stores them permanently.
 
-See [File Upload Security](../../core/file-upload-security.md) for the canonical guidance on invoking `FileCreationService` in custom upload flows and aborting rejected files before they are stored.
+See [File upload security](../../core/file-upload-security.md) for the canonical guidance on invoking `FileCreationService` in custom upload flows and aborting rejected files before they are stored.
 
 ### Notes
 

@@ -223,6 +223,9 @@ src/Templates/**/content/**/.template.config/
 # Rider
 /.idea
 
+# Cache of Douze, which builds the docs site
+/src/.douze/
+
 # BenchmarkDotNet artifacts
 BenchmarkDotNet.Artifacts
 

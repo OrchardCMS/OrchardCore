@@ -1,4 +1,9 @@
-# Search (`OrchardCore.Search`)
+---
+features:
+  OrchardCore.Search: Search
+---
+
+# Search
 
 The `OrchardCore.Search` module provides a frontend search experience for your site. It exposes a search page and a search form, and queries an index built by one of the search providers (Lucene, Elasticsearch or Azure AI Search).
 

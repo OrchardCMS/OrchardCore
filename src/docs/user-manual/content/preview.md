@@ -36,7 +36,7 @@ Tips:
 
 ## Preview a saved draft from the list
 
-When an item has unpublished changes, its row in **Content → Content Items** shows a **Preview draft** button.
+When an item has unpublished changes, its row in **Content → Content items** shows a **Preview draft** button.
 
 1. Find the item in the list. Its row shows the **Draft** badge.
 2. Click **Preview draft**.

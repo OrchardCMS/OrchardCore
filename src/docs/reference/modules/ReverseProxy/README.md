@@ -1,8 +1,13 @@
-# Reverse Proxy (`OrchardCore.ReverseProxy`)
+---
+features:
+  OrchardCore.ReverseProxy: Reverse Proxy Configuration
+---
+
+# Reverse proxy
 
 Enables configuration of hosting scenarios with a reverse proxy, like which HTTP headers to forward.
 
-## Recipe Configuration
+## Recipe configuration
 
 Reverse proxy settings can be configured using the `Settings` recipe step:
 
@@ -27,9 +32,9 @@ Reverse proxy settings can be configured using the `Settings` recipe step:
 | `KnownNetworks`    | Array of String | The list of known network addresses.                                                                           |
 | `KnownProxies`     | Array of String | The list of known proxy IP addresses.                                                                          |
 
-## Reverse Proxy Settings Configuration
+## Reverse proxy settings configuration
 
-### Admin Configuration
+### Admin configuration
 
 You can configure reverse proxy settings from the admin area by navigating to **Settings → Reverse proxy**.
 
@@ -41,7 +46,7 @@ The following settings are available:
 
 These settings are stored in the site configuration and can be managed per tenant.
 
-### File Settings Configuration
+### File settings configuration
 
 The `OrchardCore.ReverseProxy` module allows you to use configuration values from `appsettings.json` to configure reverse proxy settings by calling the `ConfigureReverseProxySettings()` extension method on `OrchardCoreBuilder` when initializing the app.
 
@@ -67,20 +72,23 @@ Add the following section to your `appsettings.json`:
 }
 ```
 
-## Configuration Options
+## Configuration options
 
-| Setting            | Description                                    | Example Values                                                                                                              |
+| Setting            | Description                                    | Example values                                                                                                              |
 |--------------------|------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
 | `ForwardedHeaders` | Specifies which headers to forward             | `None`, `XForwardedFor`, `XForwardedHost`, `XForwardedProto`, `XForwardedPrefix`, `All`, or a combination (comma-separated) |
 | `KnownNetworks`    | Array of known proxy networks in CIDR notation | `["192.168.1.0/24", "10.0.0.0/8"]`                                                                                          |
 | `KnownProxies`     | Array of known proxy IP addresses              | `["192.168.1.200", "192.168.1.201"]`                                                                                        |
 
-!!! warning
-    The `KnownNetworks` values must be specified in CIDR notation (e.g., `192.168.1.0/24`).
-    
-    The `KnownProxies` values must be valid IP addresses.
+:::warning
 
-## Configuration Precedence
+The `KnownNetworks` values must be specified in CIDR notation (e.g., `192.168.1.0/24`).
+
+The `KnownProxies` values must be valid IP addresses.
+
+:::
+
+## Configuration precedence
 
 When `ConfigureReverseProxySettings()` is called, settings from the configuration file are **merged** with settings configured through the admin UI:
 
@@ -88,27 +96,30 @@ When `ConfigureReverseProxySettings()` is called, settings from the configuratio
 - If a property is not specified in the configuration file, the admin UI value is used
 - The admin UI will display a warning when configuration file settings are active
 
-**Scenario 1: Admin UI Only**
+**Scenario 1: Admin UI only**
 - `ConfigureReverseProxySettings()` is NOT called
 - All settings are managed through the admin UI
 - No configuration file override
 
-**Scenario 2: Configuration File Override**
+**Scenario 2: Configuration file override**
 - `ConfigureReverseProxySettings()` is called
 - `OrchardCore:ReverseProxy` section exists in appsettings.json
 - Configuration file values override admin UI values
 - Admin UI shows a warning about the override
 
-**Scenario 3: Partial Override**
+**Scenario 3: Partial override**
 - `ConfigureReverseProxySettings()` is called
 - Only some settings specified in appsettings.json (e.g., only `KnownProxies`)
 - Configuration file values are merged with admin UI values
 - Specified values from config file take precedence
 
-## Security Considerations
+## Security considerations
 
-!!! danger
-    Improperly configured reverse proxy settings can expose your application to security risks, including IP spoofing and header injection attacks.
+:::danger
+
+Improperly configured reverse proxy settings can expose your application to security risks, including IP spoofing and header injection attacks.
+
+:::
 
 When configuring reverse proxy settings:
 
@@ -117,13 +128,13 @@ When configuring reverse proxy settings:
 3. **Use CIDR notation carefully** to avoid exposing your application to untrusted networks
 4. **Test your configuration** to ensure headers are forwarded correctly
 
-## Multi-Tenant Considerations
+## Multi-tenant considerations
 
 - Admin UI settings are **tenant-specific**
 - Configuration file settings apply to **all tenants** when specified in the main appsettings.json
 - For tenant-specific configuration file settings, use the tenant's appsettings.json file in `App_Data/Sites/{tenant}/appsettings.json`
 
-## Additional Resources
+## Additional resources
 
 For more information, please refer to:
 

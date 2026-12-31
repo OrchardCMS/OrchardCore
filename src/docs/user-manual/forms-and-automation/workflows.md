@@ -135,8 +135,11 @@ This workflow receives a contact form (see [Forms](forms.md#build-a-contact-form
 
 When a visitor sends the form, you get the email and they see the thank-you page. `{{ Request.Form.Name }}` is the value of the field whose **HTML name** is `Name`. To make fields required and show errors, add the validation tasks described in [Forms](forms.md#handle-what-visitors-send) between the event and the email.
 
-!!! note
-    The **Email Task** also has a **Failed** outcome, followed when the email can't be sent (for example when no email provider is set up). Connect it to a redirect too, or the visitor gets an empty page when sending fails.
+:::note
+
+The **Email Task** also has a **Failed** outcome, followed when the email can't be sent (for example when no email provider is set up). Connect it to a redirect too, or the visitor gets an empty page when sending fails.
+
+:::
 
 ## Run a workflow to test it
 
@@ -147,8 +150,11 @@ When a visitor sends the form, you get the email and they see the thank-you page
 
 Click **Run**. The **Result** shows the **Response** and the **Instance** status; **Open the instance** shows what it did.
 
-!!! warning "Antiforgery tokens"
-    The **Run…** dialog doesn't send an antiforgery token. A workflow whose **HTTP Request Event** has **Validate Antiforgery Token** checked answers **400** and doesn't start. To test it from the dialog, uncheck the option, publish, test, then check it again and publish.
+:::warning[Antiforgery tokens]
+
+The **Run…** dialog doesn't send an antiforgery token. A workflow whose **HTTP Request Event** has **Validate Antiforgery Token** checked answers **400** and doesn't start. To test it from the dialog, uncheck the option, publish, test, then check it again and publish.
+
+:::
 
 Other events can't be run from the dialog: they start the workflow when what they wait for happens.
 
@@ -178,8 +184,11 @@ Instances pile up over time. The **Workflow trimming** job deletes old ones once
 
 **Last run** shows when the job last ran. Check **Disable** to stop trimming.
 
-!!! warning
-    Until you save this page once, trimming deletes instances of **every** status older than 90 days, including halted instances still waiting for an event, even though no box is checked on the screen. Once you save, only the checked statuses are trimmed, and saving with no status checked trims nothing. Leave **Halted** unchecked if some workflows wait longer than the retention period (for example for an approval).
+:::warning
+
+Until you save this page once, trimming deletes instances of **every** status older than 90 days, including halted instances still waiting for an event, even though no box is checked on the screen. Once you save, only the checked statuses are trimmed, and saving with no status checked trims nothing. Leave **Halted** unchecked if some workflows wait longer than the retention period (for example for an approval).
+
+:::
 
 ## Permissions
 
@@ -191,8 +200,11 @@ Instances pile up over time. The **Workflow trimming** job deletes old ones once
 
 *Manage workflows* is a powerful permission: a workflow can create users, give roles, create tenants and call other servers. Give it only to people you trust with the whole site.
 
-!!! example "See it in practice"
-    [Add a contact form](../use-cases/contact-form.md) walks through this step by step.
+:::info[See it in practice]
+
+[Add a contact form](../use-cases/contact-form.md) walks through this step by step.
+
+:::
 
 ## Videos
 

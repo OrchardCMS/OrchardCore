@@ -25,15 +25,15 @@ Example: `nuget init c:\OrchardCoreNuget \\{YourServer}\NuGetServer`
 <https://docs.microsoft.com/en-us/nuget/reference/nuget-config-file#packagesources>
 
 ```xml
-    <?xml version="1.0" encoding="utf-8"?>
-    <configuration>
-      <packageSources>
-        <clear />
-        <add key="MyFeed" value="\\{YourServer}\NuGetServer" />
-        <add key="NuGet" value="https://api.nuget.org/v3/index.json" />
-      </packageSources>
-      <disabledPackageSources />
-    </configuration>
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key="MyFeed" value="\\{YourServer}\NuGetServer" />
+    <add key="NuGet" value="https://api.nuget.org/v3/index.json" />
+  </packageSources>
+  <disabledPackageSources />
+</configuration>
 ```
 
 - Make sure all of your projects are referencing the OrchardCore version in your local feed.

@@ -1,10 +1,15 @@
-# Content Types (`OrchardCore.ContentTypes`)
+---
+features:
+  OrchardCore.ContentTypes: Content Types
+---
+
+# Content types
 
 ## Changing a content type's stereotype
 
 You can change a stereotype and any visible settings in the same save. For example, clear **Creatable** when assigning the `CustomUserSettings` stereotype to remove the **Create New** action for that type. When you remove a stereotype, any settings it hid keep their saved values. Reopen the type to edit the settings that are visible again.
 
-## View Components
+## View components
 
 ### `SelectContentTypes`
 
@@ -60,7 +65,7 @@ public sealed class Migrations : DataMigration
 }
 ```
 
-### Creating a new Content Type
+### Creating a new content type
 
 The following example creates a new Content Type named `Product`.
 
@@ -68,7 +73,7 @@ The following example creates a new Content Type named `Product`.
 await _contentDefinitionManager.AlterTypeDefinitionAsync("Product");
 ```
 
-### Changing the metadata of a Content Type
+### Changing the metadata of a content type
 
 To change specific properties of the content type, an argument can be used to configure it:
 
@@ -85,7 +90,7 @@ await _contentDefinitionManager.AlterTypeDefinitionAsync("Product", type => type
 );
 ```
 
-### Adding Content Parts to a type
+### Adding content parts to a type
 
 The following example adds the `TitlePart` content part to the `Product` type.
 
@@ -110,7 +115,7 @@ await _contentDefinitionManager.AlterTypeDefinitionAsync("Product", type => type
 
 For a list of all the settings each type can use, please refer to their respective documentation pages.
 
-### Adding Content Fields to a part
+### Adding content fields to a part
 
 Fields can not be attached directly to a Content Type. To add fields to a content type, create a part with the same name as the type, and add fields to this part.
 
@@ -133,12 +138,15 @@ await _contentDefinitionManager.AlterPartDefinitionAsync("Product", part => part
 
 When added to a part, fields can also have custom settings which for instance will define how the editor will behave, or validation rules. Also refer to their respective documentation pages for a list of possible settings.
 
-### Consuming Content Parts and Fields from CSharp
+### Consuming content parts and fields from CSharp
 
 It's possible to get strongly typed versions of Content Parts and Fields from the above type definitions.
 
-!!! warning
+:::warning
+
 These types may be modified in the CMS. It's important to make sure these types will not be modified outside of the development cycle when consuming them in code.
+
+:::
 
 First, create a part that matches the type definition:
 
@@ -232,12 +240,15 @@ public sealed class ProductController : Controller
 }
 ```
 
-## Content Definition Handlers
+## Content definition handlers
 
 The `IContentDefinitionHandler` interface allows you to intercept and modify content definitions as they are being built by the `IContentDefinitionManager`, before they are cached. This provides fine-grained control over the shape of content types, parts, and fields, and enables scenarios such as injecting parts into a content type programmatically.
 
-!!! note
-    `IContentDefinitionHandler` is invoked while the definition is being *built* (read) from its stored records. It is different from `IContentDefinitionEventHandler`, which is invoked when definitions are *altered* (created, updated, removed, imported).
+:::note
+
+`IContentDefinitionHandler` is invoked while the definition is being *built* (read) from its stored records. It is different from `IContentDefinitionEventHandler`, which is invoked when definitions are *altered* (created, updated, removed, imported).
+
+:::
 
 The following methods are available:
 
@@ -266,7 +277,7 @@ public sealed class Startup : StartupBase
 }
 ```
 
-## System-Defined Types, Parts, and Fields
+## System-defined types, parts, and fields
 
 Content definition handlers make it possible to designate a content type, part, or field as **system-defined**. A system-defined element is one that is required by a feature and must always be present with a consistent structure. System-defined elements:
 
@@ -293,96 +304,11 @@ When an element is system-defined, the admin UI hides the corresponding **Remove
 
 The `DashboardPart` is injected into every content type that uses the `DashboardWidget` stereotype, without the user having to attach it manually. This is implemented by the `DashboardPartContentTypeDefinitionHandler` in the `OrchardCore.AdminDashboard` module.
 
-```csharp
-public sealed class DashboardPartContentTypeDefinitionHandler : IContentDefinitionHandler
-{
-    // Adds the DashboardPart to the content type when the stereotype is 'DashboardWidget'.
-    public void ContentTypeBuilding(ContentTypeBuildingContext context)
-    {
-        if (context?.Record?.Settings is null ||
-            !context.Record.Settings.TryGetPropertyValue(nameof(ContentTypeSettings), out var node))
-        {
-            return;
-        }
-
-        var settings = node.ToObject<ContentTypeSettings>();
-
-        if (!string.Equals(settings.Stereotype, "DashboardWidget", StringComparison.OrdinalIgnoreCase))
-        {
-            return;
-        }
-
-        // Don't add the part twice.
-        if (context.Record.ContentTypePartDefinitionRecords.Any(x => x.Name.EqualsOrdinalIgnoreCase(nameof(DashboardPart))))
-        {
-            return;
-        }
-
-        context.Record.ContentTypePartDefinitionRecords.Add(new ContentTypePartDefinitionRecord
-        {
-            Name = nameof(DashboardPart),
-            PartName = nameof(DashboardPart),
-            Settings = new JsonObject
-            {
-                [nameof(ContentSettings)] = JObject.FromObject(new ContentSettings
-                {
-                    IsSystemDefined = true,
-                }),
-            },
-        });
-    }
-
-    // Ensures the part attached to the type stays marked as system-defined.
-    public void ContentTypePartBuilding(ContentTypePartBuildingContext context)
-    {
-        if (context?.Record?.Settings is null || !context.Record.PartName.EqualsOrdinalIgnoreCase(nameof(DashboardPart)))
-        {
-            return;
-        }
-
-        var settings = context.Record.Settings[nameof(ContentSettings)]?.ToObject<ContentSettings>()
-            ?? new ContentSettings();
-
-        settings.IsSystemDefined = true;
-
-        context.Record.Settings[nameof(ContentSettings)] = JObject.FromObject(settings);
-    }
-
-    // Creates the DashboardPart definition on demand when it has never been persisted.
-    public void ContentPartBuilding(ContentPartBuildingContext context)
-    {
-        if (context.Record is not null || context.PartName != nameof(DashboardPart))
-        {
-            return;
-        }
-
-        context.Record = new ContentPartDefinitionRecord
-        {
-            Name = context.PartName,
-            Settings = new JsonObject
-            {
-                [nameof(ContentPartSettings)] = JObject.FromObject(new ContentPartSettings
-                {
-                    Attachable = false,
-                    Reusable = false,
-                }),
-                [nameof(ContentSettings)] = JObject.FromObject(new ContentSettings
-                {
-                    IsSystemDefined = true,
-                }),
-            },
-        };
-    }
-
-    public void ContentPartFieldBuilding(ContentPartFieldBuildingContext context)
-    {
-    }
-}
-```
+<<< @/src/OrchardCore.Modules/OrchardCore.AdminDashboard/Services/DashboardPartContentTypeDefinitionHandler.cs[DashboardPartContentTypeDefinitionHandler.cs]
 
 With this handler registered, assigning the `DashboardWidget` stereotype to a content type is enough to make it behave as an admin dashboard widget — the `DashboardPart` is always present, is marked as system-defined, and cannot be detached by the user.
 
-## Content Type Settings for Block Pickers
+## Content type settings for block pickers
 
 Content types can be configured with a category and thumbnail for use in block picker modals (such as those used by the [Flows module](../Flow/README.md#blocks-editor)).
 
@@ -420,7 +346,7 @@ _contentDefinitionManager.AlterTypeDefinition("MyWidget", type => type
 );
 ```
 
-### Default Category and Thumbnail
+### Default category and thumbnail
 
 Default values for category and thumbnail can be configured in `appsettings.json` using `ContentTypesOptions`:
 
@@ -439,9 +365,9 @@ These defaults are applied to content types that do not have an explicit categor
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NDUjn5_KdEM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NDUjn5_KdEM" title="Orchard Core's content model: content types, parts, and fields - Dojo Course 3 (03)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bayT58i7DVY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bayT58i7DVY" title="Developing the basics of an Orchard Core content part and content type  - Dojo Course 3 (28)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 This video explains how content types model the content of your site.
 

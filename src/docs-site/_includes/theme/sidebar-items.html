@@ -1,0 +1,20 @@
+{%- comment -%} The one of the theme, with the `icon` of the items, and with the groups closed. {%- endcomment -%}
+<ul>
+{%- if group_link and group_link != "" %}
+<li><a href="{{ group_link }}">{{ text.overview | default: en.overview }}</a></li>
+{%- endif %}
+{%- for item in items %}
+{%- assign link = item | nav_link: locale -%}
+{%- if with_base_path and link -%}{%- assign link = link | relative_url -%}{%- endif %}
+<li{% if item.icon %} class="oc-menu-icon oc-menu-icon--{{ item.icon }}"{% endif %}>
+{%- if item.items -%}
+<details><summary><span>{{ item | nav_label: locale }}</span></summary>
+{%- assign link = link | default: "" -%}
+{%- include "theme/sidebar-items.html", items: item.items, group_link: link -%}
+</details>
+{%- else -%}
+<a href="{{ link }}">{{ item | nav_label: locale }}</a>
+{%- endif -%}
+</li>
+{%- endfor %}
+</ul>

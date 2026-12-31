@@ -1,4 +1,10 @@
-# OrchardCore.DisplayManagement
+---
+packages:
+  - OrchardCore.DisplayManagement
+aliases: ../core/DisplayManagement/
+---
+
+# Display management
 
 ## Shapes
 
@@ -15,47 +21,47 @@ These videos will provide valuable insights and a clear explanation of various s
 
 You can use the `<shape>` tag helper to render any shape, even pass properties.
 
-=== "Razor"
+:::code-group
 
-    ``` html
-    @{
-        var intValue = 1;
-        var stringValue = "a";
-    }
+```liquid title="Liquid"
+{% assign customShape = "MyShape" | shape_new %}
+{% shape_add_properties customShape my_string: "String Test 3", my_int: 1 %}
+{{ customShape | shape_render }}
 
-    @await DisplayAsync(await New.MyShape(Foo: 1, Bar: "a"))
+{% "MyShape" | shape_new | shape_properties: my_int: 3, my_string: "String Test 3" | shape_render %}
+```
 
-    <shape type="MyShape" foo="1" bar="a" />
+```razor title="Razor"
+@{
+    var intValue = 1;
+    var stringValue = "a";
+}
 
-    <shape type="MyShape" prop-foo="1" bar="a" />
+@await DisplayAsync(await New.MyShape(Foo: 1, Bar: "a"))
 
-    <shape type="MyShape" prop-foo="@intValue" prop-bar="@stringValue" />
-    ```
+<shape type="MyShape" foo="1" bar="a" />
 
-=== "Liquid"
+<shape type="MyShape" prop-foo="1" bar="a" />
 
-    ``` liquid
-    {% assign customShape = "MyShape" | shape_new %}
-    {% shape_add_properties customShape my_string: "String Test 3", my_int: 1 %}
-    {{ customShape | shape_render }}
+<shape type="MyShape" prop-foo="@intValue" prop-bar="@stringValue" />
+```
 
-    {% "MyShape" | shape_new | shape_properties: my_int: 3, my_string: "String Test 3" | shape_render %}
-    ```
+:::
 
 For rendering content items, you could also use the following tag helper.
 Note: you need to add `@addTagHelper *, OrchardCore.Contents.TagHelpers` to your `_ViewImports.cshtml` file to load this tag helper. Ensure your project file also has a reference to OrchardCore.Contents.TagHelpers.
 
-=== "Razor"
+:::code-group
 
-    ``` html
-    <contentitem alias="alias:main-menu" display-type="Detail" />
-    ```
+```liquid title="Liquid"
+{% contentitem alias: "alias:main-menu", display_type: "Detail" %}
+```
 
-=== "Liquid"
+```razor title="Razor"
+<contentitem alias="alias:main-menu" display-type="Detail" />
+```
 
-    ``` liquid
-    {% contentitem alias: "alias:main-menu", display_type: "Detail" %}
-    ```
+:::
 
 #### Linking to a content item
 
@@ -69,17 +75,17 @@ In Razor, add the tag helpers to your `_ViewImports.cshtml` file:
 
 The project file must also have a direct reference to `OrchardCore.Contents.TagHelpers`.
 
-=== "Razor"
+:::code-group
 
-    ``` html
-    <a display-for="@Model.ContentItem">View content</a>
-    ```
+```liquid title="Liquid"
+{% a display_for: Model.ContentItem %}View content{% enda %}
+```
 
-=== "Liquid"
+```razor title="Razor"
+<a display-for="@Model.ContentItem">View content</a>
+```
 
-    ``` liquid
-    {% a display_for: Model.ContentItem %}View content{% enda %}
-    ```
+:::
 
 The `edit-for`, `admin-for`, `remove-for` and `create-for` attributes (`edit_for`, `admin_for`, `remove_for` and `create_for` in Liquid) link to the matching admin pages of the content item.
 
@@ -173,7 +179,7 @@ Or to watch the number of rendered shapes and the slowest shape types of a runni
 dotnet-counters monitor --name OrchardCore.Cms.Web --counters OrchardCore.DisplayManagement
 ```
 
-### Date Time shapes
+### Date time shapes
 
 #### `DateTime`
 
@@ -184,17 +190,19 @@ Renders a `Date` and `Time` value using the TimeZone of the request, in a `<time
 | `Utc`     | `DateTime?` | The date and time to render. If not specified, the current time will be used.                                                                                                                                 |
 | `Format`  | `string`    | The .NET format string. If not specified the long format `dddd, MMMM d, yyyy h:mm:ss tt` will be used. The accepted format can be found at <https://msdn.microsoft.com/en-us/library/8kb3ddd4(v=vs.110).aspx> |
 
-Tag helper example:
+Example:
 
-```html
+:::code-group
+
+```liquid title="Liquid"
+{{ "DateTime" | shape_new: utc: Model.ContentItem.CreatedUtc, format: "MMMM d, yyyy" | shape_render }}
+```
+
+```razor title="Razor"
 <datetime utc="@contentItem.CreatedUtc" format="MMMM d, yyyy" />
 ```
 
-Liquid example:
-
-```liquid
-{{ "DateTime" | shape_new: utc: Model.ContentItem.CreatedUtc, format: "MMMM d, yyyy" | shape_render }}
-```
+:::
 
 Result:
 
@@ -225,22 +233,22 @@ Result:
 
 #### Rendering a date as text
 
-The `DateTime` and `TimeSpan` shapes render an HTML element, so don't use them where only text is allowed, such as in an attribute, a `<title>` or an `<option>`. Convert the date to the time zone of the request and format it instead.
+The `DateTime` and `TimeSpan` shapes render an HTML element, so don't use them where only text is allowed, such as in an attribute, a `<title>` or an `<option>`. Convert the date to the time zone of the request and format it instead:
 
-Razor example:
+:::code-group
 
-```html
+```liquid title="Liquid"
+<span title="{{ Model.ContentItem.CreatedUtc | local | date: "%c" }}">...</span>
+```
+
+```razor title="Razor"
 @using System.Globalization
 @inject OrchardCore.Modules.ILocalClock LocalClock
 
 <span title="@((await LocalClock.ConvertToLocalAsync(createdUtc)).ToString("g", CultureInfo.CurrentUICulture))">...</span>
 ```
 
-Liquid example:
-
-```liquid
-<span title="{{ Model.ContentItem.CreatedUtc | local | date: "%c" }}">...</span>
-```
+:::
 
 #### `Duration`
 
@@ -256,7 +264,7 @@ Tag helper example:
 <duration timeSpan="@TimeSpan.FromSeconds(5)" />
 ```
 
-### Related Articles
+### Related articles
 - [Placement](../Placement/README.md)
 
 ## Videos

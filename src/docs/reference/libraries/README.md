@@ -1,3 +1,8 @@
+---
+aliases: ../resources/libraries/
+moved_from: /resources/libraries/
+---
+
 # Libraries
 
 The table below lists the different .NET libraries used in Orchard Core:

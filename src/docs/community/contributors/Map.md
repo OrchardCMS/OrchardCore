@@ -1,4 +1,4 @@
-# Orchard Core Contributors Map
+# Orchard Core contributors map
 
 Where do our contributors come from?
 

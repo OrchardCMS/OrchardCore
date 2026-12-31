@@ -36,8 +36,11 @@ This page covers every localization screen. For a step-by-step walkthrough, see 
 | **Default culture** | The culture used when no other one applies, and the culture given to new content items. If you remove the default culture, the first culture in the table becomes the default. |
 | **Fall back to parent culture(s)** | When a text has no translation for `fr-CA`, use the `fr` one. |
 
-!!! warning
-    Saving restarts the site so the change takes effect. It may be slow to respond for a moment, and a message says *The site has been restarted for the settings to take effect.*
+:::warning
+
+Saving restarts the site so the change takes effect. It may be slow to respond for a moment, and a message says *The site has been restarted for the settings to take effect.*
+
+:::
 
 The **Localization** feature also translates the admin screens and the theme's built-in texts into the visitor's culture, using translation files your developer installs. Permission: *Manage supported culture* (**Administrator** by default).
 
@@ -58,7 +61,7 @@ Every content item of that type now has a culture, the default culture for new i
 4. The site copies the item into a new content item in that culture and opens its editor, with the message *Localized version of the content created successfully.*
 5. Translate the texts and click **Publish** or **Save draft**.
 
-You can also translate from **Content → Content Items**: open the **Localizations** menu on the item's row and click the culture to create (**+**) or edit (pencil).
+You can also translate from **Content → Content items**: open the **Localizations** menu on the item's row and click the culture to create (**+**) or edit (pencil).
 
 Each translation is a separate content item, with its own permalink, status and versions, linked to the others of the same *localization set*. If a translation already exists, the site shows *A localization already exists for '...'.* and stays on the item.
 
@@ -71,7 +74,7 @@ You also need the permission to edit content items of the type.
 
 ## Find items by culture
 
-In **Content → Content Items**, use the **Culture** drop-down to show the items of one culture, or **All cultures**. You can also type `culture:fr-FR` in the search box.
+In **Content → Content items**, use the **Culture** drop-down to show the items of one culture, or **All cultures**. You can also type `culture:fr-FR` in the search box.
 
 ## Let visitors switch language
 
@@ -79,7 +82,7 @@ Turn on the **Content culture picker** feature. When the site has more than one 
 
 When a visitor picks a culture, the site opens the translation of the page they are on. The picker settings decide what happens when there is no translation.
 
-### Content Culture Picker settings
+### Content culture picker settings
 
 1. Open **Settings → Localization → Content culture picker**.
 2. Set the options and click **Save**.
@@ -89,7 +92,7 @@ When a visitor picks a culture, the site opens the translation of the page they 
 | **Set cookie** | Remembers the visitor's chosen culture in a cookie. |
 | **Homepage redirect** | When the page has no translation in the chosen culture, go to the homepage of that culture instead. |
 
-### Content Culture settings
+### Content culture settings
 
 The **Content culture picker** feature also makes the site use the culture of the content item a visitor opens: opening the French translation of a page shows the whole page (menus, theme texts, dates) in French.
 
@@ -133,7 +136,7 @@ Each category shows how many strings it has and how many are translated, countin
 
 Click **Statistics** at the bottom of **Dynamic translations**. The page shows the **Overall progress**, the **Progress by culture** (with a button to edit each culture's translations), and the **Progress by category** for a culture you pick. Click **Edit translations** to go back.
 
-### Data Localization permissions
+### Data localization permissions
 
 | Permission | What it allows |
 | --- | --- |
@@ -142,8 +145,11 @@ Click **Statistics** at the bottom of **Dynamic translations**. The page shows t
 | *Manage ... translations* | One permission per supported culture, for example *Manage French (France) translations*: translate into that culture only. |
 | *Manage dynamic localizations* | An older permission kept for existing roles. |
 
-!!! example "See it in practice"
-    [Run a multilingual site](../use-cases/multilingual-site.md) walks through this step by step.
+:::info[See it in practice]
+
+[Run a multilingual site](../use-cases/multilingual-site.md) walks through this step by step.
+
+:::
 
 ## Videos
 

@@ -1,0 +1,112 @@
+- { label: Start here, link: /en/latest/user-manual/, icon: door-open }
+- label: Getting started
+  icon: rocket
+  link: /en/latest/user-manual/getting-started/
+  items:
+    - { label: Training paths, link: /en/latest/user-manual/getting-started/training-paths/ }
+    - { label: Find your way around, link: /en/latest/user-manual/getting-started/finding-your-way/ }
+    - { label: Sign in and manage your profile, link: /en/latest/user-manual/getting-started/signing-in/ }
+    - { label: Roles and permissions, link: /en/latest/user-manual/getting-started/roles-and-permissions/ }
+- label: Use cases
+  icon: lightbulb
+  link: /en/latest/user-manual/use-cases/
+  items:
+    - { label: Build a blog, link: /en/latest/user-manual/use-cases/build-a-blog/ }
+    - { label: Add a contact form, link: /en/latest/user-manual/use-cases/contact-form/ }
+    - { label: Build a landing page, link: /en/latest/user-manual/use-cases/landing-page-with-widgets/ }
+    - { label: Add site search, link: /en/latest/user-manual/use-cases/site-search/ }
+    - { label: Run a multilingual site, link: /en/latest/user-manual/use-cases/multilingual-site/ }
+    - { label: Set up content approval, link: /en/latest/user-manual/use-cases/content-approval/ }
+    - { label: Give an editor limited access, link: /en/latest/user-manual/use-cases/editor-with-limited-access/ }
+    - { label: Copy content between sites, link: /en/latest/user-manual/use-cases/copy-content-between-sites/ }
+- label: Write and publish
+  icon: file-pen-line
+  link: /en/latest/user-manual/content/
+  items:
+    - { label: Content items, link: /en/latest/user-manual/content/content-items/ }
+    - { label: Edit text, link: /en/latest/user-manual/content/editing-text/ }
+    - { label: Fields, link: /en/latest/user-manual/content/fields/ }
+    - { label: "Titles, URLs and the home page", link: /en/latest/user-manual/content/urls-and-homepage/ }
+    - { label: Preview, link: /en/latest/user-manual/content/preview/ }
+    - { label: Schedule publishing, link: /en/latest/user-manual/content/scheduling/ }
+    - { label: Translate content, link: /en/latest/user-manual/content/localization/ }
+    - { label: Media library, link: /en/latest/user-manual/media/media-library/ }
+- label: Organize content
+  icon: folder-tree
+  link: /en/latest/user-manual/organize/
+  items:
+    - { label: Lists and blogs, link: /en/latest/user-manual/content/lists-and-blogs/ }
+    - { label: Taxonomies, link: /en/latest/user-manual/content/taxonomies/ }
+    - { label: Flows and bags, link: /en/latest/user-manual/content/flows-and-bags/ }
+    - { label: Menus, link: /en/latest/user-manual/design/menus/ }
+- label: Search and discovery
+  icon: search
+  link: /en/latest/user-manual/search/
+  items:
+    - { label: Site search and indexes, link: /en/latest/user-manual/search/site-search/ }
+    - { label: Queries, link: /en/latest/user-manual/search/queries/ }
+    - { label: SEO, link: /en/latest/user-manual/content/seo/ }
+    - { label: Sitemaps, link: /en/latest/user-manual/search/sitemaps/ }
+    - { label: RSS feeds, link: /en/latest/user-manual/search/feeds/ }
+- label: Design
+  icon: palette
+  link: /en/latest/user-manual/design/
+  items:
+    - { label: Themes, link: /en/latest/user-manual/design/themes/ }
+    - { label: Content types, link: /en/latest/user-manual/content/content-types/ }
+    - { label: Widgets and layers, link: /en/latest/user-manual/design/widgets-and-layers/ }
+    - { label: Templates and placements, link: /en/latest/user-manual/design/templates-and-placements/ }
+    - { label: Shortcodes, link: /en/latest/user-manual/design/shortcodes/ }
+- label: Forms and automation
+  icon: workflow
+  link: /en/latest/user-manual/forms-and-automation/
+  items:
+    - { label: Forms, link: /en/latest/user-manual/forms-and-automation/forms/ }
+    - { label: Workflows, link: /en/latest/user-manual/forms-and-automation/workflows/ }
+    - { label: Workflow activities, link: /en/latest/user-manual/forms-and-automation/workflow-activities/ }
+    - { label: Notifications, link: /en/latest/user-manual/forms-and-automation/notifications/ }
+    - { label: Data pipelines, link: /en/latest/user-manual/forms-and-automation/data-pipelines/ }
+    - { label: Data pipeline steps, link: /en/latest/user-manual/forms-and-automation/data-pipeline-steps/ }
+    - { label: Shared links, link: /en/latest/user-manual/forms-and-automation/shared-links/ }
+    - { label: Data sources, link: /en/latest/user-manual/forms-and-automation/data-sources/ }
+- label: Users and access
+  icon: users
+  link: /en/latest/user-manual/users/
+  items:
+    - { label: Users, link: /en/latest/user-manual/users/users/ }
+    - { label: Manage roles, link: /en/latest/user-manual/users/roles/ }
+    - { label: Login and registration, link: /en/latest/user-manual/users/login-and-registration/ }
+    - { label: External sign-in, link: /en/latest/user-manual/users/external-sign-in/ }
+    - { label: Custom user settings, link: /en/latest/user-manual/users/custom-user-settings/ }
+    - { label: OpenID Connect server, link: /en/latest/user-manual/users/openid-server/ }
+- label: Site settings
+  icon: sliders-horizontal
+  link: /en/latest/user-manual/settings/
+  items:
+    - { label: General settings, link: /en/latest/user-manual/settings/general/ }
+    - { label: Email, link: /en/latest/user-manual/settings/email/ }
+    - { label: SMS, link: /en/latest/user-manual/settings/sms/ }
+    - { label: Media settings, link: /en/latest/user-manual/media/media-settings/ }
+    - { label: Custom settings, link: /en/latest/user-manual/settings/custom-settings/ }
+    - { label: Security, link: /en/latest/user-manual/settings/security/ }
+    - { label: Analytics and social, link: /en/latest/user-manual/settings/analytics-and-social/ }
+- label: Administration
+  icon: wrench
+  link: /en/latest/user-manual/administration/
+  items:
+    - { label: Features, link: /en/latest/user-manual/getting-started/features/ }
+    - { label: Set up a site, link: /en/latest/user-manual/getting-started/setting-up-a-site/ }
+    - { label: Tenants, link: /en/latest/user-manual/administration/tenants/ }
+    - { label: Recipes, link: /en/latest/user-manual/administration/recipes/ }
+    - { label: Import and export, link: /en/latest/user-manual/administration/import-and-export/ }
+    - { label: Remote deployment, link: /en/latest/user-manual/administration/remote-deployment/ }
+    - { label: Audit trail, link: /en/latest/user-manual/content/audit-trail/ }
+    - { label: Background tasks, link: /en/latest/user-manual/settings/background-tasks/ }
+    - { label: Jobs, link: /en/latest/user-manual/settings/jobs/ }
+    - { label: URL rewriting, link: /en/latest/user-manual/settings/url-rewriting/ }
+    - { label: Secrets, link: /en/latest/user-manual/settings/secrets/ }
+    - { label: Admin menus, link: /en/latest/user-manual/design/admin-menu/ }
+    - { label: Admin dashboard, link: /en/latest/user-manual/design/dashboard/ }
+    - { label: Developer tools, link: /en/latest/user-manual/settings/developer-tools/ }
+- { label: Troubleshooting, link: /en/latest/user-manual/troubleshooting/, icon: life-buoy }
+- { label: Glossary, link: /en/latest/user-manual/glossary/, icon: book-a }

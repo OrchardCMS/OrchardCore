@@ -1,8 +1,14 @@
-# Roles (`OrchardCore.Roles`)
+---
+features:
+  OrchardCore.Roles: Roles
+  OrchardCore.Roles.Core: Roles Core Services
+---
+
+# Roles
 
 Enabling the `OrchardCore.Roles` module will allow you to manage the user roles.
 
-## Predefined Roles
+## Predefined roles
 
 Orchard Core defines the following predefined permission stereotypes:
 
@@ -16,10 +22,13 @@ Orchard Core defines the following predefined permission stereotypes:
 | `Editor`        | Grants users the ability to edit existing content.                   |
 | `Moderator`     | Grants users the ability to moderate content.                        |
 
-!!! note
-    System roles cannot be deleted, and the `Administrator` role cannot be edited.
+:::note
 
-## Roles Configuration
+System roles cannot be deleted, and the `Administrator` role cannot be edited.
+
+:::
+
+## Roles configuration
 
 Roles can be created and configured through the roles menu in the admin dashboard, but also through a recipe step. Note that roles for features are not predefined. They are created out of predefined permission stereotypes.
 
@@ -55,7 +64,7 @@ The `Roles` recipe step supports specific permission behaviors so you can contro
 - **Add**: This behavior adds the new permission(s) from the `Permissions` collection to the role, but only if they do not already exist. Existing permissions are left unchanged.
 - **Remove**: This behavior removes the specified permission(s) from the role's existing permissions based on the `Permissions` collection.
 
-### Example: Adding a New Permission to a Role
+### Example: Adding a new permission to a role
 
 For instance, to add the "CanChat" permission to the `Subscriber` role, use the following configuration:
 
@@ -100,11 +109,11 @@ A description passed as a plain `string` is still supported, for example `new Pe
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FmgZHpFHCcg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FmgZHpFHCcg" title="User management in Orchard Core - Dojo Course 3 (06)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2O1F7pwUrTY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2O1F7pwUrTY" title="Permissions and authorization in code in Orchard Core - Dojo Course 3 (35)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/PY61oZm6mBo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/PY61oZm6mBo" title="Developing custom Orchard Core permissions - Dojo Course 3 (36)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video controls who can do what with roles and permissions.
 

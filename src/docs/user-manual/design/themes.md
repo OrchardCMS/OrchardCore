@@ -13,7 +13,7 @@ A theme decides how pages look: the layout, colors, fonts, header, footer and wh
 | | |
 | --- | --- |
 | **Menu** | **Design → Themes** |
-| **Permission** | *Apply a Theme* |
+| **Permission** | *Apply a theme* |
 | **Feature** | **Themes** (`OrchardCore.Themes`) |
 
 ## See the installed themes
@@ -36,8 +36,11 @@ A theme marked with the **Admin** tag is an admin theme. All other themes are si
 
 The site confirms *... was set as the default Site theme*. If the theme was off, it is turned on first (*... was enabled*). Open the public site to see the result.
 
-!!! warning
-    A theme often comes with its own content types, templates and widget zones, and starter recipes create content made for one theme. After switching, check your home page, menus and widgets: some widgets may sit in a zone the new theme doesn't show. See [Widgets and layers](widgets-and-layers.md).
+:::warning
+
+A theme often comes with its own content types, templates and widget zones, and starter recipes create content made for one theme. After switching, check your home page, menus and widgets: some widgets may sit in a zone the new theme doesn't show. See [Widgets and layers](widgets-and-layers.md).
+
+:::
 
 ## Change the admin theme
 
@@ -124,7 +127,7 @@ To copy the schemes to another site, add the **Admin schemes** step to a deploym
 
 ## Customize a theme's look
 
-Apart from the schemes of the admin, themes don't have a settings screen for colors or fonts. To change how a page or part of a page looks without changing the theme's files, use [Templates](templates-and-placements.md). A new theme, or deeper changes, need a developer; see the Technical Manual.
+Apart from the schemes of the admin, themes don't have a settings screen for colors or fonts. To change how a page or part of a page looks without changing the theme's files, use [Templates](templates-and-placements.md). A new theme, or deeper changes, need a developer; see the technical manual.
 
 ## Video
 

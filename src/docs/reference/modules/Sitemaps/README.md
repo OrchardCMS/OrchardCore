@@ -1,4 +1,11 @@
-# Sitemaps (`OrchardCore.Sitemaps`)
+---
+features:
+  OrchardCore.Sitemaps: Sitemaps
+  OrchardCore.Sitemaps.RazorPages: Sitemaps for Decoupled Razor Pages
+  OrchardCore.Sitemaps.Cleanup: Sitemaps Cleanup
+---
+
+# Sitemaps
 
 The sitemaps module provides automatic generation of sitemaps.
 
@@ -6,13 +13,13 @@ It supports creation of XML Sitemap files and XML Sitemap Index files conforming
 
 For more information about sitemaps see [sitemaps.org](https://www.sitemaps.org/)
 
-## General Concepts
+## General concepts
 
 Sitemaps are configured by creating a Sitemap and adding Sitemap Sources.
 
 Sitemap Indexes are configured by creating a Sitemap Index and selecting which Sitemaps are contained within the index.
 
-## How to create a Sitemap
+## How to create a sitemap
 
 - Ensure the Sitemaps feature is enabled.
 
@@ -30,7 +37,7 @@ Sitemap Indexes are configured by creating a Sitemap Index and selecting which S
 
 - The sitemap can now be browsed to and will be served on the specified path.
 
-## Sitemap Content Types Source
+## Sitemap content types source
 
 The Content Types Source will provide a sitemap for your content items,
 on a per Content Type basis.
@@ -62,9 +69,12 @@ For the remaining Content Items, create another Sitemap, and repeat choosing dif
 
 For other Content Types, create another Sitemap and include all these Sitemaps in a Sitemap index.
 
-!!! note
-    The only content types listed for inclusion on a sitemap are those with the `AutoroutePart` attached.
-    To include content items routed without `Autoroute` implement a `IRouteableContentTypeProvider`
+:::note
+
+The only content types listed for inclusion on a sitemap are those with the `AutoroutePart` attached.
+To include content items routed without `Autoroute` implement a `IRouteableContentTypeProvider`
+
+:::
 
 ## SitemapPart
 
@@ -80,10 +90,13 @@ Settings here can override any Sitemap configuration.
 
 - Alter the Change Frequency.
 
-!!! note
-    You do not have to add the SitemapPart to a Content Type for it to be part of a Sitemap.
+:::note
 
-## Localized Sitemaps
+You do not have to add the SitemapPart to a Content Type for it to be part of a Sitemap.
+
+:::
+
+## Localized sitemaps
 
 To support the google hreflang sitemap extensions, enable the Localized Content Items Sitemap feature.
 
@@ -109,10 +122,13 @@ builder.Services.Configure<SitemapsRazorPagesOptions>(options =>
 });    
 ```
 
-!!! note
-    Be sure to include the area in the route values.
+:::note
 
-## Sitemap Cache
+Be sure to include the area in the route values.
+
+:::
+
+## Sitemap cache
 
 Sitemaps are cached on a tenant by tenant basic in the `wwwroot/sm-cache` folder.
 
@@ -120,11 +136,11 @@ The cache is automatically cleared when content items are published.
 
 To clear the cache manually use the **Tools → Search engine optimization → Sitemaps cache** feature.
 
-## `robots.txt` File
+## `robots.txt` file
 
 When both `SEO` and `Sitemaps` features are enabled and no `robots.txt` file is found on the filesystem, the sitemap indexes and sitemaps are added to the `robots.txt` file by default. This can be changed by navigating to **Settings → Search → Search engine optimization → Robots**.
 
-## Recipe Configuration
+## Recipe configuration
 
 Sitemaps robots settings can be configured using the `Settings` recipe step:
 
@@ -147,7 +163,7 @@ Sitemaps robots settings can be configured using the `Settings` recipe step:
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/fG_rFD0wffw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/fG_rFD0wffw" title="Sitemaps - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video creates a sitemap that helps search engines find your pages.
 

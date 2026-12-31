@@ -29,8 +29,11 @@ Open **Tools → Background tasks**. Each row shows:
 
 Type in the search box to find a task by name, and use the status filter to show only the tasks that are **Enabled**, **Disabled**, **Running or queued**, or whose **Last run failed**.
 
-!!! note
-    The run history and counters are kept in memory by the server that answers you, since the site last started. They start from zero after a restart, and on a site with several servers each one shows its own history.
+:::note
+
+The run history and counters are kept in memory by the server that answers you, since the site last started. They start from zero after a restart, and on a site with several servers each one shows its own history.
+
+:::
 
 ## Run a task now
 
@@ -46,8 +49,11 @@ To run several tasks, check them, then pick **Run now** in the **Actions** menu 
 
 You see *The task has been disabled.* (or *enabled*). A disabled task doesn't run on its schedule. To change several tasks, check them, then pick **Enable** or **Disable** in the **Actions** menu above the list.
 
-!!! warning
-    Many features depend on their task. For example, while **Content Items Archiver** is disabled, content items scheduled to be archived stay online. Turn a task off only when you know what it does.
+:::warning
+
+Many features depend on their task. For example, while **Content Items Archiver** is disabled, content items scheduled to be archived stay online. Turn a task off only when you know what it does.
+
+:::
 
 A task that its feature can't work without, such as **Jobs**, is always enabled and keeps its schedule: its row has **Details** in place of **Edit** and **Disable**.
 

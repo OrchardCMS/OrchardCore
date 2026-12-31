@@ -42,9 +42,12 @@ Then this class is registered on the `ConfigureServices()` method of the module'
 services.AddScoped<IModularTenantEvents, MyStartupTaskService>();
 ```
 
-!!! note
-    `ActivatingAsync` events are invoked in the order of their registration, which is derived from
-    the modules dependency graph. The `ActivatedAsync` events are invoked in the reverse order.
+:::note
+
+`ActivatingAsync` events are invoked in the order of their registration, which is derived from
+the modules dependency graph. The `ActivatedAsync` events are invoked in the reverse order.
+
+:::
 
 When ran from the terminal, you should see output like the following after the first request is processed:
 

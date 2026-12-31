@@ -12,7 +12,7 @@ The Users module also provides optional features you can enable individually, am
 
 - **Users Registration**: lets visitors create their own account (see [Registration](registration.md)).
 - **Reset password**: lets users reset a forgotten password by email.
-- **Users Change email**: lets users change their own email address.
+- **Users Change Email**: lets users change their own email address.
 - **Two-factor authentication methods** (email or authenticator app), covered in [Login](login.md).
 - **Custom user settings**: extend the user profile with your own settings, defined like content types ([documentation](../../reference/modules/Users/CustomUserSettings/README.md)).
 

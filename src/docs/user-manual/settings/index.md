@@ -35,5 +35,8 @@ Most of these screens are under **Settings** in the admin menu, for example **Se
 
 **See it in practice:** [Add a contact form](../use-cases/contact-form.md), which needs an email provider.
 
-!!! warning "Some settings reload the site"
-    Saving some of these screens reloads the site, which may answer slowly for a few seconds. See [How settings changes apply](general.md#how-settings-changes-apply).
+:::warning[Some settings reload the site]
+
+Saving some of these screens reloads the site, which may answer slowly for a few seconds. See [How settings changes apply](general.md#how-settings-changes-apply).
+
+:::

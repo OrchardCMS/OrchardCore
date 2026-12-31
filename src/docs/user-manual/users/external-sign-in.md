@@ -18,18 +18,21 @@ Instead of a password kept by your site, people can sign in with an account they
 
 | Service | Menu | Permission | Feature |
 | --- | --- | --- | --- |
-| Microsoft account | **Settings → Security → Authentication → Microsoft** | *Manage Microsoft Authentication settings* | **Microsoft Account Authentication** (`OrchardCore.Microsoft.Authentication.MicrosoftAccount`) |
-| Microsoft Entra ID | **Settings → Security → Authentication → Microsoft Entra ID** | *Manage Microsoft Authentication settings* | **Microsoft Entra ID (Azure Active Directory) Authentication** (`OrchardCore.Microsoft.Authentication.AzureAD`) |
-| Google | **Settings → Security → Authentication → Google** | *Manage Google Authentication settings* | **Google Authentication** (`OrchardCore.Google.GoogleAuthentication`) |
+| Microsoft account | **Settings → Security → Authentication → Microsoft** | *Manage Microsoft authentication settings* | **Microsoft Account Authentication** (`OrchardCore.Microsoft.Authentication.MicrosoftAccount`) |
+| Microsoft Entra ID | **Settings → Security → Authentication → Microsoft Entra ID** | *Manage Microsoft authentication settings* | **Microsoft Entra ID (Azure Active Directory) Authentication** (`OrchardCore.Microsoft.Authentication.AzureAD`) |
+| Google | **Settings → Security → Authentication → Google** | *Manage Google authentication settings* | **Google Authentication** (`OrchardCore.Google.GoogleAuthentication`) |
 | Facebook | **Settings → Security → Authentication → Meta** | *View and edit the Facebook app.* | **Meta Login** (`OrchardCore.Facebook.Login`) |
-| GitHub | **Settings → Security → Authentication → GitHub** | *Manage GitHub Authentication settings* | **GitHub Authentication** (`OrchardCore.GitHub.Authentication`) |
-| X | **Settings → Security → Authentication → Sign In with X (Twitter)** | *Manage Sign in with X (Twitter) settings* | **Sign in with X (Twitter)** (`OrchardCore.Twitter.Signin`) |
-| Any OpenID Connect provider | **Settings → OpenID Connect → Authentication Client** | *View and edit the OpenID Connect client settings.* | **OpenID Connect Client Integration** (`OrchardCore.OpenId.Client`) |
+| GitHub | **Settings → Security → Authentication → GitHub** | *Manage GitHub authentication settings* | **GitHub Authentication** (`OrchardCore.GitHub.Authentication`) |
+| X | **Settings → Security → Authentication → Sign in with X (Twitter)** | *Manage sign in with X (Twitter) settings* | **Sign in with X (Twitter)** (`OrchardCore.Twitter.Signin`) |
+| Any OpenID Connect provider | **Settings → OpenID Connect → Authentication client** | *View and edit the OpenID Connect client settings.* | **OpenID Connect Client Integration** (`OrchardCore.OpenId.Client`) |
 
 Each of these features turns on **External Authentication** (`OrchardCore.Users.ExternalAuthentication`), which holds the shared options described in [Decide what happens at the first sign-in](#decide-what-happens-at-the-first-sign-in).
 
-!!! tip "Don't see a menu?"
-    Turn the feature on in **Tools → Features** (see [Features](../getting-started/features.md)). The menu also needs the permission in the table. See [Roles and permissions](../getting-started/roles-and-permissions.md).
+:::tip[Don't see a menu?]
+
+Turn the feature on in **Tools → Features** (see [Features](../getting-started/features.md)). The menu also needs the permission in the table. See [Roles and permissions](../getting-started/roles-and-permissions.md).
+
+:::
 
 ## What people see
 
@@ -39,7 +42,7 @@ A button appears only when its settings are complete. If a button is missing aft
 
 ## Before you start: what to get from the service
 
-Every service needs you to register your site with it first, on the service's developer or admin portal. This is usually done by whoever manages your Microsoft, Google, Meta, GitHub or X account; the Technical Manual pages listed at the bottom point to each portal.
+Every service needs you to register your site with it first, on the service's developer or admin portal. This is usually done by whoever manages your Microsoft, Google, Meta, GitHub or X account; the technical manual pages listed at the bottom point to each portal.
 
 From the service you need:
 
@@ -50,8 +53,11 @@ You give the service:
 
 - **The callback address**: your site's address followed by the **CallbackPath** shown in the settings. For example, with the default path for Google, `https://www.example.com/signin-google`. The service sends people back to this address after they sign in.
 
-!!! warning
-    Saving any of these settings pages may restart the site. The page warns: *The website might be restarted upon saving the settings, potentially leading to temporary unresponsiveness during the process.* Save at a quiet time.
+:::warning
+
+Saving any of these settings pages may restart the site. The page warns: *The website might be restarted upon saving the settings, potentially leading to temporary unresponsiveness during the process.* Save at a quiet time.
+
+:::
 
 ### Keep secrets in Secrets
 
@@ -177,7 +183,7 @@ When all three "Do not ask" options are on, the account is created without showi
 
 ### Login options
 
-Open **Settings → Security → User login** and the **External Login** tab.
+Open **Settings → Security → User login** and the **External login** tab.
 
 | Option | What it does |
 | --- | --- |

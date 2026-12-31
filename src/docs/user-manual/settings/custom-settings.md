@@ -18,20 +18,22 @@ Each custom settings screen is a content type with the **Custom settings** stere
 | **Permission** | *Manage Custom Settings - (name of the type)*, one for each custom settings type. To create the type you need the permissions of [content types](../content/content-types.md). |
 | **Feature** | **Custom Settings** (`OrchardCore.CustomSettings`) |
 
-
 ## Create a custom settings screen
 
 1. Open **Design → Content definition → Content types** and click **Create new type**.
 2. Type a **Display name**, for example *Footer Settings*. The **Technical name** is filled in for you (*FooterSettings*). Click **Create**.
 3. On the edit screen of the type, find the **Stereotype** box and type `CustomSettings`, or pick **Custom settings** from the suggestions.
 4. Ignore **Creatable**, **Listable**, **Draftable** and **Versionable**: they don't apply to settings, and they are hidden once the type is saved with this stereotype.
-5. Click **Add field** to add the fields you need, for example a **Text Field** named *Copyright* and a **Link Field** named *Privacy page*. You can also click **Add parts** to add parts, such as **HtmlBody**.
+5. Click **Add field** to add the fields you need, for example a **Text field** named *Copyright* and a **Link Field** named *Privacy page*. You can also click **Add parts** to add parts, such as **HtmlBody**.
 6. Click **Save**.
 
 Your screen appears in the admin menu under **Settings**, with the display name of the type, for example **Settings → Footer Settings**.
 
-!!! warning "Use a new content type"
-    Give the **Custom settings** stereotype only to a content type you create for this purpose. Don't add it to a type that already has content items, such as **Page** or **Article**: those items would stop working.
+:::warning[Use a new content type]
+
+Give the **Custom settings** stereotype only to a content type you create for this purpose. Don't add it to a type that already has content items, such as **Page** or **Article**: those items would stop working.
+
+:::
 
 ## Fill in your custom settings
 
@@ -58,7 +60,7 @@ People with that role then see **Settings → Footer Settings**. See [Roles](../
 
 ## Show the values on the site
 
-A theme or a [template](../design/templates-and-placements.md) reads the values and shows them on the site, for example the footer text at the bottom of every page. Your developer or designer adds them to the theme and makes the settings available to templates; see the Technical Manual.
+A theme or a [template](../design/templates-and-placements.md) reads the values and shows them on the site, for example the footer text at the bottom of every page. Your developer or designer adds them to the theme and makes the settings available to templates; see the technical manual.
 
 Custom settings are also included when you export site settings with a [deployment plan](../administration/import-and-export.md), through the **Custom settings** step.
 

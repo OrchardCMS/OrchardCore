@@ -1,0 +1,9 @@
+# The versions of the docs, the newest first: the menu of the header, the banner of the older ones and their addresses.
+# `folder` is where a version is served. `aliases` are the other addresses it was published at: they serve its images and
+# downloads, and _data/redirects.yml sends their pages to the ones of the version. The menu and the banner are hidden while
+# there is a single version: when you add one, delete _includes/version-picker.liquid and _includes/version-banner.liquid.
+- name: latest
+  label: Latest
+  folder: en/latest
+  status: unreleased
+  aliases: en/main

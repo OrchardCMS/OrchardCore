@@ -14,7 +14,7 @@ The site sends email for many tasks: password reset links, registration confirma
 | | |
 | --- | --- |
 | **Menu** | **Settings → Communication → Email** (providers), **Tools → Testing → Email test** |
-| **Permission** | *Manage Email Settings* (the Administrator role has it by default) |
+| **Permission** | *Manage email settings* (the Administrator role has it by default) |
 | **Feature** | **Email** (`OrchardCore.Email`), with at least one provider: **SMTP Email Provider** (`OrchardCore.Email.Smtp`) or **Azure Communication Services Email** (`OrchardCore.Email.Azure`) |
 
 ## Before you start
@@ -127,8 +127,11 @@ When it works, you see *Message sent successfully.* Otherwise the screen shows t
 - [Notifications](../forms-and-automation/notifications.md): the **Email notifications** feature sends notifications to users by email.
 - [Workflow activities](../forms-and-automation/workflow-activities.md#messaging): the **Send Email** task.
 
-!!! example "See it in practice"
-    [Add a contact form](../use-cases/contact-form.md) walks through this step by step.
+:::info[See it in practice]
+
+[Add a contact form](../use-cases/contact-form.md) walks through this step by step.
+
+:::
 
 ## Videos
 

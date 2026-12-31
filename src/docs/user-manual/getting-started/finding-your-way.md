@@ -18,8 +18,11 @@ The admin is the part of the site where you manage it: you write content, upload
 | **Permission** | *Access admin panel* to open the admin at all. It is given by default to the **Administrator**, **Editor**, **Moderator**, **Author** and **Contributor** roles. |
 | **Feature** | **Admin** (`OrchardCore.Admin`) |
 
-!!! tip "Your screens may look different"
-    You see only the menus, buttons and lists that your role allows, and only for the features that are turned on. If something on this page is missing for you, see [Roles and permissions](roles-and-permissions.md).
+:::tip[Your screens may look different]
+
+You see only the menus, buttons and lists that your role allows, and only for the features that are turned on. If something on this page is missing for you, see [Roles and permissions](roles-and-permissions.md).
+
+:::
 
 To open the admin, sign in (see [Signing in](signing-in.md)) and go to `/Admin` on your site, for example `https://www.example.com/Admin`. Your site may use a different address for the admin; ask your administrator.
 
@@ -96,7 +99,7 @@ The bar across the top of every admin page holds, from left to right:
 | Language picker | Shown when the site has more than one culture and the **Admin Culture Picker** feature is on. Changes the language of the admin screens. |
 | **Notifications** (bell) | Shown when the **Notifications** feature is on. A number shows how many notifications you haven't read. Click it to see the latest ones, or click **Notification center** to open them all. See [Notifications](../forms-and-automation/notifications.md). |
 | **Toggle theme** (half circle) | Switches the admin between **Light**, **Dark** and **Auto** (follows your computer's setting). Your choice is kept in your browser. |
-| **Visit Site** (arrow out of a box) | Opens the public site. |
+| **Visit site** (arrow out of a box) | Opens the public site. |
 | User menu (person icon) | Shows **Signed in as** and your user name, and links to **Profile**, **Change password**, **Security** and **Log off**. See [Signing in](signing-in.md). |
 
 The user menu shows **Profile** only when you may edit your own account or view users. **Change password** is hidden when the site turns off password sign-in. **Security** appears when two-factor authentication is turned on for the site, and opens your two-factor settings. The menu can also show **External logins**, when the site offers sign-in with an outside account, and **Change email**, when the site lets users change their email address.
@@ -146,8 +149,11 @@ The bar with the search box stays at the top of the screen while you scroll.
 
 **Actions** appears once two or more items are selected, in place of the list's filter menus. The label above the rows shows how many items are on the page and how many there are in total, for example *10 items / 42 items in total*. While items are selected, it shows how many you selected instead.
 
-!!! note
-    Bulk actions work on two or more items. To act on a single item, use the buttons or the **Actions** menu of its row.
+:::note
+
+Bulk actions work on two or more items. To act on a single item, use the buttons or the **Actions** menu of its row.
+
+:::
 
 ### Use the actions of a row
 
@@ -200,7 +206,7 @@ Administrators decide which of these tools everyone sees.
 | | |
 | --- | --- |
 | **Menu** | **Settings → Admin** |
-| **Permission** | *Manage Admin Settings* (given to the **Administrator** role by default) |
+| **Permission** | *Manage admin settings* (given to the **Administrator** role by default) |
 | **Feature** | **Admin** (`OrchardCore.Admin`) |
 
 1. Open **Settings → Admin**.

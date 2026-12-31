@@ -1,4 +1,4 @@
-# Roles and Permissions
+# Roles and permissions
 
 Roles group [permissions](../../reference/modules/Security/Permissions.md) and are managed under **Security → Roles**. Each module contributes its own permissions (manage content, manage media, etc.), and the role editor displays them all as a grid of checkboxes.
 

@@ -1,4 +1,4 @@
-# AI Quick Start
+# AI quick start
 
 Orchard Core is a large, modular framework, and the fastest way to become productive with it is to let an AI assistant work alongside you. Instead of searching the documentation by hand, you can ask an assistant to scaffold modules, write recipes, generate content type migrations, and explain how a feature works — all grounded in accurate, up-to-date Orchard Core knowledge.
 
@@ -139,17 +139,23 @@ Edit `.cursor/mcp.json` in your project (or the global `~/.cursor/mcp.json`):
 
 Any client that supports remote (HTTP) MCP servers can connect. Look for an "MCP", "Model Context Protocol", or "Tools/Connectors" setting and register a new **HTTP** server with the URL `https://ai.orchardcore.net`.
 
-## Power your assistant with AI Skills
+## Power your assistant with AI skills
 
 Beyond the MCP server, you can teach your assistant repeatable, Orchard Core–specific workflows using **AI Skills**. The [CrestApps.AgentSkills](https://github.com/CrestApps/CrestApps.AgentSkills) project provides a curated set of skills and plugins for building Orchard Core solutions with AI.
 
-!!! note
-    [CrestApps.AgentSkills](https://github.com/CrestApps/CrestApps.AgentSkills) is a community project. It is maintained by the community and is not an official part of Orchard Core.
+:::note
+
+[CrestApps.AgentSkills](https://github.com/CrestApps/CrestApps.AgentSkills) is a community project. It is maintained by the community and is not an official part of Orchard Core.
+
+:::
 
 You can install these as plugins for either the **Claude** CLI or the **GitHub Copilot** CLI, which is an alternative way to power your AI tool with reusable skills. Follow the instructions in the [CrestApps.AgentSkills repository](https://github.com/CrestApps/CrestApps.AgentSkills) to install the plugin for your CLI of choice.
 
-!!! tip
-    Combine the Orchard Core MCP server with the AI Skills plugins for the best results: the MCP server keeps the assistant grounded in accurate documentation, while the skills guide it through common Orchard Core tasks step by step.
+:::tip
+
+Combine the Orchard Core MCP server with the AI Skills plugins for the best results: the MCP server keeps the assistant grounded in accurate documentation, while the skills guide it through common Orchard Core tasks step by step.
+
+:::
 
 ## Building on top of Orchard Core with AI
 
@@ -161,11 +167,17 @@ Once connected, use natural language to build on top of your Orchard Core workfl
 - **Explain features** — "How do display drivers and shapes work, and how do I customize the rendering of a part?"
 - **Extend behavior** — "Show me how to handle a content event so I can send a notification when an item is published."
 
-!!! tip
-    Give the assistant context about your project (the modules you have enabled, the content types you use, and your target Orchard Core version) so its answers and generated code fit your solution.
+:::tip
 
-!!! note
-    The MCP server provides the AI with Orchard Core knowledge, but you remain responsible for reviewing generated code and recipes before running them in your application.
+Give the assistant context about your project (the modules you have enabled, the content types you use, and your target Orchard Core version) so its answers and generated code fit your solution.
+
+:::
+
+:::note
+
+The MCP server provides the AI with Orchard Core knowledge, but you remain responsible for reviewing generated code and recipes before running them in your application.
+
+:::
 
 ## Video
 
@@ -176,6 +188,6 @@ This video builds an Orchard Core site with a coding agent.
 
 ## Next steps
 
-- [Create a CMS Web application](README.md)
-- [Recipes and Starter Themes](starter-recipes.md)
-- [Code Generation Templates](templates/README.md)
+- [Create a CMS web application](README.md)
+- [Recipes and starter themes](starter-recipes.md)
+- [Code generation templates](templates/README.md)

@@ -1,3 +1,8 @@
+---
+aliases: ../guides/contributing/managing-issues/
+moved_from: /guides/contributing/managing-issues/
+---
+
 # Opening and managing issues
 
 The [issue tracker on GitHub](https://github.com/OrchardCMS/OrchardCore/issues) is where we keep track of bug reports, feature requests, or items for other tasks. We ask you to choose a task from there when you [contribute](README.md), but opening an issue is a contribution too, so let's see some tips on that!

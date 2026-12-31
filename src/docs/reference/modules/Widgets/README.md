@@ -1,10 +1,15 @@
-# Widgets (`OrchardCore.Widgets`)
+---
+features:
+  OrchardCore.Widgets: Widgets
+---
+
+# Widgets
 
 Widgets are content items of a specific category (stereotype) that can be rendered in custom locations of a page.  
 The Widgets module provides a `Widget` stereotype and some templates to render it.  
 Widgets are used by different modules that need to render specialized pieces of content like Layers or Forms.
 
-## Creating custom Widgets
+## Creating custom widgets
 
 Many types of Widgets can be created and the default recipes do create some custom ones like `Paragraph`, `Blockquote`, and `MediaWidget` that you can
 use as examples.
@@ -56,27 +61,27 @@ The `Widget` shape is used to render a Widget. The default template will render 
 If the HTML contains `<div class="widget-container">` then your widget has been rendered by the `Layers` modules which will add this automatically, as it needs to
 be able to render a title, and uses it as a container for both the title and the widget's actual content.
 
-The actual template for the `Widget` shape can be found in `src/OrchardCore.Modules/OrchardCore.Widgets/Views/Widgets.cshtml` but can be simplified to this:
+The actual template for the `Widget` shape can be found in `src/OrchardCore.Modules/OrchardCore.Widgets/Views/Widget.cshtml` but can be simplified to this:
 
-=== "Liquid"
+:::code-group
 
-    ``` liquid
-    <div class="{{ Model.Classes | join " "}}">
-        <div class="widget-body">
-        {{ Model.Content | shape_render }}
-        </div>
+```liquid title="Liquid"
+<div class="{{ Model.Classes | join: " " }}">
+    <div class="widget-body">
+    {{ Model.Content | shape_render }}
     </div>
-    ```
+</div>
+```
 
-=== "Razor"
-
-    ``` html
-    <div class="@String.Join(" ", Model.Classes.ToArray())">
-        <div class="widget-body">
-        @await DisplayAsync(Model.Content)
-        </div>
+```razor title="Razor"
+<div class="@String.Join(" ", Model.Classes.ToArray())">
+    <div class="widget-body">
+    @await DisplayAsync(Model.Content)
     </div>
-    ```
+</div>
+```
+
+:::
 
 Alternates are available per Content Type.
 
@@ -92,17 +97,17 @@ The actual template for this wrapper shape can be found in `src/OrchardCore.Modu
 
 A common requirement is to remove these tags, which can be done by creating this template instead:
 
-=== "Liquid"
+:::code-group
 
-    ``` liquid
-    {{ Model.Content | shape_render }}
-    ```
+```liquid title="Liquid"
+{{ Model.Content | shape_render }}
+```
 
-=== "Razor"
+```razor title="Razor"
+@await DisplayAsync(Model.Content)
+```
 
-    ``` html
-    @await DisplayAsync(Model.Content)
-    ```
+:::
 
 Optionally, you can change these alternates:
 
@@ -134,11 +139,11 @@ If the part is attached as a named part, use that part name instead of `WidgetsL
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/9gARrrvoAY4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/9gARrrvoAY4" title="Creating Pages in Orchard Core and live preview - Dojo Course 3 (04)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NCvytsdED_o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NCvytsdED_o" title="Adding widgets anywhere in the Orchard Core layout with layers - Dojo Course 3 (08)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/mN4H6hIBzWI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/mN4H6hIBzWI" title="Creating a custom Orchard Core widget - Dojo Course 3 (31)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video compares the starter recipes you can choose from when you set up a site.
 

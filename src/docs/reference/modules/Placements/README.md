@@ -1,4 +1,10 @@
-# Placements (`OrchardCore.Placements`)
+---
+features:
+  OrchardCore.Placements: Placements
+  OrchardCore.Placements.FileStorage: Placements file storage
+---
+
+# Placements
 
 The placements module allows editors to add custom placement logic.
 
@@ -26,7 +32,7 @@ Placement rules are a JSON array, similar to a `placement.json` file entry, as d
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YR8QzyAEgo4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YR8QzyAEgo4" title="Configuring part and field shape display with Placement in Orchard Core - Dojo Course 3 (25)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video edits placement rules from the admin with the Placements module.
 
