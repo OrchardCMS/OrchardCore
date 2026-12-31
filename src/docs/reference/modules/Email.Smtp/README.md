@@ -40,7 +40,7 @@ You must configure `ProxyHost` and `ProxyPort` if the SMTP server runs through a
 
 You may configure the Default SMTP provider by the configuration provider using the following settings:
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "Email": {

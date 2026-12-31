@@ -61,7 +61,7 @@ In this example we also provide a default value, which will be used if the key i
 
 The following configuration values are used by default and can be customized:
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "Setup": {

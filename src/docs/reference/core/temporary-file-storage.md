@@ -12,7 +12,7 @@ Previously these consumers wrote to `Path.GetTempPath()`, whose available space 
 
 The base location is controlled globally by the `OrchardCore:TempDirectory` configuration section:
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "TempDirectory": {

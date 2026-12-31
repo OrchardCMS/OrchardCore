@@ -66,7 +66,7 @@ The actual template for the `Widget` shape can be found in `src/OrchardCore.Modu
 :::code-group
 
 ```liquid title="Liquid"
-<div class="{{ Model.Classes | join " "}}">
+<div class="{{ Model.Classes | join: " " }}">
     <div class="widget-body">
     {{ Model.Content | shape_render }}
     </div>

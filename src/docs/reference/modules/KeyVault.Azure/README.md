@@ -24,7 +24,7 @@ When debugging or executing locally, developers have several options for authent
 
 In addition, you will need to specify the name of your Azure Key Vault and optionally a reload interval in seconds.
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "KeyVault": {

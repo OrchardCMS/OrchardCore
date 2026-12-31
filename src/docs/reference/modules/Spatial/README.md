@@ -30,7 +30,7 @@ A filtered query returning documents based on a point location using a bounding 
 Assuming a BlogPost content item has a `GeoPointField` named Location with the value `[Lat:-33, Long:138]`.  
 Here is an example lucene query for finding all BlogPost content items with a Location field added within an area.
 
-```json
+```jsonc nocheck
 // Example lucene query parameters
 // { "top": -33, "left": 137, "bottom" :-35, "right" : 139 }
 
@@ -99,7 +99,7 @@ Visual representation:
 
 ![lucene geo queries](images/lucene-geo-queries.jpg)
 
-```json
+```json nocheck
 {
   "query": {
     "bool": {

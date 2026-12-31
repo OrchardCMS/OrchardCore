@@ -9,7 +9,7 @@ moved_from: /reference/core/Apis.GraphQL.Abstractions/
 
 Queries are made up of three areas, the `type`, `arguments` and `return values`, an example would be;
 
-```json
+```graphql
 {
   blog {
     displayText
@@ -19,7 +19,7 @@ Queries are made up of three areas, the `type`, `arguments` and `return values`,
 
 In this example, the `blog` is the type, and the `displayText` is the return value. You could expand this, to add an argument. An argument is used for filtering a query, for example;
 
-```json
+```graphql
 {
   blog(where: {contentItemId: "4k5df0kadp9asy1n2ejzs1rz4r"}) {
     displayText
@@ -131,7 +131,7 @@ The main thing to take away from this class is that all Input Types must inherit
 
 When an input part is registered, it adds in that part as the parent query, in this instance the autoroutePart, as shown below:
 
-```json
+```graphql
 {
   blog(autoroutePart: { path: "somewhere" }) {
     displayText
@@ -178,7 +178,7 @@ The first thing we notice is
 
 Shown in the example above, we have an autoroutePart argument, this is registered when we register an input type. From there we can deserialize and perform the query;
 
-```json
+```graphql
 {
   blog(autoroutePart: { path: "somewhere" }) {
     displayText
@@ -241,7 +241,7 @@ With these configurations, you can navigate to your GraphQL interface, and you s
 
 Below are the resulting query filters applied to an autoroutePart:
 
-```json
+```graphql
 {
   person(where: {path: {path_contains: "", path: "", path_ends_with: "", path_in: "", path_not: "", path_not_contains: "", path_not_ends_with: "", path_not_in: "", path_not_starts_with: "", path_starts_with: ""}}) {
     name
@@ -251,7 +251,7 @@ Below are the resulting query filters applied to an autoroutePart:
 
 Alternatively, if you register the part with ```collapse = true```, fields will not be nested inside object:
 
-```json
+```graphql
 {
   person(where: {path_contains: "", path: "", path_ends_with: "", path_in: "", path_not: "", path_not_contains: "", path_not_ends_with: "", path_not_in: "", path_not_starts_with: "", path_starts_with: ""}) {
     name
@@ -285,7 +285,7 @@ Imagine we have the following Content Types: Movie (with name and ReleaseYear as
 
 Now, if we would want to get the Favorite Movies of the Person items we query, the following query will throw an error:
 
-```json
+```graphql
 {
   person {
     name
@@ -307,7 +307,7 @@ The ´inline fragment´ the error hints about, is a construct to tell the query 
 
 The following query gives us the results we want:
 
-```json
+```graphql
 {
   person {
     name
@@ -327,7 +327,7 @@ The following query gives us the results we want:
 
 When utilizing the List Part, you can also access the parent list content item. The following query demonstrates how to retrieve the parent blog content item for a blog post:
 
-```json
+```graphql
 {
   blogPost {
     blog {

@@ -86,7 +86,7 @@ to allow third-party resource servers to use the JWT tokens produced by the Orch
 
 A sample of OpenID Connect Settings recipe step:
 
-```json
+```jsonc
 {
       "name": "OpenIdServerSettings",
       "TestingModeEnabled": false,

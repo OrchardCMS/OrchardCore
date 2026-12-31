@@ -93,7 +93,7 @@ With all _properties_ described as follows.
 
 And for convenience, you may specify all of your assembly Orchard Core attributes using one, top level item list.
 
-```xml
+```xml nocheck
 <OrchardCoreAttributes Include="..."
                        Type="..."
                        ... />
@@ -118,7 +118,7 @@ We do not recommend changing the defaults in any way, but rather to append with 
 
 ```xml
 <PropertyGroup>
-  <OrchardCoreEmbeddingAfterTargets>$(OrchardCoreEmbeddingAfterTargets);MyCustomTarget<OrchardCoreEmbeddingAfterTargets>
+  <OrchardCoreEmbeddingAfterTargets>$(OrchardCoreEmbeddingAfterTargets);MyCustomTarget</OrchardCoreEmbeddingAfterTargets>
   <!--                                                                 ^^^^^^^^^^^^^^^ -->
 </PropertyGroup>
 ```

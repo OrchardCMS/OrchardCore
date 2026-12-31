@@ -331,7 +331,7 @@ Keep these things in mind when working with the deployment step editor:
 
 The following configuration values are used by default and can be customized:
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "Media": {

@@ -68,7 +68,7 @@ You can find a sample application here: [`OrchardCore.Mvc.Web`](https://github.c
 
 The following configuration values are used by default for module embedded static files and can be customized:
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "StaticFileOptions": {

@@ -19,7 +19,7 @@ Different files can have the same slug, making it impossible to upload both with
 
 By default, transliteration happens when the feature is enabled. The following configuration values are used by default and can be customized:
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "Media": {

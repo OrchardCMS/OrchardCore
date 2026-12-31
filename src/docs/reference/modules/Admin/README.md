@@ -302,6 +302,7 @@ The `Grid` layout uses a CSS container query on the list itself: when the list i
 The layout is selected in **Settings → Admin** under **List layout**, and stored in the nullable `AdminSettings.ListLayout` enum property. Select **Use configuration default** to clear the override and inherit `AdminListOptions.DefaultLayout`, which a site can set per tenant in `appsettings.json`:
 
 ```json
+{
   "OrchardCore": {
     "Admin": {
       "List": {
@@ -310,6 +311,7 @@ The layout is selected in **Settings → Admin** under **List layout**, and stor
       }
     }
   }
+}
 ```
 
 `AdminListOptions` is the single place the shipped defaults are decided, so changing them for a site never means editing a template or a driver. The values are `List` and `Grid` for `DefaultLayout`, and `Buttons`, `Menu`, or `SplitButton` for `DefaultActionsLayout`. Missing values default to `List` and `Buttons`. Both properties are enums; an invalid configured list or actions layout is an error. Templates can override these presentations but cannot register additional layouts.

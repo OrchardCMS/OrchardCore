@@ -425,7 +425,7 @@ When using `**` in a source pattern, the base folder is auto-detected:
 
 You can mix different pattern types in the same array:
 
-```json
+```jsonc
 {
   "source": [
     "node_modules/lib/dist/**",        // Recursive glob
@@ -439,7 +439,7 @@ You can mix different pattern types in the same array:
 
 If `dest` is not specified, the default destination is determined from tags and file extension of the **first source**:
 
-```json
+```jsonc
 {
   "action": "copy",
   "name": "my-scripts",
@@ -573,7 +573,7 @@ SomeTheme/Assets/package.json:              "bootstrap": "4.6.1"  ← Different!
 
 The recommended approach to handle multiple versions is **NPM package aliasing**. This allows you to install different versions of the same package under unique names in the root `node_modules/`:
 
-```json
+```jsonc
 // Assets/package.json (in your module)
 {
   "dependencies": {
@@ -592,7 +592,7 @@ node_modules/
 
 Now you can reference either version in your `Assets.json`:
 
-```json
+```jsonc
 [
   {
     "action": "concat",
@@ -629,7 +629,7 @@ See the [Managing Multiple Package Versions](#managing-multiple-package-versions
 **1. Coordinate versions across modules when possible**
 If all modules can use the same version, keep it simple:
 
-```json
+```jsonc
 // All Assets/package.json files should have:
 {
   "dependencies": {
@@ -642,7 +642,7 @@ If all modules can use the same version, keep it simple:
 **2. Use root resolutions for consistency**
 Add a `resolutions` field in the root `package.json` to enforce version consistency when using a single version:
 
-```json
+```jsonc
 // package.json (root)
 {
   "resolutions": {
@@ -661,7 +661,7 @@ If you need complex dependency resolution or module bundling, consider using a b
 **5. Last resort: Local assets folder**
 Only if NPM aliasing doesn't meet your needs, copy the required library files directly into your module's `Assets/` folder:
 
-```json
+```jsonc
 [
   {
     "action": "concat",
@@ -744,7 +744,7 @@ To be able to compile as ECMAScript there are requirements.
 
 ```json
 {
-  "type": "module",
+  "type": "module"
 }
 ```
 
@@ -758,7 +758,7 @@ import { createApp } from 'vue' //needs an alias to 'vue/dist/vue.esm-bundler.js
 
 Example for an app that will use Vite/TS would be to add this configuration to a vite.config.ts file.
 
-```json
+```js
 resolve: {
     alias: {
         'vue': 'vue/dist/vue.esm-bundler.js',
@@ -788,7 +788,7 @@ For more details, see: https://developer.mozilla.org/en-US/docs/Web/JavaScript/G
 We use **NPM package aliasing** to manage multiple versions of the same package without manual copying. See the [NPM aliasing guide](./NPM_ALIASING_GUIDE.md) for complete documentation.
 
 **Quick example:**
-```json
+```jsonc
 // Assets/package.json
 {
   "dependencies": {
@@ -920,7 +920,7 @@ To add or update a build tool (e.g., upgrading Parcel, adding a new PostCSS plug
 3. If you need to enforce a specific version across all workspaces, add it to the root `package.json` `resolutions`
 
 **Example:**
-```json
+```jsonc
 // .scripts/assets-manager/package.json
 {
   "dependencies": {
@@ -929,7 +929,7 @@ To add or update a build tool (e.g., upgrading Parcel, adding a new PostCSS plug
 }
 ```
 
-```json
+```jsonc
 // package.json (root) - optional, for enforcing versions
 {
   "resolutions": {

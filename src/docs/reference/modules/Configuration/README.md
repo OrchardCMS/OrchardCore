@@ -27,7 +27,7 @@ The `IShellConfiguration` patterns in the `appsettings.json` examples below will
 
 Orchard Core stores all Configuration data under the `OrchardCore` section in `appsettings.json` files:
 
-```json
+```jsonc
 {
   "OrchardCore": {
       // module configurations
@@ -37,7 +37,7 @@ Orchard Core stores all Configuration data under the `OrchardCore` section in `a
 
 Each Orchard Core module has its own configuration section under the `OrchardCore` section. Sections are grouped by service, with a nested section for each provider of the service, so that all the settings of a service are located together. For instance, the Azure Blob Storage configuration of the Media module is located in the `OrchardCore:Media:Azure` section, next to the `OrchardCore:Media:AmazonS3` section, and the SMTP and Azure email providers are configured in the `OrchardCore:Email:Smtp` and `OrchardCore:Email:Azure` sections:
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "Media": {
@@ -175,7 +175,7 @@ The preconfigured tenant will then appear in the `Tenants` list in the admin, an
 To configure the values for a tenant after it has been created you can specify a section named for the tenant,
 without having to provide a state value.
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "Default": {
@@ -452,7 +452,7 @@ These settings can also be located in an `App_Data/appsettings.json` folder (not
 These settings are mutable and written during the setup for the tenant. For this reason, reading from Environment Name is not supported.
 Additionally, these `appsettings.json` files do not need the `OrchardCore` section.
 
-```json
+```jsonc
 {
   "Media": {
      // specific tenant configuration

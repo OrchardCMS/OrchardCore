@@ -33,7 +33,7 @@ A recipe is a `.recipe.json` file placed in a Recipes folder within your module 
 
 Keep the description short, a sentence or two saying what the recipe does: the admin shows it in the list of recipes. Describe what a user must do before or after running the recipe, such as the values to replace or the recipes to run first, on the documentation page of its module. A note for the maintainers of a recipe, such as why its steps are in a given order, can be a `//` comment, which recipe files accept:
 
-```json
+```jsonc
 {
   "name": "MediaApiStandalone",
   "displayName": "Media API — Standalone external app",
@@ -46,7 +46,7 @@ Keep the description short, a sentence or two saying what the recipe does: the a
 
 ### Example:
 
-```json
+```jsonc
 {
   "name": "Blog",
   "displayName": "Blog Site",
@@ -156,7 +156,7 @@ A value that is not an installed theme is not saved, and the current theme is le
 
 Configures core site settings (like homepage route, culture, time zone, etc).
 
-```json
+```jsonc
 {
   "name": "settings",
   "HomeRoute": {
@@ -178,7 +178,7 @@ Configures core site settings (like homepage route, culture, time zone, etc).
 
 Defines or updates content types and content parts.
 
-```json
+```json nocheck
 {
   "name": "ContentDefinition",
   "ContentTypes": [ { "Name": "Article", ... } ],
@@ -192,7 +192,7 @@ Defines or updates content types and content parts.
 
 Creates or configures Lucene search indexes.
 
-```json
+```jsonc
 [
   {
     // Create the indices before the content items so they are indexed automatically.
@@ -257,7 +257,7 @@ Rebuilds Lucene indexes to reflect current content.
 
 Imports content items such as pages, blogs, or menus.
 
-```json
+```json nocheck
 {
   "name": "content",
   "Data": [ { "ContentType": "Page", "DisplayText": "About", ... } ]
@@ -328,7 +328,7 @@ Adds Lucene or SQL queries to be reused by widgets or APIs.
 
 Defines items in the admin menu for organizing admin tools.
 
-```json
+```json nocheck
 {
   "name": "AdminMenu",
   "data": [

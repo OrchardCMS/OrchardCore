@@ -46,7 +46,7 @@ The Azure Shells Configuration is provided by a separate NuGet package: `Orchard
 
 The Azure Shells Configuration is configured via the `appsettings.json` section in the web host project.
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "Shells": {
@@ -98,7 +98,7 @@ The Database Shells Configuration provider does not support a site `appsettings.
 
 The Database Shells Configuration is configured via the `appsettings.json` section in the web host project.
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "Shells": {

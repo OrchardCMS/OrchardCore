@@ -8,7 +8,7 @@ OrchardCore's asset management system now uses **NPM package aliasing** to manag
 
 NPM package aliasing allows you to install multiple versions of the same package under different names. For example:
 
-```json
+```jsonc
 {
   "dependencies": {
     "vue": "3.5.13",              // Latest version
@@ -35,7 +35,7 @@ This installs both versions into `node_modules/`:
 
 In your module's `Assets/package.json`:
 
-```json
+```jsonc
 {
   "dependencies": {
     "bootstrap": "5.3.8",                    // Current version
@@ -227,7 +227,7 @@ yarn install
 **Problem:** The build copies the wrong version of a package.
 
 **Solution:** Check your alias name matches the path in Assets.json:
-```json
+```jsonc nocheck
 // package.json
 "vue-2.7.16": "npm:vue@2.7.16"
 
@@ -241,7 +241,7 @@ yarn install
 
 **Solution:** This is exactly what aliasing solves! Add the alias to each module's `Assets/package.json`:
 
-```json
+```jsonc nocheck
 // Module A needs Bootstrap 4
 {
   "dependencies": {
@@ -264,7 +264,7 @@ Both versions will be installed and available.
 ### 1. Use semantic alias names
 
 Include the version number in the alias name for clarity:
-```json
+```jsonc nocheck
 "vue-2.7.16": "npm:vue@2.7.16"  // ✅ Good
 "vue2": "npm:vue@2.7.16"        // ⚠️ Less clear
 ```
@@ -272,7 +272,7 @@ Include the version number in the alias name for clarity:
 ### 2. Document required versions
 
 Add comments in package.json to explain why legacy versions are needed:
-```json
+```jsonc
 {
   "dependencies": {
     "vue": "3.5.13",
@@ -298,7 +298,7 @@ yarn build
 ## Advanced: Version constraints
 
 You can use version ranges in aliases:
-```json
+```jsonc
 {
   "dependencies": {
     // Exact version

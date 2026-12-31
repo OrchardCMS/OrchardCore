@@ -705,7 +705,7 @@ Values that span several lines (Set Output, Set Property, Set Variable and Corre
 
 Activities saved before syntaxes could be chosen for each expression had one syntax setting for the whole activity, with a JavaScript and a Liquid property for each expression. They keep running as before. Opening one in the designer shows each expression with that syntax, and saving it stores the new shape: the expression with its `Syntax`, without the former properties.
 
-```json
+```json nocheck
 "Condition": {
   "Expression": "{{ Workflow.Properties.Count > 0 }}",
   "Syntax": "Liquid"

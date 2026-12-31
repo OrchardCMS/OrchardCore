@@ -101,7 +101,7 @@ Here is a sample step:
 
 Here is an example of how to create `Elasticsearch` index profile using the `IndexProfile` for Content items.
 
-```json
+```jsonc
 {
   "steps":[
     {
@@ -219,7 +219,7 @@ It's recommended to use the `RebuildIndex` recipe step instead as the `elastic-i
 
 Here is an example for creating a Elasticsearch query from a Queries recipe step:
 
-```json
+```jsonc
 {
   "steps":[
     {
@@ -294,7 +294,7 @@ When a query has `ReturnContentItems` enabled on an index without source data (`
 
 The Elasticsearch module connection configuration can be set globally in the `appsettings.json` file or other configuration sources, globally for the whole app or per tenant (see [Configuration](../Configuration/README.md)).
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "Search": {

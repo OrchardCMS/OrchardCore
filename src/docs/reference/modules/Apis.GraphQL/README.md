@@ -59,7 +59,7 @@ In addition to the above, If the "query" query string parameter is present (as i
 Regardless of the method by which the query and variables were sent, the response is returned in the body of the request in JSON format.  
 A query might result in some data and some errors, and those are returned in a JSON object of the form:
 
-```json
+```json nocheck
 {
   "data": { ... },
   "errors": [ ... ]

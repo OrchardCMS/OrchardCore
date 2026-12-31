@@ -12,7 +12,7 @@ Before enabling the service, you'll need to configure the connection to the serv
 
 Alternatively, you can configure the Azure Search AI service for all your tenants using one of the configuration providers. For example, you can add the following to the `appsettings.json`:
 
-```json
+```jsonc
 {
   "OrchardCore":{
     "Search": {

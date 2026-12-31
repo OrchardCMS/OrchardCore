@@ -45,7 +45,7 @@ For instance, if the source is `Lucene` then the file `Query-Lucene.Link.cshtml`
 Queries can be created during recipes using the `queries` step.  
 Here is a sample step:
 
-```json
+```jsonc nocheck
 {
     "name": "queries",
     "Queries": [ {
@@ -166,7 +166,7 @@ SQL queries can be used as a data source for custom widgets. If parameterized, w
 
 Here is an example for creating a SQL query from a Queries recipe step:
 
-```json
+```jsonc
 {
     "Source": "Sql",
     "Name": "ContentItems",
@@ -371,7 +371,7 @@ This video runs saved queries in Liquid, in Razor and from the API.
 
 The Query API now returns an IQueryResults which now will also contain a count for the Lucene results. The JSON data structure has changed from :
 
-```json
+```json nocheck
 [
     {...}
 ]
@@ -379,7 +379,7 @@ The Query API now returns an IQueryResults which now will also contain a count f
 
 To :
 
-```json
+```json nocheck
 {
   items:[...],
   count:1231

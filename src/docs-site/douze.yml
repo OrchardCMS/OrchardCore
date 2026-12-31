@@ -43,8 +43,11 @@ steps:
   check-markdown: { needs: permalink, uses: check-markdown, match: "en/latest/**/*.md" }
   markdown: { needs: [check-markdown, collections], uses: markdown }
   headings: { needs: markdown, uses: headings, with: { anchors: true } }
+  # Checks the samples. `nocheck` after the language of a sample leaves it out, such as an excerpt with "...".
+  # Not the Liquid ones, as they use the tags of Orchard Core.
+  check-code: { needs: headings, uses: check-code, with: { languages: [json, jsonc, xml, yaml, bash, powershell, cmd], aliases: { dotnet: bash } } }
   highlight:
-    needs: headings
+    needs: check-code
     uses: highlight
     with:
       themes: [github-light, github-dark]

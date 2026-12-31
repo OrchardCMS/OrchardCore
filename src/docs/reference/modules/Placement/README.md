@@ -25,7 +25,7 @@ A `placement.json` file contains an object whose properties are shape types. Eac
 
 In the following example, we describe the placement for the `TextField` and `Parts_Contents_Publish` shapes.
 
-```json
+```json nocheck
 {
   "TextField": [ ... ],
   "Parts_Contents_Publish" : [ ... ]
@@ -49,7 +49,7 @@ Shape type (placement.json property name) DOES NOT necessarily align with with y
 
 :::
 
-```json
+```jsonc nocheck
 {
   "ContentPart": [{
   "place":"SomeZone",

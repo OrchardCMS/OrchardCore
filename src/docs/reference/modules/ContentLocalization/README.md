@@ -128,7 +128,7 @@ Content localization settings can be configured using the `Settings` recipe step
 
 The following configuration is used by default and can be customized:
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "ContentLocalization": {

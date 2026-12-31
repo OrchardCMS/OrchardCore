@@ -16,6 +16,7 @@ Add a reference to `OrchardCore.Logging.Serilog`.
 ### Add serilog configuration in `appsettings.json`
 
 ```json
+{
   "Serilog": {
     "MinimumLevel": {
       "Default": "Warning",
@@ -45,6 +46,7 @@ Add a reference to `OrchardCore.Logging.Serilog`.
       }
     ]
   }
+}
 ```
 
 ### Modify `program.cs` to use Serilog

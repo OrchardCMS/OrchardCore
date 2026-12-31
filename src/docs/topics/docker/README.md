@@ -40,7 +40,7 @@ ENTRYPOINT ["dotnet", "OrchardCore.Cms.Web.dll"]
 
 ## Dockerignore file ".dockerignore"
 
-```yml
+```text
 # ignore all
 **
 

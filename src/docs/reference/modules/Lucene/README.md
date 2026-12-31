@@ -47,7 +47,7 @@ It's recommended to use the `CreateOrUpdateIndexProfile` recipe step instead as 
 
 Here is an example for creating a Lucene query from a Queries recipe step:
 
-```json
+```jsonc
 {
   "steps": [
     {
@@ -177,7 +177,7 @@ Here is an example of how to create `Lucene` index profile using the `IndexProfi
 			    },
                 "LuceneIndexMetadata": {
                     "AnalyzerName": "standard",
-                    "StoreSourceData": true,
+                    "StoreSourceData": true
                 }
 		    }
 	    }

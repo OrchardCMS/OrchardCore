@@ -140,7 +140,7 @@ Allows removing a tenant if it is not yet set up or is in the disabled state. By
 
 Tenant Removal can be allowed from any configuration source (e.g. `appsettings.json`) under the `OrchardCore` section. See the [configuration documentation](../Configuration/README.md) for details.
 
-```json
+```jsonc
 {
   "OrchardCore": {
     "Tenants": {
