@@ -716,24 +716,7 @@ Activities saved before syntaxes could be chosen for each expression had one syn
 
 A module adds a syntax by implementing `IWorkflowExpressionProvider` and registering it with `services.AddWorkflowExpressionProvider<TProvider>()`. Its name (stored in `WorkflowExpression<T>.Syntax`), its display name and the language of the code editor (a Monaco language such as `plaintext`, `liquid` or `javascript`) are static members of the class, so the expression editors list the syntaxes without creating their providers. Its instance members evaluate an expression to the expected type, and validate the text of an expression in the editor. A provider registered with the name of an existing one replaces it.
 
-```csharp
-public sealed class UpperCaseExpressionProvider : IWorkflowExpressionProvider
-{
-    public static string Name => "UpperCase";
-
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<UpperCaseExpressionProvider>("Upper case");
-
-    public static string EditorLanguage => "plaintext";
-
-    public Task<T> EvaluateAsync<T>(WorkflowExpression<T> expression, WorkflowExecutionContext workflowContext, WorkflowExpressionEvaluationContext context)
-        => Task.FromResult((T)Convert.ChangeType(expression.Expression?.ToUpperInvariant(), typeof(T), CultureInfo.InvariantCulture));
-
-    public IReadOnlyList<string> Validate(string expression, Type valueType)
-        => [];
-}
-
-services.AddWorkflowExpressionProvider<UpperCaseExpressionProvider>();
-```
+<<< @/test/OrchardCore.Tests.Modules/WorkflowsSample/UpperCaseExpressionProvider.cs#expression-provider+@/test/OrchardCore.Tests.Modules/WorkflowsSample/Startup.cs#expression-provider
 
 `IWorkflowExpressionManager` lists the syntaxes (`WorkflowExpressionProviderDescriptor`), resolves the provider of a syntax from the services, and evaluates an expression with the provider of its syntax. An activity evaluates its expressions with it:
 
@@ -1069,89 +1052,18 @@ The categories of the built-in activities that several modules share, such as `C
 
 The outcomes of an activity remain `LocalizedString`s, translated by `GetPossibleOutcomes()`: many of them depend on the activity's properties, such as the branches of a fork, and they are listed for the current culture each time. Use `ActivityOutcomeLocalizationSources.Done` for a generic completion outcome. Localize it when declaring the available outcome, and return the untranslated key from execution so that existing transitions still match.
 
-The following is an example of a simple task activity implementation that displays a notification:
+The following is an example of a simple task activity implementation, the **Notify Task** activity, which displays a notification:
 
-```csharp
-public class NotifyTask : TaskActivity, IActivityDescription
-{
-    private readonly INotifier _notifier;
-    private readonly IStringLocalizerFactory _localizerFactory;
-    private readonly IStringLocalizer S;
-    private readonly IHtmlLocalizer H;
+<<< @/src/OrchardCore.Modules/OrchardCore.Workflows/Activities/NotifyTask.cs[NotifyTask.cs]
 
-    public NotifyTask(INotifier notifier, IStringLocalizerFactory localizerFactory, IStringLocalizer<NotifyTask> s, IHtmlLocalizer<NotifyTask> h)
-    {
-        _notifier = notifier;
-        _localizerFactory = localizerFactory;
-
-        S = s;
-        H = h;
-    }
-
-    // The technical name of the activity. Activities on a workflow definition reference this name.
-    public override string Name => nameof(NotifyTask);
-
-    // The displayed name of the activity, translated by DisplayText.
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<NotifyTask>("Notify Task");
-
-    // The category to which this activity belongs. The activity picker groups activities by this category.
-    public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.UI;
-
-    public override LocalizedString DisplayText => _localizerFactory.Localize(DisplayName);
-
-    public override LocalizedString Category => _localizerFactory.Localize(CategoryName);
-
-    // A description of this activity's purpose. 
-    public override LocalizedString Description => S["Display a message."];
-
-    // The notification type to display.
-    public NotifyType NotificationType
-    {
-        get => GetProperty<NotifyType>();
-        set => SetProperty(value);
-    }
-
-    // The message to display.
-    public WorkflowExpression<string> Message
-    {
-        get => GetProperty(() => new WorkflowExpression<string>());
-        set => SetProperty(value);
-    }
-
-    // Returns the possible outcomes of this activity.
-    public override IEnumerable<Outcome> GetPossibleOutcomes(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
-    {
-        return Outcome(_localizerFactory.Localize(ActivityOutcomeLocalizationSources.Done));
-    }
-
-    // This is the heart of the activity and actually performs the work to be done.
-    public override async Task<ActivityExecutionResult> ExecuteAsync(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
-    {
-        var message = await workflowContext.EvaluateExpressionAsync(Message);
-        _notifier.Add(NotificationType, H[message]);
-        return Outcome(ActivityOutcomeLocalizationSources.Done.Value);
-    }
-}
-```
+- The base class, `TaskActivity<NotifyTask>`, sets `Name` to the name of the class. It's the technical name of the activity, which the activities of a workflow definition reference.
+- `DisplayName` is the displayed name of the activity, and `CategoryName` the category that the activity picker groups it in. `DisplayText` and `Category` return their translations.
+- `NotificationType` and `Message` are the settings of the activity. `GetProperty` and `SetProperty` store them in the workflow definition.
+- `GetPossibleOutcomes` returns the outcomes of the activity, and `ExecuteAsync` performs its work, then returns the outcome to follow.
 
 The following is an example of a simple activity display driver:
 
-```csharp
-public class NotifyTaskDisplayDriver : ActivityDisplayDriver<NotifyTask, NotifyTaskViewModel>
-{
-    protected override void EditActivity(NotifyTask activity, NotifyTaskViewModel model)
-    {
-        model.NotificationType = activity.NotificationType;
-        model.Message = activity.Message.Expression;
-    }
-
-    protected override void UpdateActivity(NotifyTaskViewModel model, NotifyTask activity)
-    {
-        activity.NotificationType = model.NotificationType;
-        activity.Message = new WorkflowExpression<string>(model.Message);
-    }
-}
-```
+<<< @/src/OrchardCore.Modules/OrchardCore.Workflows/Drivers/NotifyTaskDisplayDriver.cs[NotifyTaskDisplayDriver.cs]
 
 The above code performs a simple mapping of a `NotifyTask` to a `NotifyTaskViewModel` and vice versa.  
 This simple implementation is possible because the actual creation of the necessary editor and display shapes are taken care of by `ActivityDisplayDriver<TActivity, TEditViewModel>`, which looks like this (modified to focus on the important parts):

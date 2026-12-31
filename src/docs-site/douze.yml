@@ -15,9 +15,11 @@ site:
   data: docs-site/_data
   includes: docs-site/_includes
   output: docs-site/_site
+  # The code that the pages import, with '<<< @/path': the whole repository.
+  code: ..
 
 markdown:
-  extensions: [gfm-pipetables, tasklists, attributes, autolinks, strikethrough, customcontainers]
+  extensions: [gfm-pipetables, tasklists, attributes, autolinks, strikethrough, customcontainers, snippets]
   aside: { kinds: [note, tip, info, warning, danger] }
 
 steps:

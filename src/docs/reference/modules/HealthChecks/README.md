@@ -54,9 +54,11 @@ curl --include https://example.com/health/live
 
 ## Configuration
 
-Configure the endpoint through the tenant-aware `OrchardCore:HealthChecks` configuration section:
+Configure the endpoint through the tenant-aware `OrchardCore:HealthChecks` configuration section, or with environment variables:
 
-```json
+:::code-group
+
+```json title="appsettings.json"
 {
   "OrchardCore": {
     "HealthChecks": {
@@ -67,19 +69,19 @@ Configure the endpoint through the tenant-aware `OrchardCore:HealthChecks` confi
 }
 ```
 
+```text title="Environment variables"
+OrchardCore__HealthChecks__Url=/health/live
+OrchardCore__HealthChecks__ShowDetails=false
+```
+
+:::
+
 | Setting | Default | Description |
 |---------|---------|-------------|
 | `Url` | `/health/live` | The route mapped inside each enabled tenant. A tenant URL prefix is applied before this route. |
 | `ShowDetails` | `false` | Returns the default compact ASP.NET Core response when `false`, or Orchard Core's JSON response when `true`. |
 
-The same settings can be supplied through environment variables:
-
-```text
-OrchardCore__HealthChecks__Url=/health/live
-OrchardCore__HealthChecks__ShowDetails=false
-```
-
-To target a named tenant, include its shell name:
+To target a named tenant with an environment variable, include its shell name:
 
 ```text
 OrchardCore__CustomerA__HealthChecks__Url=/health/ready

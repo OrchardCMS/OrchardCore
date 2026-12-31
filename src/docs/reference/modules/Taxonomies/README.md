@@ -87,24 +87,7 @@ You can also specify a `TermContentItemId` to render a part of the term hierarch
 </ul>
 ```
 
-```razor title="Razor"
-@model dynamic
-@if ((bool)Model.HasItems)
-{
-    TagBuilder tag = Tag(Model, "ul");
-
-    foreach (var item in Model.Items)
-    {
-        tag.InnerHtml.AppendHtml(await DisplayAsync(item));
-    }
-
-    @tag
-}
-else
-{
-    <p class="alert alert-warning">@T["The list is empty"]</p>
-}
-```
+<<< @/src/OrchardCore.Modules/OrchardCore.Taxonomies/Views/Term.cshtml[Razor]
 
 :::
 
@@ -160,26 +143,7 @@ When rendering a partial hierarchy of terms using the `TermContentItemId` proper
 </li>
 ```
 
-```razor title="Razor"
-@model dynamic
-@{
-    // Morphing the shape to keep Model untouched
-    Model.Metadata.Alternates.Clear();
-    Model.Metadata.Type = "TermContentItem";
-}
-<li>
-    @await DisplayAsync(Model)
-    @if ((bool)Model.HasItems)
-    {
-        <ul>
-            @foreach (var item in Model.Items)
-            {
-                @await DisplayAsync(item)
-            }
-        </ul>
-    }
-</li>
-```
+<<< @/src/OrchardCore.Modules/OrchardCore.Taxonomies/Views/TermItem.cshtml[Razor]
 
 :::
 
@@ -219,11 +183,7 @@ available on the `TermItem` shape are still available.
 {{ Model.TermContentItem | shape_build_display: "Summary" | shape_render }}
 ```
 
-```razor title="Razor"
-@model dynamic
-
-@await Orchard.DisplayAsync(Model.TermContentItem as ContentItem, "Summary")
-```
+<<< @/src/OrchardCore.Modules/OrchardCore.Taxonomies/Views/TermContentItem.cshtml[Razor]
 
 :::
 

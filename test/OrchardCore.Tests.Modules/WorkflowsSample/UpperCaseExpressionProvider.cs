@@ -5,6 +5,7 @@ using OrchardCore.Workflows.Services;
 
 namespace WorkflowsSample;
 
+// begin-snippet: expression-provider
 /// <summary>
 /// A custom expression syntax: the text of the expression, in upper case.
 /// </summary>
@@ -22,3 +23,4 @@ public sealed class UpperCaseExpressionProvider : IWorkflowExpressionProvider
     public IReadOnlyList<string> Validate(string expression, Type valueType)
         => [];
 }
+// end-snippet

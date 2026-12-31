@@ -301,12 +301,7 @@ Use the **All Data Translations** deployment step to export all translations for
 
 ### ILocalizationDataProvider
 
-```csharp
-public interface ILocalizationDataProvider
-{
-    Task<IEnumerable<DataLocalizedString>> GetDescriptorsAsync();
-}
-```
+<<< @/src/OrchardCore/OrchardCore.Abstractions/Localization/Data/ILocalizationDataProvider.cs
 
 ### DataLocalizedString
 
@@ -323,24 +318,11 @@ public class DataLocalizedString
 
 ### ITranslationsManager
 
-```csharp
-public interface ITranslationsManager
-{
-    Task<TranslationsDocument> LoadTranslationsDocumentAsync();
-    Task<TranslationsDocument> GetTranslationsDocumentAsync();
-    Task RemoveTranslationAsync(string name);
-    Task UpdateTranslationAsync(string name, IEnumerable<Translation> translations);
-}
-```
+<<< @/src/OrchardCore.Modules/OrchardCore.DataLocalization/Services/ITranslationsManager.cs
 
 ### IDataTranslationStore
 
-```csharp
-public interface IDataTranslationStore
-{
-    Task MoveContextAsync(string context, string newContext, bool keepOriginals = false);
-}
-```
+<<< @/src/OrchardCore/OrchardCore.Abstractions/Localization/Data/IDataTranslationStore.cs
 
 Use this service, defined in `OrchardCore.Abstractions`, in a module whose data localization contexts are built from a name that can change, to keep the translations of the site when it does. It is only registered when the Data Localization feature is enabled, so inject an `IEnumerable<IDataTranslationStore>` when the feature is optional.
 

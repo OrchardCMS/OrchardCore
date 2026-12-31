@@ -94,26 +94,12 @@ to build the display shapes for the content items, then `DisplayAsync` is used t
 ```liquid title="Liquid"
 <section class="flow">
     {% for item in Model.ContentItems %}
-        {{ item | shape_build_display: "Detail" | shape_render }}
+        {{ item | shape_build_display: "Summary" | shape_render }}
     {% endfor %}
 </section>
 ```
 
-```razor title="Razor"
-@using OrchardCore.Flows.ViewModels
-
-@model BagPartViewModel
-@inject OrchardCore.ContentManagement.Display.IContentItemDisplayManager ContentItemDisplayManager
-
-<section class="flow">
-    @foreach (var item in Model.BagPart.ContentItems)
-    {
-        var itemContent = await ContentItemDisplayManager.BuildDisplayAsync(item, Model.BuildPartDisplayContext.Updater, Model.Settings.DisplayType ?? "Detail", Model.BuildPartDisplayContext.GroupId);
-
-        @await DisplayAsync(itemContent)
-    }
-</section>
-```
+<<< @/src/OrchardCore.Modules/OrchardCore.Flows/Views/BagPart.cshtml[Razor]
 
 :::
 

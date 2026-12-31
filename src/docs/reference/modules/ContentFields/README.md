@@ -270,25 +270,7 @@ per set based on the request culture, if no culture is specified.
 {% endfor %}
 ```
 
-```razor title="Razor"
-@model OrchardCore.ContentFields.ViewModels.DisplayLocalizationSetContentPickerFieldViewModel
-@using Microsoft.AspNetCore.Localization
-
-@inject OrchardCore.ContentLocalization.IContentLocalizationManager ContentLocalizationManager;
-
-@{
-    var currentCulture = Context.Features.Get<IRequestCultureFeature>().RequestCulture.Culture.Name;
-    var contentItems = await ContentLocalizationManager.GetItemsForSetsAsync(Model.LocalizationSets, currentCulture);
-}
-foreach (var contentItem in contentItems)
-{
-    <span class="value">@contentItem.DisplayText</span>
-    if (contentItem != contentItems.Last())
-    {
-        <span>,</span>
-    }
-}
-```
+<<< @/src/OrchardCore.Modules/OrchardCore.ContentFields/Views/LocalizationSetContentPickerField.cshtml[Razor]
 
 :::
 
@@ -312,35 +294,7 @@ When adding the field to a content type, use the settings to specify whether to
 {% endfor %}
 ```
 
-```razor title="Razor"
-@model OrchardCore.ContentFields.ViewModels.DisplayUserPickerFieldViewModel
-@using OrchardCore.Mvc.Utilities
-
-@{
-    var name = (Model.PartFieldDefinition.PartDefinition.Name + "-" + Model.PartFieldDefinition.Name).HtmlClassify();
-    var users = await @Orchard.GetUsersByIdsAsync(Model.UserIds);
-}
-
-<div class="field field-type-userpickerfield field-name-@name">
-    <span class="name">@Model.PartFieldDefinition.DisplayName()</span>
-    @if (users.Any())
-    {
-        foreach (var user in users)
-        {
-            <span class="value">@user.UserName</span>
-            if (user != users.Last())
-            {
-                <span>,</span>
-            }
-        }
-    }
-    else
-    {
-        <span class="value">@T["No users."]</span>
-    }
-</div>
-
-```
+<<< @/src/OrchardCore.Modules/OrchardCore.ContentFields/Views/UserPickerField.cshtml[Razor]
 
 :::
 

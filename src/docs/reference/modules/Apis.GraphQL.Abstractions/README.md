@@ -208,25 +208,9 @@ We will cover:
 
 The `WhereInputObjectGraphType` enhances the `InputObjectGraphType` by introducing methods to define filters such as equality, substrings, or array filters. Inheriting from `WhereInputObjectGraphType` is essential since it's the expected type for the `ContentItemsFieldType` that is responsible for the filtering logic.
 
-Here is an example implementation:
+Don't inherit from `InputObjectGraphType`, as the default `ContentItem` queries don't handle it. This is the implementation for the `AutoroutePart`, which uses `AddScalarFilterFields` of the base class:
 
-```csharp
-// Assuming we've added the necessary using directives. 
-// It is essential to inherit from WhereInputObjectGraphType. 
-// Do not use the InputObjectGraphType type as it will not be 
-// handled by default ContentItem queries.
-public class AutorouteInputObjectType : WhereInputObjectGraphType<AutoroutePart>
-{
-    // Binds the filter fields to the GraphQL type representing AutoroutePart
-    public AutorouteInputObjectType()
-    {
-        Name = "AutoroutePartInput";
-
-        // Utilize the method for adding scalar fields from the base class.
-        AddScalarFilterFields<StringGraphType>("path", S["Filter by the path of the content item"]);
-    }
-}
-```
+<<< @/src/OrchardCore.Modules/OrchardCore.Autoroute/GraphQL/AutorouteInputObjectType.cs[AutorouteInputObjectType.cs]
 
 This method will add scalar filters to all ContentItem queries, including your own custom Content Types. Scalar filters include following:
 
@@ -241,47 +225,16 @@ These filters are checked against an index that is bound to the given ```Content
 
 To bind ```ContentPart``` to an Index, you have to implement ```IIndexAliasProvider```. Ensure that field names in your filter object are the same as fields in the index. It is needed for filter automatching.
 
-```csharp
-public class AutoroutePartIndexAliasProvider : IIndexAliasProvider
-{
-    private static readonly IndexAlias[] s_aliases =
-    [
-        new IndexAlias
-        {
-            Alias = "autoroutePart", // alias of graphql ContentPart. You may also use nameof(AutoroutPart).ToFieldName()
-            Index = nameof(AutoroutePartIndex), // name of index bound to part - keep in mind, that fields need to correspond. E.g. 'path' has the same name in the index and part.
-            IndexType = typeof(AutoroutePartIndex)
-        }
-    ];
+<<< @/src/OrchardCore.Modules/OrchardCore.Autoroute/GraphQL/AutoroutePartIndexAliasProvider.cs[AutoroutePartIndexAliasProvider.cs]
 
-    public ValueTask<IEnumerable<IndexAlias>> GetAliasesAsync()
-    {
-        return ValueTask.FromResult<IEnumerable<IndexAlias>>(s_aliases);
-    }
-}
-```
+`Alias` is the GraphQL name of the content part, which `nameof(AutoroutePart).ToFieldName()` returns too. `Index` is the name of the index bound to the part, whose fields need to correspond: `path` has the same name in the index and in the part.
 
 #### Updating the startup class
 
-Update Startup class like below.
+Register the input type, the alias provider and the index in the `Startup` class of the feature. `AddObjectGraphType` registers the output type of the part, which the filters don't need.
 
-```csharp
-[RequireFeatures("OrchardCore.Apis.GraphQL")]
-public sealed class Startup : StartupBase
-{
-    // Assuming we've added the necessary using directives.
-    public override void ConfigureServices(IServiceCollection services)
-    {
-        // Code to register the AutoroutePart and AutorouteQueryObjectType is assumed to be present.
-        // Register WhereInputObjectGraphType
-        services.AddInputObjectGraphType<AutoroutePart, AutorouteInputObjectType>();
+<<< @/src/OrchardCore.Modules/OrchardCore.Autoroute/GraphQL/Startup.cs[Startup.cs]
 
-        // Register IIndexAliasProvider
-        services.AddTransient<IIndexAliasProvider, AutoroutePartIndexAliasProvider>();
-        services.AddWhereInputIndexPropertyProvider<AutoroutePartIndex>();
-    }
-}
-```
 With these configurations, you can navigate to your GraphQL interface, and you should see the new filters available for use in all Content type queries.
 
 #### Example query filters

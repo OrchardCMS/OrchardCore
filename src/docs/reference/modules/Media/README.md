@@ -593,7 +593,7 @@ When specifying a media profile with either the Liquid, Razor helper, or tag hel
 @await Orchard.AssetProfileUrlAsync(Model.Paths[0], "medium", resizeMode: ResizeMode.Crop);
 ```
 
-```razor title="Razor"
+```razor title="Tag helper"
 <img asset-src="Model.Paths[0]" img-profile="medium" />
 <img asset-src="Model.Paths[0]" img-profile="medium" img-resize-mode="Crop"/>
 ```
