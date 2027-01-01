@@ -10,6 +10,12 @@ namespace OrchardCore.AuditTrail;
 /// </remarks>
 internal static class AuditTrailLocalizationSources
 {
+    /// <summary>Gets the title of the trimming job.</summary>
+    public static readonly LocalizationSource TrimmingJobTitle = LocalizationSource.Create("Audit trail trimming", typeof(AuditTrailLocalizationSources));
+
+    /// <summary>Gets the description of the trimming job.</summary>
+    public static readonly LocalizationSource TrimmingJobDescription = LocalizationSource.Create("Deletes the audit trail events older than the retention period of the audit trail settings.", typeof(AuditTrailLocalizationSources));
+
     /// <summary>The "Event info" card name.</summary>
     public static readonly LocalizationSource EventInfo = LocalizationSource.Create("Event info", typeof(AuditTrailLocalizationSources),
         note: "Card name.");

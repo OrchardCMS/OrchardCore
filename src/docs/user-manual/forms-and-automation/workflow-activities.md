@@ -25,7 +25,9 @@ This page lists every activity of the workflow designer. The **Activities** list
 | Activity | What it does |
 | --- | --- |
 | **Catch Workflow Fault Event** | Starts when another workflow faults, to notify someone or log it. |
-| **Timer Event** | Starts (or resumes) on a schedule written as a **CRON expression**, such as `0 7 * * 1` for every Monday at 7:00. The schedule is in UTC unless you check **Use site time zone**. The timer is checked once a minute. Needs **Timer Workflows Activities**. |
+| **Job Run Completed Event** | Starts (or resumes) when a run of a [job](../settings/jobs.md) ends. **Job** limits it to a job, and **Runs** to the ones that succeeded or that failed. A workflow isn't started by the runs it queues itself. |
+| **Run Job Task** | Queues a run of a [job](../settings/jobs.md) that can be run from the admin, with a **Title** and **Parameters**. While **Wait for the run to end** is checked, the workflow waits, then follows **Succeeded** or **Failed**; otherwise it follows **Queued** at once. The list only shows the jobs you can run: picking the **Run workflow** job, for example, needs the permission to execute workflows. |
+| **Timer Event** | Starts (or resumes) on a schedule written as a **Cron expression**, such as `0 7 * * 1` for every Monday at 7:00. The schedule is in UTC unless you check **Use site time zone**. The timer is checked once a minute. Needs **Timer Workflows Activities**. |
 
 ## Content
 
@@ -64,7 +66,7 @@ Most need **HTTP Workflows Activities**.
 | **HTTP Request Event** | Starts when someone calls its secret **URL**, such as a form or another service (a webhook). Settings: **HTTP method**, **URL** (**Regenerate**, **Copy**), **Validate Antiforgery Token** (keep it checked for forms, uncheck it for other services), **Token life span** (days the URL works, 0 for ever; click **Regenerate** after changing it) and **Form location key**. Anyone who has the URL can start the workflow, so keep it private. |
 | **HTTP Request Filter Event** | Runs when a request of the site matches its **HTTP method**, **Controller**, **Action** and **Area** (technical names your developer can give you), before the page runs; outcome **Matched**. |
 | **Signal Event** | Resumes a waiting workflow when a signal with its **Name** is triggered, for example from a link the workflow emailed (made with the Liquid `signal_url` filter). |
-| **HTTP Request Task** | Calls a URL on another server, such as a web API. |
+| **HTTP Request Task** | Calls a URL on another server, such as a web API. Never let visitors choose the server: write its address in the **URL**, and check the values they send before you use them in it. The configuration of the site can limit the servers the task may call; a call to another one fails and isn't sent. Ask your developer to allow the server you need. |
 | **HTTP Response Task** | Writes the response sent back to the caller. |
 | **HTTP Redirect Task** | Sends the visitor to another page (**Location**); check **Permanent** for a 301 redirect. |
 | **HTTP Redirect to Form Location Task** | Sends the visitor back to the page of the form they sent. Provided by **Forms**. |

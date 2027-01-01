@@ -407,7 +407,9 @@ Queue update requests only after validation succeeds and only for the options ty
 
 For named options, register `IOptionsChangeTokenSource<TOptions>` manually with `SignalOptionsChangeTokenSource<TOptions>` for the matching name and call `RequestUpdate<TOptions>(name)` with the same value.
 
-In multi-node environments, use a distributed `ISignal` implementation such as the Redis Bus feature from [`OrchardCore.Redis`](../Redis/README.md). This ensures every node invalidates its local `IOptionsMonitor<TOptions>` cache and rebuilds the updated options from the committed tenant state.
+In multi-node environments, enable the Distributed Tenants feature (`OrchardCore.Tenants.Distributed`), which keeps the tenants in sync when they are released or reloaded. The node that updates the options refreshes them without restarting the tenant, and the other nodes release the tenant, so that its options are rebuilt from the committed tenant state.
+
+A distributed `ISignal` implementation, such as the Redis Bus feature from [`OrchardCore.Redis`](../Redis/README.md), also makes the other nodes refresh the options as soon as they receive the signal, but it doesn't replace the Distributed Tenants feature: a node that receives the signal while it still caches the identifiers of the previous documents rebuilds the options from the previous values.
 
 ### `ORCHARD_APP_DATA` Environment Variable
 

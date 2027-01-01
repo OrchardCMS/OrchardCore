@@ -217,6 +217,24 @@ public static class IFileStoreExtensions
     }
 
     /// <summary>
+    /// Determines whether a path has a <c>.</c> or <c>..</c> segment, once normalized.
+    /// </summary>
+    /// <remarks>
+    /// A store that builds URIs from its paths should refuse these segments, since they are resolved when the URI
+    /// is created, which allows a path to leave the root of the store.
+    /// </remarks>
+    /// <param name="fileStore">The <see cref="IFileStore"/>.</param>
+    /// <param name="path">The path to check.</param>
+    /// <returns><see langword="true"/> if the path has a relative segment; otherwise, <see langword="false"/>.</returns>
+    public static bool HasRelativeSegments(this IFileStore fileStore, string path)
+    {
+        var normalizedPath = fileStore.NormalizePath(path);
+
+        return !string.IsNullOrEmpty(normalizedPath) &&
+            normalizedPath.Split('/').Any(segment => segment is "." or "..");
+    }
+
+    /// <summary>
     /// Normalizes a path using the path delimiter semantics of the abstract virtual file store and
     /// escapes each part of the path to be usable in an URI.
     /// </summary>

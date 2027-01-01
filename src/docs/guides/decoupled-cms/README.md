@@ -55,21 +55,21 @@ The newly created website should be able to run, and look like this:
 ### Adding Orchard Core CMS to the Website
 
 - Double-click or edit the __.csproj__ file
-- Modify the `<PropertyGroup>` section like this:
+- Make sure that the `<TargetFramework>` of the `<PropertyGroup>` section is `net11.0`, and keep the other properties:
 
 ```xml
 <PropertyGroup>
   <TargetFramework>net11.0</TargetFramework>
+  <Nullable>enable</Nullable>
+  <ImplicitUsings>enable</ImplicitUsings>
 </PropertyGroup>
 ```
-
-This will allow for the Razor Pages to be reloaded without the need to recompile them.
 
 - Add a new `<ItemGroup>` section like this:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="OrchardCore.Application.Cms.Core.Targets" Version="3.0.1" />
+  <PackageReference Include="OrchardCore.Application.Cms.Core.Targets" Version="3.0.2" />
 </ItemGroup>
 ```
 

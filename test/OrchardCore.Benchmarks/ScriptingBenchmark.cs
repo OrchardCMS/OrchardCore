@@ -136,17 +136,17 @@ public class ScriptingBenchmark
         => _scriptingManager.Evaluate("js:'literal'", null, null, null);
 
     /// <summary>
-    /// A workflow expression. The nine <see cref="WorkflowMethodsProvider"/> globals are passed to the scope
-    /// rather than registered in DI, so they are on the eager path and every one of them is built and
-    /// wrapped for an engine that only reads <c>input</c>.
+    /// A workflow expression. The <see cref="WorkflowMethodsProvider"/> globals are passed to the scope
+    /// rather than registered in DI, so every one of them is declared for each evaluation, for a script that
+    /// only reads <c>input</c>.
     /// </summary>
     [Benchmark]
     public async Task<object> Workflow_Input()
         => await _scriptingManager.EvaluateAsync("js:input('Message')", null, null, _workflowProviders);
 
     /// <summary>
-    /// A workflow expression that reads and writes several of the scoped globals, so the eager cost is at
-    /// least partly paid for.
+    /// A workflow expression that reads and writes several of the scoped globals, so more of what is
+    /// declared for the evaluation is also built.
     /// </summary>
     [Benchmark]
     public async Task<object> Workflow_Composite()

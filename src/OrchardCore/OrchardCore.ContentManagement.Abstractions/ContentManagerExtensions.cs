@@ -76,7 +76,7 @@ public static class ContentManagerExtensions
         var contentItem = await contentManager.GetAsync(contentItemId, options);
 
         // It represents a contained content item.
-        if (!string.IsNullOrEmpty(jsonPath))
+        if (contentItem is not null && !string.IsNullOrEmpty(jsonPath))
         {
             var root = (JsonObject)contentItem.Content;
             contentItem = root.SelectNode(jsonPath)?.ToObject<ContentItem>();

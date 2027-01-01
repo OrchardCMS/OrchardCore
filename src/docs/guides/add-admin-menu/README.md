@@ -19,7 +19,7 @@ There are different ways to create sites and modules for Orchard Core. You can l
 
 You can install the latest released templates using this command:
 
-```dotnet new install OrchardCore.ProjectTemplates@3.0.1-*```
+```dotnet new install OrchardCore.ProjectTemplates@3.0.2-*```
 
 !!! note
     To use the development branch of the template add `--nuget-source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json`
@@ -40,10 +40,15 @@ The next step is to reference the module from the application, by adding a proje
 
 We also need a reference to the `OrchardCore.Admin` package in order to be able to implement the required interfaces:
 
-```dotnet add .\MyModule\MyModule.csproj package OrchardCore.Admin --version 3.0.1-*```
+```dotnet add .\MyModule\MyModule.csproj package OrchardCore.Admin --version 3.0.2-*```
 
 !!! note
-    To use the development branch of the template add ` --source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json --version 3.0.1-*`
+    To use the development branch of the template, add the preview feed to a `nuget.config` file, and then run the command above:
+
+    ```
+    dotnet new nugetconfig
+    dotnet nuget add source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json --name OrchardCorePreview --configfile nuget.config
+    ```
 
 ## Adding our controller and views
 
@@ -188,7 +193,7 @@ From the root of the folder containing both projects, run this command:
 `dotnet run --project .\MySite\MySite.csproj`
 
 !!! note
-    If you are using the development branch of the templates, run `dotnet restore .\MySite\MySite.csproj --source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json` before running the application
+    If you are using the development branch of the templates, run `dotnet restore .\MySite\MySite.csproj --source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json --source https://api.nuget.org/v3/index.json` before running the application
 
 Your application should now be running and contain the open ports:
 

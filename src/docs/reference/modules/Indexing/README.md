@@ -14,7 +14,7 @@ Although often used to index content items, the system is **not limited to conte
 Starting with Orchard Core version 3, the module provides a unified user interface under **Search → Indexes** in the admin dashboard. This UI supports the creation, configuration, and lifecycle management of indexes. You can:
 
 * Create and configure index profiles
-* Reset or rebuild existing indexes
+* Reset or rebuild existing indexes. The synchronization that follows runs in the background as a run of the **Index synchronization** [job](../Jobs/README.md), listed with its outcome under **Tools** > **Jobs** > **Runs**. It runs on the server that handled the request when each server keeps its own copy of the index, as with Lucene, and on any server otherwise.
 * View provider-specific options
 * Configure which data types to index (for example, content types, if applicable)
 
@@ -22,13 +22,47 @@ Starting with Orchard Core version 3, the module provides a unified user interfa
 
 While the infrastructure is generic, the module includes built-in support for Orchard Core content items via the `Content` category.
 
+The content indexes are updated at the end of the request that changes content items. Each index gets the current version of these content items from the database, whichever version was changed:
+
+* An index of the published versions keeps the published version when a draft is saved or discarded.
+* An index of the latest versions (`IndexLatest`) holds the draft, then the published version again when the draft is discarded.
+* Content items without a version that belongs in the index, for example unpublished or deleted ones, are removed from it.
+
 When enabled, content item indexing uses the append-only task log to track changes. Each entry in the log indicates an update or deletion of a content item. Other modules can consume this log using their own cursor positions, enabling them to:
 
 * Process changes at their own pace
 * Implement custom search pipelines
 * Integrate with analytics, auditing, or event-driven workflows
 
+Each content index stores its own cursor, the id of the last task it processed. Catching up, for example with the **Indexing Worker** feature (`OrchardCore.Indexing.Worker`), processes the tasks that follow the cursor in order:
+
+* The content items that belong in the index are added or updated.
+* The documents of the other content items are removed, for example those of the content items that were deleted, unpublished or whose culture changed. An index of the latest versions keeps the content items that were unpublished.
+* When documents can't be removed, the cursor stays before their tasks, so the next run processes these tasks again.
+
+An index with a `Culture` other than `any` only holds the content items in this culture. The culture of a content item is the one of its `LocalizationPart`. A content item without a culture is in the default culture of the site, whatever the culture of the request or of the server that updates the index. Without the **Localization** feature (`OrchardCore.Localization`), the default culture is the one of the system, `CultureInfo.InstalledUICulture`.
+
 This event-log-style system encourages loose coupling between the indexing infrastructure and content consumers.
+
+### Keeping the Indexes up to Date on Several Servers
+
+The **Indexing Worker** feature keeps the content indexes up to date with its **Indexes Content Updater** background task, which runs every minute on each server. What it does depends on where the provider of an index keeps it:
+
+| Provider | Where the index is | Who updates it |
+|---|---|---|
+| Lucene | On the disk of each server, with the position it reached in the task log. | Each server updates its own copy, in the background task. |
+| Elasticsearch, Azure AI Search | In a remote service all the servers share. | A single server at a time, as a run of the **Content indexing** [job](../Jobs/README.md). |
+
+The background task takes no lock, so every server runs it, even when a distributed lock is enabled. When a server starts, it updates its own indexes in the same way, and leaves the shared ones to the job. The background task queues a run of the **Content indexing** job when a shared index has changes to index, and nothing while the indexes are up to date. Two runs are never executed at the same time, whatever the number of servers, and without requiring a distributed lock. A run that succeeds is not kept in the list of runs, as there can be one per minute; a run that fails is listed under **Tools** > **Jobs** > **Runs**.
+
+A provider tells that each server keeps its own copy of its indexes when it is registered:
+
+```csharp
+services.Configure<IndexingOptions>(options =>
+    options.AddIndexingProvider("ProviderName", provider => provider.IsLocal = true));
+```
+
+The indexes of a provider that doesn't are considered shared.
 
 ## Indexing Other Data (Custom Sources)
 
@@ -56,6 +90,8 @@ services.AddIndexingSource<CustomSourceIndexManager, CustomSourceDocumentIndexMa
         o.Description = S["Creates an index for a custom data source using the selected provider."];
     });
 ```
+
+To index your source from its own indexing tasks, inherit from `NamedIndexingService` and pass it the name of the category. For each task, `GetBuildDocumentIndexAsync` returns the context to build the document of the record. When it returns `null`, or when `ShouldTrackDocumentAsync` returns `false`, the document whose id is the `RecordId` of the task is removed from the index. Use the record id as the document id, so that deleted records are removed.
 
 If you need UI integration, you can:
 
@@ -103,7 +139,7 @@ Here is a sample step:
 
 Restarts the indexing process from the beginning to update current content items.
 
-Existing entries in the index are preserved; new or updated items are added as needed. The re-indexing operation runs asynchronously in the background, ensuring the index is populated without blocking other operations.
+Existing entries in the index are preserved; new or updated items are added as needed, and the items that were deleted or unpublished are removed. The re-indexing operation runs asynchronously in the background, ensuring the index is populated without blocking other operations.
 
 ```json
 {

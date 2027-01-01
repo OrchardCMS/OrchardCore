@@ -33,12 +33,18 @@ public class AwsFileStore : IFileStore
 
     public async Task<IFileStoreEntry> GetFileInfoAsync(string path)
     {
+        // A path with relative segments never identifies an item of this store.
+        if (this.HasRelativeSegments(path))
+        {
+            return null;
+        }
+
         try
         {
             var objectMetadata = await _amazonS3Client.GetObjectMetadataAsync(new GetObjectMetadataRequest
             {
                 BucketName = _options.BucketName,
-                Key = this.Combine(_basePrefix, path),
+                Key = GetFullPath(path),
             });
 
             return new AwsFile(path, objectMetadata.ContentLength, objectMetadata.LastModified);
@@ -55,6 +61,12 @@ public class AwsFileStore : IFileStore
 
     public async Task<IFileStoreEntry> GetDirectoryInfoAsync(string path)
     {
+        // A path with relative segments never identifies an item of this store.
+        if (this.HasRelativeSegments(path))
+        {
+            return null;
+        }
+
         if (string.IsNullOrEmpty(path))
         {
             return new AwsDirectory(path, _clock.UtcNow);
@@ -63,7 +75,7 @@ public class AwsFileStore : IFileStore
         var awsDirectory = await _amazonS3Client.ListObjectsV2Async(new ListObjectsV2Request
         {
             BucketName = _options.BucketName,
-            Prefix = NormalizePrefix(this.Combine(_basePrefix, path)),
+            Prefix = NormalizePrefix(GetFullPath(path)),
             MaxKeys = 1,
             FetchOwner = false,
         });
@@ -80,7 +92,7 @@ public class AwsFileStore : IFileStore
         {
             BucketName = _options.BucketName,
             Delimiter = "/",
-            Prefix = NormalizePrefix(this.Combine(_basePrefix, path)),
+            Prefix = NormalizePrefix(GetFullPath(path)),
             FetchOwner = false,
         });
 
@@ -119,7 +131,7 @@ public class AwsFileStore : IFileStore
             var response = await _amazonS3Client.PutObjectAsync(new PutObjectRequest
             {
                 BucketName = _options.BucketName,
-                Key = NormalizePrefix(this.Combine(_basePrefix, path)),
+                Key = NormalizePrefix(GetFullPath(path)),
             });
 
             return response.IsSuccessful();
@@ -141,7 +153,7 @@ public class AwsFileStore : IFileStore
             var response = await _amazonS3Client.DeleteObjectAsync(new DeleteObjectRequest
             {
                 BucketName = _options.BucketName,
-                Key = this.Combine(_basePrefix, path),
+                Key = GetFullPath(path),
             });
 
             return response.IsDeleteSuccessful();
@@ -166,7 +178,7 @@ public class AwsFileStore : IFileStore
         var listObjectsResponse = await _amazonS3Client.ListObjectsV2Async(new ListObjectsV2Request
         {
             BucketName = _options.BucketName,
-            Prefix = NormalizePrefix(this.Combine(_basePrefix, path)),
+            Prefix = NormalizePrefix(GetFullPath(path)),
         });
 
         if (listObjectsResponse.S3Objects?.Count > 0)
@@ -203,7 +215,7 @@ public class AwsFileStore : IFileStore
             await _amazonS3Client.GetObjectMetadataAsync(new GetObjectMetadataRequest
             {
                 BucketName = _options.BucketName,
-                Key = this.Combine(_basePrefix, srcPath),
+                Key = GetFullPath(srcPath),
             });
         }
         catch (AmazonS3Exception ex) when (ex.StatusCode == HttpStatusCode.NotFound)
@@ -220,7 +232,7 @@ public class AwsFileStore : IFileStore
             var listObjects = await _amazonS3Client.ListObjectsV2Async(new ListObjectsV2Request
             {
                 BucketName = _options.BucketName,
-                Prefix = this.Combine(_basePrefix, dstPath),
+                Prefix = GetFullPath(dstPath),
             });
 
             if (listObjects.S3Objects?.Count > 0)
@@ -231,9 +243,9 @@ public class AwsFileStore : IFileStore
             var copyObjectResponse = await _amazonS3Client.CopyObjectAsync(new CopyObjectRequest
             {
                 SourceBucket = _options.BucketName,
-                SourceKey = this.Combine(_basePrefix, srcPath),
+                SourceKey = GetFullPath(srcPath),
                 DestinationBucket = _options.BucketName,
-                DestinationKey = this.Combine(_basePrefix, dstPath),
+                DestinationKey = GetFullPath(dstPath),
             });
 
             if (!copyObjectResponse.IsSuccessful())
@@ -253,7 +265,7 @@ public class AwsFileStore : IFileStore
         try
         {
             var transferUtility = new TransferUtility(_amazonS3Client);
-            return await transferUtility.OpenStreamAsync(_options.BucketName, this.Combine(_basePrefix, path));
+            return await transferUtility.OpenStreamAsync(_options.BucketName, GetFullPath(path));
         }
         catch (AmazonS3Exception ex) when (ex.StatusCode == HttpStatusCode.NotFound)
         {
@@ -279,7 +291,7 @@ public class AwsFileStore : IFileStore
                 var listObjects = await _amazonS3Client.ListObjectsV2Async(new ListObjectsV2Request
                 {
                     BucketName = _options.BucketName,
-                    Prefix = this.Combine(_basePrefix, path),
+                    Prefix = GetFullPath(path),
                 });
 
                 if (listObjects.S3Objects?.Count > 0)
@@ -291,7 +303,7 @@ public class AwsFileStore : IFileStore
             var response = await _amazonS3Client.PutObjectAsync(new PutObjectRequest
             {
                 BucketName = _options.BucketName,
-                Key = this.Combine(_basePrefix, path),
+                Key = GetFullPath(path),
                 InputStream = inputStream,
             });
 
@@ -306,6 +318,19 @@ public class AwsFileStore : IFileStore
         }
 
         return path;
+    }
+
+    /// <summary>
+    /// Gets the full path of an item in the bucket, refusing a path that could leave the root of the store.
+    /// </summary>
+    private string GetFullPath(string path)
+    {
+        if (this.HasRelativeSegments(path))
+        {
+            throw new FileStoreException($"The path '{path}' can't contain relative segments.");
+        }
+
+        return this.Combine(_basePrefix, path);
     }
 
     private static string NormalizePrefix(string prefix)

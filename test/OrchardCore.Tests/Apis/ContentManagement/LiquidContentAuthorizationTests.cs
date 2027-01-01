@@ -3,11 +3,15 @@ using System.Text.Json.Nodes;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Metadata.Settings;
+using OrchardCore.ContentManagement.Models;
 using OrchardCore.Contents;
 using OrchardCore.Facebook.Widgets.Models;
+using OrchardCore.Html.Models;
 using OrchardCore.Liquid.Fields;
 using OrchardCore.Liquid.Models;
+using OrchardCore.Security;
 using OrchardCore.Security.Permissions;
+using OrchardCore.Security.Services;
 using OrchardCore.Tests.Apis.Context;
 using LiquidPermissions = OrchardCore.Liquid.Permissions;
 
@@ -301,6 +305,81 @@ public class LiquidContentAuthorizationTests
                     .Get<ContentPart>("LiquidFields")
                     .Get<LiquidField>("Template")
                     .Liquid);
+        });
+    }
+
+    [Fact]
+    public async Task NewTenant_EditorRole_CanManageLiquidTemplates()
+    {
+        using var context = new SiteContext();
+        await context.InitializeAsync();
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var roleService = scope.ServiceProvider.GetRequiredService<IRoleService>();
+            var editor = (await roleService.GetRolesAsync())
+                .OfType<Role>()
+                .Single(role => role.RoleName == OrchardCoreConstants.Roles.Editor);
+
+            Assert.Equal("Grants users the ability to edit content and Liquid templates.", editor.RoleDescription);
+            Assert.Contains(editor.RoleClaims, claim =>
+                claim.ClaimType == Permission.ClaimType &&
+                claim.ClaimValue == LiquidPermissions.ManageLiquidTemplates.Name);
+        });
+    }
+
+    [Fact]
+    public async Task ContentApi_HtmlBody_PreservesSourceAndSanitizesRenderedHtml()
+    {
+        var permissionsContext = new PermissionsContext
+        {
+            UsePermissionsContext = true,
+            AuthorizedPermissions =
+            [
+                CommonPermissions.AccessContentApi,
+                CommonPermissions.EditContent,
+                CommonPermissions.PublishContent,
+            ],
+        };
+        using var context = new SiteContext().WithPermissionsContext(permissionsContext);
+        await context.InitializeAsync();
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var contentDefinitionManager = scope.ServiceProvider.GetRequiredService<IContentDefinitionManager>();
+
+            await contentDefinitionManager.AlterTypeDefinitionAsync("HtmlArticle", type => type
+                .Creatable()
+                .Draftable()
+                .Versionable()
+                .WithPart(nameof(HtmlBodyPart)));
+        });
+
+        const string source = "<script>alert(1)</script><p>{{ ContentItem.DisplayText }}</p>";
+        var contentItem = new ContentItem
+        {
+            ContentType = "HtmlArticle",
+            DisplayText = "Html article",
+        };
+        contentItem.Weld(new HtmlBodyPart { Html = source });
+
+        var response = await context.Client.PostAsJsonAsync("api/content", contentItem);
+        response.EnsureSuccessStatusCode();
+        var createdItem = await response.Content.ReadAsAsync<ContentItem>();
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var contentManager = scope.ServiceProvider.GetRequiredService<IContentManager>();
+            var storedItem = await contentManager.GetAsync(createdItem.ContentItemId, VersionOptions.Latest);
+
+            Assert.True(storedItem.TryGet<HtmlBodyPart>(out var storedPart));
+            Assert.Equal(source, storedPart.Html);
+
+            var bodyAspect = await contentManager.PopulateAspectAsync<BodyAspect>(storedItem);
+            var renderedHtml = bodyAspect.Body.ToString();
+
+            Assert.DoesNotContain("<script", renderedHtml, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("<p>{{ ContentItem.DisplayText }}</p>", renderedHtml, StringComparison.Ordinal);
         });
     }
 

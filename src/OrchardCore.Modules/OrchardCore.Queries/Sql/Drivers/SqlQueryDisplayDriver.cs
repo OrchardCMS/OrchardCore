@@ -110,6 +110,8 @@ public sealed class SqlQueryDisplayDriver : DisplayDriver<Query>
                 NotifyType.Warning,
                 new LocalizedHtmlString(
                     nameof(SqlQueryDisplayDriver),
+                    "{0}",
+                    false,
                     S["Potentially unsafe Liquid output expressions ('{{ ... }}') were detected in this SQL query. Avoid injecting user input with Liquid output and use SQL parameters instead."].Value));
         }
 

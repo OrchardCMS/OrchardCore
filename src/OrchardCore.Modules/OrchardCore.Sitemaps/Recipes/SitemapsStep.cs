@@ -38,9 +38,9 @@ public sealed class SitemapsStep : NamedRecipeStepHandler
         {
             var sitemap = token.ToObject<SitemapType>(_documentJsonSerializerOptions.SerializerOptions);
 
-            if (!SitemapHelperService.IsValidName(sitemap.Name))
+            if (!SitemapHelperService.IsImportableName(sitemap.Name))
             {
-                context.Errors.Add(S["The sitemap '{0}' can't be imported, as its name can't contain '..' or any of the following characters: {1}.", sitemap.Name, string.Join(' ', SitemapHelperService.InvalidCharactersForName)]);
+                context.Errors.Add(S["The sitemap '{0}' can't be imported, as its name can't contain '..' or any of the following characters: {1}.", sitemap.Name, "/ \\"]);
 
                 continue;
             }
