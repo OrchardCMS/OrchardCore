@@ -4,6 +4,7 @@ description: Run several separate sites from one Orchard Core installation, add 
 technical_manual:
   - reference/modules/Tenants/README.md
   - reference/modules/Shells/README.md
+  - reference/modules/ReverseProxy/TenantClusters.md
   - reference/modules/Setup/README.md
 ---
 
@@ -71,7 +72,7 @@ You can also send the setup link to the person who will run the tenant: right-cl
 
 ![The Tenants list](images/tenants.webp)
 
-Each row of **Multi-Tenancy → Tenants** shows the tenant's name (a link to its site), its hostname and prefix, and badges for its state, database, recipe and category. To narrow the list:
+Each row of **Multi-Tenancy → Tenants** shows the tenant's name (a link to its site), its hostname and prefix, and badges for its state, activity, database, recipe and category. To narrow the list:
 
 - Type in **Search** to find a tenant by name, hostname or prefix.
 - Use **Category** to show one category.
@@ -85,6 +86,15 @@ Each row of **Multi-Tenancy → Tenants** shows the tenant's name (a link to its
 | **Running** | Set up and serving its site. |
 | **Disabled** | Turned off: its site doesn't answer. Its data is kept. |
 | **Invalid** | Its settings are broken. Ask your IT team to check the logs. |
+
+A **Running** tenant also has a badge for its activity, in the **Activity** column of the grid layout. Point at the badge to see the name of the server and the time of the last request.
+
+| Activity | Meaning |
+| --- | --- |
+| **Awake** | The tenant is loaded and has answered a request on this server. |
+| **Asleep** | The tenant isn't loaded on this server. Nothing is wrong: it starts by itself on its next request, which takes a little longer. |
+
+When the site runs on several servers, the badge is about the server that shows the page, so a tenant can be **Asleep** there and in use on another server.
 
 ## What you can do with a tenant
 
@@ -170,7 +180,7 @@ Add the **All feature profiles** step to a deployment plan, see [Import and expo
 
 ## Run tenants on several servers
 
-**Distributed Tenants** (`OrchardCore.Tenants.Distributed`) keeps tenants in sync when the site runs on several servers: when a tenant is added, changed or reloaded on one server, the others follow. It needs a shared cache, such as Redis, and other hosting set-up by your IT team. See the Technical Manual.
+**Distributed Tenants** (`OrchardCore.Tenants.Distributed`) keeps tenants in sync when the site runs on several servers: when a tenant is added, changed or reloaded on one server, the others follow. It needs a shared cache, such as Redis, and other hosting set-up by your IT team. Your IT team can also spread the tenants over groups of servers, and unload the tenants that nobody visits. See the Technical Manual.
 
 ## Automate tenants
 
