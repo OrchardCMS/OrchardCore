@@ -33,6 +33,14 @@ The file name must end with `.recipe.json`:
 src/OrchardCore.Themes/YourTheme/Recipes/yoursite.recipe.json
 ```
 
+To offer the recipe only while a feature is enabled, put the file in a sub folder instead, e.g. `Recipes/Samples/`, and register it from the startup of the feature:
+
+```csharp
+services.AddRecipe("Recipes/Samples/yoursite.recipe.json");
+```
+
+A setup recipe registered this way needs a feature added to the application with `AddGlobalFeatures()` or `AddSetupFeatures()`, see **Setup Recipes** in `src/docs/reference/modules/Recipes/README.md`.
+
 ### Step 2: Write the recipe header
 
 ```json

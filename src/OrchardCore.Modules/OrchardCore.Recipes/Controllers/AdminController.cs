@@ -79,7 +79,7 @@ public sealed class AdminController : Controller
         }
 
         var features = await _shellFeaturesManager.GetAvailableFeaturesAsync();
-        var recipes = await GetRecipesAsync(features);
+        var recipes = await AdminRecipes.HarvestAsync(_recipeHarvesters, features);
 
         var entries = recipes.Select(recipe => CreateEntry(recipe, features)).ToArray();
 
@@ -121,7 +121,7 @@ public sealed class AdminController : Controller
             Tags = recipe.Tags,
             Categories = recipe.Categories,
             IsSetupRecipe = recipe.IsSetupRecipe,
-            Feature = GetFeature(recipe, features)?.Name ?? "Application",
+            Feature = AdminRecipes.FindFeature(recipe, features)?.Name ?? "Application",
             Description = recipe.Description,
             Author = recipe.Author,
             Version = recipe.Version,
@@ -142,7 +142,7 @@ public sealed class AdminController : Controller
         }
 
         var features = await _shellFeaturesManager.GetAvailableFeaturesAsync();
-        var recipes = await GetRecipesAsync(features);
+        var recipes = await AdminRecipes.HarvestAsync(_recipeHarvesters, features);
 
         var recipe = recipes.FirstOrDefault(c => c.RecipeFileInfo.Name == fileName && c.BasePath == basePath);
 
@@ -199,32 +199,4 @@ public sealed class AdminController : Controller
 
         return RedirectToAction(nameof(Index));
     }
-
-    private async Task<IEnumerable<RecipeDescriptor>> GetRecipesAsync(IEnumerable<IFeatureInfo> features)
-    {
-        var recipeCollections = await Task.WhenAll(_recipeHarvesters.Select(x => x.HarvestRecipesAsync()));
-        var recipes = recipeCollections.SelectMany(x => x)
-            .Where(r => !r.IsSetupRecipe &&
-                (r.Tags == null || !r.Tags.Contains("hidden", StringComparer.InvariantCultureIgnoreCase)) &&
-
-                // A registered recipe is only harvested while the feature registering it is enabled.
-                (r.FeatureId != null || features.Any(f => IsInExtension(r, f))));
-
-        return recipes;
-    }
-
-    private static IFeatureInfo GetFeature(RecipeDescriptor recipe, IEnumerable<IFeatureInfo> features)
-    {
-        if (recipe.FeatureId != null)
-        {
-            return features.FirstOrDefault(f => f.Id == recipe.FeatureId);
-        }
-
-        return features.FirstOrDefault(f => IsInExtension(recipe, f));
-    }
-
-    private static bool IsInExtension(RecipeDescriptor recipe, IFeatureInfo feature)
-        => recipe.BasePath != null &&
-            feature.Extension?.SubPath != null &&
-            recipe.BasePath.Contains(feature.Extension.SubPath, StringComparison.OrdinalIgnoreCase);
 }

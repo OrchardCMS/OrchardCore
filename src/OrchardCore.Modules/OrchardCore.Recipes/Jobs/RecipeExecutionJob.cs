@@ -97,12 +97,8 @@ public sealed class RecipeExecutionJob : IJob
     internal static async Task<RecipeDescriptor> FindRecipeAsync(IEnumerable<IRecipeHarvester> recipeHarvesters, IShellFeaturesManager shellFeaturesManager, string basePath, string fileName)
     {
         var features = await shellFeaturesManager.GetAvailableFeaturesAsync();
-        var recipeCollections = await Task.WhenAll(recipeHarvesters.Select(harvester => harvester.HarvestRecipesAsync()));
+        var recipes = await AdminRecipes.HarvestAsync(recipeHarvesters, features);
 
-        return recipeCollections.SelectMany(recipes => recipes)
-            .Where(recipe => !recipe.IsSetupRecipe &&
-                (recipe.Tags == null || !recipe.Tags.Contains("hidden", StringComparer.InvariantCultureIgnoreCase)) &&
-                features.Any(feature => recipe.BasePath != null && feature.Extension?.SubPath != null && recipe.BasePath.Contains(feature.Extension.SubPath, StringComparison.OrdinalIgnoreCase)))
-            .FirstOrDefault(recipe => recipe.RecipeFileInfo.Name == fileName && recipe.BasePath == basePath);
+        return recipes.FirstOrDefault(recipe => recipe.RecipeFileInfo.Name == fileName && recipe.BasePath == basePath);
     }
 }

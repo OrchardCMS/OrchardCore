@@ -29,7 +29,10 @@ using OrchardCore.Modules.Manifest;
         "OrchardCore.Recipes",
     ],
     Category = "Infrastructure",
-    DefaultTenantOnly = true
+    DefaultTenantOnly = true,
+    // A setup feature only: once enabled on the Default tenant, its setup recipes would be offered to the tenants
+    // created from it.
+    EnabledByDependencyOnly = true
 )]
 
 [assembly: Feature(

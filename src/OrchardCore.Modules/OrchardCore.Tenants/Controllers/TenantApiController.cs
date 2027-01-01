@@ -497,7 +497,7 @@ public sealed class TenantApiController : ControllerBase
         }
         else
         {
-            var setupRecipes = await _setupService.GetSetupRecipesAsync(shellSettings);
+            var setupRecipes = await _setupService.GetSetupRecipesAsync();
             recipeDescriptor = setupRecipes.FirstOrDefault(x => string.Equals(x.Name, recipeName, StringComparison.OrdinalIgnoreCase));
 
             if (recipeDescriptor == null)

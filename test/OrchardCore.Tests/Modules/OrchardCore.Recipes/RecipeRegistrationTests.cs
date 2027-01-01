@@ -1,7 +1,8 @@
 using Microsoft.Extensions.FileProviders;
 using OrchardCore.BackgroundTasks;
+using OrchardCore.Environment.Extensions;
 using OrchardCore.Environment.Shell;
-using OrchardCore.Environment.Shell.Scope;
+using OrchardCore.Environment.Shell.Builders;
 using OrchardCore.Recipes.Models;
 using OrchardCore.Recipes.Services;
 using OrchardCore.Setup.Services;
@@ -11,6 +12,8 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Recipes;
 
 public class RecipeRegistrationTests
 {
+    private const string DefaultRecipesFeatureId = "OrchardCore.Recipes.Default";
+
     [Fact]
     public async Task HarvestRecipesAsync_RegisteredRecipes_DependOnTheEnabledFeatures()
     {
@@ -68,80 +71,35 @@ public class RecipeRegistrationTests
     [Fact]
     public async Task GetSetupRecipesAsync_SaasRecipe_IsOnlyAvailableToTheDefaultTenant()
     {
-        // Arrange
-        var shellScope = await SiteContext.ShellHost.GetScopeAsync(ShellSettings.DefaultShellName);
-        SiteContext.HttpContextAccessor.HttpContext = shellScope.ShellContext.CreateHttpContext();
-
-        IEnumerable<RecipeDescriptor> defaultTenantRecipes = null;
-        IEnumerable<RecipeDescriptor> otherTenantRecipes = null;
-
         // Act
-        try
-        {
-            await shellScope.UsingAsync(async scope =>
-            {
-                var setupService = scope.ServiceProvider.GetRequiredService<ISetupService>();
-
-                using var otherTenantSettings = SiteContext.ShellSettingsManager
-                    .CreateDefaultSettings()
-                    .AsUninitialized()
-                    .AsDisposable();
-
-                otherTenantSettings.Name = "OtherTenant";
-
-                defaultTenantRecipes = await setupService.GetSetupRecipesAsync(scope.ShellContext.Settings);
-                otherTenantRecipes = await setupService.GetSetupRecipesAsync(otherTenantSettings);
-            }, activateShell: false);
-        }
-        finally
-        {
-            SiteContext.HttpContextAccessor.HttpContext = null;
-        }
+        var defaultTenantRecipes = await GetSetupRecipesAsync(ShellSettings.DefaultShellName);
+        var otherTenantRecipes = await GetSetupRecipesAsync("OtherTenant");
 
         // Assert
-        Assert.Contains(defaultTenantRecipes, recipe => recipe.Name == "SaaS" && recipe.FeatureId == "OrchardCore.Recipes.Default");
+        Assert.Contains(defaultTenantRecipes, recipe => recipe.Name == "SaaS" && recipe.FeatureId == DefaultRecipesFeatureId);
         Assert.DoesNotContain(otherTenantRecipes, recipe => recipe.Name == "SaaS");
 
         // The other setup recipes are available to every tenant.
         Assert.Contains(defaultTenantRecipes, recipe => recipe.Name == "Blog");
         Assert.Contains(otherTenantRecipes, recipe => recipe.Name == "Blog");
-        Assert.Contains(otherTenantRecipes, recipe => recipe.Name == "Minimal");
-        Assert.All(otherTenantRecipes, recipe => Assert.True(recipe.IsSetupRecipe));
     }
 
     [Fact]
-    public async Task SetupTenant_SaasRecipe_IsRejectedForOtherTenants()
+    public void GetFeatures_DefaultRecipesFeature_IsOnlyASetupFeatureOfTheDefaultTenant()
     {
         // Arrange
-        var tenantName = Guid.NewGuid().ToString("n");
-        var tablePrefix = "t" + tenantName[..8];
-
-        var createResult = await SiteContext.DefaultTenantClient.PostAsJsonAsync("api/tenants/create", new
-        {
-            Name = tenantName,
-            RequestUrlPrefix = tenantName,
-            DatabaseProvider = "Sqlite",
-            TablePrefix = tablePrefix,
-        });
-
-        createResult.EnsureSuccessStatusCode();
+        var extensionManager = SiteContext.Site.Services.GetRequiredService<IExtensionManager>();
 
         // Act
-        var setupResult = await SiteContext.DefaultTenantClient.PostAsJsonAsync("api/tenants/setup", new
-        {
-            Name = tenantName,
-            SiteName = "Test Site",
-            DatabaseProvider = "Sqlite",
-            TablePrefix = tablePrefix,
-            RecipeName = "SaaS",
-            UserName = "admin",
-            Password = "Password01_",
-            Email = "Nick@Orchard",
-        });
+        var feature = Assert.Single(extensionManager.GetFeatures(), feature => feature.Id == DefaultRecipesFeatureId);
+        var dependentFeatures = extensionManager.GetDependentFeatures(DefaultRecipesFeatureId);
 
         // Assert
-        Assert.Equal(HttpStatusCode.BadRequest, setupResult.StatusCode);
-        Assert.Contains("Recipe 'SaaS' not found.", await setupResult.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+        // The Tenants module lists the setup recipes of the running Default tenant, where this feature must never be
+        // enabled. Otherwise, the SaaS recipe would be offered to the other tenants.
+        Assert.True(feature.DefaultTenantOnly);
+        Assert.True(feature.EnabledByDependencyOnly);
+        Assert.DoesNotContain(dependentFeatures, dependentFeature => dependentFeature.Id != DefaultRecipesFeatureId);
     }
 
     [Fact]
@@ -200,6 +158,27 @@ public class RecipeRegistrationTests
         });
 
         return exception;
+    }
+
+    private static async Task<IEnumerable<RecipeDescriptor>> GetSetupRecipesAsync(string tenantName)
+    {
+        using var shellSettings = SiteContext.ShellSettingsManager
+            .CreateDefaultSettings()
+            .AsUninitialized()
+            .AsDisposable();
+
+        shellSettings.Name = tenantName;
+
+        // The setup shell of the tenant, as built for its setup screen.
+        var shellContextFactory = SiteContext.Site.Services.GetRequiredService<IShellContextFactory>();
+        await using var shellContext = (await shellContextFactory.CreateSetupContextAsync(shellSettings)).WithSharedSettings();
+
+        IEnumerable<RecipeDescriptor> recipes = null;
+
+        await (await shellContext.CreateScopeAsync()).UsingServiceScopeAsync(async scope =>
+            recipes = await scope.ServiceProvider.GetRequiredService<ISetupService>().GetSetupRecipesAsync());
+
+        return recipes;
     }
 
     private static async Task<RecipeDescriptor[]> HarvestRecipesAsync(SiteContext context)

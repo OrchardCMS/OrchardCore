@@ -87,29 +87,45 @@ A registered recipe is only available to the tenants where the feature registeri
 
 ### Setup Recipes
 
-The setup screen of a tenant, its AutoSetup, and the recipe lists of the Tenants module run in the setup shell of the tenant. This shell is only composed of the setup features of the application, added with `AddSetupFeatures()`, of its global features, added with `AddGlobalFeatures()`, and of their dependencies. So a setup recipe, one with `"issetuprecipe": true`, has to be registered by one of these features to be offered when setting up a tenant.
+The setup screen and the AutoSetup of a tenant run in its setup shell, which is only composed of the setup features of the application, of its global features, and of their dependencies. So a setup recipe, one with `"issetuprecipe": true`, has to be registered by one of these features. The Tenants admin, the tenants API, and the `SetupTenantTask` workflow activity list the setup recipes available to the running Default tenant, which doesn't include the setup features. The way the feature is added to the application decides where its setup recipes are offered:
 
-This lets each application decide which setup recipes it offers, for instance a different set per environment:
+| Feature registering the setup recipe | Setup screen and AutoSetup | Tenants admin, tenants API and `SetupTenantTask` |
+|---|---|---|
+| Added with `AddGlobalFeatures()` | Every tenant | Yes |
+| Added with `AddSetupFeatures()` | Every tenant | No |
+| Added with `AddSetupFeatures()`, with `DefaultTenantOnly = true` in its manifest | The Default tenant only | No |
+
+This lets each application decide which setup recipes it offers, for instance a different set per environment. Use `AddGlobalFeatures()` for the setup recipes of the tenants:
 
 ```csharp
 builder.Services
     .AddOrchardCms()
-    .AddSetupFeatures("MyCompany.Recipes.Marketing");
+    .AddGlobalFeatures("MyCompany.Recipes.Marketing");
 ```
-
-A setup feature allowed on the Default tenant only, with `DefaultTenantOnly = true`, is not part of the setup shell of the other tenants, so its setup recipes are only offered when setting up the Default tenant.
-
-When creating a tenant, the Tenants module lists the setup recipes that the setup screen of this tenant would offer. Use `ISetupService.GetSetupRecipesAsync(shellSettings)` to do the same from your own code.
 
 ### Default Tenant Recipes
 
-The `OrchardCore.Recipes.Default` feature provides the recipes that are only available to the Default tenant, like the **SaaS** setup recipe used to set up a multi-tenant site. It is allowed on the Default tenant only, added as a setup feature by `AddOrchardCms()`, and enabled by the SaaS recipe.
+The `OrchardCore.Recipes.Default` feature provides the recipes that are only available to the Default tenant, like the **SaaS** setup recipe used to set up a multi-tenant site. It is allowed on the Default tenant only, and added as a setup feature by `AddOrchardCms()`, so it is only used while the Default tenant is being set up.
+
+To add your own setup recipes for the Default tenant, register them from a feature declared the same way, and add it with `AddSetupFeatures()`:
+
+```csharp
+[assembly: Feature(
+    Id = "MyCompany.Recipes.Default",
+    Name = "My Company Default Tenant Recipes",
+    Category = "Infrastructure",
+    DefaultTenantOnly = true,
+    EnabledByDependencyOnly = true
+)]
+```
+
+`EnabledByDependencyOnly = true` prevents the feature from being enabled once the Default tenant is running. Otherwise, its setup recipes would also be offered when creating the other tenants.
 
 ### Recipes Folders
 
 The `.recipe.json` files located directly in the `Recipes` folder of a module or theme, or in the `Recipes` folder of the application content root, are still found by convention. These recipes are available to every tenant, regardless of the features enabled on it, and every setup recipe found this way is offered when setting up any tenant.
 
-This convention is kept for backward compatibility. Prefer registering your recipes with `AddRecipe()`, so that their availability depends on your features. To migrate a recipe, move its file to a sub folder, e.g. from `Recipes/blog.recipe.json` to `Recipes/Setup/blog.recipe.json`, and register it from the startup of the feature it belongs to, or from a setup feature for a setup recipe.
+This convention is kept for backward compatibility. Prefer registering your recipes with `AddRecipe()`, so that their availability depends on your features. To migrate a recipe, move its file to a sub folder, e.g. from `Recipes/blog.recipe.json` to `Recipes/Setup/blog.recipe.json`, and register it from the startup of the feature it belongs to, or from a [global or setup feature](#setup-recipes) for a setup recipe.
 
 ## Recipe Helpers
 

@@ -117,7 +117,7 @@ public class ShellFeaturesManagerTests
     private static async Task<SiteContext> CreateSiteAsync()
     {
         var context = new SiteContext()
-            .WithRecipe("SaaS");
+            .WithRecipe("Minimal");
 
         await context.InitializeAsync();
 

@@ -22,8 +22,9 @@ public static class ServiceCollectionExtensions
     /// <remarks>
     /// <para>
     /// The recipe is only available while the feature registering it is enabled. A setup recipe has to be registered
-    /// by a feature of the setup shell, for instance a feature added with <c>AddSetupFeatures()</c>, to be listed
-    /// by the setup screens.
+    /// by a feature of the setup shell to be listed by the setup screens: a feature added with
+    /// <c>AddGlobalFeatures()</c>, whose setup recipes are also offered when creating a tenant, or with
+    /// <c>AddSetupFeatures()</c>.
     /// </para>
     /// <para>
     /// The file must not be located directly in the <c>Recipes</c> folder of the extension, which is still scanned

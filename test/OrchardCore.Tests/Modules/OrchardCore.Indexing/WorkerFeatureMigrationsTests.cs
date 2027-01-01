@@ -40,7 +40,7 @@ public class WorkerFeatureMigrationsTests
     private static async Task<SiteContext> CreateSiteAsync(string featureId)
     {
         var context = new SiteContext()
-            .WithRecipe("SaaS");
+            .WithRecipe("Minimal");
 
         await context.InitializeAsync();
 
