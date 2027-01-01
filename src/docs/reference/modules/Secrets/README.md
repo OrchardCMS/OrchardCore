@@ -199,6 +199,8 @@ The Secrets index page lists the stored secrets like the other admin lists. Each
    - Note: The secret value field is empty for security. Leave it empty to keep the existing value, or enter a new value to update it.
 3. Click **Save**
 
+The features that reference the secret use the new value right away, without reloading the tenant. See [Using Secrets in Options](#using-secrets-in-options).
+
 ![Edit secret form](images/secret-edit.webp)
 
 #### Deleting a Secret
@@ -487,6 +489,24 @@ using var rsa = secret switch
 ```
 
 `Secret` has the same name as the `Microsoft.AspNetCore.DataProtection.Secret` class. In a file importing both namespaces, add a `using Secret = OrchardCore.Secrets.Secret;` alias.
+
+### Using Secrets in Options
+
+Options that read a secret when they are configured keep its value until they are rebuilt. Register `AddSecretOptionsChangeTokenSource<TOptions>()` so the options read through an `IOptionsMonitor<TOptions>` are rebuilt when a secret is saved, removed or moved, without reloading the tenant. Pass the name of named options, such as the name of an authentication scheme:
+
+```csharp
+services.AddTransient<IConfigureOptions<MyServiceOptions>, MyServiceOptionsConfiguration>();
+services.AddSecretOptionsChangeTokenSource<MyServiceOptions>();
+
+services.AddTransient<IConfigureOptions<MyAuthenticationOptions>, MyAuthenticationOptionsConfiguration>();
+services.AddSecretOptionsChangeTokenSource<MyAuthenticationOptions>("MyScheme");
+```
+
+Read the options with `IOptionsMonitor<TOptions>.CurrentValue` or `Get(name)` each time they are used, rather than keeping a copy: authentication handlers already do. The options are rebuilt on any change of the secrets of the tenant, as they don't declare the secrets they read, and the change is signaled to all the instances of the tenant. The source has no effect when the Secrets feature is not enabled, so register it whether or not the feature is enabled.
+
+The built-in integrations register it for the options configured from secrets: SMTP, Azure Communication Services email and SMS, Twilio, Azure AI Search, the Facebook, GitHub, Google, Microsoft account and Twitter sign-in, and the OpenID Connect client. The signing and encryption keys of the OpenID Connect server are not reloaded, as changing them invalidates the tokens already issued: reload the tenant after changing them.
+
+A secret store whose secrets change outside of the `ISecretManager`, for instance when they are rotated in the vault, calls `ISecretChangeTokenProvider.NotifyChangedAsync()` to notify the change.
 
 ## Recipe Step
 

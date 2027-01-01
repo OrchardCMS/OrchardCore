@@ -38,6 +38,7 @@ public sealed class GoogleAuthenticationStartup : StartupBase
         // Orchard-specific initializers:
         services.AddTransient<IConfigureOptions<AuthenticationOptions>, GoogleOptionsConfiguration>();
         services.AddTransient<IConfigureOptions<GoogleOptions>, GoogleOptionsConfiguration>();
+        services.AddSecretOptionsChangeTokenSource<GoogleOptions>(GoogleDefaults.AuthenticationScheme);
 
         // Built-in initializers:
         services.AddTransient<IPostConfigureOptions<GoogleOptions>, OAuthPostConfigureOptions<GoogleOptions, GoogleHandler>>();

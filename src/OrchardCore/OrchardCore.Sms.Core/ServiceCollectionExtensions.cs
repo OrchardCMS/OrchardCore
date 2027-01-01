@@ -48,6 +48,7 @@ public static class ServiceCollectionExtensions
         }).AddStandardResilienceHandler();
 
         return services.AddSignalOptionsChangeTokenSource<TwilioOptions>()
+            .AddSecretOptionsChangeTokenSource<TwilioOptions>()
             .AddSmsProviderOptionsConfiguration<TwilioProviderOptionsConfigurations>()
             .AddTransient<IConfigureOptions<TwilioOptions>, TwilioOptionsConfiguration>();
     }

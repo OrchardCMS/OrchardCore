@@ -18,6 +18,7 @@ public class SecretStoreOperationsTests
     private readonly MemoryStore _other = new("Other");
     private readonly Mock<IDistributedLock> _lock = new();
     private readonly Mock<ILogger<SecretStoreOperations>> _logger = new();
+    private readonly Mock<ISecretChangeTokenProvider> _changeTokenProvider = new();
     private readonly SecretManager _manager;
     private readonly SecretStoreOperations _operations;
 
@@ -25,8 +26,28 @@ public class SecretStoreOperationsTests
     {
         _lock.Setup(l => l.TryAcquireLockAsync(It.IsAny<string>(), It.IsAny<TimeSpan>(), It.IsAny<TimeSpan?>()))
             .ReturnsAsync((Mock.Of<ILocker>(), true));
-        _manager = new SecretManager([_source, _destination, _other], NullLogger<SecretManager>.Instance, _lock.Object);
+        _manager = new SecretManager([_source, _destination, _other], NullLogger<SecretManager>.Instance, _lock.Object, _changeTokenProvider.Object);
         _operations = CreateOperations(_manager, _lock.Object);
+    }
+
+    [Fact]
+    public async Task MoveSecretAsync_Moved_NotifiesTheChange()
+    {
+        _source.Add("secret", new TextSecret { Text = "value" });
+
+        var result = await _operations.MoveSecretAsync("secret", _source.Name, _destination.Name);
+
+        Assert.True(result.Succeeded);
+        _changeTokenProvider.Verify(p => p.NotifyChangedAsync(), Times.Once);
+    }
+
+    [Fact]
+    public async Task MoveSecretAsync_NothingSaved_DoesNotNotify()
+    {
+        var result = await _operations.MoveSecretAsync("missing", _source.Name, _destination.Name);
+
+        Assert.False(result.Succeeded);
+        _changeTokenProvider.Verify(p => p.NotifyChangedAsync(), Times.Never);
     }
 
     private SecretStoreOperations CreateOperations(ISecretManager manager, IDistributedLock locking) =>
@@ -36,7 +57,7 @@ public class SecretStoreOperationsTests
                 new RsaKeySecretTypeProvider(Mock.Of<IStringLocalizer<RsaKeySecretTypeProvider>>()),
                 new X509SecretTypeProvider(Mock.Of<IStringLocalizer<X509SecretTypeProvider>>()),
             ],
-            locking, _logger.Object);
+            locking, _changeTokenProvider.Object, _logger.Object);
 
     [Theory]
     [InlineData("Text")]
@@ -227,7 +248,7 @@ public class SecretStoreOperationsTests
     public async Task ManagerMutation_WaitsForInProgressMove()
     {
         using var locking = new LocalLock(NullLogger<LocalLock>.Instance);
-        var manager = new SecretManager([_source, _destination], NullLogger<SecretManager>.Instance, locking);
+        var manager = new SecretManager([_source, _destination], NullLogger<SecretManager>.Instance, locking, _changeTokenProvider.Object);
         var operations = CreateOperations(manager, locking);
         _source.Add("secret", new TextSecret { Text = "original" });
         var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);

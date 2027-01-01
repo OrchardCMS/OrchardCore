@@ -6,6 +6,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Moq;
+using OrchardCore.Environment.Cache;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Builders;
 using OrchardCore.Environment.Shell.Configuration;
@@ -279,6 +280,7 @@ public class AzureKeyVaultStartupTests
         var services = new ServiceCollection();
         services.AddSecrets();
         services.AddSingleton(Mock.Of<IDistributedLock>());
+        services.AddSingleton(Mock.Of<ISignal>());
         ConfigureTenant(services, clientName: null);
         using var provider = services.BuildServiceProvider();
 

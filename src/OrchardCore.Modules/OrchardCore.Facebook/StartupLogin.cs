@@ -30,6 +30,7 @@ public sealed class StartupLogin : StartupBase
         // Orchard-specific initializers:
         services.AddTransient<IConfigureOptions<AuthenticationOptions>, FacebookLoginConfiguration>();
         services.AddTransient<IConfigureOptions<FacebookOptions>, FacebookLoginConfiguration>();
+        services.AddSecretOptionsChangeTokenSource<FacebookOptions>(FacebookDefaults.AuthenticationScheme);
 
         // Built-in initializers:
         services.AddTransient<IPostConfigureOptions<FacebookOptions>, OAuthPostConfigureOptions<FacebookOptions, FacebookHandler>>();
