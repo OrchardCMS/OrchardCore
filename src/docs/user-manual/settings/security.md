@@ -28,8 +28,8 @@ These screens protect your site and its visitors: they tell browsers what a page
 
 The Administrator role has all these permissions by default.
 
-!!! warning "Saving reloads the site"
-    The security headers, CORS, reverse proxy and HTTPS screens reload the site when you save. Rate limits reload it when you enable or disable a policy, or delete an enabled one. The site may answer slowly for a few seconds. See [How settings changes apply](general.md#how-settings-changes-apply).
+!!! note "Changes apply right away"
+    The security headers, CORS, rate limits, reverse proxy and HTTPS changes apply to the next requests as soon as you save, without reloading the site.
 
 ## Set the security headers
 
@@ -88,7 +88,7 @@ Browsers stop a web page on one website from reading data from another website, 
 4. To add an origin, header or method, type it in the box under **Allowed origins**, **Allowed headers**, **Allowed methods** or **Exposed headers**, and click **Add Origin**, **Add Header** or **Add Method**. Click **Delete** next to an entry to remove it.
 5. Click **Save** at the bottom of the form.
 
-The policy is saved right away, the site reloads, and you see *The CORS settings have updated successfully.*
+The policy is saved and applies right away, and you see *The CORS settings have been updated successfully.*
 
 | Field | What it does |
 | --- | --- |
@@ -161,7 +161,7 @@ New policies start disabled, so you can prepare them without affecting the site.
 4. Click **Save and continue**. The policy opens in **Edit rate limit policy**.
 5. Click **Add limiter**. In **Available limiter types**, click **Add** next to a limiter type, fill in its settings (see below), and click **Add limiter**. You can add several limiters; a request must pass all of them. A policy without limiters limits nothing.
 6. Click **Save**.
-7. Go back to **Tools → Rate limits**, and in the policy's row click **Actions → Enable**. Confirm. The site reloads and the policy applies.
+7. Go back to **Tools → Rate limits**, and in the policy's row click **Actions → Enable**. Confirm. The policy applies right away.
 
 ### Limiter types
 
@@ -178,10 +178,10 @@ New policies start disabled, so you can prepare them without affecting the site.
 
 While a policy is enabled, you can still change its **Policy name** and **Description**, but its **Policy type**, target and limiters are locked: *This policy is enabled and cannot be modified. To modify it, disable it first or create another policy.*
 
-- **Edit**: opens the policy. Change the fields and the limiters (click **Edit** or **Delete** next to a limiter), then **Save**. Saving a disabled policy doesn't reload the site.
-- **Actions → Disable** / **Enable**: turns the policy off or on, after a confirmation. The site reloads.
+- **Edit**: opens the policy. Change the fields and the limiters (click **Edit** or **Delete** next to a limiter), then **Save**.
+- **Actions → Disable** / **Enable**: turns the policy off or on, after a confirmation. The change applies right away.
 - **Clone**: makes a disabled copy of the policy, with its limiters, that you can change and enable.
-- **Delete**: removes the policy, after a confirmation. Deleting an enabled policy reloads the site.
+- **Delete**: removes the policy, after a confirmation. An enabled policy stops applying right away.
 
 To act on several policies, check them (or **Select all**), then pick **Enable**, **Disable** or **Delete** in the **Actions** menu above the list. Type in **Search policies** to filter the list.
 

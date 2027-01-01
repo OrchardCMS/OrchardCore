@@ -44,7 +44,7 @@ For example, a rule with the **Match URL pattern** `^/img/(.*)$` and the **Subst
 3. Fill in the form (see the table below).
 4. Click **Save**.
 
-You see *Rule created successfully.* and the site reloads so the rule applies.
+You see *Rule created successfully.* and the rule applies right away.
 
 | Field | What it does |
 | --- | --- |
@@ -88,7 +88,7 @@ The list shows each rule's name, its **Source** (**Redirect** or **Rewrite**), i
 - Click **Delete** and confirm to remove a rule. You see *Rule deleted successfully.*
 - To delete several rules, check them, then pick **Delete** in the **Actions** menu above the list.
 
-Saving or deleting a rule reloads the site.
+Saving, deleting or reordering rules applies right away.
 
 ## Check that a rule works
 

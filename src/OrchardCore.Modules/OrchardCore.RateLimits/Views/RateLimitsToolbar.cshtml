@@ -1,7 +1,6 @@
 @*
     The toolbar of the rate limit policies admin list. It is passed to the AdminList shape as its 'Toolbar',
-    rather than the generic AdminListToolbar, because each bulk action needs its own confirmation warning:
-    enabling, disabling or deleting an enabled policy restarts the website.
+    rather than the generic AdminListToolbar, because each bulk action needs its own confirmation message.
 
     Properties:
         ItemsCount   The number of policies displayed.
@@ -23,9 +22,9 @@
 
     LocalizedHtmlString MessageFor(string value) => value switch
     {
-        nameof(RateLimitPolicyBulkAction.Enable) => T["Are you sure you want to enable the selected policies? This website will restart after the policy status changes."],
-        nameof(RateLimitPolicyBulkAction.Disable) => T["Are you sure you want to disable the selected policies? This website will restart after the policy status changes."],
-        _ => T["Are you sure you want to delete the selected policies? If any selected policy is enabled, this website will restart after deletion."],
+        nameof(RateLimitPolicyBulkAction.Enable) => T["Are you sure you want to enable the selected policies?"],
+        nameof(RateLimitPolicyBulkAction.Disable) => T["Are you sure you want to disable the selected policies?"],
+        _ => T["Are you sure you want to delete the selected policies?"],
     };
 }
 

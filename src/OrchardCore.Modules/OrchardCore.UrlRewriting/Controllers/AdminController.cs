@@ -10,7 +10,6 @@ using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.DisplayManagement.Shapes;
-using OrchardCore.Environment.Shell;
 using OrchardCore.Localization;
 using OrchardCore.Routing;
 using OrchardCore.UrlRewriting.Endpoints.Rules;
@@ -29,7 +28,6 @@ public sealed class AdminController : Controller
     private readonly IDisplayManager<RewriteRule> _rewriteRuleDisplayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly IServiceProvider _serviceProvider;
-    private readonly IShellReleaseManager _shellReleaseManager;
     private readonly IRewriteRulesManager _rewriteRulesManager;
     private readonly UrlRewriteRuleSourceOptions _ruleSourceOptions;
 
@@ -40,7 +38,6 @@ public sealed class AdminController : Controller
         IDisplayManager<RewriteRule> rewriteRuleDisplayManager,
         IAuthorizationService authorizationService,
         INotifier notifier,
-        IShellReleaseManager shellReleaseManager,
         IRewriteRulesManager rewriteRulesManager,
         IUpdateModelAccessor updateModelAccessor,
         IServiceProvider serviceProvider,
@@ -54,7 +51,6 @@ public sealed class AdminController : Controller
         _rewriteRuleDisplayManager = rewriteRuleDisplayManager;
         _authorizationService = authorizationService;
         _notifier = notifier;
-        _shellReleaseManager = shellReleaseManager;
         _rewriteRulesManager = rewriteRulesManager;
         _updateModelAccessor = updateModelAccessor;
         _serviceProvider = serviceProvider;
@@ -170,8 +166,6 @@ public sealed class AdminController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        _shellReleaseManager.SuspendReleaseRequest();
-
         return View(model);
     }
 
@@ -232,8 +226,6 @@ public sealed class AdminController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        _shellReleaseManager.SuspendReleaseRequest();
-
         return View(model);
     }
 
@@ -253,8 +245,6 @@ public sealed class AdminController : Controller
         }
 
         await _rewriteRulesManager.DeleteAsync(rule);
-
-        _shellReleaseManager.RequestRelease();
 
         await _notifier.SuccessAsync(H["Rule deleted successfully."]);
 

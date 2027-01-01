@@ -4,7 +4,6 @@ using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
-using OrchardCore.Environment.Shell;
 using OrchardCore.Localization;
 using OrchardCore.UrlRewriting;
 using OrchardCore.UrlRewriting.Controllers;
@@ -66,7 +65,6 @@ public class AdminControllerTests
             Mock.Of<IDisplayManager<RewriteRule>>(),
             authorizationService.Object,
             Mock.Of<INotifier>(),
-            Mock.Of<IShellReleaseManager>(),
             rulesManager.Object,
             Mock.Of<IUpdateModelAccessor>(),
             services,

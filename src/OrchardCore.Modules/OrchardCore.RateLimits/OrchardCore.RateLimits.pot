@@ -366,7 +366,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Edit"
-msgid "This policy is disabled. You can save changes without restarting the website. Enable it from the policies list when it is ready to publish."
+msgid "This policy is disabled. Enable it from the policies list when it is ready to publish."
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -604,17 +604,17 @@ msgstr ""
 
 #: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.ActionsMenuItems.SummaryAdmin"
-msgid "Are you sure you want to delete this enabled policy? This website will restart after deleting it."
+msgid "Are you sure you want to delete this enabled policy?"
 msgstr ""
 
 #: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.ActionsMenuItems.SummaryAdmin"
-msgid "Are you sure you want to disable this policy? This website will restart after disabling it."
+msgid "Are you sure you want to disable this policy?"
 msgstr ""
 
 #: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.ActionsMenuItems.SummaryAdmin"
-msgid "Are you sure you want to enable this policy? This website will restart after enabling it."
+msgid "Are you sure you want to enable this policy?"
 msgstr ""
 
 #: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
@@ -750,17 +750,17 @@ msgstr ""
 
 #: Views/RateLimitsToolbar.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitsToolbar"
-msgid "Are you sure you want to delete the selected policies? If any selected policy is enabled, this website will restart after deletion."
+msgid "Are you sure you want to delete the selected policies?"
 msgstr ""
 
 #: Views/RateLimitsToolbar.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitsToolbar"
-msgid "Are you sure you want to disable the selected policies? This website will restart after the policy status changes."
+msgid "Are you sure you want to disable the selected policies?"
 msgstr ""
 
 #: Views/RateLimitsToolbar.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitsToolbar"
-msgid "Are you sure you want to enable the selected policies? This website will restart after the policy status changes."
+msgid "Are you sure you want to enable the selected policies?"
 msgstr ""
 
 #: Views/RateLimitsToolbar.cshtml
