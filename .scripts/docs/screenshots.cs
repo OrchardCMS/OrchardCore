@@ -82,6 +82,7 @@ Shot[] shots =
     new("getting-started/images/setup.webp", "/Admin/Tenants") { Steps = [Follow("a:has-text('Setup')")] },
     // Write and publish
     new("content/images/content-items.webp", "/Admin/Contents/ContentItems"),
+    new("content/images/group-content-items.webp", "/Admin/Contents/ContentItems?groupBy=ContentType"),
     new("content/images/create-article.webp", "/Admin/Contents/ContentTypes/Article/Create"),
     new("content/images/blog-post-editor.webp", "/Admin/Contents/ContentTypes/BlogPost/Create") { FullPage = true },
     new("content/images/page-editor.webp", "/Admin/Contents/ContentTypes/Page/Create"),

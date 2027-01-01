@@ -90,6 +90,21 @@ msgctxt "OrchardCore.ContentLocalization.Handlers.ContentLocalizationFeatureEven
 msgid "To localize content, add the 'Localization' part to the content types you want to localize."
 msgstr ""
 
+#: Services/LocalizationSetGroupingProvider.cs
+msgctxt "OrchardCore.ContentLocalization.Services.LocalizationSetGroupingProvider"
+msgid "Localization set"
+msgstr ""
+
+#: Services/LocalizationSetGroupingProvider.cs
+msgctxt "OrchardCore.ContentLocalization.Services.LocalizationSetGroupingProvider"
+msgid "Not localized"
+msgstr ""
+
+#: Services/LocalizationSetGroupingProvider.cs
+msgctxt "OrchardCore.ContentLocalization.Services.LocalizationSetGroupingProvider"
+msgid "Untitled"
+msgstr ""
+
 #: Views/ContentCulturePickerSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentLocalization.Views.ContentCulturePickerSettings.Edit"
 msgid "Homepage redirect "

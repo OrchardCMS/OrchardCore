@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -12,6 +13,7 @@ using OrchardCore.ContentManagement.Display;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Metadata.Builders;
 using OrchardCore.ContentManagement.Metadata.Settings;
+using OrchardCore.ContentManagement.Records;
 using OrchardCore.Contents.Controllers;
 using OrchardCore.Contents.Services;
 using OrchardCore.Contents.ViewModels;
@@ -41,6 +43,7 @@ public class AdminControllerTests
             Options.Create(new PagerOptions()),
             Mock.Of<IShapeFactory>(),
             queryService.Object,
+            Mock.Of<IAdminListGroupingService>(service => service.GetSelection("Contents") == new AdminListGroupingSelection()),
             filterResult,
             options,
             new PagerParameters(),
@@ -66,6 +69,7 @@ public class AdminControllerTests
             Options.Create(new PagerOptions()),
             Mock.Of<IShapeFactory>(),
             queryService.Object,
+            Mock.Of<IAdminListGroupingService>(service => service.GetSelection("Contents") == new AdminListGroupingSelection()),
             filterResult,
             options,
             new PagerParameters(),
@@ -91,6 +95,7 @@ public class AdminControllerTests
             Options.Create(new PagerOptions()),
             Mock.Of<IShapeFactory>(),
             queryService.Object,
+            Mock.Of<IAdminListGroupingService>(service => service.GetSelection("Contents") == new AdminListGroupingSelection()),
             filterResult,
             options,
             new PagerParameters(),
@@ -136,6 +141,46 @@ public class AdminControllerTests
         Assert.Equal(25, pagerShape.Properties["TotalItemCount"]);
     }
 
+    [Theory]
+    [InlineData("", ContentsOrder.Modified)]
+    [InlineData("sort:Title", ContentsOrder.Title)]
+    public async Task List_ContentsGroupingSelected_OrdersByGroupThenSelectedSort(string filter, ContentsOrder expectedOrder)
+    {
+        var (controller, queryService) = CreateController();
+        var options = new ContentOptionsViewModel();
+        var query = new Mock<IQuery<ContentItem>>();
+        queryService.Setup(value => value.QueryAsync(options, controller)).ReturnsAsync(query.Object);
+        var ordered = new Mock<IQuery<ContentItem>>();
+        var page = CreateIndexQuery(3);
+        ordered.Setup(value => value.With<ContentItemIndex>()).Returns(page.Object);
+        var provider = new Mock<IContentsAdminListGroupingProvider>();
+        provider.SetupGet(value => value.Name).Returns("ContentType");
+        provider.Setup(value => value.OrderByGroup(query.Object)).Returns(ordered.Object);
+        var selection = new AdminListGroupingSelection { Provider = provider.Object, Providers = [provider.Object] };
+
+        await Assert.ThrowsAsync<HeaderReachedException>(() => controller.List(
+            Options.Create(new PagerOptions { PageSize = 10, MaxPagedCount = 1000 }),
+            new TestShapeFactory(),
+            queryService.Object,
+            Mock.Of<IAdminListGroupingService>(value => value.GetSelection("Contents") == selection),
+            CreateFilterResult(filter),
+            options,
+            new PagerParameters { Page = 2 }));
+
+        Assert.Equal(3, options.ContentItemsCount);
+        Assert.Equal(13, options.TotalItemCount);
+        Assert.Equal("ContentType", options.RouteValues["groupBy"]);
+        provider.Verify(value => value.OrderByGroup(query.Object), Times.Once());
+        Assert.Equal(expectedOrder, options.OrderBy);
+
+        // The modified date is sorted in descending order, and the title in ascending order.
+        var byTitle = expectedOrder == ContentsOrder.Title;
+        page.Verify(value => value.ThenBy(It.IsAny<Expression<Func<ContentItemIndex, object>>>()), byTitle ? Times.Exactly(2) : Times.Never());
+        page.Verify(value => value.ThenByDescending(It.IsAny<Expression<Func<ContentItemIndex, object>>>()), byTitle ? Times.Never() : Times.Exactly(2));
+        page.Verify(value => value.Skip(10), Times.Once());
+        query.Verify(value => value.Skip(It.IsAny<int>()), Times.Never());
+    }
+
     private static async Task<(ContentOptionsViewModel Options, IShape PagerShape)> ListAsync(Mock<IQuery<ContentItem>> query, PagerOptions pagerOptions, int page)
     {
         var (controller, queryService) = CreateController();
@@ -149,6 +194,7 @@ public class AdminControllerTests
             Options.Create(pagerOptions),
             shapeFactory,
             queryService.Object,
+            Mock.Of<IAdminListGroupingService>(service => service.GetSelection("Contents") == new AdminListGroupingSelection()),
             CreateFilterResult(),
             options,
             new PagerParameters { Page = page }));
@@ -159,6 +205,28 @@ public class AdminControllerTests
     private static Mock<IQuery<ContentItem>> CreateQuery(int contentItemsCount)
     {
         var query = new Mock<IQuery<ContentItem>>();
+        query
+            .Setup(value => value.Skip(It.IsAny<int>()))
+            .Returns(query.Object);
+        query
+            .Setup(value => value.Take(It.IsAny<int>()))
+            .Returns(query.Object);
+        query
+            .Setup(value => value.ListAsync(It.IsAny<CancellationToken>()))
+            .ReturnsAsync(Enumerable.Range(0, contentItemsCount).Select(_ => new ContentItem()).ToList());
+
+        return query;
+    }
+
+    private static Mock<IQuery<ContentItem, ContentItemIndex>> CreateIndexQuery(int contentItemsCount)
+    {
+        var query = new Mock<IQuery<ContentItem, ContentItemIndex>>();
+        query
+            .Setup(value => value.ThenBy(It.IsAny<Expression<Func<ContentItemIndex, object>>>()))
+            .Returns(query.Object);
+        query
+            .Setup(value => value.ThenByDescending(It.IsAny<Expression<Func<ContentItemIndex, object>>>()))
+            .Returns(query.Object);
         query
             .Setup(value => value.Skip(It.IsAny<int>()))
             .Returns(query.Object);
@@ -252,12 +320,12 @@ public class AdminControllerTests
         return (controller, new Mock<IContentsAdminListQueryService>());
     }
 
-    private static QueryFilterResult<ContentItem> CreateFilterResult()
+    private static QueryFilterResult<ContentItem> CreateFilterResult(string filter = "")
     {
         var builder = new QueryEngineBuilder<ContentItem>();
         new DefaultContentsAdminListFilterProvider().Build(builder);
 
-        return builder.Build().Parse(string.Empty);
+        return builder.Build().Parse(filter);
     }
 
     private sealed class QueryReachedException : Exception;

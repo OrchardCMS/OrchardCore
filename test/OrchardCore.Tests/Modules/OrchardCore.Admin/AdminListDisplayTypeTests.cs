@@ -107,7 +107,8 @@ public class AdminListDisplayTypeTests
                 factory,
                 scope.ServiceProvider.GetRequiredService<IOptionsMonitor<AdminListOptions>>(),
                 NullLogger<AdminListBuilder>.Instance,
-                new AdminListRowBuilder(services));
+                new AdminListRowBuilder(services),
+                scope.ServiceProvider.GetRequiredService<IAdminListGroupingService>());
             var renderer = scope.ServiceProvider.GetRequiredService<IDisplayHelper>();
             var display = new Mock<IDisplayHelper>();
             IShape list = null;

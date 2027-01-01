@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using Moq;
 using OrchardCore.ContentManagement;
@@ -17,6 +18,8 @@ using OrchardCore.Contents.Services;
 using OrchardCore.Contents.ViewModels;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.Entities;
+using OrchardCore.Localization;
+using OrchardCore.Localization.Data;
 using OrchardCore.Lists.Indexes;
 using OrchardCore.Lists.Models;
 using OrchardCore.Settings;
@@ -250,6 +253,21 @@ public class ContentsAdminListDuplicatesTests : IAsyncLifetime
         Assert.True(result.Grouped);
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("sort:Title")]
+    [InlineData("status:Published")]
+    public async Task OrderByGroup_FilterJoiningMultiRecordIndex_ReturnsEachItemOnce(string filter)
+    {
+        var grouping = new ContentTypeGroupingProvider(
+            Mock.Of<IContentDefinitionManager>(), Mock.Of<IDataLocalizer>(), new StringLocalizer<ContentTypeGroupingProvider>(new NullStringLocalizerFactory()));
+        var result = await ListAsync(filter, filters: [new TaxonomyFilter()],
+            order: query => grouping.OrderByGroup(query).ThenByContentsOrder(ContentsOrder.Title));
+
+        Assert.Equal(4, result.Count);
+        Assert.Equal(["A", "B", "C", "D"], result.Items);
+    }
+
     [Fact]
     public async Task QueryAsync_CustomTerm_ReturnsEachItemOnce()
     {
@@ -277,7 +295,8 @@ public class ContentsAdminListDuplicatesTests : IAsyncLifetime
         string filter,
         string selectedTaxonomy = null,
         IContentsAdminListFilter[] filters = null,
-        Action<QueryEngineBuilder<ContentItem>> configure = null)
+        Action<QueryEngineBuilder<ContentItem>> configure = null,
+        Func<IQuery<ContentItem>, IQuery<ContentItem>> order = null)
     {
         var builder = new QueryEngineBuilder<ContentItem>();
         new DefaultContentsAdminListFilterProvider().Build(builder);
@@ -314,7 +333,9 @@ public class ContentsAdminListDuplicatesTests : IAsyncLifetime
                 Options.Create(new ContentsAdminListFilterOptions()),
                 NullLogger<DefaultContentsAdminListQueryService>.Instance);
 
-            return await queryService.QueryAsync(new ContentOptionsViewModel { FilterResult = parser.Parse(filter) }, updater.Object);
+            var query = await queryService.QueryAsync(new ContentOptionsViewModel { FilterResult = parser.Parse(filter) }, updater.Object);
+
+            return order?.Invoke(query) ?? query;
         }
 
         int count;

@@ -15,6 +15,8 @@
         Search        Optional search bar of the list, e.g. the AdminListSearch shape. Rendered in the action bar above the list.
         Actions       Optional buttons of the page, e.g. "Add", rendered beside the search in the action bar.
         LayoutSelector Optional selector offering the other layouts of the list, built for the list when the site lets a user choose, unless the page turns it off with ShowLayoutSelector.
+        GroupingSelector Optional menu offering the groupings of the list, built for the list when it has grouping providers. The rows of a group carry its
+                       key in their AdminListGroupKey property, and the first one its heading in AdminListGroupHeader.
         ItemCssClass  Optional CSS classes of each item, defaults to "list-group-item list-group-item-action".
         ListOptions   Optional layout-specific row and container classes, overriding the common item classes.
         EmptyMessage  Optional message displayed when there are no items.
@@ -63,6 +65,7 @@
 @{
     // Everything the layout renders above the rows, so it can leave any of it out.
     var layoutSelector = Model.LayoutSelector;
+    var groupingSelector = Model.GroupingSelector;
     var search = Model.Search;
     var actions = Model.Actions;
 }
@@ -92,7 +95,7 @@
 }
 
 <ul class="list-group with-checkbox admin-list admin-list-list @rowsCssClass" @rowsAttributesHtml>
-    @if (toolbar != null || header != null || layoutSelector != null)
+    @if (toolbar != null || header != null || layoutSelector != null || groupingSelector != null)
     {
         <li class="list-group-item text-bg-theme">
             @* Wrapping: a narrow list sends the selector to a line of its own instead of over the filters, and puts the
@@ -115,6 +118,10 @@
                         </div>
                     }
                 </div>
+                @if (groupingSelector != null)
+                {
+                    @await DisplayAsync(groupingSelector)
+                }
                 @if (layoutSelector != null)
                 {
                     @await DisplayAsync(layoutSelector)
@@ -126,8 +133,19 @@
     {
         hasRows = true;
 
+        if (row.GetProperty<IShape>("AdminListGroupHeader") is { } groupHeader)
+        {
+            <li class="list-group-item admin-list-group-header" data-admin-list-group-header="@(row.GetProperty<string>("AdminListGroupKey"))">
+                @await DisplayAsync(groupHeader)
+            </li>
+        }
+
         var item = new TagBuilder("li");
         item.AddCssClass(itemCssClass);
+        if (row.GetProperty<string>("AdminListGroupKey") is { } groupKey)
+        {
+            item.Attributes["data-admin-list-group"] = groupKey;
+        }
 
         if (row is Shape rowShape)
         {

@@ -26,5 +26,10 @@ internal sealed class AdminCookieOptionsSetup : IConfigureOptions<AdminCookieOpt
         {
             options.ListLayout = AdminCookieOptions.DefaultListLayout;
         }
+
+        if (string.IsNullOrWhiteSpace(options.ListGrouping))
+        {
+            options.ListGrouping = AdminCookieOptions.DefaultListGrouping;
+        }
     }
 }

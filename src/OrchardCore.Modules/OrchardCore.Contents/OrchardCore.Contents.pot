@@ -443,6 +443,11 @@ msgctxt "OrchardCore.Contents.QuickNavigation.ContentItemNavigationSource"
 msgid "Content"
 msgstr ""
 
+#: Services/ContentTypeGroupingProvider.cs
+msgctxt "OrchardCore.Contents.Services.ContentTypeGroupingProvider"
+msgid "Content type"
+msgstr ""
+
 #. Format arguments: {0}: string.Join(' ', errors)
 #: Settings/FullTextAspectSettingsDisplayDriver.cs
 #, csharp-format

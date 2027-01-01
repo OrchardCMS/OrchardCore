@@ -260,6 +260,7 @@ The cookies of the `OrchardCore.Admin` module, available through `IOptions<Admin
 | Setting | Default name | Usage |
 | --- | --- | --- |
 | `ListLayout` | `orchardcore_admin_list_layout` | The layout picked for the admin lists. |
+| `ListGrouping` | `orchardcore_admin_list_grouping` | The grouping picked for the admin lists. |
 
 #### `Cookies:Themes`
 

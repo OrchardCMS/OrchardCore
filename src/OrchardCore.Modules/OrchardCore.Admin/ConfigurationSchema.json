@@ -15,6 +15,10 @@
                 "ListLayout": {
                   "type": "string",
                   "description": "The cookie holding the layout picked for the admin lists. Defaults to 'orchardcore_admin_list_layout'."
+                },
+                "ListGrouping": {
+                  "type": "string",
+                  "description": "The cookie holding the grouping picked for the admin lists. Defaults to 'orchardcore_admin_list_grouping'."
                 }
               }
             }
