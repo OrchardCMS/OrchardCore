@@ -67,7 +67,7 @@ if (statsEl) {
                 return "text-bg-danger";
             },
             getEditorUrl(this: StatisticsInstance, culture: string) {
-                return `${this.editorBaseUrl}?culture=${encodeURIComponent(culture)}`;
+                return `${this.editorBaseUrl}?translationCulture=${encodeURIComponent(culture)}`;
             },
         },
         mounted(this: StatisticsInstance) {

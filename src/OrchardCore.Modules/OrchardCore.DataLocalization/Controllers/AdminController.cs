@@ -44,8 +44,9 @@ public class AdminController : Controller
         S = stringLocalizer;
     }
 
-    public async Task<IActionResult> Index(string culture = null)
+    public async Task<IActionResult> Index(string translationCulture = null)
     {
+        var culture = translationCulture;
         if (!await HasAnyTranslationPermissionAsync())
         {
             return Forbid();
@@ -94,8 +95,9 @@ public class AdminController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetStrings(string culture)
+    public async Task<IActionResult> GetStrings(string translationCulture)
     {
+        var culture = translationCulture;
         if (!await _authorizationService.AuthorizeAsync(User, DataLocalizationPermissions.ViewDynamicTranslations))
         {
             return Forbid();
@@ -317,7 +319,7 @@ public class AdminController : Controller
                             Context = descriptor.Context,
                             Key = descriptor.Name,
                             Value = translatedValue ?? string.Empty,
-                            DefaultValue = GetDefaultTranslation(descriptor, cultureInfo),
+                            Fallback = GetDefaultTranslation(descriptor, cultureInfo) is { } defaultValue ? [defaultValue] : null,
                         };
 
                         if (existingSubGroup is null)
