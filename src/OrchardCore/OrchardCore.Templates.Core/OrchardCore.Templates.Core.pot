@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OrchardCore.Templates.Core\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+#: AdminTemplatesPermissions.cs
+msgctxt "OrchardCore.Templates.AdminTemplatesPermissions"
+msgid "Manage admin templates"
+msgstr ""
+
+#: Permissions.cs
+msgctxt "OrchardCore.Templates.Permissions"
+msgid "Manage templates"
+msgstr ""
+
+#: Services/FeatureTemplateSource.cs
+msgctxt "OrchardCore.Templates.Services.FeatureTemplateSource"
+msgid "All features"
+msgstr ""
+
+#: Services/FeatureTemplateSource.cs
+msgctxt "OrchardCore.Templates.Services.FeatureTemplateSource"
+msgid "Feature templates"
+msgstr ""
+
+#: Services/FeatureTemplateSource.cs
+msgctxt "OrchardCore.Templates.Services.FeatureTemplateSource"
+msgid "The templates of the enabled features. They are Razor templates, which can be viewed as a reference to write a template overriding them. A template overridden by the site theme or another feature is not the one rendered."
+msgstr ""
+
+#: Services/FeatureTemplateSource.cs
+msgctxt "OrchardCore.Templates.Services.FeatureTemplateSource"
+msgid "The templates of the enabled features. They are Razor templates, which can be viewed as a reference to write an admin template overriding them. A template overridden by the admin theme or another feature is not the one rendered."
+msgstr ""
+
+#: Services/ThemeTemplateSource.cs
+msgctxt "OrchardCore.Templates.Services.ThemeTemplateSource"
+msgid "The templates of the admin themes. Clone a Liquid template of the active theme to customize it as an admin template, without changing the theme. Razor templates can be viewed as a reference."
+msgstr ""
+
+#: Services/ThemeTemplateSource.cs
+msgctxt "OrchardCore.Templates.Services.ThemeTemplateSource"
+msgid "The templates of the site themes. Clone a Liquid template of the active theme to customize it as a template, without changing the theme. Razor templates can be viewed as a reference."
+msgstr ""
+
+#: Services/ThemeTemplateSource.cs
+msgctxt "OrchardCore.Templates.Services.ThemeTemplateSource"
+msgid "Theme templates"
+msgstr ""
+
+#. Format arguments: {0}: name
+#: Services/ThemeTemplateSource.cs
+#, csharp-format
+msgctxt "OrchardCore.Templates.Services.ThemeTemplateSource"
+msgid "{0} (active)"
+msgstr ""

@@ -3,8 +3,10 @@
 @{
     var adminTemplates = Model.AdminTemplates != null && (bool)Model.AdminTemplates;
 
-    // Registered by the Assisted Templates and the Shape Tracing features only.
-    var sourceTemplatesService = Context.RequestServices.GetService<OrchardCore.Templates.Services.SourceTemplatesService>();
+    // Registered by the Assisted Templates and the Shape Tracing features only. The services listing the source templates
+    // can be available without the pages of the Assisted Templates feature.
+    var isAssisted = Context.RequestServices.GetService<OrchardCore.Templates.Services.TemplateAlternatesService>() != null;
+    var sourceTemplatesService = isAssisted ? Context.RequestServices.GetService<OrchardCore.Templates.Services.SourceTemplatesService>() : null;
     var canInspect = Context.RequestServices.GetService<OrchardCore.Templates.Services.TemplateInspectionService>() != null;
 }
 

@@ -26,11 +26,6 @@ msgctxt "OrchardCore.Templates.AdminTemplatesAdminMenu"
 msgid "Design"
 msgstr ""
 
-#: AdminTemplatesPermissions.cs
-msgctxt "OrchardCore.Templates.AdminTemplatesPermissions"
-msgid "Manage admin templates"
-msgstr ""
-
 #: Controllers/TemplateController.cs
 msgctxt "OrchardCore.Templates.Controllers.TemplateController"
 msgid "A template with the same name already exists."
@@ -203,53 +198,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Templates.Controllers.TemplateSourceController"
 msgid "{0} template(s) reset to their source."
-msgstr ""
-
-#: Permissions.cs
-msgctxt "OrchardCore.Templates.Permissions"
-msgid "Manage templates"
-msgstr ""
-
-#: Services/FeatureTemplateSource.cs
-msgctxt "OrchardCore.Templates.Services.FeatureTemplateSource"
-msgid "All features"
-msgstr ""
-
-#: Services/FeatureTemplateSource.cs
-msgctxt "OrchardCore.Templates.Services.FeatureTemplateSource"
-msgid "Feature templates"
-msgstr ""
-
-#: Services/FeatureTemplateSource.cs
-msgctxt "OrchardCore.Templates.Services.FeatureTemplateSource"
-msgid "The templates of the enabled features. They are Razor templates, which can be viewed as a reference to write a template overriding them. A template overridden by the site theme or another feature is not the one rendered."
-msgstr ""
-
-#: Services/FeatureTemplateSource.cs
-msgctxt "OrchardCore.Templates.Services.FeatureTemplateSource"
-msgid "The templates of the enabled features. They are Razor templates, which can be viewed as a reference to write an admin template overriding them. A template overridden by the admin theme or another feature is not the one rendered."
-msgstr ""
-
-#: Services/ThemeTemplateSource.cs
-msgctxt "OrchardCore.Templates.Services.ThemeTemplateSource"
-msgid "The templates of the admin themes. Clone a Liquid template of the active theme to customize it as an admin template, without changing the theme. Razor templates can be viewed as a reference."
-msgstr ""
-
-#: Services/ThemeTemplateSource.cs
-msgctxt "OrchardCore.Templates.Services.ThemeTemplateSource"
-msgid "The templates of the site themes. Clone a Liquid template of the active theme to customize it as a template, without changing the theme. Razor templates can be viewed as a reference."
-msgstr ""
-
-#: Services/ThemeTemplateSource.cs
-msgctxt "OrchardCore.Templates.Services.ThemeTemplateSource"
-msgid "Theme templates"
-msgstr ""
-
-#. Format arguments: {0}: name
-#: Services/ThemeTemplateSource.cs
-#, csharp-format
-msgctxt "OrchardCore.Templates.Services.ThemeTemplateSource"
-msgid "{0} (active)"
 msgstr ""
 
 #. Format arguments: {0}: contentPartDefinition.DisplayName()

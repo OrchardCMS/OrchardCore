@@ -108,6 +108,55 @@ public sealed class MyTemplateSource : ITemplateSource
 services.AddScoped<ITemplateSource, MyTemplateSource>();
 ```
 
+## Core features
+
+A module can use the templates without the admin pages of Orchard Core, e.g. to manage them with its own editing workflow of drafts, previews and publishing. These features have no admin page nor menu, and are only enabled as dependencies of other features:
+
+| Feature | Provides |
+|---------|----------|
+| `OrchardCore.Templates.Core` | Rendering of the templates of the site, `TemplatesManager`, `AdminTemplatesManager`, `TemplateOverridesManager`, the *Manage templates* and *Manage admin templates* permissions, and the `Templates` recipe and deployment steps. |
+| `OrchardCore.AdminTemplates.Core` | Rendering of the admin templates, and the `AdminTemplates` recipe and deployment steps. Depends on `OrchardCore.Templates.Core`. |
+| `OrchardCore.Templates.Assisted.Core` | `SourceTemplatesService`, which lists and clones the templates of the [template sources](#template-sources), and the theme and feature sources. Depends on `OrchardCore.Templates.Core`. |
+
+`OrchardCore.Templates`, `OrchardCore.AdminTemplates` and `OrchardCore.Templates.Assisted` depend on them and add the admin pages. The recipe steps are registered when `OrchardCore.Recipes.Core` is enabled too, and the deployment steps when `OrchardCore.Deployment` is.
+
+Reference the `OrchardCore.Templates.Core` package for the types, and the `OrchardCore.Templates` package for the features, and depend on the core features you need in the manifest of the module:
+
+```csharp
+[assembly: Feature(
+    Id = "My.Module",
+    Name = "My Module",
+    Dependencies = ["OrchardCore.Templates.Core", "OrchardCore.AdminTemplates.Core"]
+)]
+```
+
+Then publish a template from any service with the managers. A published template is rendered at once:
+
+```csharp
+public sealed class TemplatePublisher
+{
+    private readonly TemplatesManager _templatesManager;
+
+    public TemplatePublisher(TemplatesManager templatesManager)
+    {
+        _templatesManager = templatesManager;
+    }
+
+    public Task PublishAsync(string name, string content)
+    {
+        return _templatesManager.UpdateTemplateAsync(name, new Template { Content = content });
+    }
+}
+```
+
+The managers don't check permissions. A page editing templates has to authorize the user with `Permissions.ManageTemplates` or `AdminTemplatesPermissions.ManageAdminTemplates`, and with the `ManageLiquidTemplates` permission of the Liquid module, as the pages of Orchard Core do.
+
+To preview a template that isn't published, set it on the request before rendering a page. It replaces the published template with the same name for this request only:
+
+```csharp
+httpContext.Items["OrchardCore.PreviewTemplate"] = new TemplateViewModel { Name = name, Content = content };
+```
+
 ## Available templates
 
 Templates can be defined using the web editor, or in a theme. Templates are distinguished by their name.  

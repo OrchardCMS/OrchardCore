@@ -1,3 +1,4 @@
+using OrchardCore.Data;
 using OrchardCore.Data.Documents;
 
 namespace OrchardCore.Templates.Models;
@@ -5,6 +6,7 @@ namespace OrchardCore.Templates.Models;
 /// <summary>
 /// Records the templates that were cloned from a template source, so that their changes can be monitored.
 /// </summary>
+[StoredTypeName("OrchardCore.Templates.Models.TemplateOverridesDocument, OrchardCore.Templates")]
 public class TemplateOverridesDocument : Document
 {
     /// <summary>
@@ -16,6 +18,7 @@ public class TemplateOverridesDocument : Document
 /// <summary>
 /// Records the admin templates that were cloned from a template source.
 /// </summary>
+[StoredTypeName("OrchardCore.Templates.Models.AdminTemplateOverridesDocument, OrchardCore.Templates")]
 public sealed class AdminTemplateOverridesDocument : TemplateOverridesDocument
 {
 }
