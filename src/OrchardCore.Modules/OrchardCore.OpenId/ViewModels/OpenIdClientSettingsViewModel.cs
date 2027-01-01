@@ -50,5 +50,5 @@ public class OpenIdClientSettingsViewModel
     public bool UseCodeTokenFlow { get; set; }
     public bool UseIdTokenFlow { get; set; }
     public bool UseIdTokenTokenFlow { get; set; }
-    public string Parameters { get; set; }
+    public ParameterSetting[] Parameters { get; set; } = [];
 }

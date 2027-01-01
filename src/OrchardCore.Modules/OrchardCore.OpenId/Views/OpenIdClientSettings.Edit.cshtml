@@ -2,8 +2,6 @@
 @using OrchardCore.OpenId.ViewModels
 @model OpenIdClientSettingsViewModel
 
-<style asp-src="~/OrchardCore.OpenId/Styles/parametersEditor.min.css" debug-src="~/OrchardCore.OpenId/Styles/parametersEditor.css"></style>
-
 <div class="ocat-wrapper" asp-validation-class-for="DisplayName">
     <label asp-for="DisplayName" class="ocat-label ocat-label-required">@T["Display name"]</label>
     <div class="ocat-end">
@@ -80,4 +78,4 @@
     </div>
 </div>
 
-<script asp-src="~/OrchardCore.OpenId/Scripts/openid-client-settings/openid-client-settings.min.js" debug-src="~/OrchardCore.OpenId/Scripts/openid-client-settings/openid-client-settings.js" depends-on="vuejs, vue-draggable" at="Foot" type="module"></script>
+<script asp-src="~/OrchardCore.OpenId/Scripts/openid-client-settings/openid-client-settings.min.js" debug-src="~/OrchardCore.OpenId/Scripts/openid-client-settings/openid-client-settings.js" at="Foot" type="module"></script>

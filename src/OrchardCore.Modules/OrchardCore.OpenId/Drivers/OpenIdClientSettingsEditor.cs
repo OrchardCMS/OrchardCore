@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using System.Text.Json;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.Extensions.DependencyInjection;
@@ -103,7 +102,7 @@ internal static class OpenIdClientSettingsEditor
                 break;
         }
 
-        model.Parameters = JConvert.SerializeObject(settings.Parameters, JOptions.CamelCase);
+        model.Parameters = settings.Parameters ?? [];
     }
 
     public static async Task UpdateAsync(
@@ -112,8 +111,7 @@ internal static class OpenIdClientSettingsEditor
         ModelStateDictionary modelState,
         string prefix,
         IServiceProvider serviceProvider,
-        IDataProtectionProvider dataProtectionProvider,
-        IStringLocalizer S)
+        IDataProtectionProvider dataProtectionProvider)
     {
         model.Scopes ??= string.Empty;
 
@@ -162,16 +160,11 @@ internal static class OpenIdClientSettingsEditor
             useClientSecret = false;
         }
 
-        try
-        {
-            settings.Parameters = string.IsNullOrWhiteSpace(model.Parameters)
-                ? []
-                : JConvert.DeserializeObject<ParameterSetting[]>(model.Parameters);
-        }
-        catch (JsonException)
-        {
-            modelState.AddModelError(prefix, S["The parameters are written in an incorrect format."]);
-        }
+        // Rows left without a name, such as a row added and never filled, are ignored.
+        settings.Parameters = (model.Parameters ?? [])
+            .Where(parameter => !string.IsNullOrWhiteSpace(parameter?.Name))
+            .Select(parameter => new ParameterSetting { Name = parameter.Name.Trim(), Value = parameter.Value?.Trim() ?? string.Empty })
+            .ToArray();
 
         if (useClientSecret)
         {

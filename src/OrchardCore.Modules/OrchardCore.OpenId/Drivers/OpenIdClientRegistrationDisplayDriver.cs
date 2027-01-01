@@ -112,8 +112,7 @@ public sealed class OpenIdClientRegistrationDisplayDriver : DisplayDriver<OpenId
             context.Updater.ModelState,
             Prefix,
             _serviceProvider,
-            _dataProtectionProvider,
-            S);
+            _dataProtectionProvider);
 
         // The default client is validated as the client settings of the site were, without a required display name.
         OpenIdClientSettingsEditor.AddErrors(

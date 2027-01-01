@@ -1,6 +1,3 @@
-import { getDatasetJson } from "@orchardcore/bloom/helpers/dataset";
-import initOptionsTableEditor, { setTranslations } from "@orchardcore/bloom/components/options-table-editor";
-
 const setCollapse = (element: Element | null, action: "show" | "hide") => {
     if (element) {
         bootstrap.Collapse.getOrCreateInstance(element, { toggle: false })[action]();
@@ -62,32 +59,39 @@ document
         });
     });
 
-const parametersEditor = document.querySelector<HTMLElement>(".openid-parameters-editor");
+// The advanced parameters: rows named like "Prefix.Parameters[0].Name", added from a template whose index is
+// "__index__", and renumbered after a row is removed so the indexes stay contiguous for the model binder.
+const renumberParameters = (list: HTMLElement) => {
+    const prefix = list.dataset.prefix ?? "";
+    const pattern = /\[(\d+|__index__)\]/;
 
-if (parametersEditor) {
-    const rows = getDatasetJson<Record<string, string>[]>(parametersEditor, "parameters") ?? [];
-    const translations = getDatasetJson<Record<string, string>>(parametersEditor, "translations");
-
-    if (translations) {
-        setTranslations(translations);
-
-        initOptionsTableEditor({
-            element: parametersEditor,
-            rows,
-            columns: [
-                { key: "name", labelKey: "ParameterNameColumn", placeholderKey: "EnterAParameter" },
-                { key: "value", labelKey: "ValueColumn", placeholderKey: "EnterAValue" },
-            ],
-            filterEmptyKey: "name",
-            addKey: "AddAParameter",
-            editDataKey: "EditData",
-            okKey: "Ok",
-            cancelKey: "Cancel",
-            removeRowKey: "RemoveParameterFromList",
-            jsonTextareaLabelKey: "Parameters",
-            jsonTextareaHintKey: "ParametersJsonHint",
-            hiddenInputId: parametersEditor.dataset.parametersInputId ?? "",
-            hiddenInputName: parametersEditor.dataset.parametersInputName ?? "",
+    list.querySelectorAll<HTMLElement>(".openid-parameters-rows > .openid-parameter").forEach((row, index) => {
+        row.querySelectorAll<HTMLInputElement>("input[name]").forEach((input) => {
+            input.name = prefix + input.name.substring(prefix.length).replace(pattern, "[" + index + "]");
         });
-    }
-}
+    });
+};
+
+document.querySelectorAll<HTMLElement>(".openid-parameters").forEach((list) => {
+    const template = list.querySelector<HTMLTemplateElement>(".openid-parameters-template");
+    const rows = list.querySelector<HTMLElement>(".openid-parameters-rows");
+
+    list.querySelector(".openid-parameters-add")?.addEventListener("click", () => {
+        if (!template || !rows) {
+            return;
+        }
+
+        rows.appendChild(template.content.cloneNode(true));
+        renumberParameters(list);
+        rows.querySelector<HTMLInputElement>(".openid-parameter:last-child input")?.focus();
+    });
+
+    list.addEventListener("click", (event) => {
+        const remove = (event.target as Element).closest(".openid-parameter-remove");
+
+        if (remove) {
+            remove.closest(".openid-parameter")?.remove();
+            renumberParameters(list);
+        }
+    });
+});

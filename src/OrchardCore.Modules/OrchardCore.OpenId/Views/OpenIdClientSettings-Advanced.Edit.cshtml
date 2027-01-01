@@ -3,11 +3,6 @@
 @using OrchardCore.OpenId.ViewModels
 @model OpenIdClientSettingsViewModel
 
-@{
-    var parametersTranslations = Orchard.GetJSLocalizations("openid-parameters-editor");
-    var parametersTranslationsJson = Json.Serialize(parametersTranslations).ToString();
-}
-
 <div class="ocat-wrapper" asp-validation-class-for="ResponseMode">
     <label asp-for="ResponseMode" class="ocat-label">@T["Response mode"]</label>
     <div class="ocat-end">
@@ -33,73 +28,19 @@
     </div>
 </div>
 
-<script type="text/x-template" id="parameters-table">
-    <table class="table table-bordered table-sm options-table">
-        <thead class="thead-light">
-            <tr>
-                <th scope="col">@T["Parameter name"]</th>
-                <th scope="col" colspan="3">@T["Value"]</th>
-            </tr>
-        </thead>
-        <draggable v-model="data.parameters" :tag="'tbody'">
-            <tr v-for="(parameter, index) in data.parameters" :key="index">
-                <td>
-                    <input type="text" :id="'parameter-name-' + index" class="form-control" v-model="parameter.name" placeholder="Enter a parameter" />
-                </td>
-                <td>
-                    <input type="text" :id="'parameter-value-' + index" class="form-control courrier" v-model="parameter.value" placeholder="Enter a value" />
-                </td>
-                <td class="text-center">
-                    <a v-on:click="remove(index)" href="javascript:void(0)" title="@T["Remove parameter from list"]" class="btn">
-                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-                    </a>
-                </td>
-                <td class="text-center"><div class="btn cursor-move"><i class="fa-solid fa-up-down-left-right" aria-hidden="true"></i></div></td>
-            </tr>
-        </draggable>
-        <tfoot>
-            <tr>
-                <td class="col-sm-12 text-center" colspan="5">
-                    <a v-on:click="add()" class="btn btn-light w-100 btn-sm"><i class="fa-solid fa-plus small" aria-hidden="true"></i> @T["Add a parameter"]</a>
-                    <input class="form-control" id="@Html.IdFor(m => m.Parameters)" name="@Html.NameFor(m => m.Parameters)" type="hidden" v-bind:value="getParametersFormattedList()" />
-                </td>
-            </tr>
-        </tfoot>
-    </table>
-</script>
-
-<script type="text/x-template" id="parameters-modal">
-    <div class="modal fade openid-parameters-editor-modal-body text-start" role="dialog" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">@T["Edit data"]</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="ocat-wrapper">
-                        <label for="parameters-textarea" class="ocat-label">@T["Parameters"]</label>
-                        <div class="ocat-end">
-                            <textarea id="parameters-textarea" name="parameters-textarea" rows="8" class="form-control" v-bind:value="JSON.stringify(data.parameters)" v-on:input="data.parameters = JSON.parse($event.target.value)"></textarea>
-                            <span class="hint">@T["A JSON representation of the allowed values, e.g. {0}", "[ { name: 'First parameter', value: 'parameter1' }, { name: 'Second parameter', value: 'parameter2' } ]"]</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localize(CommonLocalizationSources.Cancel)</button>
-                    <button type="button" class="btn btn-primary btn-submit" v-on:click="closeModal()">@T["OK"]</button>
-                </div>
-            </div>
+<div class="ocat-wrapper">
+    <span id="@Html.IdFor(m => m.Parameters)_Label" class="ocat-label">@T["Advanced parameters"]</span>
+    <div class="ocat-end openid-parameters" role="group" aria-labelledby="@Html.IdFor(m => m.Parameters)_Label" data-prefix="@Html.NameFor(m => m.Parameters)">
+        <template class="openid-parameters-template">
+            <partial name="OpenIdClientParameterRow" model="@((new ParameterSetting(), "__index__"))" />
+        </template>
+        <div class="openid-parameters-rows">
+            @for (var index = 0; index < Model.Parameters.Length; index++)
+            {
+                <partial name="OpenIdClientParameterRow" model="@((Model.Parameters[index], index.ToString(System.Globalization.CultureInfo.InvariantCulture)))" />
+            }
         </div>
-    </div>
-</script>
-
-<div class="field-editor field-editor-parameters openid-parameters-editor" data-parameters="@Model.Parameters" data-parameters-input-id="@Html.IdFor(m => m.Parameters)" data-parameters-input-name="@Html.NameFor(m => m.Parameters)" data-translations="@parametersTranslationsJson">
-    <div class="ocat-wrapper">
-        <span id="@Html.IdFor(m => m.Parameters)_Label" class="ocat-label">@T["Advanced parameters"]</span>
-        <div class="ocat-end" role="group" aria-labelledby="@Html.IdFor(m => m.Parameters)_Label">
-            <div class="options-table-editor-mount"></div>
-            <div class="hint">@T["Advanced parameters that can be sent with the authorization request."]</div>
-        </div>
+        <button type="button" class="btn btn-sm btn-secondary openid-parameters-add">@T["Add a parameter"]</button>
+        <div class="hint">@T["Extra parameters sent to the identity provider with each sign-in request, for example '{0}'.", "ui_locales"]</div>
     </div>
 </div>

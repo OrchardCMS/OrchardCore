@@ -1,11 +1,5 @@
 [ 
   {
-    "action": "sass",
-    "name": "parametersEditor",
-    "source": "Assets/scss/parametersEditor/parametersEditor.scss",
-    "tags": ["admin", "dashboard", "css"]
-  },
-  {
     "action": "parcel",
     "name": "openid-settings",
     "source": [
