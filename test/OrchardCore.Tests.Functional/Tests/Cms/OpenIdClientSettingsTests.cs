@@ -20,8 +20,8 @@ public sealed class OpenIdClientSettingsTests : CmsTestBase<BlogFixture>, IClass
 {
     public OpenIdClientSettingsTests(BlogFixture fixture) : base(fixture) { }
 
-    // The default client is edited on the Authentication clients screen, under its name.
-    private const string SettingsUrl = "/Admin/OpenId/ClientRegistrations/Edit/OpenIdConnect";
+    // The editor of a new client, the same as the editor of an existing one.
+    private const string SettingsUrl = "/Admin/OpenId/ClientRegistrations/Create";
 
     private static async Task EnsureFeatureEnabledAsync(IPage page)
     {
@@ -29,25 +29,10 @@ public sealed class OpenIdClientSettingsTests : CmsTestBase<BlogFixture>, IClass
         if (!await page.FeatureToggle("OrchardCore.OpenId.Client").IsCheckedAsync())
         {
             await page.EnableFeatureAsync(string.Empty, "OrchardCore.OpenId.Client");
-
-            // Enabling the feature with no configuration yet triggers a background
-            // "OpenID client settings are invalid" warning as soon as any request resolves
-            // OpenIdClientConfiguration - fill in the minimum required fields once so the
-            // shared BlogFixture's AssertNoLoggedIssues() (checked once per fixture, not
-            // per test) doesn't fail on unrelated log noise for every test in this class.
-            // This also means every test below loads the page with Code flow ALREADY
-            // checked server-side, so each test must establish its own known baseline
-            // rather than assume "nothing checked yet".
-            await page.GotoAndAssertOkAsync(SettingsUrl);
-            await page.Locator("input#Authority, input[name$='Authority']").First.FillAsync("https://example.test/");
-            await page.Locator(".openid-use-code-flow").ClickAsync();
-            await page.Locator(".btn.save").ClickAsync();
-            await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         }
     }
 
-    // Every flow checkbox on this page starts server-checked from EnsureFeatureEnabledAsync
-    // (Code flow, to satisfy the settings validator) - Playwright's CheckAsync() is a no-op
+    // A new client starts with the Code flow checked server-side - Playwright's CheckAsync() is a no-op
     // (fires no "change" event) on an already-checked box, so every test must first uncheck
     // ALL flow checkboxes to establish a real "nothing selected" baseline that a subsequent
     // click will genuinely trigger the change listener for. ClickAsync() (not CheckAsync/

@@ -10,13 +10,11 @@ using OrchardCore.OpenId.ViewModels;
 namespace OrchardCore.OpenId.Drivers;
 
 /// <summary>
-/// Builds the row of the <c>OpenIdClientRegistrations</c> admin list and the editor of an OpenID Connect client. The
-/// default client, kept in the site settings, has no name field and the default callback paths.
+/// Builds the row of the <c>OpenIdClientRegistrations</c> admin list and the editor of an OpenID Connect client.
 /// </summary>
 public sealed class OpenIdClientRegistrationDisplayDriver : DisplayDriver<OpenIdClientRegistration>
 {
     private readonly IOpenIdClientRegistrationService _registrationService;
-    private readonly IOpenIdClientService _clientService;
     private readonly IDataProtectionProvider _dataProtectionProvider;
     private readonly IServiceProvider _serviceProvider;
 
@@ -24,13 +22,11 @@ public sealed class OpenIdClientRegistrationDisplayDriver : DisplayDriver<OpenId
 
     public OpenIdClientRegistrationDisplayDriver(
         IOpenIdClientRegistrationService registrationService,
-        IOpenIdClientService clientService,
         IDataProtectionProvider dataProtectionProvider,
         IServiceProvider serviceProvider,
         IStringLocalizer<OpenIdClientRegistrationDisplayDriver> stringLocalizer)
     {
         _registrationService = registrationService;
-        _clientService = clientService;
         _dataProtectionProvider = dataProtectionProvider;
         _serviceProvider = serviceProvider;
         S = stringLocalizer;
@@ -56,18 +52,6 @@ public sealed class OpenIdClientRegistrationDisplayDriver : DisplayDriver<OpenId
 
     public override IDisplayResult Edit(OpenIdClientRegistration registration, BuildEditorContext context)
     {
-        // The default client keeps the callback paths of the Microsoft OpenID Connect handler, and its name can't change.
-        if (!context.IsNew && registration.IsDefault)
-        {
-            return Combine(OpenIdClientSettingsEditor.BuildEditorShapes(
-                this,
-                registration,
-                _serviceProvider,
-                "2",
-                $"/{OpenIdConstants.Client.DefaultCallbackPath}",
-                $"/{OpenIdConstants.Client.DefaultSignedOutCallbackPath}"));
-        }
-
         var name = Initialize<OpenIdClientRegistrationNameViewModel>("OpenIdClientRegistrationName_Edit", model =>
         {
             model.Name = registration.Name;
@@ -75,15 +59,13 @@ public sealed class OpenIdClientRegistrationDisplayDriver : DisplayDriver<OpenId
         }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
 
         // The callback paths of a registration default to paths suffixed with its name.
-        var suffix = context.IsNew ? "{name}" : registration.Name;
-
         return Combine(OpenIdClientSettingsEditor.BuildEditorShapes(
             this,
             registration,
             _serviceProvider,
             "2",
-            $"/{OpenIdConstants.Client.DefaultCallbackPath}-{suffix}",
-            $"/{OpenIdConstants.Client.DefaultSignedOutCallbackPath}-{suffix}").Prepend(name));
+            context.IsNew ? $"/{OpenIdConstants.Client.DefaultCallbackPath}-{{name}}" : $"/{OpenIdClientRegistration.GetDefaultCallbackPath(registration.Name)}",
+            context.IsNew ? $"/{OpenIdConstants.Client.DefaultSignedOutCallbackPath}-{{name}}" : $"/{OpenIdClientRegistration.GetDefaultSignedOutCallbackPath(registration.Name)}").Prepend(name));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(OpenIdClientRegistration registration, UpdateEditorContext context)
@@ -114,11 +96,8 @@ public sealed class OpenIdClientRegistrationDisplayDriver : DisplayDriver<OpenId
             _serviceProvider,
             _dataProtectionProvider);
 
-        // The default client is validated as the client settings of the site were, without a required display name.
         OpenIdClientSettingsEditor.AddErrors(
-            !context.IsNew && registration.IsDefault
-                ? await _clientService.ValidateSettingsAsync(registration)
-                : await _registrationService.ValidateRegistrationAsync(registration, originalName),
+            await _registrationService.ValidateRegistrationAsync(registration, originalName),
             context.Updater.ModelState,
             Prefix);
 

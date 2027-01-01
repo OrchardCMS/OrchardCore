@@ -22,7 +22,6 @@ public sealed class ClientRegistrationController : Controller
 {
     private readonly IAuthorizationService _authorizationService;
     private readonly IOpenIdClientRegistrationService _registrationService;
-    private readonly IOpenIdClientService _clientService;
     private readonly IDisplayManager<OpenIdClientRegistration> _displayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly IShellReleaseManager _shellReleaseManager;
@@ -35,7 +34,6 @@ public sealed class ClientRegistrationController : Controller
     public ClientRegistrationController(
         IAuthorizationService authorizationService,
         IOpenIdClientRegistrationService registrationService,
-        IOpenIdClientService clientService,
         IDisplayManager<OpenIdClientRegistration> displayManager,
         IUpdateModelAccessor updateModelAccessor,
         IShellReleaseManager shellReleaseManager,
@@ -46,7 +44,6 @@ public sealed class ClientRegistrationController : Controller
     {
         _authorizationService = authorizationService;
         _registrationService = registrationService;
-        _clientService = clientService;
         _displayManager = displayManager;
         _updateModelAccessor = updateModelAccessor;
         _shellReleaseManager = shellReleaseManager;
@@ -66,13 +63,8 @@ public sealed class ClientRegistrationController : Controller
 
         var pager = new Pager(pagerParameters, _pagerOptions);
 
-        // The default client, kept in the site settings, always comes first.
-        IEnumerable<OpenIdClientRegistration> registrations =
-        [
-            OpenIdClientRegistration.FromSettings(await _clientService.GetSettingsAsync()),
-            .. (await _registrationService.GetRegistrationsAsync())
-                .OrderBy(registration => registration.DisplayName ?? registration.Name, StringComparer.OrdinalIgnoreCase),
-        ];
+        IEnumerable<OpenIdClientRegistration> registrations = (await _registrationService.GetRegistrationsAsync())
+            .OrderBy(registration => registration.DisplayName ?? registration.Name, StringComparer.OrdinalIgnoreCase);
 
         if (!string.IsNullOrWhiteSpace(searchText))
         {
@@ -161,7 +153,7 @@ public sealed class ClientRegistrationController : Controller
             return Forbid();
         }
 
-        if (await GetRegistrationAsync(name, load: false) is not { } registration)
+        if (string.IsNullOrEmpty(name) || await _registrationService.GetRegistrationAsync(name) is not { } registration)
         {
             return NotFound();
         }
@@ -183,7 +175,7 @@ public sealed class ClientRegistrationController : Controller
             return Forbid();
         }
 
-        if (await GetRegistrationAsync(name, load: true) is not { } registration)
+        if (string.IsNullOrEmpty(name) || await _registrationService.LoadRegistrationAsync(name) is not { } registration)
         {
             return NotFound();
         }
@@ -200,14 +192,7 @@ public sealed class ClientRegistrationController : Controller
             });
         }
 
-        if (registration.IsDefault)
-        {
-            await _clientService.UpdateSettingsAsync(registration.ToSettings());
-        }
-        else
-        {
-            await _registrationService.UpdateRegistrationAsync(registration);
-        }
+        await _registrationService.UpdateRegistrationAsync(registration);
 
         _shellReleaseManager.RequestRelease();
 
@@ -224,10 +209,7 @@ public sealed class ClientRegistrationController : Controller
             return Forbid();
         }
 
-        // The default client is kept in the site settings and can't be deleted.
-        if (string.IsNullOrEmpty(name) ||
-            string.Equals(name, OpenIdConstants.Client.DefaultProviderName, StringComparison.OrdinalIgnoreCase) ||
-            !await _registrationService.DeleteRegistrationAsync(name))
+        if (string.IsNullOrEmpty(name) || !await _registrationService.DeleteRegistrationAsync(name))
         {
             return NotFound();
         }
@@ -239,27 +221,7 @@ public sealed class ClientRegistrationController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // The default client is read from the site settings, the other ones from their store.
-    private async Task<OpenIdClientRegistration> GetRegistrationAsync(string name, bool load)
-    {
-        if (string.IsNullOrEmpty(name))
-        {
-            return null;
-        }
-
-        if (string.Equals(name, OpenIdConstants.Client.DefaultProviderName, StringComparison.OrdinalIgnoreCase))
-        {
-            return OpenIdClientRegistration.FromSettings(load
-                ? await _clientService.LoadSettingsAsync()
-                : await _clientService.GetSettingsAsync());
-        }
-
-        return load
-            ? await _registrationService.LoadRegistrationAsync(name)
-            : await _registrationService.GetRegistrationAsync(name);
-    }
-
-    // The defaults match the ones of the default client.
+    // The code flow with the responses posted back, the most common setup.
     private static OpenIdClientRegistration CreateRegistration()
         => new()
         {

@@ -3,12 +3,6 @@
 
 @model ShapeViewModel<OpenIdClientRegistration>
 
-@if (Model.Value.IsDefault)
-{
-    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@T["The default client, whose callback paths are '{0}' and '{1}'.", "/signin-oidc", "/signout-callback-oidc"]">
-        <i class="fa-solid fa-star text-secondary" aria-hidden="true"></i> @T["Default"]
-    </span>
-}
 <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@T["Name"]">
     <i class="fa-solid fa-key text-secondary" aria-hidden="true"></i> @Model.Value.Name
 </span>

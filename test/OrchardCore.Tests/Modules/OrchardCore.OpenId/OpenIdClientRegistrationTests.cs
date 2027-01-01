@@ -12,10 +12,12 @@ using OpenIddict.Client.AspNetCore;
 using OpenIddict.Client.WebIntegration;
 using OrchardCore.Deployment;
 using OrchardCore.Documents;
+using OrchardCore.Entities;
 using OrchardCore.Environment.Shell;
 using OrchardCore.OpenId;
 using OrchardCore.OpenId.Configuration;
 using OrchardCore.OpenId.Deployment;
+using OrchardCore.OpenId.Migrations;
 using OrchardCore.OpenId.Recipes;
 using OrchardCore.OpenId.Services;
 using OrchardCore.OpenId.Settings;
@@ -193,7 +195,7 @@ public class OpenIdClientRegistrationTests
     [InlineData("Partner_2-b", true)]
     [InlineData("2Partner", false)]
     [InlineData("Part ner", false)]
-    [InlineData("OpenIdConnect", false)]
+    [InlineData("OpenIdConnect", true)]
     [InlineData("Existing", false)]
     [InlineData("Google", false)]
     public async Task ValidateRegistrationAsync_Name_ValidatesTheNameIsAUniqueScheme(string name, bool valid)
@@ -235,7 +237,6 @@ public class OpenIdClientRegistrationTests
 
         var step = new OpenIdClientRegistrationsStep(
             registrationService.Object,
-            Mock.Of<IOpenIdClientService>(),
             dataProtectionProvider,
             shellReleaseManager.Object,
             CreateLocalizer<OpenIdClientRegistrationsStep>());
@@ -289,46 +290,38 @@ public class OpenIdClientRegistrationTests
     }
 
     [Fact]
-    public async Task OpenIdClientRegistrationsStep_DefaultClient_UpdatesTheSiteSettingsAndKeepsTheSecret()
+    public async Task OpenIdClientSettingsStep_Settings_SetsTheOpenIdConnectClientAndKeepsItsSecret()
     {
         var dataProtectionProvider = new EphemeralDataProtectionProvider();
         var protector = dataProtectionProvider.CreateProtector(nameof(OpenIdClientConfiguration));
-        OpenIdClientSettings saved = null;
-
-        var clientService = new Mock<IOpenIdClientService>();
-        clientService.Setup(service => service.LoadSettingsAsync())
-            .ReturnsAsync(new OpenIdClientSettings { ClientSecret = protector.Protect("site-secret"), DisplayName = "Old" });
-        clientService.Setup(service => service.ValidateSettingsAsync(It.IsAny<OpenIdClientSettings>()))
-            .ReturnsAsync(ImmutableArray<ValidationResult>.Empty);
-        clientService.Setup(service => service.UpdateSettingsAsync(It.IsAny<OpenIdClientSettings>()))
-            .Callback<OpenIdClientSettings>(settings => saved = settings)
-            .Returns(Task.CompletedTask);
+        OpenIdClientRegistration saved = null;
 
         var registrationService = new Mock<IOpenIdClientRegistrationService>();
+        registrationService.Setup(service => service.GetRegistrationAsync(OpenIdConstants.Client.DefaultProviderName))
+            .ReturnsAsync(new OpenIdClientRegistration { Name = OpenIdConstants.Client.DefaultProviderName, ClientSecret = protector.Protect("site-secret") });
+        registrationService.Setup(service => service.ValidateRegistrationAsync(It.IsAny<OpenIdClientRegistration>(), It.IsAny<string>()))
+            .ReturnsAsync(ImmutableArray<ValidationResult>.Empty);
+        registrationService.Setup(service => service.UpdateRegistrationAsync(It.IsAny<OpenIdClientRegistration>()))
+            .Callback<OpenIdClientRegistration>(registration => saved = registration)
+            .Returns(Task.CompletedTask);
 
-        var step = new OpenIdClientRegistrationsStep(
+        var step = new OpenIdClientSettingsStep(
             registrationService.Object,
-            clientService.Object,
             dataProtectionProvider,
             Mock.Of<IShellReleaseManager>(),
-            CreateLocalizer<OpenIdClientRegistrationsStep>());
+            CreateLocalizer<OpenIdClientSettingsStep>());
 
         var context = new RecipeExecutionContext
         {
-            Name = OpenIdClientRegistrationsStep.RecipeStepName,
+            Name = "OpenIdClientSettings",
             Step = JsonNode.Parse(
                 """
                 {
-                    "name": "OpenIdClientRegistrations",
-                    "Registrations": [
-                        {
-                            "Name": "OpenIdConnect",
-                            "Authority": "https://site.example.com/",
-                            "ClientId": "site-client",
-                            "ResponseType": "code",
-                            "ResponseMode": "query"
-                        }
-                    ]
+                    "name": "OpenIdClientSettings",
+                    "Authority": "https://site.example.com/",
+                    "ClientId": "site-client",
+                    "ResponseType": "code",
+                    "ResponseMode": "query"
                 }
                 """).AsObject(),
         };
@@ -337,69 +330,97 @@ public class OpenIdClientRegistrationTests
 
         Assert.Empty(context.Errors);
         Assert.NotNull(saved);
-        Assert.IsNotType<OpenIdClientRegistration>(saved);
+        Assert.Equal(OpenIdConstants.Client.DefaultProviderName, saved.Name);
+        Assert.Equal(OpenIdConstants.Client.DefaultProviderName, saved.DisplayName);
         Assert.Equal(new Uri("https://site.example.com/"), saved.Authority);
-        Assert.Equal("site-client", saved.ClientId);
         Assert.Equal("site-secret", protector.Unprotect(saved.ClientSecret));
-        registrationService.Verify(service => service.UpdateRegistrationAsync(It.IsAny<OpenIdClientRegistration>()), Times.Never());
     }
 
     [Fact]
-    public async Task OpenIdClientRegistrationsDeploymentSource_Clients_ExportsTheDefaultClientFirstWithoutSecrets()
+    public async Task ClientSettingsMigration_SiteSettings_MovesThemToTheOpenIdConnectClient()
     {
-        var clientService = new Mock<IOpenIdClientService>();
-        clientService.Setup(service => service.GetSettingsAsync())
-            .ReturnsAsync(new OpenIdClientSettings
-            {
-                DisplayName = "Site IdP",
-                Authority = new Uri("https://site.example.com/"),
-                ClientId = "site-client",
-                ClientSecret = "protected",
-                PushedAuthorizationBehavior = OpenIdPushedAuthorizationBehavior.Require,
-            });
-
-        var registrationService = new Mock<IOpenIdClientRegistrationService>();
-        registrationService.Setup(service => service.GetRegistrationsAsync())
-            .ReturnsAsync([CreateValidSettings("Partner")]);
-
-        var result = new DeploymentPlanResult(new MemoryFileBuilder(), new RecipeDescriptor());
-
-        await new OpenIdClientRegistrationsDeploymentSource(registrationService.Object, clientService.Object)
-            .ProcessDeploymentStepAsync(new OpenIdClientRegistrationsDeploymentStep(), result);
-
-        var registrations = Assert.Single(result.Steps)["Registrations"].AsArray();
-        Assert.Equal(2, registrations.Count);
-        Assert.Equal(OpenIdConstants.Client.DefaultProviderName, registrations[0]["Name"].GetValue<string>());
-        Assert.Equal("site-client", registrations[0]["ClientId"].GetValue<string>());
-        Assert.Null(registrations[0]["ClientSecret"]?.GetValue<string>());
-        Assert.Equal(nameof(OpenIdPushedAuthorizationBehavior.Require), registrations[0]["PushedAuthorizationBehavior"].GetValue<string>());
-        Assert.Equal("Partner", registrations[1]["Name"].GetValue<string>());
-    }
-
-    [Fact]
-    public void FromSettings_ToSettings_KeepsEverySettingAndDropsTheName()
-    {
-        var settings = new OpenIdClientSettings
+        var site = new SiteSettings();
+        site.Put(new OpenIdClientSettings
         {
             DisplayName = "Site IdP",
             Authority = new Uri("https://site.example.com/"),
             ClientId = "site-client",
             ClientSecret = "protected",
-            ClientSecretSecretName = "Secret",
             Scopes = ["email"],
-            StoreExternalTokens = true,
             Parameters = [new ParameterSetting { Name = "ui_locales", Value = "en-US" }],
-        };
+        });
 
-        var registration = OpenIdClientRegistration.FromSettings(settings);
+        var siteService = new Mock<ISiteService>();
+        siteService.Setup(service => service.LoadSiteSettingsAsync()).ReturnsAsync(site);
 
-        Assert.True(registration.IsDefault);
-        Assert.Equal(OpenIdConstants.Client.DefaultProviderName, registration.Name);
+        OpenIdClientRegistration saved = null;
+        var registrationService = new Mock<IOpenIdClientRegistrationService>();
+        registrationService.Setup(service => service.UpdateRegistrationAsync(It.IsAny<OpenIdClientRegistration>()))
+            .Callback<OpenIdClientRegistration>(registration => saved = registration)
+            .Returns(Task.CompletedTask);
 
-        var copy = registration.ToSettings();
+        await new ClientSettingsMigration(siteService.Object, registrationService.Object).CreateAsync();
 
-        Assert.IsNotType<OpenIdClientRegistration>(copy);
-        Assert.Equal(JObject.FromObject(settings).ToJsonString(), JObject.FromObject(copy).ToJsonString());
+        Assert.NotNull(saved);
+        Assert.Equal(OpenIdConstants.Client.DefaultProviderName, saved.Name);
+        Assert.Equal("Site IdP", saved.DisplayName);
+        Assert.Equal("site-client", saved.ClientId);
+        Assert.Equal("protected", saved.ClientSecret);
+        Assert.Equal(["email"], saved.Scopes);
+        Assert.Equal("en-US", Assert.Single(saved.Parameters).Value);
+        Assert.False(site.Properties.ContainsKey(nameof(OpenIdClientSettings)));
+        siteService.Verify(service => service.UpdateSiteSettingsAsync(site), Times.Once());
+    }
+
+    [Fact]
+    public async Task ClientSettingsMigration_ExistingClient_KeepsIt()
+    {
+        var site = new SiteSettings();
+        site.Put(new OpenIdClientSettings { Authority = new Uri("https://site.example.com/"), ClientId = "site-client" });
+
+        var siteService = new Mock<ISiteService>();
+        siteService.Setup(service => service.LoadSiteSettingsAsync()).ReturnsAsync(site);
+
+        var registrationService = new Mock<IOpenIdClientRegistrationService>();
+        registrationService.Setup(service => service.LoadRegistrationAsync(OpenIdConstants.Client.DefaultProviderName))
+            .ReturnsAsync(new OpenIdClientRegistration { Name = OpenIdConstants.Client.DefaultProviderName });
+
+        await new ClientSettingsMigration(siteService.Object, registrationService.Object).CreateAsync();
+
+        registrationService.Verify(service => service.UpdateRegistrationAsync(It.IsAny<OpenIdClientRegistration>()), Times.Never());
+        Assert.False(site.Properties.ContainsKey(nameof(OpenIdClientSettings)));
+    }
+
+    [Theory]
+    [InlineData("OpenIdConnect", "signin-oidc", "signout-callback-oidc")]
+    [InlineData("openidconnect", "signin-oidc", "signout-callback-oidc")]
+    [InlineData("Partner", "signin-oidc-partner", "signout-callback-oidc-partner")]
+    public void GetDefaultCallbackPath_Name_KeepsTheFormerPathsForTheOpenIdConnectClient(string name, string callbackPath, string signedOutCallbackPath)
+    {
+        Assert.Equal(callbackPath, OpenIdClientRegistration.GetDefaultCallbackPath(name));
+        Assert.Equal(signedOutCallbackPath, OpenIdClientRegistration.GetDefaultSignedOutCallbackPath(name));
+    }
+
+    [Fact]
+    public async Task OpenIdClientRegistrationsDeploymentSource_Clients_ExportsThemWithoutSecrets()
+    {
+        var registration = CreateValidSettings("Partner");
+        registration.ClientSecret = "protected";
+        registration.PushedAuthorizationBehavior = OpenIdPushedAuthorizationBehavior.Require;
+
+        var registrationService = new Mock<IOpenIdClientRegistrationService>();
+        registrationService.Setup(service => service.GetRegistrationsAsync())
+            .ReturnsAsync([registration]);
+
+        var result = new DeploymentPlanResult(new MemoryFileBuilder(), new RecipeDescriptor());
+
+        await new OpenIdClientRegistrationsDeploymentSource(registrationService.Object)
+            .ProcessDeploymentStepAsync(new OpenIdClientRegistrationsDeploymentStep(), result);
+
+        var exported = Assert.Single(Assert.Single(result.Steps)["Registrations"].AsArray());
+        Assert.Equal("Partner", exported["Name"].GetValue<string>());
+        Assert.Null(exported["ClientSecret"]?.GetValue<string>());
+        Assert.Equal(nameof(OpenIdPushedAuthorizationBehavior.Require), exported["PushedAuthorizationBehavior"].GetValue<string>());
     }
 
     private static ServiceProvider BuildClientServices(params OpenIddictClientRegistration[] registrations)

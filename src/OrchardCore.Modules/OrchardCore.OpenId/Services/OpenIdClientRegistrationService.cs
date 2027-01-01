@@ -101,9 +101,8 @@ public sealed partial class OpenIdClientRegistrationService : IOpenIdClientRegis
         else if (!string.Equals(registration.Name, originalName, StringComparison.OrdinalIgnoreCase))
         {
             // The name is the authentication scheme of the registration, so it can't be the scheme of another
-            // registration, of the registration of the site settings or of another authentication handler.
-            if (string.Equals(registration.Name, OpenIdConstants.Client.DefaultProviderName, StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(registration.Name, OpenIddictClientAspNetCoreDefaults.AuthenticationScheme, StringComparison.OrdinalIgnoreCase) ||
+            // registration or of another authentication handler.
+            if (string.Equals(registration.Name, OpenIddictClientAspNetCoreDefaults.AuthenticationScheme, StringComparison.OrdinalIgnoreCase) ||
                 await GetRegistrationAsync(registration.Name) is not null ||
                 (await GetSchemesAsync()).Any(scheme => string.Equals(scheme.Name, registration.Name, StringComparison.OrdinalIgnoreCase)))
             {

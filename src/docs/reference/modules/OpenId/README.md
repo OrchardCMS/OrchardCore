@@ -318,8 +318,7 @@ If an "email" claim is received, and a local user is found, then the external lo
 
 A tenant can connect to several identity providers:
 
-- The default client, kept in the client settings of the site and listed first under **Access control → OpenID Connect → Authentication clients**. Its authentication scheme, also the login provider of the linked user accounts, is `OpenIdConnect`.
-- The other clients managed under **Access control → OpenID Connect → Authentication clients**, see [Client Registrations](#client-registrations).
+- The clients managed under **Access control → OpenID Connect → Authentication clients**, see [Client Registrations](#client-registrations).
 - The registrations added by other features through an `IOpenIdClientRegistrationProvider`, e.g. with the OpenIddict web providers, see [Adding Client Registrations from Code](#adding-client-registrations-from-code).
 
 Each identity provider is listed on the login page with its display name.
@@ -369,15 +368,17 @@ A sample of OpenID Connect Client Settings recipe step:
 }
 ```
 
-The `ClientSecret` is given in plain text and stored encrypted. When it's omitted, the current client secret is kept. Instead of a `ClientSecret`, `ClientSecretSecretName` can reference a secret of the Secrets module, and `SigningKeySecretName` the secret holding the key that signs the client assertions.
+The step sets the client named `OpenIdConnect`, see [Client Registrations](#client-registrations). The `ClientSecret` is given in plain text and stored encrypted. When it's omitted, the current client secret is kept. Instead of a `ClientSecret`, `ClientSecretSecretName` can reference a secret of the Secrets module, and `SigningKeySecretName` the secret holding the key that signs the client assertions.
 
 ### Client Registrations
 
-The **Access control → OpenID Connect → Authentication clients** page lists the identity providers of the tenant, with the permission `ManageClientSettings`. The default client comes first: it's kept in the `OpenIdClientSettings` of the site, under the name `OpenIdConnect`, and can't be deleted. Every other client, or registration, has the same settings and a unique **Name**, made of letters, digits, dashes and underscores. The name is the authentication scheme of the registration and the login provider of the user accounts linked to it, so it can't be changed once the registration is created.
+The **Access control → OpenID Connect → Authentication clients** page lists the identity providers of the tenant, with the permission `ManageClientSettings`. Each client, or registration, has a unique **Name**, made of letters, digits, dashes and underscores. The name is the authentication scheme of the registration and the login provider of the user accounts linked to it, so it can't be changed once the registration is created.
 
-The callback paths of a registration default to `/signin-oidc-{name}` and `/signout-callback-oidc-{name}`, with its name in lowercase, e.g. `/signin-oidc-partner` for a registration named `Partner`.
+The callback paths of a registration default to `/signin-oidc-{name}` and `/signout-callback-oidc-{name}`, with its name in lowercase, e.g. `/signin-oidc-partner` for a registration named `Partner`. The client named `OpenIdConnect` defaults to `/signin-oidc` and `/signout-callback-oidc` instead.
 
-The clients are imported with the `OpenIdClientRegistrations` recipe step, which adds or updates each client by its name, with the same properties as the `OpenIdClientSettings` step. The client named `OpenIdConnect` updates the default client in the site settings, like the `OpenIdClientSettings` step:
+The `OpenIdClientSettings` of the site, used by the client feature before it supported several clients, are moved once to a client named `OpenIdConnect` when the feature is updated, with its client secret. The authentication scheme, the login provider of the linked users and the callback paths stay the same, so nothing changes for the identity provider or for the users. The migrated client can be edited and deleted like any other.
+
+The clients are imported with the `OpenIdClientRegistrations` recipe step, which adds or updates each client by its name, with the same properties as the `OpenIdClientSettings` step:
 
 ```json
 {
@@ -402,7 +403,7 @@ The clients are imported with the `OpenIdClientRegistrations` recipe step, which
 }
 ```
 
-The **OpenID Connect authentication clients** deployment step exports the clients, starting with the default client once it's configured. The client secrets are encrypted with the keys of the tenant, so they are never exported: an imported client keeps the client secret it already has, and secrets stored in the Secrets module are referenced by their names.
+The **OpenID Connect authentication clients** deployment step exports the clients. The client secrets are encrypted with the keys of the tenant, so they are never exported: an imported client keeps the client secret it already has, and secrets stored in the Secrets module are referenced by their names.
 
 ### Adding Client Registrations from Code
 
@@ -532,22 +533,22 @@ All OpenID Connect settings can be configured using the generic `Settings` recip
 
 ### Client Settings
 
+The `OpenIdClientSettings` step sets the client named `OpenIdConnect`. To set other clients, use the `OpenIdClientRegistrations` step, see [Client Registrations](#client-registrations).
+
 ```json
 {
   "steps": [
     {
-      "name": "settings",
-      "OpenIdClientSettings": {
-        "DisplayName": "External Identity Provider",
-        "Authority": "https://idp.example.com",
-        "ClientId": "your-client-id",
-        "ClientSecret": "your-client-secret",
-        "CallbackPath": "/signin-oidc",
-        "SignedOutCallbackPath": "/signout-callback-oidc",
-        "ResponseType": "code",
-        "ResponseMode": "form_post",
-        "Scopes": "openid profile email"
-      }
+      "name": "OpenIdClientSettings",
+      "DisplayName": "External Identity Provider",
+      "Authority": "https://idp.example.com",
+      "ClientId": "your-client-id",
+      "ClientSecret": "your-client-secret",
+      "CallbackPath": "/signin-oidc",
+      "SignedOutCallbackPath": "/signout-callback-oidc",
+      "ResponseType": "code",
+      "ResponseMode": "form_post",
+      "Scopes": "openid profile email"
     }
   ]
 }

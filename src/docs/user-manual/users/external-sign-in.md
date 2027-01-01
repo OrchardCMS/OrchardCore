@@ -133,17 +133,18 @@ Sign-in with X uses the keys of your X app.
 
 Many identity providers, such as Okta, Auth0, Keycloak or another Orchard Core site acting as a server, speak OpenID Connect. Setting this up usually takes a developer or the provider's administrator next to you: the right flow depends on the provider.
 
-1. Open **Access control → OpenID Connect → Authentication clients**. The first client of the list, marked **Default**, is always there.
-2. Click **Edit** next to the default client.
+1. Open **Access control → OpenID Connect → Authentication clients**.
+2. Click **New client**, or **Edit** next to a client you already have.
 3. Fill in the fields and click **Save**. The site checks the values and shows an error if something is missing, for example *The authority cannot be null or empty.*
 
 | Field | What it does |
 | --- | --- |
+| **Name** | The name of the client, made of letters, digits, dashes and underscores, starting with a letter. It can't be changed later: the accounts linked through the client are tied to it. |
 | **Display name** | The text of the button on the login page. |
 | **Authority** | The address of the provider, given by the provider. Required; it must be a full address without `?` or `#` parts. |
 | **ClientId** | The client ID the provider gave your site. |
-| **CallbackPath** | Where the provider sends people back. Empty means `/signin-oidc`. |
-| **SignedOut CallbackPath** | Where the provider sends people after they sign out there. Empty means `/signout-callback-oidc`. |
+| **CallbackPath** | Where the provider sends people back. Empty means `/signin-oidc-` followed by the name. |
+| **SignedOut CallbackPath** | Where the provider sends people after they sign out there. Empty means `/signout-callback-oidc-` followed by the name. |
 | **SignedOut redirect URI** | The page people land on after signing out. Empty means the home page. |
 | **Scopes** | Extra information to request, separated by spaces, beyond `openid` and `profile`, for example `email roles`. |
 | **Store tokens?** | Keeps the provider's tokens with the user's account. |
@@ -155,17 +156,11 @@ Many identity providers, such as Okta, Auth0, Keycloak or another Orchard Core s
 
 ## Connect more OpenID Connect providers
 
-To let people sign in with several OpenID Connect providers, set up the first one as the default client, then add a client for each other one. Each client shows its own button on the login page.
+To let people sign in with several OpenID Connect providers, add a client for each one, as described above. Each client shows its own button on the login page.
 
-1. Open **Access control → OpenID Connect → Authentication clients**.
-2. Click **New client**.
-3. Enter a **Name** made of letters, digits, dashes and underscores, starting with a letter. The name can't be changed later: the accounts linked through the client are tied to it.
-4. Fill in the other fields as for the default client, see the table above. The **Display name**, the **Authority** and the **ClientId** are required.
-5. Click **Save**.
+Give the provider the callback paths of the client. Unless you enter others, they are `/signin-oidc-` followed by the name, and `/signout-callback-oidc-` followed by the name, for example `/signin-oidc-partners` for a client named `partners`. A client named `OpenIdConnect` uses `/signin-oidc` and `/signout-callback-oidc`. A site that was connected to a provider before clients could be added has its settings in a client named `OpenIdConnect`, so the provider and the people who signed in through it keep working.
 
-Give the provider the callback paths of the client. Unless you enter others, they are `/signin-oidc-` followed by the name, and `/signout-callback-oidc-` followed by the name, for example `/signin-oidc-partners` for a client named `partners`. The default client uses `/signin-oidc` and `/signout-callback-oidc`.
-
-To change a client, click **Edit** next to it. To remove one, click **Delete** and confirm: people who signed in through it can no longer use its button, but keep their account. The default client can't be deleted.
+To change a client, click **Edit** next to it. To remove one, click **Delete** and confirm: people who signed in through it can no longer use its button, but keep their account.
 
 ## Decide what happens at the first sign-in
 

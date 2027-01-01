@@ -1,12 +1,9 @@
 using System.Text.Json.Nodes;
-using System.Text.Json.Serialization;
 
 namespace OrchardCore.OpenId.Settings;
 
 /// <summary>
-/// Represents an OpenID Connect client, used to sign in with an identity provider. The default client is kept in the
-/// <see cref="OpenIdClientSettings"/> of the site, under the name <see cref="OpenIdConstants.Client.DefaultProviderName"/>,
-/// and the other clients are stored apart.
+/// Represents an OpenID Connect client, used to sign in with an identity provider.
 /// </summary>
 public sealed class OpenIdClientRegistration : OpenIdClientSettings
 {
@@ -18,17 +15,29 @@ public sealed class OpenIdClientRegistration : OpenIdClientSettings
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets whether this is the default client, kept in the <see cref="OpenIdClientSettings"/> of the site.
+    /// Gets the path of the redirection endpoint of a client that doesn't set one: <c>signin-oidc</c> for the client
+    /// named <see cref="OpenIdConstants.Client.DefaultProviderName"/>, the client created from the former client settings
+    /// of the site, and <c>signin-oidc-{name}</c>, with the name in lowercase, for the other clients.
     /// </summary>
-    [JsonIgnore]
-    public bool IsDefault
-        => string.Equals(Name, OpenIdConstants.Client.DefaultProviderName, StringComparison.OrdinalIgnoreCase);
+    /// <param name="name">The name of the client.</param>
+    public static string GetDefaultCallbackPath(string name)
+        => GetDefaultPath(OpenIdConstants.Client.DefaultCallbackPath, name);
 
     /// <summary>
-    /// Creates the default client from the <see cref="OpenIdClientSettings"/> of the site.
+    /// Gets the path of the post-logout redirection endpoint of a client that doesn't set one: <c>signout-callback-oidc</c>
+    /// for the client named <see cref="OpenIdConstants.Client.DefaultProviderName"/>, and <c>signout-callback-oidc-{name}</c>,
+    /// with the name in lowercase, for the other clients.
+    /// </summary>
+    /// <param name="name">The name of the client.</param>
+    public static string GetDefaultSignedOutCallbackPath(string name)
+        => GetDefaultPath(OpenIdConstants.Client.DefaultSignedOutCallbackPath, name);
+
+    /// <summary>
+    /// Creates a client from the <see cref="OpenIdClientSettings"/> the client feature kept in the site settings before it
+    /// managed several clients. The client is named <see cref="OpenIdConstants.Client.DefaultProviderName"/>, the authentication
+    /// scheme of those settings, so the user accounts linked to the identity provider and its callback paths keep working.
     /// </summary>
     /// <param name="settings">The client settings of the site.</param>
-    /// <returns>A copy of the settings, named <see cref="OpenIdConstants.Client.DefaultProviderName"/>.</returns>
     public static OpenIdClientRegistration FromSettings(OpenIdClientSettings settings)
     {
         ArgumentNullException.ThrowIfNull(settings);
@@ -36,18 +45,17 @@ public sealed class OpenIdClientRegistration : OpenIdClientSettings
         var registration = JObject.FromObject(settings).ToObject<OpenIdClientRegistration>();
         registration.Name = OpenIdConstants.Client.DefaultProviderName;
 
+        // The settings didn't require a display name; the login page then showed the name of the scheme.
+        if (string.IsNullOrWhiteSpace(registration.DisplayName))
+        {
+            registration.DisplayName = OpenIdConstants.Client.DefaultProviderName;
+        }
+
         return registration;
     }
 
-    /// <summary>
-    /// Creates the <see cref="OpenIdClientSettings"/> of the site from the default client.
-    /// </summary>
-    /// <returns>A copy of the client, without its name.</returns>
-    public OpenIdClientSettings ToSettings()
-    {
-        var settings = JObject.FromObject(this);
-        settings.Remove(nameof(Name));
-
-        return settings.ToObject<OpenIdClientSettings>();
-    }
+    private static string GetDefaultPath(string path, string name)
+        => string.Equals(name, OpenIdConstants.Client.DefaultProviderName, StringComparison.OrdinalIgnoreCase)
+            ? path
+            : $"{path}-{name?.ToLowerInvariant()}";
 }

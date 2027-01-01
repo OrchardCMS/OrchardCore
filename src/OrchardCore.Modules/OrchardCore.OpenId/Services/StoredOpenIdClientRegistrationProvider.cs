@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.Extensions.Logging;
 using OpenIddict.Client;
+using OrchardCore.OpenId.Settings;
 
 namespace OrchardCore.OpenId.Services;
 
@@ -42,13 +43,11 @@ public sealed class StoredOpenIdClientRegistrationProvider : IOpenIdClientRegist
                 continue;
             }
 
-            var name = settings.Name.ToLowerInvariant();
-
             registrations.Add(await _registrationFactory.CreateAsync(
                 settings,
                 settings.Name,
-                $"{OpenIdConstants.Client.DefaultCallbackPath}-{name}",
-                $"{OpenIdConstants.Client.DefaultSignedOutCallbackPath}-{name}"));
+                OpenIdClientRegistration.GetDefaultCallbackPath(settings.Name),
+                OpenIdClientRegistration.GetDefaultSignedOutCallbackPath(settings.Name)));
         }
 
         return registrations;

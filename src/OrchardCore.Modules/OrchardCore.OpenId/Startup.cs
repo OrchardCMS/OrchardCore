@@ -90,8 +90,7 @@ public sealed class ClientStartup : StartupBase
         services.TryAddSingleton<OpenIdClientRegistrationFactory>();
         services.TryAddSingleton<OpenIdClientRegistrationResolver>();
 
-        // The registration of the site settings comes first, so it keeps its provider name over another provider.
-        services.AddOpenIdClientRegistrationProvider<SiteOpenIdClientRegistrationProvider>();
+        // The stored clients come first, so they keep their provider names over the clients added by other features.
         services.AddOpenIdClientRegistrationProvider<StoredOpenIdClientRegistrationProvider>();
 
         // Note: the following services are registered using TryAddEnumerable to prevent duplicate registrations.
@@ -99,6 +98,8 @@ public sealed class ClientStartup : StartupBase
 
         services.AddRecipeExecutionStep<OpenIdClientSettingsStep>();
         services.AddRecipeExecutionStep<OpenIdClientRegistrationsStep>();
+
+        services.AddDataMigration<ClientSettingsMigration>();
 
         // Note: the OpenIddict ASP.NET host adds an authentication options initializer that takes care of
         // registering the client ASP.NET Core handler. Yet, it MUST NOT be registered at this stage

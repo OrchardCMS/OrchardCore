@@ -129,9 +129,11 @@ msgctxt "OrchardCore.OpenId.Controllers.ValidationConfigurationController"
 msgid "OpenID validation configuration successfully updated."
 msgstr ""
 
+#. Format arguments: {0}: registration.DisplayName ?? registration.Name
 #: Drivers/OpenIdClientSecretMigrationDisplayDriver.cs
+#, csharp-format
 msgctxt "OrchardCore.OpenId.Drivers.OpenIdClientSecretMigrationDisplayDriver"
-msgid "Client secret"
+msgid "Client secret of '{0}'"
 msgstr ""
 
 #: Drivers/OpenIdClientSecretMigrationDisplayDriver.cs
@@ -139,9 +141,11 @@ msgctxt "OrchardCore.OpenId.Drivers.OpenIdClientSecretMigrationDisplayDriver"
 msgid "OpenID Connect"
 msgstr ""
 
+#. Format arguments: {0}: registration.DisplayName ?? registration.Name
 #: Drivers/OpenIdClientSecretMigrationDisplayDriver.cs
+#, csharp-format
 msgctxt "OrchardCore.OpenId.Drivers.OpenIdClientSecretMigrationDisplayDriver"
-msgid "OpenID Connect: client secret"
+msgid "OpenID Connect: client secret of '{0}'"
 msgstr ""
 
 #: ManagementAdminMenu.cs
@@ -269,6 +273,13 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.OpenId.Recipes.OpenIdClientRegistrationsStep"
 msgid "The client registration '{0}' is invalid: {1}"
+msgstr ""
+
+#. Format arguments: {0}: string.Join(" ", errors)
+#: Recipes/OpenIdClientSettingsStep.cs
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Recipes.OpenIdClientSettingsStep"
+msgid "The OpenID Connect client settings are invalid: {0}"
 msgstr ""
 
 #: Services/OpenIdClientRegistrationService.cs
@@ -1226,19 +1237,7 @@ msgstr ""
 
 #: Views/OpenIdClientRegistration.DefaultTags.SummaryAdmin.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientRegistration.DefaultTags.SummaryAdmin"
-msgid "Default"
-msgstr ""
-
-#: Views/OpenIdClientRegistration.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.OpenId.Views.OpenIdClientRegistration.DefaultTags.SummaryAdmin"
 msgid "Name"
-msgstr ""
-
-#. Format arguments: {0}: "/signin-oidc"; {1}: "/signout-callback-oidc"
-#: Views/OpenIdClientRegistration.DefaultTags.SummaryAdmin.cshtml
-#, csharp-format
-msgctxt "OrchardCore.OpenId.Views.OpenIdClientRegistration.DefaultTags.SummaryAdmin"
-msgid "The default client, whose callback paths are '{0}' and '{1}'."
 msgstr ""
 
 #: Views/OpenIdClientRegistrationName.Edit.cshtml

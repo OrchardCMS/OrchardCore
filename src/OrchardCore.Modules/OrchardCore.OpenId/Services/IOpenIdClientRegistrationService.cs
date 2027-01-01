@@ -5,9 +5,7 @@ using OrchardCore.OpenId.Settings;
 namespace OrchardCore.OpenId.Services;
 
 /// <summary>
-/// Manages the additional OpenID Connect client registrations of a tenant, used to connect to several identity
-/// providers. The registration configured in the <see cref="OpenIdClientSettings"/> of the site is managed by
-/// <see cref="IOpenIdClientService"/>.
+/// Manages the OpenID Connect clients of a tenant, each used to sign in with an identity provider.
 /// </summary>
 public interface IOpenIdClientRegistrationService
 {

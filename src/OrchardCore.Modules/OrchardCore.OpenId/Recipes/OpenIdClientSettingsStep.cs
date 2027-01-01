@@ -1,6 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.Extensions.Localization;
+using OrchardCore.Environment.Shell;
 using OrchardCore.OpenId.Configuration;
 using OrchardCore.OpenId.Services;
 using OrchardCore.OpenId.Settings;
@@ -10,30 +12,60 @@ using OrchardCore.Recipes.Services;
 namespace OrchardCore.OpenId.Recipes;
 
 /// <summary>
-/// This recipe step sets general OpenID Connect Client settings.
+/// This recipe step sets the OpenID Connect client named <see cref="OpenIdConstants.Client.DefaultProviderName"/>, the
+/// client that was kept in the site settings before the client feature managed several clients, so the recipes written
+/// for it keep working. The <c>OpenIdClientRegistrations</c> step sets any client.
 /// </summary>
 public sealed class OpenIdClientSettingsStep : NamedRecipeStepHandler
 {
-    private readonly IOpenIdClientService _clientService;
+    private readonly IOpenIdClientRegistrationService _registrationService;
     private readonly IDataProtectionProvider _dataProtectionProvider;
+    private readonly IShellReleaseManager _shellReleaseManager;
+
+    internal readonly IStringLocalizer S;
 
     public OpenIdClientSettingsStep(
-        IOpenIdClientService clientService,
-        IDataProtectionProvider dataProtectionProvider)
+        IOpenIdClientRegistrationService registrationService,
+        IDataProtectionProvider dataProtectionProvider,
+        IShellReleaseManager shellReleaseManager,
+        IStringLocalizer<OpenIdClientSettingsStep> stringLocalizer)
         : base("OpenIdClientSettings")
     {
-        _clientService = clientService;
+        _registrationService = registrationService;
         _dataProtectionProvider = dataProtectionProvider;
+        _shellReleaseManager = shellReleaseManager;
+        S = stringLocalizer;
     }
 
     protected override async Task HandleAsync(RecipeExecutionContext context)
     {
         var model = context.Step.ToObject<OpenIdClientSettingsStepModel>();
-        var settings = await _clientService.LoadSettingsAsync();
 
-        model.ApplyTo(settings, _dataProtectionProvider);
+        // A new instance is built, so invalid settings don't change the stored client, which only keeps its protected
+        // client secret when the step doesn't set one.
+        var existing = await _registrationService.GetRegistrationAsync(OpenIdConstants.Client.DefaultProviderName);
+        var registration = new OpenIdClientRegistration { ClientSecret = existing?.ClientSecret };
 
-        await _clientService.UpdateSettingsAsync(settings);
+        model.ApplyTo(registration, _dataProtectionProvider);
+
+        registration = OpenIdClientRegistration.FromSettings(registration);
+
+        var errors = (await _registrationService.ValidateRegistrationAsync(registration, existing?.Name))
+            .Where(result => result != ValidationResult.Success)
+            .Select(result => result.ErrorMessage)
+            .ToArray();
+
+        if (errors.Length > 0)
+        {
+            context.Errors.Add(S["The OpenID Connect client settings are invalid: {0}", string.Join(" ", errors)]);
+
+            return;
+        }
+
+        await _registrationService.UpdateRegistrationAsync(registration);
+
+        // The clients are read when the tenant builds its options.
+        _shellReleaseManager.RequestRelease();
     }
 }
 

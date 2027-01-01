@@ -10,27 +10,15 @@ public sealed class OpenIdClientRegistrationsDeploymentSource
     : DeploymentSourceBase<OpenIdClientRegistrationsDeploymentStep>
 {
     private readonly IOpenIdClientRegistrationService _registrationService;
-    private readonly IOpenIdClientService _clientService;
 
-    public OpenIdClientRegistrationsDeploymentSource(
-        IOpenIdClientRegistrationService registrationService,
-        IOpenIdClientService clientService)
+    public OpenIdClientRegistrationsDeploymentSource(IOpenIdClientRegistrationService registrationService)
     {
         _registrationService = registrationService;
-        _clientService = clientService;
     }
 
     protected override async Task ProcessAsync(OpenIdClientRegistrationsDeploymentStep step, DeploymentPlanResult result)
     {
         var registrations = new JsonArray();
-
-        // The default client, kept in the site settings, comes first, once it's configured.
-        var settings = await _clientService.GetSettingsAsync();
-
-        if (settings.Authority is not null || !string.IsNullOrEmpty(settings.ClientId))
-        {
-            registrations.Add(CreateStepModel(OpenIdClientRegistration.FromSettings(settings)));
-        }
 
         foreach (var registration in (await _registrationService.GetRegistrationsAsync()).OrderBy(registration => registration.Name))
         {
