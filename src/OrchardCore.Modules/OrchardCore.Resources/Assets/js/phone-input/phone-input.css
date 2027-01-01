@@ -1,0 +1,64 @@
+.phone-input {
+    position: relative;
+}
+
+.phone-input .iti {
+    width: 100%;
+}
+
+/* Reserve the space of the status icon. */
+.phone-input input.form-control {
+    padding-inline-end: 36px;
+}
+
+.phone-input-icon {
+    position: absolute;
+    inset-inline-end: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+}
+
+.phone-input-icon[hidden] {
+    display: none;
+}
+
+/* Dark mode overrides for intl-tel-input */
+[data-bs-theme="dark"] .iti {
+    --iti-arrow-color: var(--bs-body-color, #dee2e6);
+}
+
+[data-bs-theme="dark"] .iti__globe {
+    filter: invert(1);
+}
+
+[data-bs-theme="dark"] .iti__country-container .iti__selected-country,
+[data-bs-theme="dark"] .iti__country-container .iti__selected-country-primary {
+    background-color: transparent !important;
+    color: var(--bs-body-color, #dee2e6);
+}
+
+[data-bs-theme="dark"] .iti__dropdown-content {
+    background-color: var(--bs-dropdown-bg, #2b3035);
+    border-color: var(--bs-border-color, #495057);
+    color: var(--bs-body-color, #dee2e6);
+}
+
+[data-bs-theme="dark"] .iti__search-input {
+    background-color: var(--bs-input-bg, #212529);
+    border-color: var(--bs-border-color, #495057);
+    color: var(--bs-body-color, #dee2e6);
+}
+
+[data-bs-theme="dark"] .iti__country.iti__highlight {
+    background-color: var(--bs-tertiary-bg, #3a3f44);
+}
+
+[data-bs-theme="dark"] .iti__country-name,
+[data-bs-theme="dark"] .iti__dial-code {
+    color: var(--bs-body-color, #dee2e6);
+}
+
+[data-bs-theme="dark"] .iti__selected-dial-code {
+    color: var(--bs-body-color, #dee2e6);
+}

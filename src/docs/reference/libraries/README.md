@@ -56,6 +56,7 @@ The table below lists the different libraries used as resources:
 | [bootstrap-select](https://github.com/CrestApps/bootstrap-select) | A Bootstrap-powered library that brings select elements into the 21st century with intuitive multi-selection, search, and more. | [MIT](https://github.com/CrestApps/bootstrap-select/blob/main/LICENSE) |
 | [Code Mirror](https://github.com/codemirror/CodeMirror) | In-browser code editor. | [MIT](https://github.com/codemirror/CodeMirror/blob/master/LICENSE) |
 | [Font Awesome](https://github.com/FortAwesome/Font-Awesome) | The iconic SVG, font, and CSS toolkit. | [Font Awesome Free License](https://github.com/FortAwesome/Font-Awesome/blob/master/LICENSE.txt) |
+| [intl-tel-input](https://github.com/jackocnr/intl-tel-input) | A JavaScript library for entering and validating international phone numbers. | [MIT](https://github.com/jackocnr/intl-tel-input/blob/master/LICENSE) |
 | [jQuery](https://github.com/jquery/jquery) | jQuery JavaScript Library. | [MIT](https://github.com/jquery/jquery/blob/master/LICENSE.txt) |
 | [jQuery UI](https://github.com/jquery/jquery-ui) | jQuery user interface library. | [MIT](https://github.com/jquery/jquery-ui/blob/master/LICENSE.txt) |
 | [jQuery UI i18n](https://github.com/jquery/jquery-ui/tree/master/ui/i18n) | jQuery UI internationalization. | [MIT](https://github.com/jquery/jquery-ui/blob/master/LICENSE.txt) |

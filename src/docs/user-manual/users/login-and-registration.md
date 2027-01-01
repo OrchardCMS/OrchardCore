@@ -39,7 +39,7 @@ The page has more tabs when features add them: **Two-factor authentication** (se
 | **Use persistent authentication cookies by default** | When **Remember me** is shown, this is whether the box starts ticked. When **Remember me** is hidden, this decides for everyone whether they stay signed in after closing the browser. |
 | **Allow users to change their username** | Lets people change their **User name** on their profile. Also unlocks the box when an administrator edits someone else's account. |
 | **Allow users to change their email address** | The same for **Email**. |
-| **Allow users to change their phone number** | The same for **Phone number**. It also lets people change the number they use for SMS two-factor codes. |
+| **Allow users to change their phone number** | The same for **Phone number**. It also lets people change the number they use for SMS two-factor codes. Shown with the **Users Phone Number** feature (`OrchardCore.Users.Phone`). |
 | **Use site theme for login page** | Shows the login page in the site's theme instead of the admin theme. Requires an active site theme. |
 | **Disable local password login.** | Hides the user name and password form: people can only sign in with an external service. **Change password** disappears from the user menu. Before you tick it, make sure at least one administrator has linked an external account, or nobody can get into the admin. |
 

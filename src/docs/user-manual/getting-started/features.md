@@ -375,6 +375,7 @@ Find the feature by the name shown in **Tools → Features**. The categories are
 | **Users Audit Trail** (`OrchardCore.Users.AuditTrail`) | Records user events, such as sign-ins, failed sign-ins and account changes, in the audit trail. | [Users](../users/users.md) |
 | **Users Authentication Ticket Store** (`OrchardCore.Users.Authentication.CacheTicketStore`) | Keeps people's sign-in details on the server instead of in a large browser cookie. No screen of its own. | [Users](../users/users.md) |
 | **Users Change Email** (`OrchardCore.Users.ChangeEmail`) | Lets people change the email address of their account themselves, when the administrator allows it. | [Login and registration](../users/login-and-registration.md), [Sign in and your profile](signing-in.md) |
+| **Users Phone Number** (`OrchardCore.Users.Phone`) | Adds a phone number to each user account. Turned on with the SMS two-factor method. | [Users](../users/users.md), [Login and registration](../users/login-and-registration.md) |
 | **Users Registration** (`OrchardCore.Users.Registration`) | Lets visitors create their own account on the site, optionally confirming their email address. | [Login and registration](../users/login-and-registration.md) |
 | **Users Reset Password** (`OrchardCore.Users.ResetPassword`) | Lets people who forgot their password reset it themselves through an emailed link, when the administrator allows it. | [Login and registration](../users/login-and-registration.md), [Sign in and your profile](signing-in.md) |
 

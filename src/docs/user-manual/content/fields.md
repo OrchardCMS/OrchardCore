@@ -57,6 +57,7 @@ A single line of text, such as a subtitle or a reference number.
 | **Multi-line** | A larger box for several lines. |
 | **Email** | A box that expects an email address. |
 | **Phone** | A box for a phone number. |
+| **Phone with country picker** | A box for a phone number with a list of countries. The item can't be saved with a number that isn't valid, and the number is saved in the international format, for example `+14155552671`. |
 | **URL** | A box that expects a web address. |
 | **Color** | A color picker, with an **Opacity** slider. |
 | **Icon picker** | A button that opens a list of icons to choose from. |

@@ -143,7 +143,7 @@ The user menu shows **Signed in as** and your user name above **Log off**.
 | --- | --- |
 | **User name** | The name you sign in with. Greyed out unless the administrator lets users change it. |
 | **Email** | Your email address, used for password resets and notifications. Greyed out unless the administrator lets users change it. |
-| **Phone number** | Optional. Must include the country code, for example *+1* for the United States. The icon next to it shows whether the number is verified. Greyed out unless the administrator lets users change it. |
+| **Phone number** | Optional. Pick the country and type the number, or type the number with its country code, for example *+1* for the United States. The icon in the box shows whether the number is verified. Greyed out unless the administrator lets users change it. Shown when the **Users Phone Number** feature is on. |
 | **Roles** | Shown only to people who may assign roles. You can't give yourself roles otherwise. |
 | **Default user culture** | The language and regional format the admin uses for you. **Use site's culture** follows the site. Shown when the **User Localization** feature is on. |
 | **Default time zone** | The time zone used to show and edit dates and times for you. **Use site's time zone** follows the site. Shown when the **User Time Zone** feature is on. |
@@ -203,7 +203,7 @@ Later, **Set** shows the QR code again (to add another device), and **Reset** gi
 To verify your phone for **SMS authentication**:
 
 1. Click **Verify phone number**.
-2. Check or type your number in **Phone number**, with the country code.
+2. Check or type your number in **Phone number**, after picking the country.
 3. Click **Request code**.
 4. Type the code you received in **Verification code**.
 5. Click **Verify**.

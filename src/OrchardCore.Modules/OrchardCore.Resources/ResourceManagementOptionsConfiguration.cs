@@ -1090,6 +1090,22 @@ public sealed class ResourceManagementOptionsConfiguration
             )
             .SetVersion("1.0.0");
 
+        manifest
+            .DefineScript("phone-input")
+            .SetUrl(
+                "~/OrchardCore.Resources/Scripts/phone-input.min.js",
+                "~/OrchardCore.Resources/Scripts/phone-input.js"
+            )
+            .SetVersion("1.0.0");
+
+        manifest
+            .DefineStyle("phone-input")
+            .SetUrl(
+                "~/OrchardCore.Resources/Styles/phone-input.min.css",
+                "~/OrchardCore.Resources/Styles/phone-input.css"
+            )
+            .SetVersion("1.0.0");
+
         // Vue.js 
 
         manifest

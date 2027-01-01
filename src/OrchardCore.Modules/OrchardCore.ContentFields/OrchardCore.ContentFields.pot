@@ -152,6 +152,27 @@ msgid "{0} must be at least {1} characters long."
 msgstr ""
 
 #. Format arguments: {0}: context.PartFieldDefinition.DisplayName()
+#: Drivers/TextFieldPhoneNumberDisplayDriver.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentFields.Drivers.TextFieldPhoneNumberDisplayDriver"
+msgid "A value is required for {0}."
+msgstr ""
+
+#. Format arguments: {0}: context.PartFieldDefinition.DisplayName(); {1}: settings.MaxLength
+#: Drivers/TextFieldPhoneNumberDisplayDriver.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentFields.Drivers.TextFieldPhoneNumberDisplayDriver"
+msgid "{0} can't be longer than {1} characters."
+msgstr ""
+
+#. Format arguments: {0}: context.PartFieldDefinition.DisplayName(); {1}: settings.MinLength
+#: Drivers/TextFieldPhoneNumberDisplayDriver.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentFields.Drivers.TextFieldPhoneNumberDisplayDriver"
+msgid "{0} must be at least {1} characters long."
+msgstr ""
+
+#. Format arguments: {0}: context.PartFieldDefinition.DisplayName()
 #: Drivers/TimeFieldDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.ContentFields.Drivers.TimeFieldDisplayDriver"
@@ -1270,6 +1291,11 @@ msgstr ""
 #: Views/TextField-Monaco.Option.cshtml
 msgctxt "OrchardCore.ContentFields.Views.TextField-Monaco.Option"
 msgid "Monaco editor"
+msgstr ""
+
+#: Views/TextField-PhoneNumber.Option.cshtml
+msgctxt "OrchardCore.ContentFields.Views.TextField-PhoneNumber.Option"
+msgid "Phone with country picker"
 msgstr ""
 
 #: Views/TextField-PredefinedList.Option.cshtml
