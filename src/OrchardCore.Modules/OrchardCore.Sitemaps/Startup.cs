@@ -90,8 +90,6 @@ public sealed class Startup : StartupBase
         services.AddDisplayDriver<SitemapSource, CustomPathSitemapSourceDriver>();
         services.AddScoped<ISitemapSourceFactory, SitemapSourceFactory<CustomPathSitemapSource>>();
 
-        services.AddRecipeExecutionStep<SitemapsStep>();
-
         // Allows to serialize 'SitemapType' derived types.
         services.AddJsonDerivedTypeInfo<Sitemap, SitemapType>();
         services.AddJsonDerivedTypeInfo<SitemapIndex, SitemapType>();
@@ -106,6 +104,15 @@ public sealed class Startup : StartupBase
     public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)
     {
         routes.MapDynamicControllerRoute<SitemapRouteTransformer>("/{**sitemap}");
+    }
+}
+
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<SitemapsStep>();
     }
 }
 

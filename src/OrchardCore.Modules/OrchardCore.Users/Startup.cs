@@ -151,7 +151,6 @@ public sealed class Startup : StartupBase
 
         // Builds the editor of the new password of a user.
         services.AddDisplayDriver<EditPasswordViewModel, EditPasswordDisplayDriver>();
-        services.AddScoped<IRecipeEnvironmentProvider, RecipeEnvironmentSuperUserProvider>();
 
         services.AddScoped<IUsersAdminListQueryService, DefaultUsersAdminListQueryService>();
 
@@ -178,10 +177,7 @@ public sealed class Startup : StartupBase
         services.AddShapeTableProvider<UserMenuShapeTableProvider>();
         services.AddShapeTableProvider<AdminDashboardShapeTableProvider>();
 
-        services.AddRecipeExecutionStep<UsersStep>();
-
         services.AddScoped<CustomUserSettingsService>();
-        services.AddRecipeExecutionStep<CustomUserSettingsStep>();
         services.AddDisplayDriver<LoginForm, LoginFormDisplayDriver>();
         services.AddScoped<ILoginFormEvent, EmailConfirmationLoginFormEvent>();
         services.AddScoped<ILoginFormEvent, DisabledUserLoginFormEvent>();
@@ -272,6 +268,18 @@ public sealed class Startup : StartupBase
         builder.UseAuthorization();
     }
 
+}
+
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<UsersStep>();
+        services.AddRecipeExecutionStep<CustomUserSettingsStep>();
+
+        services.AddScoped<IRecipeEnvironmentProvider, RecipeEnvironmentSuperUserProvider>();
+    }
 }
 
 [RequireFeatures("OrchardCore.RateLimits")]
@@ -680,7 +688,6 @@ public sealed class CustomUserSettingsStartup : StartupBase
     {
         services.AddDisplayDriver<User, CustomUserSettingsDisplayDriver>();
         services.AddPermissionProvider<CustomUserSettingsPermissions>();
-        services.AddDeployment<CustomUserSettingsDeploymentSource, CustomUserSettingsDeploymentStep, CustomUserSettingsDeploymentStepDriver>();
         services.AddScoped<IStereotypesProvider, CustomUserSettingsStereotypesProvider>();
 
         services.Configure<ContentTypeDefinitionOptions>(options =>
@@ -693,6 +700,16 @@ public sealed class CustomUserSettingsStartup : StartupBase
                 ShowVersionable = false,
             });
         });
+    }
+}
+
+[Feature("OrchardCore.Users.CustomUserSettings")]
+[RequireFeatures("OrchardCore.Deployment")]
+public sealed class CustomUserSettingsDeploymentStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDeployment<CustomUserSettingsDeploymentSource, CustomUserSettingsDeploymentStep, CustomUserSettingsDeploymentStepDriver>();
     }
 }
 

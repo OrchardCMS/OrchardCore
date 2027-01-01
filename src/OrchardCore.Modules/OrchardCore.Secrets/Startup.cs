@@ -44,8 +44,23 @@ public sealed class Startup : StartupBase
 
         // Build the rows of the list of the secrets.
         services.AddDisplayDriver<SecretListEntry, SecretListEntryDisplayDriver>();
+    }
+}
 
-        services.AddDeployment<SecretsDeploymentSource, SecretsDeploymentStep, SecretsDeploymentStepDriver>();
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
         services.AddRecipeExecutionStep<SecretsRecipeStep>();
+    }
+}
+
+[RequireFeatures("OrchardCore.Deployment")]
+public sealed class DeploymentStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDeployment<SecretsDeploymentSource, SecretsDeploymentStep, SecretsDeploymentStepDriver>();
     }
 }

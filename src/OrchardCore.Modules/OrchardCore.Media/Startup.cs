@@ -204,8 +204,6 @@ public sealed class Startup : StartupBase
         services.AddScoped<IModularTenantEvents, MediaConfigurationValidator>();
         services.AddScoped<MoveAttachedMediaFieldsStepExecutor>();
         services.AddDataMigration<Migrations>();
-        services.AddRecipeExecutionStep<MediaStep>();
-        services.AddRecipeExecutionStep<MoveAttachedMediaFieldsStep>();
 
         // MIME types
         services.TryAddSingleton<IContentTypeProvider, FileExtensionContentTypeProvider>();
@@ -226,7 +224,6 @@ public sealed class Startup : StartupBase
         // Builds the editor of the pages creating and editing a media profile.
         services.AddDisplayDriver<MediaProfileViewModel, MediaProfileDisplayDriver>();
         services.AddScoped<IMediaProfileService, MediaProfileService>();
-        services.AddRecipeExecutionStep<MediaProfileStep>();
 
         // Media Name Normalizer
         services.AddScoped<IMediaNameNormalizerService, NullMediaNameNormalizerService>();
@@ -319,6 +316,17 @@ public sealed class Startup : StartupBase
         }
 
         return mediaPath;
+    }
+}
+
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<MediaStep>();
+        services.AddRecipeExecutionStep<MoveAttachedMediaFieldsStep>();
+        services.AddRecipeExecutionStep<MediaProfileStep>();
     }
 }
 

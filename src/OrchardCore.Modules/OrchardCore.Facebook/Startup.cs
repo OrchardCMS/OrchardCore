@@ -32,7 +32,6 @@ public sealed class Startup : StartupBase
 
         services.AddSingleton<IFacebookService, FacebookService>();
         services.AddSiteDisplayDriver<FacebookSettingsDisplayDriver>();
-        services.AddRecipeExecutionStep<FacebookSettingsStep>();
 
         services.AddResourceConfiguration<ResourceManagementOptionsConfiguration>();
         services.AddTransient<IConfigureOptions<FacebookSettings>, FacebookSettingsConfiguration>();
@@ -41,6 +40,15 @@ public sealed class Startup : StartupBase
         {
             options.Filters.Add<FBInitFilter>();
         });
+    }
+}
+
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<FacebookSettingsStep>();
     }
 }
 

@@ -102,6 +102,21 @@ Extend `NamedRecipeStepHandler` and implement `HandleAsync` to create a recipe s
 
 A step can also be created by implementing `IRecipeStepHandler` and `ExecuteAsync` directly. Set `RecipeExecutionContext.IsHandled` to `true` when the step name is one this handler processes, so a step it does not target can be reported as skipped.
 
+Register the step, and any `IRecipeEventHandler` or `IRecipeEnvironmentProvider`, only when recipes can run. Unless the manifest of the feature already depends on `OrchardCore.Recipes.Core`, register it in a separate startup:
+
+```csharp
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<MyRecipeStep>();
+    }
+}
+```
+
+A startup for a feature other than the main feature of the module also needs its `[Feature]` attribute.
+
 ## Built-in Recipe Steps
 
 Each step is a JSON object in the `steps` array. Here are all built-in types:

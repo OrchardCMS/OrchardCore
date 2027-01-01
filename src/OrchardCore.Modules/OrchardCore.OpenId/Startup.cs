@@ -83,7 +83,6 @@ public sealed class ClientStartup : StartupBase
         // Note: the following services are registered using TryAddEnumerable to prevent duplicate registrations.
         services.AddSiteDisplayDriver<OpenIdClientSettingsDisplayDriver>();
 
-        services.AddRecipeExecutionStep<OpenIdClientSettingsStep>();
         // Register the options initializers required by the OpenID Connect client handler.
         services.TryAddEnumerable(new[]
         {
@@ -94,6 +93,16 @@ public sealed class ClientStartup : StartupBase
             // Built-in initializers:
             ServiceDescriptor.Singleton<IPostConfigureOptions<OpenIdConnectOptions>, OpenIdConnectPostConfigureOptions>(),
         });
+    }
+}
+
+[Feature(OpenIdConstants.Features.Client)]
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class ClientRecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<OpenIdClientSettingsStep>();
     }
 }
 
@@ -147,10 +156,6 @@ public sealed class ServerStartup : StartupBase
             // It runs often, and only its failures are worth keeping.
             job.KeepSucceededRuns = false;
         });
-
-        services.AddRecipeExecutionStep<OpenIdServerSettingsStep>()
-            .AddRecipeExecutionStep<OpenIdApplicationStep>()
-            .AddRecipeExecutionStep<OpenIdScopeStep>();
 
         // Note: the OpenIddict ASP.NET host adds an authentication options initializer that takes care of
         // registering the server ASP.NET Core handler. Yet, it MUST NOT be registered at this stage
@@ -230,6 +235,18 @@ public sealed class ServerStartup : StartupBase
 
             return configuration;
         }
+    }
+}
+
+[Feature(OpenIdConstants.Features.Server)]
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class ServerRecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<OpenIdServerSettingsStep>()
+            .AddRecipeExecutionStep<OpenIdApplicationStep>()
+            .AddRecipeExecutionStep<OpenIdScopeStep>();
     }
 }
 
@@ -327,8 +344,6 @@ public sealed class ValidationStartup : StartupBase
         // Note: the following services are registered using TryAddEnumerable to prevent duplicate registrations.
         services.AddDisplayDriver<OpenIdValidationSettings, OpenIdValidationSettingsDisplayDriver>();
 
-        services.AddRecipeExecutionStep<OpenIdValidationSettingsStep>();
-
         // Note: the OpenIddict ASP.NET host adds an authentication options initializer that takes care of
         // registering the validation handler. Yet, it MUST NOT be registered at this stage as it is
         // lazily registered by OpenIdValidationConfiguration only after checking the OpenID validation
@@ -343,6 +358,16 @@ public sealed class ValidationStartup : StartupBase
             ServiceDescriptor.Singleton<IConfigureOptions<OpenIddictValidationOptions>, OpenIdValidationConfiguration>(),
             ServiceDescriptor.Singleton<IConfigureOptions<OpenIddictValidationDataProtectionOptions>, OpenIdValidationConfiguration>(),
         });
+    }
+}
+
+[Feature(OpenIdConstants.Features.Validation)]
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class ValidationRecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<OpenIdValidationSettingsStep>();
     }
 }
 

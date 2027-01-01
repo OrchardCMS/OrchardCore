@@ -24,7 +24,6 @@ public sealed class StartupLogin : StartupBase
 
         services.AddSingleton<IFacebookLoginService, FacebookLoginService>();
         services.AddSiteDisplayDriver<FacebookLoginSettingsDisplayDriver>();
-        services.AddRecipeExecutionStep<FacebookLoginSettingsStep>();
 
         // Register the options initializers required by the Facebook handler.
         // Orchard-specific initializers:
@@ -36,6 +35,17 @@ public sealed class StartupLogin : StartupBase
     }
 }
 
+[Feature(FacebookConstants.Features.Login)]
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class LoginRecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<FacebookLoginSettingsStep>();
+    }
+}
+
+// The step exports the settings of the Meta app, so it belongs to the main feature, not to Meta Login.
 [RequireFeatures("OrchardCore.Deployment")]
 public class DeploymentStartup : StartupBase
 {

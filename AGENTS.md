@@ -509,6 +509,43 @@ services.AddTransient<IYourTransient, YourTransient>();
 
 Register a service in DI only when its scope is global. For a service local to a module or feature, without dependencies and that can be a singleton, use the feature's options instead, see [Extensibility Points: Options or Dependency Injection](#extensibility-points-options-or-dependency-injection).
 
+### Services Used by Optional Features
+
+Don't register a service that nothing can use. Recipe steps, recipe event handlers and recipe environment providers are only used by `OrchardCore.Recipes.Core`, and deployment services only by `OrchardCore.Deployment`, so register them only when that feature is enabled too:
+
+| Registration | Feature that must be enabled |
+|---|---|
+| `AddRecipeExecutionStep`, any implementation of `IRecipeEventHandler` or `IRecipeEnvironmentProvider` | `OrchardCore.Recipes.Core` |
+| `AddDeployment`, `AddDeploymentWithoutSource`, `AddDeploymentTargetHandler`, `AddSiteSettingsPropertyDeploymentStep` | `OrchardCore.Deployment` |
+
+- When the feature of the startup already depends on that feature in its manifest, directly or through another dependency, register in the feature's startup. A `[RequireFeatures]` would repeat what the dependency enforces.
+- Otherwise, register in a separate startup decorated with `[RequireFeatures]`, naming the missing feature only.
+- A startup without a `[Feature]` attribute belongs to the main feature of its module, the one whose ID is the module ID, and only runs when that feature is enabled. Don't list it in `[RequireFeatures]`.
+- A startup for any other feature of the module keeps its `[Feature]` attribute. Without it, the startup belongs to the main feature, and then has to list the feature it serves in `[RequireFeatures]`.
+
+```csharp
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<YourStep>();
+    }
+}
+
+[Feature("YourModule.YourFeature")]
+[RequireFeatures("OrchardCore.Deployment")]
+public sealed class YourFeatureDeploymentStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDeployment<YourDeploymentSource, YourDeploymentStep, YourDeploymentStepDriver>();
+    }
+}
+```
+
+The same applies to any other service that only an optional feature consumes. `OptionalServiceRegistrationTests` fails when a module startup registers a recipe step, a recipe event handler, a recipe environment provider or a deployment service without its feature.
+
 ### Event Handlers
 
 ```csharp

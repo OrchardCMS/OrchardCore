@@ -29,12 +29,20 @@ public sealed class MicrosoftAccountStartup : StartupBase
         services.AddSiteDisplayDriver<MicrosoftAccountSettingsDisplayDriver>();
         services.AddNavigationProvider<AdminMenuMicrosoftAccount>();
 
-        services.AddRecipeExecutionStep<MicrosoftAccountSettingsStep>();
-
         services.AddTransient<IConfigureOptions<MicrosoftAccountSettings>, MicrosoftAccountSettingsConfiguration>();
         services.AddTransient<IConfigureOptions<AuthenticationOptions>, MicrosoftAccountOptionsConfiguration>();
         services.AddTransient<IConfigureOptions<MicrosoftAccountOptions>, MicrosoftAccountOptionsConfiguration>();
         services.AddTransient<IPostConfigureOptions<MicrosoftAccountOptions>, OAuthPostConfigureOptions<MicrosoftAccountOptions, MicrosoftAccountHandler>>();
+    }
+}
+
+[Feature(MicrosoftAuthenticationConstants.Features.MicrosoftAccount)]
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class MicrosoftAccountRecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<MicrosoftAccountSettingsStep>();
     }
 }
 

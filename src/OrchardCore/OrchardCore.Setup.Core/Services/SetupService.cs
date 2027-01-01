@@ -124,6 +124,8 @@ public class SetupService : ISetupService
             "OrchardCore.Features",
             "OrchardCore.Scripting",
             "OrchardCore.Recipes",
+            // The recipe event handlers run in the setup shell, which only counts the listed features as enabled, so the one gating them must be listed too.
+            "OrchardCore.Recipes.Core",
         ];
 
         context.EnabledFeatures = coreFeatures.Union(context.EnabledFeatures ?? []).Distinct().ToList();

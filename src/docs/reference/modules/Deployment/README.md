@@ -88,11 +88,20 @@ Administrators receive these permissions by default.
 
 ## Extending deployment
 
-A module can provide a custom deployment step by implementing an `IDeploymentSource`, deriving its step model from `DeploymentStep` and implementing `IDeploymentStepDescriptor`, and optionally adding a display driver for its editor. Register the components together:
+A module can provide a custom deployment step by implementing an `IDeploymentSource`, deriving its step model from `DeploymentStep` and implementing `IDeploymentStepDescriptor`, and optionally adding a display driver for its editor. Register the components together. Unless the manifest of the feature already depends on `OrchardCore.Deployment`, register them in a separate startup, so they are only added when deployment is enabled:
 
 ```csharp
-services.AddDeployment<MyDeploymentSource, MyDeploymentStep, MyDeploymentStepDisplayDriver>();
+[RequireFeatures("OrchardCore.Deployment")]
+public sealed class DeploymentStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDeployment<MyDeploymentSource, MyDeploymentStep, MyDeploymentStepDisplayDriver>();
+    }
+}
 ```
+
+A startup for a feature other than the main feature of the module also needs its `[Feature]` attribute.
 
 The step model declares the static `Name`, `Category` and `Title` members of `IDeploymentStepDescriptor`, and inherits its `Id` from `DeploymentStep`. The name identifies the step, for example as the name of the recipe step it exports. The category and the title are `LocalizationSource` instances that are translated when they are shown. The title is optional and is `null` by default:
 

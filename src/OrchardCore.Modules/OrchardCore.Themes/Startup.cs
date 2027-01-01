@@ -23,7 +23,6 @@ public sealed class Startup : StartupBase
     public override void ConfigureServices(IServiceCollection services)
     {
         services.AddResourceConfiguration<ResourceManagementOptionsConfiguration>();
-        services.AddRecipeExecutionStep<ThemesStep>();
         services.AddPermissionProvider<Permissions>();
         services.AddScoped<IThemeSelector, SiteThemeSelector>();
         services.AddScoped<ISiteThemeService, SiteThemeService>();
@@ -31,8 +30,25 @@ public sealed class Startup : StartupBase
         services.AddScoped<IThemeService, ThemeService>();
         services.ConfigureOptions<ThemesCookieOptionsSetup>();
         services.AddScoped<ThemeTogglerService>();
-        services.AddDeployment<ThemesDeploymentSource, ThemesDeploymentStep, ThemesDeploymentStepDriver>();
         services.AddDisplayDriver<ThemeEntry, ThemeEntryDisplayDriver>();
         services.AddShapeTableProvider<AdminDashboardShapeTableProvider>();
+    }
+}
+
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<ThemesStep>();
+    }
+}
+
+[RequireFeatures("OrchardCore.Deployment")]
+public sealed class DeploymentStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDeployment<ThemesDeploymentSource, ThemesDeploymentStep, ThemesDeploymentStepDriver>();
     }
 }

@@ -76,7 +76,14 @@ public sealed class Startup : StartupBase
         services.AddDisplayDriver<AddFieldViewModel, AddFieldDisplayDriver>();
         services.AddDisplayDriver<AddPartsViewModel, AddPartsDisplayDriver>();
         services.AddDisplayDriver<AddReusablePartViewModel, AddReusablePartDisplayDriver>();
+    }
+}
 
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class RecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
         // TODO: Put in its own feature to be able to execute this recipe without having to enable
         // Content Types management UI
         services.AddRecipeExecutionStep<ContentDefinitionStep>();
@@ -84,7 +91,6 @@ public sealed class Startup : StartupBase
         services.AddRecipeExecutionStep<DeleteContentDefinitionStep>();
 
         services.AddTransient<IRecipeEventHandler, LuceneRecipeEventHandler>();
-
     }
 }
 
