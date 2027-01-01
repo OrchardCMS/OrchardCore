@@ -10,12 +10,13 @@ using OrchardCore.OpenId.ViewModels;
 namespace OrchardCore.OpenId.Drivers;
 
 /// <summary>
-/// Builds the row of the <c>OpenIdClientRegistrations</c> admin list and the editor of an additional OpenID Connect
-/// client registration, which reuses the editor of the client settings of the site.
+/// Builds the row of the <c>OpenIdClientRegistrations</c> admin list and the editor of an OpenID Connect client. The
+/// default client, kept in the site settings, has no name field and the default callback paths.
 /// </summary>
 public sealed class OpenIdClientRegistrationDisplayDriver : DisplayDriver<OpenIdClientRegistration>
 {
     private readonly IOpenIdClientRegistrationService _registrationService;
+    private readonly IOpenIdClientService _clientService;
     private readonly IDataProtectionProvider _dataProtectionProvider;
     private readonly IServiceProvider _serviceProvider;
 
@@ -23,11 +24,13 @@ public sealed class OpenIdClientRegistrationDisplayDriver : DisplayDriver<OpenId
 
     public OpenIdClientRegistrationDisplayDriver(
         IOpenIdClientRegistrationService registrationService,
+        IOpenIdClientService clientService,
         IDataProtectionProvider dataProtectionProvider,
         IServiceProvider serviceProvider,
         IStringLocalizer<OpenIdClientRegistrationDisplayDriver> stringLocalizer)
     {
         _registrationService = registrationService;
+        _clientService = clientService;
         _dataProtectionProvider = dataProtectionProvider;
         _serviceProvider = serviceProvider;
         S = stringLocalizer;
@@ -53,6 +56,18 @@ public sealed class OpenIdClientRegistrationDisplayDriver : DisplayDriver<OpenId
 
     public override IDisplayResult Edit(OpenIdClientRegistration registration, BuildEditorContext context)
     {
+        // The default client keeps the callback paths of the Microsoft OpenID Connect handler, and its name can't change.
+        if (!context.IsNew && registration.IsDefault)
+        {
+            return Combine(OpenIdClientSettingsEditor.BuildEditorShapes(
+                this,
+                registration,
+                _serviceProvider,
+                "2",
+                $"/{OpenIdConstants.Client.DefaultCallbackPath}",
+                $"/{OpenIdConstants.Client.DefaultSignedOutCallbackPath}"));
+        }
+
         var name = Initialize<OpenIdClientRegistrationNameViewModel>("OpenIdClientRegistrationName_Edit", model =>
         {
             model.Name = registration.Name;
@@ -100,8 +115,11 @@ public sealed class OpenIdClientRegistrationDisplayDriver : DisplayDriver<OpenId
             _dataProtectionProvider,
             S);
 
+        // The default client is validated as the client settings of the site were, without a required display name.
         OpenIdClientSettingsEditor.AddErrors(
-            await _registrationService.ValidateRegistrationAsync(registration, originalName),
+            !context.IsNew && registration.IsDefault
+                ? await _clientService.ValidateSettingsAsync(registration)
+                : await _registrationService.ValidateRegistrationAsync(registration, originalName),
             context.Updater.ModelState,
             Prefix);
 

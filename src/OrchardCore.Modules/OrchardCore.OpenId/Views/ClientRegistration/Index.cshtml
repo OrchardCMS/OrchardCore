@@ -2,7 +2,7 @@
 @model OpenIdClientRegistrationIndexViewModel
 
 <zone Name="Title">
-    <breadcrumb name="OpenIdClientRegistrations" title="@T["Client registrations"]" />
+    <breadcrumb name="OpenIdClientRegistrations" title="@T["Authentication clients"]" />
 </zone>
 
 <form asp-action="Index" method="get">
@@ -21,7 +21,7 @@
                     {
                         <a asp-action="Index" class="btn btn-outline-secondary">@T["Clear"]</a>
                     }
-                    <a asp-action="Create" class="btn btn-secondary create" role="button">@T["New registration"]</a>
+                    <a asp-action="Create" class="btn btn-secondary create" role="button">@T["New client"]</a>
                 </div>
             </div>
         </div>
@@ -31,7 +31,7 @@
 @* The rows and the pager are rendered by the AdminList shape using the configured layout (List, Grid, ...). *@
 <admin-list name="OpenIdClientRegistrations" context="Model.List"
             show-select-all="false"
-            empty-message="@T["<strong>Nothing here!</strong> There are no client registrations at the moment. The identity provider configured in the OpenID Connect client settings is always available."]">
+            empty-message="@T["<strong>Nothing here!</strong> No authentication client matches the search."]">
     <admin-list-list item-css-class="list-group-item" />
     <admin-list-grid>
         <admin-list-column name="DisplayName" position="10" title="@T["Display name"]" />

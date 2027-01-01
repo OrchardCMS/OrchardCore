@@ -11,13 +11,15 @@ using OrchardCore.Recipes.Services;
 namespace OrchardCore.OpenId.Recipes;
 
 /// <summary>
-/// This recipe step adds or updates the additional OpenID Connect client registrations.
+/// This recipe step adds or updates OpenID Connect clients. The client named
+/// <see cref="OpenIdConstants.Client.DefaultProviderName"/> is the default client, kept in the site settings.
 /// </summary>
 public sealed class OpenIdClientRegistrationsStep : NamedRecipeStepHandler
 {
     public const string RecipeStepName = "OpenIdClientRegistrations";
 
     private readonly IOpenIdClientRegistrationService _registrationService;
+    private readonly IOpenIdClientService _clientService;
     private readonly IDataProtectionProvider _dataProtectionProvider;
     private readonly IShellReleaseManager _shellReleaseManager;
 
@@ -25,12 +27,14 @@ public sealed class OpenIdClientRegistrationsStep : NamedRecipeStepHandler
 
     public OpenIdClientRegistrationsStep(
         IOpenIdClientRegistrationService registrationService,
+        IOpenIdClientService clientService,
         IDataProtectionProvider dataProtectionProvider,
         IShellReleaseManager shellReleaseManager,
         IStringLocalizer<OpenIdClientRegistrationsStep> stringLocalizer)
         : base(RecipeStepName)
     {
         _registrationService = registrationService;
+        _clientService = clientService;
         _dataProtectionProvider = dataProtectionProvider;
         _shellReleaseManager = shellReleaseManager;
         S = stringLocalizer;
@@ -50,6 +54,13 @@ public sealed class OpenIdClientRegistrationsStep : NamedRecipeStepHandler
             if (string.IsNullOrWhiteSpace(item.Name))
             {
                 context.Errors.Add(S["A client registration of the {0} step has no name.", RecipeStepName]);
+
+                continue;
+            }
+
+            if (string.Equals(item.Name, OpenIdConstants.Client.DefaultProviderName, StringComparison.OrdinalIgnoreCase))
+            {
+                await UpdateDefaultClientAsync(item, context);
 
                 continue;
             }
@@ -83,6 +94,28 @@ public sealed class OpenIdClientRegistrationsStep : NamedRecipeStepHandler
         // The client registrations are read when the tenant builds its options.
         _shellReleaseManager.RequestRelease();
     }
+
+    // The default client is kept in the site settings, and validated as they are, without a required display name.
+    private async Task UpdateDefaultClientAsync(OpenIdClientRegistrationStepModel item, RecipeExecutionContext context)
+    {
+        var registration = OpenIdClientRegistration.FromSettings(await _clientService.LoadSettingsAsync());
+
+        item.ApplyTo(registration, _dataProtectionProvider);
+
+        var errors = (await _clientService.ValidateSettingsAsync(registration))
+            .Where(result => result != ValidationResult.Success)
+            .Select(result => result.ErrorMessage)
+            .ToArray();
+
+        if (errors.Length > 0)
+        {
+            context.Errors.Add(S["The client registration '{0}' is invalid: {1}", item.Name, string.Join(" ", errors)]);
+
+            return;
+        }
+
+        await _clientService.UpdateSettingsAsync(registration.ToSettings());
+    }
 }
 
 public sealed class OpenIdClientRegistrationsStepModel
@@ -93,7 +126,8 @@ public sealed class OpenIdClientRegistrationsStepModel
 public sealed class OpenIdClientRegistrationStepModel : OpenIdClientSettingsStepModel
 {
     /// <summary>
-    /// Gets or sets the unique name of the registration, also its authentication scheme.
+    /// Gets or sets the unique name of the client, also its authentication scheme. The client named
+    /// <see cref="OpenIdConstants.Client.DefaultProviderName"/> is the default client, kept in the site settings.
     /// </summary>
     public string Name { get; set; }
 }

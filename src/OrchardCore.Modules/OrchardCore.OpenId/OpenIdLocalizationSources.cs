@@ -52,7 +52,7 @@ internal static class OpenIdLocalizationSources
         note: "Card name.");
 
     /// <summary>The title of the deployment step exporting the client registrations.</summary>
-    public static readonly LocalizationSource ClientRegistrations = LocalizationSource.Create("OpenID client registrations", typeof(OpenIdLocalizationSources),
+    public static readonly LocalizationSource ClientRegistrations = LocalizationSource.Create("OpenID Connect authentication clients", typeof(OpenIdLocalizationSources),
         note: "Deployment step title.");
 
     /// <summary>The "Endpoints" card name.</summary>

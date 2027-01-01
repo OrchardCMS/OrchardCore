@@ -32,7 +32,8 @@ public sealed class OpenIdClientSettingsTests : CmsTestBase<BlogFixture>, IClass
 {
     public OpenIdClientSettingsTests(BlogFixture fixture) : base(fixture) { }
 
-    private const string SettingsUrl = "/Admin/Settings/OrchardCore.OpenId.Client";
+    // The default client is edited on the Authentication clients screen, under its name.
+    private const string SettingsUrl = "/Admin/OpenId/ClientRegistrations/Edit/OpenIdConnect";
 
     private static async Task EnsureFeatureEnabledAsync(IPage page)
     {

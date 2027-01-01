@@ -24,7 +24,7 @@ Instead of a password kept by your site, people can sign in with an account they
 | Facebook | **Settings → Security → Authentication → Meta** | *View and edit the Facebook app.* | **Meta Login** (`OrchardCore.Facebook.Login`) |
 | GitHub | **Settings → Security → Authentication → GitHub** | *Manage GitHub Authentication settings* | **GitHub Authentication** (`OrchardCore.GitHub.Authentication`) |
 | X | **Settings → Security → Authentication → Sign In with X (Twitter)** | *Manage Sign in with X (Twitter) settings* | **Sign in with X (Twitter)** (`OrchardCore.Twitter.Signin`) |
-| Any OpenID Connect provider | **Settings → OpenID Connect → Authentication client**, and **Settings → OpenID Connect → Client registrations** for more providers | *View and edit the OpenID Connect client settings.* | **OpenID Connect Client Integration** (`OrchardCore.OpenId.Client`) |
+| Any OpenID Connect provider | **Access control → OpenID Connect → Authentication clients** | *View and edit the OpenID Connect client settings.* | **OpenID Connect Client Integration** (`OrchardCore.OpenId.Client`) |
 
 Each of these features turns on **External Authentication** (`OrchardCore.Users.ExternalAuthentication`), which holds the shared options described in [Decide what happens at the first sign-in](#decide-what-happens-at-the-first-sign-in).
 
@@ -133,8 +133,9 @@ Sign-in with X uses the keys of your X app.
 
 Many identity providers, such as Okta, Auth0, Keycloak or another Orchard Core site acting as a server, speak OpenID Connect. Setting this up usually takes a developer or the provider's administrator next to you: the right flow depends on the provider.
 
-1. Open **Settings → OpenID Connect → Authentication client**.
-2. Fill in the fields and click **Save**. The site checks the values and shows an error if something is missing, for example *The authority cannot be null or empty.*
+1. Open **Access control → OpenID Connect → Authentication clients**. The first client of the list, marked **Default**, is always there.
+2. Click **Edit** next to the default client.
+3. Fill in the fields and click **Save**. The site checks the values and shows an error if something is missing, for example *The authority cannot be null or empty.*
 
 | Field | What it does |
 | --- | --- |
@@ -154,17 +155,17 @@ Many identity providers, such as Okta, Auth0, Keycloak or another Orchard Core s
 
 ## Connect more OpenID Connect providers
 
-To let people sign in with several OpenID Connect providers, set up the first one in **Authentication client**, then add a client registration for each other one. Each registration shows its own button on the login page.
+To let people sign in with several OpenID Connect providers, set up the first one as the default client, then add a client for each other one. Each client shows its own button on the login page.
 
-1. Open **Settings → OpenID Connect → Client registrations**.
-2. Click **New registration**.
-3. Enter a **Name** made of letters, digits, dashes and underscores, starting with a letter. The name can't be changed later: the accounts linked through the registration are tied to it.
-4. Fill in the other fields as for the authentication client, see the table above. The **Display name**, the **Authority** and the **ClientId** are required.
+1. Open **Access control → OpenID Connect → Authentication clients**.
+2. Click **New client**.
+3. Enter a **Name** made of letters, digits, dashes and underscores, starting with a letter. The name can't be changed later: the accounts linked through the client are tied to it.
+4. Fill in the other fields as for the default client, see the table above. The **Display name**, the **Authority** and the **ClientId** are required.
 5. Click **Save**.
 
-Give the provider the callback paths of the registration. Unless you enter others, they are `/signin-oidc-` followed by the name, and `/signout-callback-oidc-` followed by the name, for example `/signin-oidc-partners` for a registration named `partners`.
+Give the provider the callback paths of the client. Unless you enter others, they are `/signin-oidc-` followed by the name, and `/signout-callback-oidc-` followed by the name, for example `/signin-oidc-partners` for a client named `partners`. The default client uses `/signin-oidc` and `/signout-callback-oidc`.
 
-To change a registration, click **Edit** next to it. To remove one, click **Delete** and confirm: people who signed in through it can no longer use its button, but keep their account.
+To change a client, click **Edit** next to it. To remove one, click **Delete** and confirm: people who signed in through it can no longer use its button, but keep their account. The default client can't be deleted.
 
 ## Decide what happens at the first sign-in
 

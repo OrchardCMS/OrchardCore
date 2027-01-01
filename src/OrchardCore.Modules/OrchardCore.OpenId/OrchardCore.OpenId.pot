@@ -43,17 +43,17 @@ msgstr ""
 
 #: ClientAdminMenu.cs
 msgctxt "OrchardCore.OpenId.ClientAdminMenu"
-msgid "Authentication client"
+msgid "Access control"
+msgstr ""
+
+#: ClientAdminMenu.cs
+msgctxt "OrchardCore.OpenId.ClientAdminMenu"
+msgid "Authentication clients"
 msgstr ""
 
 #: ServerAdminMenu.cs
 msgctxt "OrchardCore.OpenId.ClientAdminMenu"
 msgid "Authorization server"
-msgstr ""
-
-#: ClientAdminMenu.cs
-msgctxt "OrchardCore.OpenId.ClientAdminMenu"
-msgid "Client registrations"
 msgstr ""
 
 #: ClientAdminMenu.cs
@@ -94,17 +94,17 @@ msgstr ""
 
 #: Controllers/ClientRegistrationController.cs
 msgctxt "OrchardCore.OpenId.Controllers.ClientRegistrationController"
-msgid "The client registration has been created successfully."
+msgid "The authentication client has been created successfully."
 msgstr ""
 
 #: Controllers/ClientRegistrationController.cs
 msgctxt "OrchardCore.OpenId.Controllers.ClientRegistrationController"
-msgid "The client registration has been deleted successfully."
+msgid "The authentication client has been deleted successfully."
 msgstr ""
 
 #: Controllers/ClientRegistrationController.cs
 msgctxt "OrchardCore.OpenId.Controllers.ClientRegistrationController"
-msgid "The client registration has been updated successfully."
+msgid "The authentication client has been updated successfully."
 msgstr ""
 
 #: Controllers/ScopeController.cs
@@ -249,7 +249,7 @@ msgstr ""
 #. Deployment step title.
 #: OpenIdLocalizationSources.cs
 msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
-msgid "OpenID client registrations"
+msgid "OpenID Connect authentication clients"
 msgstr ""
 
 #: OpenIdLocalizationSources.cs
@@ -628,17 +628,17 @@ msgstr ""
 
 #: Views/ClientRegistration/Create.cshtml
 msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Create"
+msgid "Authentication clients"
+msgstr ""
+
+#: Views/ClientRegistration/Create.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Create"
 msgid "Cancel"
 msgstr ""
 
 #: Views/ClientRegistration/Create.cshtml
 msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Create"
-msgid "Client registrations"
-msgstr ""
-
-#: Views/ClientRegistration/Create.cshtml
-msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Create"
-msgid "New client registration"
+msgid "New authentication client"
 msgstr ""
 
 #: Views/ClientRegistration/Create.cshtml
@@ -648,19 +648,19 @@ msgstr ""
 
 #: Views/ClientRegistration/Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Edit"
-msgid "Cancel"
+msgid "Authentication clients"
 msgstr ""
 
 #: Views/ClientRegistration/Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Edit"
-msgid "Client registrations"
+msgid "Cancel"
 msgstr ""
 
 #. Format arguments: {0}: Model.DisplayName
 #: Views/ClientRegistration/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Edit"
-msgid "Edit '{0}' client registration"
+msgid "Edit '{0}' authentication client"
 msgstr ""
 
 #: Views/ClientRegistration/Edit.cshtml
@@ -670,12 +670,17 @@ msgstr ""
 
 #: Views/ClientRegistration/Index.cshtml
 msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
-msgid "<strong>Nothing here!</strong> There are no client registrations at the moment. The identity provider configured in the OpenID Connect client settings is always available."
+msgid "<strong>Nothing here!</strong> No authentication client matches the search."
 msgstr ""
 
 #: Views/ClientRegistration/Index.cshtml
 msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
 msgid "Actions"
+msgstr ""
+
+#: Views/ClientRegistration/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
+msgid "Authentication clients"
 msgstr ""
 
 #: Views/ClientRegistration/Index.cshtml
@@ -690,11 +695,6 @@ msgstr ""
 
 #: Views/ClientRegistration/Index.cshtml
 msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
-msgid "Client registrations"
-msgstr ""
-
-#: Views/ClientRegistration/Index.cshtml
-msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
 msgid "Display name"
 msgstr ""
 
@@ -705,7 +705,7 @@ msgstr ""
 
 #: Views/ClientRegistration/Index.cshtml
 msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
-msgid "New registration"
+msgid "New client"
 msgstr ""
 
 #: Views/ClientRegistration/Index.cshtml
@@ -1198,32 +1198,27 @@ msgstr ""
 
 #: Views/Items/OpenIdClientRegistrationsDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.Items.OpenIdClientRegistrationsDeploymentStep.Edit"
-msgid "OpenID client registrations"
-msgstr ""
-
-#: Views/Items/OpenIdClientRegistrationsDeploymentStep.Edit.cshtml
-msgctxt "OrchardCore.OpenId.Views.Items.OpenIdClientRegistrationsDeploymentStep.Edit"
 msgid "The client secrets are not exported. The target site keeps its own client secrets, and secrets stored in the Secrets module are referenced by their name."
 msgstr ""
 
 #: Views/Items/OpenIdClientRegistrationsDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.OpenId.Views.Items.OpenIdClientRegistrationsDeploymentStep.Summary"
-msgid "Adds the OpenID Connect client registrations to the plan."
+msgid "Adds the OpenID Connect authentication clients, the default one included, to the plan."
 msgstr ""
 
 #: Views/Items/OpenIdClientRegistrationsDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.OpenId.Views.Items.OpenIdClientRegistrationsDeploymentStep.Summary"
-msgid "OpenID client registrations"
+msgid "OpenID Connect authentication clients"
 msgstr ""
 
 #: Views/Items/OpenIdClientRegistrationsDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.OpenId.Views.Items.OpenIdClientRegistrationsDeploymentStep.Thumbnail"
-msgid "Exports the OpenID Connect client registrations, without their client secrets."
+msgid "Exports the OpenID Connect authentication clients, without their client secrets."
 msgstr ""
 
 #: Views/Items/OpenIdClientRegistrationsDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.OpenId.Views.Items.OpenIdClientRegistrationsDeploymentStep.Thumbnail"
-msgid "OpenID client registrations"
+msgid "OpenID Connect authentication clients"
 msgstr ""
 
 #: Views/Items/OpenIdServerDeploymentStep.Edit.cshtml
@@ -1288,7 +1283,19 @@ msgstr ""
 
 #: Views/OpenIdClientRegistration.DefaultTags.SummaryAdmin.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientRegistration.DefaultTags.SummaryAdmin"
+msgid "Default"
+msgstr ""
+
+#: Views/OpenIdClientRegistration.DefaultTags.SummaryAdmin.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdClientRegistration.DefaultTags.SummaryAdmin"
 msgid "Name"
+msgstr ""
+
+#. Format arguments: {0}: "/signin-oidc"; {1}: "/signout-callback-oidc"
+#: Views/OpenIdClientRegistration.DefaultTags.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Views.OpenIdClientRegistration.DefaultTags.SummaryAdmin"
+msgid "The default client, whose callback paths are '{0}' and '{1}'."
 msgstr ""
 
 #: Views/OpenIdClientRegistrationName.Edit.cshtml
@@ -1300,7 +1307,7 @@ msgstr ""
 #: Views/OpenIdClientRegistrationName.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientRegistrationName.Edit"
-msgid "The unique name of the registration, made of letters, digits, dashes and underscores. It identifies the identity provider of the user accounts linked to it, so it can't be changed once the registration is created. The default callback paths are '{0}' and '{1}'."
+msgid "The unique name of the client, made of letters, digits, dashes and underscores. It identifies the identity provider of the user accounts linked to it, so it can't be changed once the client is created. The default callback paths are '{0}' and '{1}'."
 msgstr ""
 
 #. Format arguments: {0}: "[ { name: 'First parameter', value: 'parameter1' }, { name: 'Second parameter', value: 'parameter2' } ]"

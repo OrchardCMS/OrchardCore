@@ -2,8 +2,8 @@
 @model OpenIdClientRegistrationEditorViewModel
 
 <zone Name="Title">
-    <breadcrumb name="OpenIdClientRegistrationsEdit" title="@T["Edit '{0}' client registration", Model.DisplayName]">
-        <breadcrumb-item id="OpenIdClientRegistrations" action="Index" controller="ClientRegistration" area="OrchardCore.OpenId" permission="@OpenIdPermissions.ManageClientSettings.Name">@T["Client registrations"]</breadcrumb-item>
+    <breadcrumb name="OpenIdClientRegistrationsEdit" title="@T["Edit '{0}' authentication client", Model.DisplayName]">
+        <breadcrumb-item id="OpenIdClientRegistrations" action="Index" controller="ClientRegistration" area="OrchardCore.OpenId" permission="@OpenIdPermissions.ManageClientSettings.Name">@T["Authentication clients"]</breadcrumb-item>
     </breadcrumb>
 </zone>
 

@@ -318,8 +318,8 @@ If an "email" claim is received, and a local user is found, then the external lo
 
 A tenant can connect to several identity providers:
 
-- The identity provider configured in the client settings of the site, under **Settings → OpenID Connect → Authentication client**. Its authentication scheme, also the login provider of the linked user accounts, is `OpenIdConnect`.
-- The additional client registrations managed under **Settings → OpenID Connect → Client registrations**, see [Client Registrations](#client-registrations).
+- The default client, kept in the client settings of the site and listed first under **Access control → OpenID Connect → Authentication clients**. Its authentication scheme, also the login provider of the linked user accounts, is `OpenIdConnect`.
+- The other clients managed under **Access control → OpenID Connect → Authentication clients**, see [Client Registrations](#client-registrations).
 - The registrations added by other features through an `IOpenIdClientRegistrationProvider`, e.g. with the OpenIddict web providers, see [Adding Client Registrations from Code](#adding-client-registrations-from-code).
 
 Each identity provider is listed on the login page with its display name.
@@ -373,11 +373,11 @@ The `ClientSecret` is given in plain text and stored encrypted. When it's omitte
 
 ### Client Registrations
 
-The **Settings → OpenID Connect → Client registrations** page lists the additional identity providers of the tenant. A registration has the same settings as the client settings of the site, and a unique **Name**, made of letters, digits, dashes and underscores. The name is the authentication scheme of the registration and the login provider of the user accounts linked to it, so it can't be changed once the registration is created.
+The **Access control → OpenID Connect → Authentication clients** page lists the identity providers of the tenant, with the permission `ManageClientSettings`. The default client comes first: it's kept in the `OpenIdClientSettings` of the site, under the name `OpenIdConnect`, and can't be deleted. Every other client, or registration, has the same settings and a unique **Name**, made of letters, digits, dashes and underscores. The name is the authentication scheme of the registration and the login provider of the user accounts linked to it, so it can't be changed once the registration is created.
 
 The callback paths of a registration default to `/signin-oidc-{name}` and `/signout-callback-oidc-{name}`, with its name in lowercase, e.g. `/signin-oidc-partner` for a registration named `Partner`.
 
-The client registrations are imported with the `OpenIdClientRegistrations` recipe step, which adds or updates each registration by its name, with the same properties as the `OpenIdClientSettings` step:
+The clients are imported with the `OpenIdClientRegistrations` recipe step, which adds or updates each client by its name, with the same properties as the `OpenIdClientSettings` step. The client named `OpenIdConnect` updates the default client in the site settings, like the `OpenIdClientSettings` step:
 
 ```json
 {
@@ -402,7 +402,7 @@ The client registrations are imported with the `OpenIdClientRegistrations` recip
 }
 ```
 
-The **OpenID client registrations** deployment step exports the registrations. The client secrets are encrypted with the keys of the tenant, so they are never exported: an imported registration keeps the client secret it already has, and secrets stored in the Secrets module are referenced by their names.
+The **OpenID Connect authentication clients** deployment step exports the clients, starting with the default client once it's configured. The client secrets are encrypted with the keys of the tenant, so they are never exported: an imported client keeps the client secret it already has, and secrets stored in the Secrets module are referenced by their names.
 
 ### Adding Client Registrations from Code
 

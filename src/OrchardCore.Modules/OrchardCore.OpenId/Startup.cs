@@ -96,12 +96,10 @@ public sealed class ClientStartup : StartupBase
         services.AddOpenIdClientRegistrationProvider<StoredOpenIdClientRegistrationProvider>();
 
         // Note: the following services are registered using TryAddEnumerable to prevent duplicate registrations.
-        services.AddSiteDisplayDriver<OpenIdClientSettingsDisplayDriver>();
         services.AddDisplayDriver<OpenIdClientRegistration, OpenIdClientRegistrationDisplayDriver>();
 
         services.AddRecipeExecutionStep<OpenIdClientSettingsStep>();
         services.AddRecipeExecutionStep<OpenIdClientRegistrationsStep>();
-        services.AddDeployment<OpenIdClientRegistrationsDeploymentSource, OpenIdClientRegistrationsDeploymentStep, OpenIdClientRegistrationsDeploymentStepDriver>();
 
         // Note: the OpenIddict ASP.NET host adds an authentication options initializer that takes care of
         // registering the client ASP.NET Core handler. Yet, it MUST NOT be registered at this stage
@@ -351,6 +349,15 @@ public sealed class ServerRateLimitsStartup : StartupBase
         });
 
         await context.HttpContext.ForbidAsync(OpenIddictServerAspNetCoreDefaults.AuthenticationScheme, properties);
+    }
+}
+
+[RequireFeatures("OrchardCore.Deployment", OpenIdConstants.Features.Client)]
+public sealed class ClientDeploymentStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDeployment<OpenIdClientRegistrationsDeploymentSource, OpenIdClientRegistrationsDeploymentStep, OpenIdClientRegistrationsDeploymentStepDriver>();
     }
 }
 
