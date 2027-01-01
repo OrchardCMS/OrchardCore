@@ -85,6 +85,9 @@ public override Task<IDisplayResult> DisplayAsync(IndexProfile profile, BuildDis
   one, unless the zone name is also a column name (e.g. `Actions`).
 - Display types do not inherit placement: a shape placed only for `SummaryAdmin`, by a driver or by
   `placement.json`, does not appear in the grid. A grid-only shape declares only a `SummaryAdminGrid` location.
+- Never check the display type in a template. When a value needs other markup in its column, e.g. no label, as the
+  header names it, or a dash for a missing value, declare two shapes, each with one location and its own template:
+  `YourModel_LastRun_SummaryAdmin` for `SummaryAdmin` and `YourModel_LastRun_SummaryAdminGrid` for `SummaryAdminGrid`.
 - `placement.json` rules filtered by `"displayType": "SummaryAdminGrid"` move a shape to another column zone
   (`Source:10`), hide it (`-`), change its template or add wrappers and alternates.
 - Do not use editor `|Column` groupings for cells.

@@ -1,0 +1,28 @@
+@using System.Globalization
+@using OrchardCore.DisplayManagement.Views
+
+@inject OrchardCore.Modules.ILocalClock LocalClock
+
+@model ShapeViewModel<JobEntry>
+
+@{
+    var lastRun = Model.Value.LastRun;
+}
+
+@if (lastRun is not null)
+{
+    var lastRunUtc = lastRun.StartedUtc ?? lastRun.CreatedUtc;
+
+    <partial name="_JobRunStatus" model="lastRun" />
+    <a asp-action="Details" asp-controller="JobRun" asp-route-area="OrchardCore.Jobs" asp-route-runId="@lastRun.RunId" class="badge ta-badge fw-normal text-decoration-none" title="@((await LocalClock.ConvertToLocalAsync(lastRunUtc)).ToString("G", CultureInfo.CurrentUICulture))">
+        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+        @await DisplayAsync(await New.TimeSpan(Utc: lastRunUtc))
+    </a>
+}
+else
+{
+    <span class="badge ta-badge fw-normal">
+        <i class="fa-solid fa-circle-minus text-secondary" aria-hidden="true"></i>
+        @T["Never"]
+    </span>
+}

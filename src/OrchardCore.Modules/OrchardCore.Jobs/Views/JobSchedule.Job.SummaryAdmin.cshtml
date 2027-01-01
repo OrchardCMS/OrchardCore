@@ -1,7 +1,7 @@
 @model JobScheduleRowViewModel
 
-@* In the List layout, a schedule without a name is already titled with its job. *@
-@if (Model.InGrid || !string.IsNullOrEmpty(Model.Schedule.Name))
+@* A schedule without a name is already titled with its job. *@
+@if (!string.IsNullOrEmpty(Model.Schedule.Name))
 {
     <span class="badge ta-badge fw-normal" title="@T["The job the schedule runs"]">
         <i class="fa-solid fa-gears" aria-hidden="true"></i> @Model.JobTitle

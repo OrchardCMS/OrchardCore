@@ -141,9 +141,4 @@ public class JobScheduleRowViewModel
     /// Whether the run of the last occurrence still exists: it may have been deleted since.
     /// </summary>
     public bool HasLastRun { get; set; }
-
-    /// <summary>
-    /// Whether the value is shown in a column of its own, whose header already names it.
-    /// </summary>
-    public bool InGrid { get; set; }
 }

@@ -1,0 +1,43 @@
+@using System.Globalization
+@using OrchardCore.BackgroundTasks.ViewModels
+@using OrchardCore.DisplayManagement.Views
+
+@inject OrchardCore.Modules.ILocalClock LocalClock
+
+@model ShapeViewModel<BackgroundTaskEntry>
+
+@{
+    var lastRun = Model.Value.State?.LastRun;
+}
+
+@if (Model.Value.State is not null)
+{
+    if (lastRun is null)
+    {
+        <span class="badge ta-badge fw-normal" data-last-run>
+            <i class="fa-solid fa-circle-minus text-secondary" aria-hidden="true"></i>
+            @T["never"]
+        </span>
+    }
+    else
+    {
+        var (badgeClasses, icon) = lastRun.Result switch
+        {
+            BackgroundTaskRunResult.Succeeded => ("text-success-emphasis bg-success-subtle border border-success-subtle", "fa-circle-check"),
+            BackgroundTaskRunResult.Failed => ("text-danger-emphasis bg-danger-subtle border border-danger-subtle", "fa-circle-xmark"),
+            _ => ("ta-badge", "fa-circle-stop"),
+        };
+
+        <span class="badge fw-normal @badgeClasses" data-last-run data-run-result="@lastRun.Result" title="@((await LocalClock.ConvertToLocalAsync(lastRun.StartTime)).ToString("G", CultureInfo.CurrentUICulture))">
+            <i class="fa-solid @icon" aria-hidden="true"></i>
+            <span class="visually-hidden"><partial name="_BackgroundTaskRunResult" model="lastRun.Result" /></span>
+            @await DisplayAsync(await New.TimeSpan(Utc: lastRun.StartTime))
+            &middot; <partial name="_BackgroundTaskDuration" model="lastRun.Duration" />
+        </span>
+    }
+}
+else
+{
+    @* The background service didn't load the task yet, as the status column tells. *@
+    <span class="text-muted">&mdash;</span>
+}

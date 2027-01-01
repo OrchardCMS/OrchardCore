@@ -83,9 +83,4 @@ public class JobRunRowViewModel
     public bool CanManage { get; set; }
 
     public bool CanRerun { get; set; }
-
-    /// <summary>
-    /// Whether the value is shown in a column of its own, whose header already names it.
-    /// </summary>
-    public bool InGrid { get; set; }
 }

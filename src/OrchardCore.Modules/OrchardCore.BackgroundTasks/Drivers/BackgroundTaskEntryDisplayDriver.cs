@@ -52,10 +52,12 @@ public sealed class BackgroundTaskEntryDisplayDriver : DisplayDriver<BackgroundT
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:10")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Status:10"));
             results.Add(View("BackgroundTaskEntry_LastRun_SummaryAdmin", entry)
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:20")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:20"));
+            results.Add(View("BackgroundTaskEntry_LastRun_SummaryAdminGrid", entry)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "LastRun:5"));
             results.Add(View("BackgroundTaskEntry_NextRun_SummaryAdmin", entry)
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:30")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:30"));
+            results.Add(View("BackgroundTaskEntry_NextRun_SummaryAdminGrid", entry)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "NextRun:5"));
             results.Add(View("BackgroundTaskEntry_Error_SummaryAdmin", entry)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Description:10")

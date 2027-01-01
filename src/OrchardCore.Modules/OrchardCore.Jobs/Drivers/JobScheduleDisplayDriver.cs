@@ -48,7 +48,6 @@ internal sealed class JobScheduleDisplayDriver : DisplayDriver<JobSchedule>
 
         // The job of the schedule may ask for a permission of its own.
         var canManage = _canManage.Value && await _authorizationService.CanManageJobAsync(_httpContextAccessor.HttpContext?.User, job);
-        var inGrid = context.DisplayType == OrchardCoreConstants.DisplayType.SummaryAdminGrid;
 
         void Populate(JobScheduleRowViewModel model)
         {
@@ -60,7 +59,6 @@ internal sealed class JobScheduleDisplayDriver : DisplayDriver<JobSchedule>
             // The schedule a registered job declares would be created again.
             model.CanDelete = !(schedule.IsDeclared && job?.Schedule is not null);
             model.HasLastRun = !string.IsNullOrEmpty(schedule.LastRunId) && _lastRunIds.Contains(schedule.LastRunId);
-            model.InGrid = inGrid;
         }
 
         var results = new List<IDisplayResult>
@@ -69,16 +67,19 @@ internal sealed class JobScheduleDisplayDriver : DisplayDriver<JobSchedule>
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Content:1")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Name:1"),
             Initialize<JobScheduleRowViewModel>("JobSchedule_Job_SummaryAdmin", Populate)
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:5")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:5"),
+            Initialize<JobScheduleRowViewModel>("JobSchedule_Job_SummaryAdminGrid", Populate)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Job:5"),
             Initialize<JobScheduleRowViewModel>("JobSchedule_Cron_SummaryAdmin", Populate)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:10")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Schedule:5"),
             Initialize<JobScheduleRowViewModel>("JobSchedule_NextRun_SummaryAdmin", Populate)
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:5")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:5"),
+            Initialize<JobScheduleRowViewModel>("JobSchedule_NextRun_SummaryAdminGrid", Populate)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "NextRun:5"),
             Initialize<JobScheduleRowViewModel>("JobSchedule_LastRun_SummaryAdmin", Populate)
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:10")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:10"),
+            Initialize<JobScheduleRowViewModel>("JobSchedule_LastRun_SummaryAdminGrid", Populate)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "LastRun:5"),
         };
 

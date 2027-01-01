@@ -21,10 +21,12 @@ internal sealed class JobEntryDisplayDriver : DisplayDriver<JobEntry>
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Description:5")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Title:5"),
             View("JobEntry_Schedule_SummaryAdmin", entry)
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:5")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:5"),
+            View("JobEntry_Schedule_SummaryAdminGrid", entry)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Schedule:5"),
             View("JobEntry_LastRun_SummaryAdmin", entry)
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:10")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:10"),
+            View("JobEntry_LastRun_SummaryAdminGrid", entry)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "LastRun:5"),
             View("JobEntry_Buttons_SummaryAdmin", entry)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Actions:5")

@@ -32,7 +32,8 @@ internal sealed class DataPipelineEntryDisplayDriver : DisplayDriver<DataPipelin
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:5")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Status:5"),
             View("DataPipelineEntry_LastRun_SummaryAdmin", entry)
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:5")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:5"),
+            View("DataPipelineEntry_LastRun_SummaryAdminGrid", entry)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "LastRun:5"),
             View("DataPipelineEntry_Modified_SummaryAdmin", entry)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:10")

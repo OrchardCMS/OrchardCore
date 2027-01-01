@@ -37,7 +37,8 @@ internal sealed class DataPipelineRunEntryDisplayDriver : DisplayDriver<DataPipe
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:5")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Queued:5"),
             View("DataPipelineRunEntry_Duration_SummaryAdmin", entry)
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:10")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:10"),
+            View("DataPipelineRunEntry_Duration_SummaryAdminGrid", entry)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Duration:5"),
             View("DataPipelineRunEntry_Trigger_SummaryAdmin", entry)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:15")

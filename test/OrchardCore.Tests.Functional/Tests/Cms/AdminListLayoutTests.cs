@@ -351,6 +351,29 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         await page.CloseAsync();
     }
 
+    [Theory]
+    [InlineData("List", 1, 0)]
+    [InlineData("Grid", 0, 1)]
+    public async Task JobsList_JobWithoutSchedule_RendersTheTemplatesOfTheLayout(string layout, int labels, int dashes)
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+        var consoleErrors = page.CollectConsoleErrors();
+        await page.SetAdminListSettingsAsync(layout, allowUserSelection: false);
+
+        await page.GotoAndAssertOkAsync("/Admin/Jobs");
+        var row = page.Locator(".admin-list-grid-row, ul.admin-list-list > li.list-group-item")
+            .Filter(new() { Has = page.GetByRole(AriaRole.Link, new() { Name = "Recipe", Exact = true }) });
+
+        // The header of a column names its value, and a column shows a dash for a missing value.
+        await Assertions.Expect(row).ToHaveCountAsync(1);
+        await Assertions.Expect(row.Locator(".badge").GetByText("Last run", new() { Exact = true })).ToHaveCountAsync(labels);
+        await Assertions.Expect(row.GetByText("\u2014", new() { Exact = true })).ToHaveCountAsync(dashes);
+
+        Assert.Empty(consoleErrors);
+        await page.CloseAsync();
+    }
+
     [Fact]
     public async Task ColumnsProvider_ViewDefaults_AddsRemovesReordersAndRestylesColumns()
     {

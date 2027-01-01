@@ -1285,6 +1285,11 @@ msgctxt "OrchardCore.DataPipelines.Views.DataPipelineEntry.LastRun.SummaryAdmin"
 msgid "Last run"
 msgstr ""
 
+#: Views/DataPipelineEntry.LastRun.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.DataPipelines.Views.DataPipelineEntry.LastRun.SummaryAdminGrid"
+msgid "Last run"
+msgstr ""
+
 #: Views/DataPipelineEntry.Modified.SummaryAdmin.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.DataPipelineEntry.Modified.SummaryAdmin"
 msgid "Modified"
@@ -1351,6 +1356,18 @@ msgstr ""
 #: Views/DataPipelineRunEntry.Duration.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.DataPipelines.Views.DataPipelineRunEntry.Duration.SummaryAdmin"
+msgid "{0:N1} s"
+msgstr ""
+
+#: Views/DataPipelineRunEntry.Duration.SummaryAdminGrid.cshtml
+msgctxt "OrchardCore.DataPipelines.Views.DataPipelineRunEntry.Duration.SummaryAdminGrid"
+msgid "Duration"
+msgstr ""
+
+#. Format arguments: {0}: (completed - started).TotalSeconds
+#: Views/DataPipelineRunEntry.Duration.SummaryAdminGrid.cshtml
+#, csharp-format
+msgctxt "OrchardCore.DataPipelines.Views.DataPipelineRunEntry.Duration.SummaryAdminGrid"
 msgid "{0:N1} s"
 msgstr ""
 

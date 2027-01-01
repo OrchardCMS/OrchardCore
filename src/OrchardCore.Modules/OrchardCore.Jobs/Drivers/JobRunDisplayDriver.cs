@@ -47,7 +47,6 @@ internal sealed class JobRunDisplayDriver : DisplayDriver<JobRun>
 
         // The job of the run may ask for a permission of its own.
         var canManage = _canManage.Value && await _authorizationService.CanManageJobAsync(_httpContextAccessor.HttpContext?.User, job);
-        var inGrid = context.DisplayType == OrchardCoreConstants.DisplayType.SummaryAdminGrid;
 
         void Populate(JobRunRowViewModel model)
         {
@@ -56,7 +55,6 @@ internal sealed class JobRunDisplayDriver : DisplayDriver<JobRun>
             model.IsJobRegistered = job is not null;
             model.CanManage = canManage;
             model.CanRerun = canManage && job is { CanRunManually: true };
-            model.InGrid = inGrid;
         }
 
         var results = new List<IDisplayResult>
@@ -74,13 +72,16 @@ internal sealed class JobRunDisplayDriver : DisplayDriver<JobRun>
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:10")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Trigger:5"),
             Initialize<JobRunRowViewModel>("JobRun_Started_SummaryAdmin", Populate)
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:5")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:5"),
+            Initialize<JobRunRowViewModel>("JobRun_Started_SummaryAdminGrid", Populate)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Started:5"),
             Initialize<JobRunRowViewModel>("JobRun_Duration_SummaryAdmin", Populate)
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:10")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:10"),
+            Initialize<JobRunRowViewModel>("JobRun_Duration_SummaryAdminGrid", Populate)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Duration:5"),
             Initialize<JobRunRowViewModel>("JobRun_Node_SummaryAdmin", Populate)
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:15")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:15"),
+            Initialize<JobRunRowViewModel>("JobRun_Node_SummaryAdminGrid", Populate)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Server:5"),
             Initialize<JobRunRowViewModel>("JobRun_Buttons_SummaryAdmin", Populate)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Actions:5")

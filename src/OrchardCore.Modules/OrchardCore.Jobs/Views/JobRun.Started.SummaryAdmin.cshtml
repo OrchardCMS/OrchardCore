@@ -21,10 +21,7 @@
     }
     else
     {
-        if (!Model.InGrid)
-        {
-            <span class="fw-bold">@(run.StartedUtc is null ? T["Queued"] : T["Started"])</span>
-        }
+        <span class="fw-bold">@(run.StartedUtc is null ? T["Queued"] : T["Started"])</span>
         @await DisplayAsync(await New.TimeSpan(Utc: date))
     }
 </span>

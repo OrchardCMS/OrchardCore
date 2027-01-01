@@ -373,6 +373,19 @@ View("IndexProfile_Statistics", indexProfile)
     .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Statistics:1");
 ```
 
+When a value needs other markup in a column, give each layout a shape of its own instead of checking the display
+type in a shared template. For example, a column has no label, as its header already names the value, and shows a
+dash for a missing value:
+
+```csharp
+View("IndexProfile_LastRun_SummaryAdmin", indexProfile)
+    .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:5"),
+View("IndexProfile_LastRun_SummaryAdminGrid", indexProfile)
+    .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "LastRun:5");
+```
+
+`List` renders `IndexProfile.LastRun.SummaryAdmin.cshtml`, and `Grid` renders `IndexProfile.LastRun.SummaryAdminGrid.cshtml`.
+
 Controllers query the items and supply the other shapes. They do not build the list or row shapes.
 An `AdminListContext<TModel>` carries a typed source collection and region shapes. Its generic argument
 selects the display model type, so no `ItemType` assignment is needed:
