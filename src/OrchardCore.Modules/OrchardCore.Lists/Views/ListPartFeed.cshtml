@@ -1,5 +1,5 @@
-@using OrchardCore.Feeds.Models
 @using OrchardCore.Infrastructure
+@using OrchardCore.Lists.Feeds
 @using OrchardCore.ResourceManagement
 @using OrchardCore.ContentManagement
 
@@ -8,7 +8,9 @@
 
 @{
     ContentItem contentItem = Model.ContentItem;
-    var feedMetadata = await ContentManager.PopulateAspectAsync<FeedMetadata>(contentItem);
+    string partName = Model.PartName;
+    string title = Model.FeedTitle ?? contentItem.DisplayText;
+    var feedMetadata = await ContentManager.GetFeedMetadataAsync(contentItem, partName);
 
     if (!feedMetadata.DisableRssFeed)
     {
@@ -16,9 +18,9 @@
         {
             Rel = "alternate",
             Type = MediaTypeNamesExtended.Application.XmlRss,
-            Title = contentItem.DisplayText,
+            Title = title,
             Href = string.IsNullOrWhiteSpace(feedMetadata.FeedProxyUrl)
-                ? Url.Action("Index", "Feed", new { area = "OrchardCore.Feeds", ContentItemId = contentItem.ContentItemId }, Context.Request.Scheme)
+                ? Url.Action("Index", "Feed", new { area = "OrchardCore.Feeds", ContentItemId = contentItem.ContentItemId, partName }, Context.Request.Scheme)
                 : feedMetadata.FeedProxyUrl
         });
     }

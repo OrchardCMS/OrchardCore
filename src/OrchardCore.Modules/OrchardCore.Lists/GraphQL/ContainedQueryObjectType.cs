@@ -33,6 +33,9 @@ public class ContainedQueryObjectType : ObjectGraphType<ContainedPart>
         Field(x => x.ListContentType)
             .Description(S["the content type of the list owning the current content item."]);
 
+        Field(x => x.ListPartName, nullable: true)
+            .Description(S["the name of the list part owning the current content item. When it's empty, the content item belongs to the one named 'ListPart'."]);
+
         Field(x => x.Order)
             .Description(S["the order of the current content item in the list."]);
     }

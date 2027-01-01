@@ -18,6 +18,12 @@ public class ContainedPart : ContentPart
     public string ListContentType { get; set; }
 
     /// <summary>
+    /// The name of the list part owning this content item, since a content type can have several ones. When it's empty, the
+    /// content item belongs to the list part that isn't a named part, whose name is <c>ListPart</c>.
+    /// </summary>
+    public string ListPartName { get; set; }
+
+    /// <summary>
     /// The order of this content item in the list.
     /// </summary>
     public int Order { get; set; }

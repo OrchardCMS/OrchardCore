@@ -14,7 +14,7 @@
 @if (!Model.ContainedContentTypeDefinitions.Any())
 {
     <div class="alert alert-warning">
-        <a asp-action="EditTypePart" asp-controller="Admin" asp-route-area="OrchardCore.ContentTypes" asp-route-id="@Model.ListPart.ContentItem.ContentType" asp-route-name="ListPart">@T["Please specify at least one contained content type."]</a>
+        <a asp-action="EditTypePart" asp-controller="Admin" asp-route-area="OrchardCore.ContentTypes" asp-route-id="@Model.ListPart.ContentItem.ContentType" asp-route-name="@Model.Context.TypePartDefinition.Name">@T["Please specify at least one contained content type."]</a>
     </div>
 }
 else
@@ -36,7 +36,7 @@ else
 
         @if (enableOrdering)
         {
-            <div id="ordering-url" class="d-none" data-url="@Url.Action("UpdateContentItemOrders", "Order", new { area = "OrchardCore.Lists" })" />
+            <div id="ordering-url" class="d-none" data-url="@Url.Action("UpdateContentItemOrders", "Order", new { area = "OrchardCore.Lists", partName = Model.PartName })" />
             <div id="container-id" class="d-none" data-id="@Model.ListPart.ContentItem.ContentItemId" />
             <div id="pager-before" class="d-none" data-before="@Model.Pager.Before" />
             <div id="pager-after" class="d-none" data-after="@Model.Pager.After" />

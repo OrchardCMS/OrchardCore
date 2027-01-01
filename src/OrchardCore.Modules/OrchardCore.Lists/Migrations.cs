@@ -1,8 +1,14 @@
+using Microsoft.Extensions.DependencyInjection;
+using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Metadata.Settings;
+using OrchardCore.ContentManagement.Records;
 using OrchardCore.Data.Migration;
+using OrchardCore.Environment.Shell.Scope;
+using OrchardCore.Lists.Helpers;
 using OrchardCore.Lists.Indexes;
 using OrchardCore.Lists.Models;
+using YesSql;
 using YesSql.Sql;
 
 namespace OrchardCore.Lists;
@@ -20,6 +26,7 @@ public sealed class Migrations : DataMigration
     {
         await _contentDefinitionManager.AlterPartDefinitionAsync("ListPart", builder => builder
             .Attachable()
+            .Reusable()
             .WithDescription("Add a list behavior."));
 
         await SchemaBuilder.CreateMapIndexTableAsync<ContainedPartIndex>(table => table
@@ -28,6 +35,7 @@ public sealed class Migrations : DataMigration
             .Column<string>("DisplayText", column => column.WithLength(ContainedPartIndex.MaxDisplayTextSize))
             .Column<int>("Order")
             .Column<string>("ListContentType")
+            .Column<string>("ListPartName")
             .Column<bool>("Published")
             .Column<bool>("Latest")
 
@@ -47,7 +55,7 @@ public sealed class Migrations : DataMigration
         );
 
         // Shortcut other migration steps on new content definition schemas.
-        return 4;
+        return 5;
     }
 
     // Migrate PartSettings. This only needs to run on old content definition schemas.
@@ -112,5 +120,57 @@ public sealed class Migrations : DataMigration
         );
 
         return 4;
+    }
+
+    // This code can be removed in a later version.
+    public async Task<int> UpdateFrom4Async()
+    {
+        await _contentDefinitionManager.AlterPartDefinitionAsync("ListPart", builder => builder.Reusable());
+
+        await SchemaBuilder.AlterIndexTableAsync<ContainedPartIndex>(table => table
+            .AddColumn<string>("ListPartName")
+        );
+
+        // Defer this until the new column can be queried.
+        ShellScope.AddDeferredTask(AssignNamedListPartsAsync);
+
+        return 5;
+    }
+
+    // The existing items don't specify a list part, which stands for the one named 'ListPart'. This is right for the content types
+    // that only have this one, like a blog, so their items are left untouched. Only the items of the content types that already have
+    // named list parts are assigned to a list, based on the content types it accepts.
+    private static async Task AssignNamedListPartsAsync(ShellScope scope)
+    {
+        var contentDefinitionManager = scope.ServiceProvider.GetRequiredService<IContentDefinitionManager>();
+        var session = scope.ServiceProvider.GetRequiredService<ISession>();
+
+        foreach (var definition in await contentDefinitionManager.ListTypeDefinitionsAsync())
+        {
+            if (definition.GetListParts().All(part => part.Name == nameof(ListPart)))
+            {
+                continue;
+            }
+
+            var containers = await session.QueryIndex<ContentItemIndex>(x => x.ContentType == definition.Name && (x.Latest || x.Published)).ListAsync();
+
+            foreach (var containerId in containers.Select(container => container.ContentItemId).Distinct())
+            {
+                var contentItems = await session.Query<ContentItem, ContainedPartIndex>(x => x.ListContentItemId == containerId && x.ListPartName == null).ListAsync();
+
+                foreach (var contentItem in contentItems)
+                {
+                    var listPart = definition.GetListPartFor(contentItem.ContentType);
+
+                    if (listPart.Name == nameof(ListPart))
+                    {
+                        continue;
+                    }
+
+                    contentItem.Alter<ContainedPart>(part => part.ListPartName = listPart.Name);
+                    await session.SaveAsync(contentItem);
+                }
+            }
+        }
     }
 }

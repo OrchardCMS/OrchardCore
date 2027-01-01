@@ -5,11 +5,19 @@
 
 @inject IDataLocalizer D
 
-@if (Model.ContainedContentTypeDefinitions.Length == 1)
+@{
+    var partName = Model.HasSeveralLists ? Model.TypePartDefinition.Name : null;
+}
+
+@if (Model.TypePartDefinition?.IsNamedPart() == true)
 {
-    <a class="btn btn-sm btn-secondary" admin-for="@Model.ContentItem">@T["List {0} items", D[Model.ContainedContentTypeDefinitions[0].DisplayName, DataLocalizationContext.ContentType]]</a>
+    <a class="btn btn-sm btn-secondary" admin-for="@Model.ContentItem" asp-route-partName="@partName">@T["List {0} items", Model.TypePartDefinition.DisplayName()]</a>
+}
+else if (Model.ContainedContentTypeDefinitions.Length == 1)
+{
+    <a class="btn btn-sm btn-secondary" admin-for="@Model.ContentItem" asp-route-partName="@partName">@T["List {0} items", D[Model.ContainedContentTypeDefinitions[0].DisplayName, DataLocalizationContext.ContentType]]</a>
 }
 else
 {
-    <a class="btn btn-sm btn-secondary" admin-for="@Model.ContentItem">@T["List items"]</a>
+    <a class="btn btn-sm btn-secondary" admin-for="@Model.ContentItem" asp-route-partName="@partName">@T["List items"]</a>
 }

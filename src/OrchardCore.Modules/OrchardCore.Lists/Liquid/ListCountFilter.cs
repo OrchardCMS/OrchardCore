@@ -29,7 +29,7 @@ public class ListCountFilter : ILiquidFilter
             listContentItemId = input.ToStringValue(ctx);
         }
 
-        var listCount = await ListQueryHelpers.QueryListItemsCountAsync(_session, listContentItemId);
+        var listCount = await ListQueryHelpers.QueryListItemsCountAsync(_session, listContentItemId, listPartName: arguments.At(0).ToStringValue(ctx));
 
         return NumberValue.Create(listCount);
     }
