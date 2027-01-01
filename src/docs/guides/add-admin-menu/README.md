@@ -186,6 +186,36 @@ Add this line to the `ConfigureServices()` method:
 services.AddNavigationProvider<AdminMenu>();
 ```
 
+### Extending an existing menu item
+
+When multiple `INavigationProvider` implementations contribute items with the same caption (matched case-insensitively on `Text.Name`), `NavigationManager` merges them into a single node and combines their child items recursively.
+
+To add a child under an existing menu item (for example, **Design → Templates**), omit the `position` parameter on the existing parent nodes:
+
+```csharp
+protected override ValueTask BuildAsync(NavigationBuilder builder)
+{
+    builder
+        .Add(S["Design"], design => design
+            .Add(S["Templates"], templates => templates
+                .Add(S["Email"], S["Email"].PrefixPosition(), email => email
+                    .Action("Index", "EmailTemplate", new { area = "MyModule" })
+                    .LocalNav()
+                )
+            )
+        );
+
+    return ValueTask.CompletedTask;
+}
+```
+
+How metadata is resolved during a merge:
+
+- **Priority wins**: Pass `priority` to `Add(...)` (default `0`) when you need to override an existing item's metadata (URL, route values, position, permissions, ID, or classes). A higher `priority` replaces the lower-priority item's properties, including replacing a link with a placeholder.
+- **Equal priority preserves links**: When merged items share the same `priority`, an item with a link (`RouteValues`, or a `Url` other than `"#"`) wins over a linkless grouping node regardless of provider registration order. It adopts a grouping node's `Position` when no merged link specifies one, keeps a built-in grouping node's `Id` when the winning link has no `Id` or comes from a custom admin menu (never overwriting a built-in linked item's `Id` with a custom placeholder's generated `Id`), and unions CSS classes from both. When both or neither have a link, a positioned item replaces an unpositioned one.
+- **Permissions still apply**: Merging child items under an existing parent keeps the parent's permissions. Users without access to the parent item will not see the added child items either.
+- **Parent items with both a link and children**: When an item has its own page link and also contains child items (for example, **Templates** after adding **Email**), clicking the label navigates to the parent's page while clicking the chevron button expands or collapses the submenu.
+
 ## Testing the resulting application
 
 From the root of the folder containing both projects, run this command:

@@ -79,6 +79,10 @@ public class NavigationManager : INavigationManager
         {
             var source = items[i];
             var merged = false;
+            string inheritedPosition = null;
+            string inheritedGroupId = null;
+            List<string> inheritedGroupClasses = null;
+
             for (var j = items.Count - 1; j > i; j--)
             {
                 var cursor = items[j];
@@ -97,48 +101,50 @@ public class NavigationManager : INavigationManager
                     // If the item to merge is more authoritative then use its values.
                     if (cursor.Priority > source.Priority)
                     {
-                        source.Culture = cursor.Culture;
-                        source.Href = cursor.Href;
-                        source.Id = cursor.Id;
-                        source.LinkToFirstChild = cursor.LinkToFirstChild;
-                        source.LocalNav = cursor.LocalNav;
-                        source.Position = cursor.Position;
-                        source.Resource = cursor.Resource;
-                        source.RouteValues = cursor.RouteValues;
-                        source.Text = cursor.Text;
-                        source.Url = cursor.Url;
-                        source.Target = cursor.Target;
-
-                        source.Permissions.Clear();
-                        source.Permissions.AddRange(cursor.Permissions);
-
-                        source.Classes.Clear();
-                        source.Classes.AddRange(cursor.Classes);
+                        CopyProperties(source, cursor);
+                        inheritedPosition = null;
+                        inheritedGroupId = null;
+                        inheritedGroupClasses = null;
                     }
-
-                    // Fallback to get the same behavior than before having the Priority var.
-                    if (cursor.Priority == source.Priority)
+                    else if (cursor.Priority == source.Priority)
                     {
-                        if (cursor.Position != null && source.Position == null)
+                        // Fallback to preserve links and keep the pre-Priority Position rule.
+                        var cursorHasLink = HasLink(cursor);
+                        var sourceHasLink = HasLink(source);
+
+                        if (cursorHasLink && !sourceHasLink)
                         {
-                            source.Culture = cursor.Culture;
-                            source.Href = cursor.Href;
-                            source.Id = cursor.Id;
-                            source.LinkToFirstChild = cursor.LinkToFirstChild;
-                            source.LocalNav = cursor.LocalNav;
-                            source.Position = cursor.Position;
-                            source.Resource = cursor.Resource;
-                            source.RouteValues = cursor.RouteValues;
-                            source.Text = cursor.Text;
-                            source.Url = cursor.Url;
-                            source.Target = cursor.Target;
-
-                            source.Permissions.Clear();
-                            source.Permissions.AddRange(cursor.Permissions);
-
-                            source.Classes.Clear();
-                            source.Classes.AddRange(cursor.Classes);
+                            RecordGroupMetadata(source, ref inheritedPosition, ref inheritedGroupId, ref inheritedGroupClasses);
+                            CopyProperties(source, cursor);
                         }
+                        else if (sourceHasLink && !cursorHasLink)
+                        {
+                            RecordGroupMetadata(cursor, ref inheritedPosition, ref inheritedGroupId, ref inheritedGroupClasses);
+                        }
+                        else if (cursor.Position != null && source.Position == null)
+                        {
+                            CopyProperties(source, cursor);
+                        }
+                    }
+                }
+            }
+
+            // Apply deferred group metadata after all equal-priority links have been resolved.
+            source.Position ??= inheritedPosition;
+
+            // Keep a built-in group's Id only when the winning link has no Id or is a custom admin menu node.
+            if (!string.IsNullOrEmpty(inheritedGroupId) && (string.IsNullOrEmpty(source.Id) || source.MenuName is not null))
+            {
+                source.Id = inheritedGroupId;
+            }
+
+            if (inheritedGroupClasses is not null)
+            {
+                foreach (var className in inheritedGroupClasses)
+                {
+                    if (!source.Classes.Contains(className))
+                    {
+                        source.Classes.Add(className);
                     }
                 }
             }
@@ -150,6 +156,59 @@ public class NavigationManager : INavigationManager
             }
         }
     }
+
+    private static void RecordGroupMetadata(
+        MenuItem group,
+        ref string inheritedPosition,
+        ref string inheritedGroupId,
+        ref List<string> inheritedGroupClasses)
+    {
+        inheritedPosition ??= group.Position;
+
+        // Ignore generated Ids from custom admin menu nodes (which set MenuName).
+        if (group.MenuName is null && string.IsNullOrEmpty(inheritedGroupId) && !string.IsNullOrEmpty(group.Id))
+        {
+            inheritedGroupId = group.Id;
+        }
+
+        if (group.Classes.Count > 0)
+        {
+            inheritedGroupClasses ??= [];
+            foreach (var className in group.Classes)
+            {
+                if (!inheritedGroupClasses.Contains(className))
+                {
+                    inheritedGroupClasses.Add(className);
+                }
+            }
+        }
+    }
+
+    private static void CopyProperties(MenuItem target, MenuItem source)
+    {
+        target.Culture = source.Culture;
+        target.Href = source.Href;
+        target.Id = source.Id;
+        target.MenuName = source.MenuName;
+        target.LinkToFirstChild = source.LinkToFirstChild;
+        target.LocalNav = source.LocalNav;
+        target.Position = source.Position;
+        target.Priority = source.Priority;
+        target.Resource = source.Resource;
+        target.RouteValues = source.RouteValues;
+        target.Text = source.Text;
+        target.Url = source.Url;
+        target.Target = source.Target;
+
+        target.Permissions.Clear();
+        target.Permissions.AddRange(source.Permissions);
+
+        target.Classes.Clear();
+        target.Classes.AddRange(source.Classes);
+    }
+
+    private static bool HasLink(MenuItem item)
+        => item.RouteValues?.Count > 0 || (!string.IsNullOrEmpty(item.Url) && item.Url != "#");
 
     /// <summary>
     /// Computes the <see cref="MenuItem.Href"/> properties based on <see cref="MenuItem.Url"/>
