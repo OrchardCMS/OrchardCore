@@ -68,6 +68,56 @@ You must have declared the corresponding zones as sections in your theme:
     @await RenderSectionAsync("Header", required: false)
     ```
 
+## Core feature
+
+A module can use the layers and zones without the admin pages of Orchard Core, e.g. to manage widgets with its own editing workflow. The `OrchardCore.Layers.Core` feature has no admin page nor menu, and is only enabled as a dependency of other features. It provides:
+
+- The rendering of the widgets of the layers on the site.
+- `ILayerService`, which loads and updates the layers and finds their widgets.
+- The `LayerSettings` with the zones of the site, the `LayerMetadata` of the widgets and the *Manage layers* permission.
+- The `Layers` recipe step when `OrchardCore.Recipes.Core` is enabled, the **All layers** deployment step when `OrchardCore.Deployment` is, and the `siteLayers` GraphQL query when `OrchardCore.Apis.GraphQL` is.
+- The [JavaScript methods](../Scripting/README.md#layers-orchardcorelayers) of the layers.
+
+`OrchardCore.Layers` depends on it and adds the **Widgets** and **Zones** pages, and the layer fields of the widget editor.
+
+Reference the `OrchardCore.Layers.Core` package for the types, and the `OrchardCore.Layers` package for the feature, and depend on the core feature in the manifest of the module:
+
+```csharp
+[assembly: Feature(
+    Id = "My.Module",
+    Name = "My Module",
+    Dependencies = ["OrchardCore.Layers.Core"]
+)]
+```
+
+Then read the zones of the site from its settings:
+
+```csharp
+using OrchardCore.Layers.Models;
+using OrchardCore.Settings;
+
+public sealed class ZoneList
+{
+    private readonly ISiteService _siteService;
+
+    public ZoneList(ISiteService siteService)
+    {
+        _siteService = siteService;
+    }
+
+    public async Task<string[]> GetZonesAsync()
+    {
+        var settings = await _siteService.GetSettingsAsync<LayerSettings>();
+
+        return settings.Zones;
+    }
+}
+```
+
+The zones are the ones entered in the **Zones** settings or imported by a recipe, not the sections the active theme declares. Without the `OrchardCore.Layers` feature they can only be changed by a recipe or by code.
+
+`ILayerService` changes the live site and doesn't check permissions: a page calling it has to authorize the user with `Permissions.ManageLayers`. To let users edit a rule stored outside of the layers, see [Reuse the rule editor](../Rules/README.md#reuse-the-rule-editor).
+
 ## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NCvytsdED_o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

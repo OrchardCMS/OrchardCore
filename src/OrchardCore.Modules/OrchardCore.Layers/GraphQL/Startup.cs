@@ -4,6 +4,7 @@ using OrchardCore.Modules;
 
 namespace OrchardCore.Layers.GraphQL;
 
+[Feature("OrchardCore.Layers.Core")]
 [RequireFeatures("OrchardCore.Apis.GraphQL")]
 public sealed class Startup : StartupBase
 {

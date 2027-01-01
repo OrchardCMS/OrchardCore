@@ -29,15 +29,7 @@ public sealed class Startup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        // The filter is resolved from the container instead of being activated by reflection on each request.
-        services.AddTransient<LayerFilter>();
-        services.Configure<MvcOptions>((options) =>
-        {
-            options.Filters.AddService<LayerFilter>();
-        });
-
         services.AddSiteDisplayDriver<LayerSiteSettingsDisplayDriver>();
-        services.AddContentPart<LayerMetadata>();
         services.AddScoped<IContentDisplayDriver, LayerMetadataWelder>();
 
         // Builds the rows of the layers admin list.
@@ -46,14 +38,54 @@ public sealed class Startup : StartupBase
         // Builds the editor of the pages creating and editing a layer.
         services.AddDisplayDriver<LayerEditViewModel, LayerEditDisplayDriver>();
         services.AddNavigationProvider<AdminMenu>();
+
+        // The permission provider is registered by the core feature. Registering its type here too associates it with
+        // this feature, so that the role editor lists the permission under its name when it is enabled.
+        services.AddScoped<Permissions>();
+    }
+}
+
+/// <summary>
+/// Renders the widgets of the layers and provides their services, for the modules managing them with their own admin pages.
+/// </summary>
+[Feature("OrchardCore.Layers.Core")]
+public sealed class LayersCoreStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        // The filter is resolved from the container instead of being activated by reflection on each request.
+        services.AddTransient<LayerFilter>();
+        services.Configure<MvcOptions>((options) =>
+        {
+            options.Filters.AddService<LayerFilter>();
+        });
+
+        services.AddContentPart<LayerMetadata>();
         services.AddScoped<ILayerService, LayerService>();
         services.AddScoped<IContentHandler, LayerMetadataHandler>();
         services.AddIndexProvider<LayerMetadataIndexProvider>();
         services.AddDataMigration<Migrations>();
         services.AddPermissionProvider<Permissions>();
-        services.AddRecipeExecutionStep<LayerStep>();
-        services.AddDeployment<AllLayersDeploymentSource, AllLayersDeploymentStep, AllLayersDeploymentStepDriver>();
         services.AddSingleton<IGlobalMethodProvider, DefaultLayersMethodProvider>();
+    }
+}
 
+[Feature("OrchardCore.Layers.Core")]
+[RequireFeatures("OrchardCore.Recipes.Core")]
+public sealed class LayersRecipesStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddRecipeExecutionStep<LayerStep>();
+    }
+}
+
+[Feature("OrchardCore.Layers.Core")]
+[RequireFeatures("OrchardCore.Deployment")]
+public sealed class LayersDeploymentStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDeployment<AllLayersDeploymentSource, AllLayersDeploymentStep, AllLayersDeploymentStepDriver>();
     }
 }
