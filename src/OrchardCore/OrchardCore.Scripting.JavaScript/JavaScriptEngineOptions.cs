@@ -1,7 +1,8 @@
 namespace OrchardCore.Scripting.JavaScript;
 
 /// <summary>
-/// Options controlling how <see cref="JavaScriptEngine"/> reuses Jint engines between evaluations.
+/// Options controlling how long <see cref="JavaScriptEngine"/> lets a script run, and how it reuses Jint
+/// engines between evaluations. Bound from the <c>OrchardCore:Scripting:JavaScript</c> configuration section.
 /// </summary>
 public class JavaScriptEngineOptions
 {
@@ -9,6 +10,18 @@ public class JavaScriptEngineOptions
     /// The number of idle engines a tenant keeps for reuse when nothing is configured.
     /// </summary>
     public const int DefaultEnginePoolSize = 8;
+
+    /// <summary>
+    /// Gets or sets how long one evaluation may run before it fails with a <see cref="TimeoutException"/>.
+    /// Defaults to 30 seconds. <see cref="TimeSpan.Zero"/> applies no timeout.
+    /// </summary>
+    /// <remarks>
+    /// This bounds one evaluation, not a request or a recipe: each evaluation starts with the whole interval,
+    /// also on a reused engine. The part of an asynchronous script that runs after its first pending
+    /// <c>await</c> gets an interval of its own. The time spent in the .NET methods a script calls counts, but
+    /// such a call is not interrupted.
+    /// </remarks>
+    public TimeSpan TimeoutInterval { get; set; } = TimeSpan.FromSeconds(30);
 
     /// <summary>
     /// Gets or sets how many idle engines the tenant keeps for reuse. Defaults to
