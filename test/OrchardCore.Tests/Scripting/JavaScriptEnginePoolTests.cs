@@ -140,6 +140,71 @@ public class JavaScriptEnginePoolTests
     }
 
     [Fact]
+    public void AScopedMethod_IsReplacedByTheOneOfTheNextScope()
+    {
+        // What a workflow does for each of its expressions: the same script, on the same engine, with a method
+        // of the same name that belongs to another evaluation. The call site is warm from the previous one.
+        var host = new TestHost();
+        Engine engine = null;
+
+        foreach (var name in new[] { "first", "second", "third" })
+        {
+            var scoped = new GlobalMethod
+            {
+                Name = "scoped",
+                Method = services => () => name + ' ' + services.GetRequiredService<ServiceScopeName>().Value,
+            };
+
+            using var scopeServices = host.CreateServiceScope(name);
+            using var scope = host.CreateScope(scopeServices, scoped);
+
+            engine ??= scope.Engine;
+
+            Assert.Same(engine, scope.Engine);
+            Assert.Equal(name + ' ' + name, host.Evaluate(scope, "return scoped();"));
+        }
+
+        using var lastServices = host.CreateServiceScope("last");
+        using var last = host.CreateScope(lastServices);
+
+        Assert.Same(engine, last.Engine);
+        Assert.Equal("undefined", host.Evaluate(last, "return typeof scoped;"));
+    }
+
+    [Fact]
+    public void AScopedMethodThatWasNeverRead_DoesNotOutliveItsScope()
+    {
+        var host = new TestHost();
+        var built = false;
+
+        var scoped = new GlobalMethod
+        {
+            Name = "scoped",
+            Method = _ =>
+            {
+                built = true;
+
+                return () => "scoped";
+            },
+        };
+
+        using var firstServices = host.CreateServiceScope("first");
+        var first = host.CreateScope(firstServices, scoped);
+        var engine = first.Engine;
+
+        Assert.True((bool)host.Evaluate(first, "return 'scoped' in globalThis;"));
+
+        first.Dispose();
+
+        using var secondServices = host.CreateServiceScope("second");
+        using var second = host.CreateScope(secondServices);
+
+        Assert.Same(engine, second.Engine);
+        Assert.False((bool)host.Evaluate(second, "return 'scoped' in globalThis;"));
+        Assert.False(built);
+    }
+
+    [Fact]
     public async Task APromiseRegisteredBeforeAResetDoesNotSettleIntoTheNextEvaluation()
     {
         var host = new TestHost();

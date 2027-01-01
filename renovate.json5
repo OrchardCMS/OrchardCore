@@ -126,6 +126,16 @@
             enabled: false,
         },
 
+        // A new major version of ImageSharp can require a new license, see the comment in
+        // OrchardCore.Media.ImageSharp.csproj.
+        {
+            matchPackageNames: [
+                '/^SixLabors\\..*$/',
+            ],
+            matchUpdateTypes: ['major'],
+            enabled: false,
+        },
+
         // Groups of packages that we want to update together.
         {
             groupName: 'Azure.Communication packages',

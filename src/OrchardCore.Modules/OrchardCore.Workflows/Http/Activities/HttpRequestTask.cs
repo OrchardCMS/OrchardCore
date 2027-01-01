@@ -3,10 +3,12 @@ using System.Text;
 using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 using OrchardCore.Localization;
 using OrchardCore.Workflows.Abstractions.Models;
 using OrchardCore.Workflows.Activities;
 using OrchardCore.Workflows.Helpers;
+using OrchardCore.Workflows.Http.Models;
 using OrchardCore.Workflows.Models;
 using OrchardCore.Workflows.Services;
 
@@ -14,6 +16,13 @@ namespace OrchardCore.Workflows.Http.Activities;
 
 public class HttpRequestTask : TaskActivity<HttpRequestTask>, IActivityOutputs, IActivityProvidedValues, IActivityDescription
 {
+    /// <summary>
+    /// The name of the <see cref="HttpClient"/> the task sends requests with when <see cref="HttpRequestTaskOptions.AllowedHosts"/>
+    /// restricts its hosts. Configure it with <c>services.AddHttpClient(HttpRequestTask.HttpClientName)</c>, such as to add a proxy.
+    /// Otherwise, the task uses the default one.
+    /// </summary>
+    public const string HttpClientName = "OrchardCore.Workflows.HttpRequestTask";
+
     private static readonly string[] s_separator = ["\r\n", "\n", "\r"];
 
     private static readonly Dictionary<int, string> s_httpStatusCodeDictionary = new()
@@ -86,6 +95,7 @@ public class HttpRequestTask : TaskActivity<HttpRequestTask>, IActivityOutputs, 
     private readonly IWorkflowExpressionEvaluator _expressionEvaluator;
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly UrlEncoder _urlEncoder;
+    private readonly HttpRequestTaskOptions _options;
 
     private readonly IStringLocalizerFactory _localizerFactory;
 
@@ -95,6 +105,7 @@ public class HttpRequestTask : TaskActivity<HttpRequestTask>, IActivityOutputs, 
         IWorkflowExpressionEvaluator expressionEvaluator,
         UrlEncoder urlEncoder,
         IHttpClientFactory httpClientFactory,
+        IOptions<HttpRequestTaskOptions> options,
         IStringLocalizerFactory localizerFactory,
         IStringLocalizer<HttpRequestTask> localizer
     )
@@ -102,6 +113,7 @@ public class HttpRequestTask : TaskActivity<HttpRequestTask>, IActivityOutputs, 
         _expressionEvaluator = expressionEvaluator;
         _urlEncoder = urlEncoder;
         _httpClientFactory = httpClientFactory;
+        _options = options.Value;
         _localizerFactory = localizerFactory;
         S = localizer;
     }
@@ -195,7 +207,9 @@ public class HttpRequestTask : TaskActivity<HttpRequestTask>, IActivityOutputs, 
             request.Content = new StringContent(body, Encoding.UTF8, contentType);
         }
 
-        var httpClient = _httpClientFactory.CreateClient();
+        var httpClient = _options.AllowedHosts is { Length: > 0 }
+            ? _httpClientFactory.CreateClient(HttpClientName)
+            : _httpClientFactory.CreateClient();
 
         var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseContentRead, workflowContext.CancellationToken);
 

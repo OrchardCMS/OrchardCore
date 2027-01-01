@@ -39,6 +39,7 @@ public class MicrosoftAccountService : IMicrosoftAccountService
             aspect.AppSecret = settings.AppSecret;
             aspect.AppSecretSecretName = settings.AppSecretSecretName;
             aspect.CallbackPath = settings.CallbackPath;
+            aspect.SaveTokens = settings.SaveTokens;
         });
 
         await _siteService.UpdateSiteSettingsAsync(container);

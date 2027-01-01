@@ -83,8 +83,10 @@ public class AutoSetupMiddlewareTests : IDisposable
         Assert.Equal(StatusCodes.Status503ServiceUnavailable, httpContext.Response.StatusCode);
     }
 
-    [Fact]
-    public async Task InvokeAsync_UnInitializedShell_PerformsSetup()
+    [Theory]
+    [InlineData("", "/")]
+    [InlineData("/tenant", "/tenant/")]
+    public async Task InvokeAsync_UnInitializedShell_PerformsSetup(string pathBase, string expectedLocation)
     {
         // Arrange
         _shellSettings.State = TenantState.Uninitialized;
@@ -96,7 +98,9 @@ public class AutoSetupMiddlewareTests : IDisposable
             .ReturnsAsync((setupContext, true));
 
         var httpContext = new DefaultHttpContext();
+        httpContext.Request.PathBase = pathBase;
         httpContext.RequestServices = new ServiceCollection()
+            .AddLogging()
             .AddSingleton(_mockAutoSetupService.Object)
             .BuildServiceProvider();
 
@@ -106,6 +110,7 @@ public class AutoSetupMiddlewareTests : IDisposable
 
         // Assert
         Assert.Equal(StatusCodes.Status302Found, httpContext.Response.StatusCode); // Redirect
+        Assert.Equal(expectedLocation, httpContext.Response.Headers.Location);
         _mockAutoSetupService.Verify(s => s.SetupTenantAsync(It.IsAny<TenantSetupOptions>(), It.IsAny<ShellSettings>()), Times.Once);
     }
 

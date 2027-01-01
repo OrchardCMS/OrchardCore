@@ -108,6 +108,38 @@ public abstract class BlobFileStoreTestsBase : IAsyncLifetime
     // -- File operations --
 
     [AzuriteFact]
+    public async Task RelativeSegments_NeverReachAnotherContainer()
+    {
+        var connectionString = System.Environment.GetEnvironmentVariable(ConnectionStringEnvVar);
+        var otherContainerName = $"other-{Guid.NewGuid():N}";
+        var otherContainer = new BlobContainerClient(connectionString, otherContainerName);
+        await otherContainer.CreateAsync();
+
+        try
+        {
+            var otherBlob = otherContainer.GetBlobClient("secret.txt");
+            await otherBlob.UploadAsync(BinaryData.FromString("secret"));
+
+            var levels = BasePath.Split('/', StringSplitOptions.RemoveEmptyEntries).Length + 1;
+            foreach (var parent in new[] { "../", @"..\" })
+            {
+                var path = string.Concat(Enumerable.Repeat(parent, levels)) + $"{otherContainerName}/secret.txt";
+
+                Assert.Null(await GetFileInfoAsync(path));
+                await Assert.ThrowsAsync<FileStoreException>(() => ReadFileContentAsync(path));
+                await Assert.ThrowsAsync<FileStoreException>(() => Store.TryDeleteFileAsync(path));
+                await Assert.ThrowsAsync<FileStoreException>(() => Store.CopyFileAsync(path, "copy.txt"));
+            }
+
+            Assert.True((await otherBlob.ExistsAsync()).Value);
+        }
+        finally
+        {
+            await otherContainer.DeleteAsync();
+        }
+    }
+
+    [AzuriteFact]
     public async Task CreateFile_ReturnsPath()
     {
         var result = await CreateTestFileAsync("folder/file.txt");

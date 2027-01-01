@@ -166,10 +166,7 @@ public class MenuShapes : ShapeTableProvider
                 if (menuContentItem.TryGet<HtmlMenuItemPart>(out var htmlMenuItemPart))
                 {
                     var contentDefinitionManager = displaying.ServiceProvider.GetRequiredService<IContentDefinitionManager>();
-                    var contentTypeDefinition = await contentDefinitionManager.GetTypeDefinitionAsync(menuContentItem.ContentType);
-                    var typePartDefinition = contentTypeDefinition.Parts.FirstOrDefault(
-                        part => string.Equals(part.PartDefinition.Name, nameof(HtmlMenuItemPart), StringComparison.Ordinal));
-                    var settings = typePartDefinition?.GetSettings<HtmlMenuItemPartSettings>() ?? new();
+                    var settings = await GetHtmlMenuItemPartSettingsAsync(contentDefinitionManager, menuContentItem.ContentType);
                     var sanitizer = displaying.ServiceProvider.GetRequiredService<IHtmlSanitizerService>();
                     menuItem.Properties["ContentItem"] = CreateSafeMenuItem(
                         menuContentItem,
@@ -198,6 +195,17 @@ public class MenuShapes : ShapeTableProvider
         return ValueTask.CompletedTask;
     }
 
+    internal static async Task<HtmlMenuItemPartSettings> GetHtmlMenuItemPartSettingsAsync(
+        IContentDefinitionManager contentDefinitionManager,
+        string contentType)
+    {
+        var contentTypeDefinition = await contentDefinitionManager.GetTypeDefinitionAsync(contentType);
+        var typePartDefinition = contentTypeDefinition?.Parts.FirstOrDefault(
+            part => string.Equals(part.PartDefinition.Name, nameof(HtmlMenuItemPart), StringComparison.Ordinal));
+
+        return typePartDefinition?.GetSettings<HtmlMenuItemPartSettings>() ?? new();
+    }
+
     internal static bool IsSafeUrl(string url, IHtmlSanitizerService sanitizer)
     {
         if (string.IsNullOrEmpty(url))
@@ -205,23 +213,16 @@ public class MenuShapes : ShapeTableProvider
             return true;
         }
 
-        var urlToValidate = url.Split('#', 2)[0];
-        if (!Uri.TryCreate(urlToValidate, UriKind.RelativeOrAbsolute, out _))
+        if (!Uri.TryCreate(url, UriKind.RelativeOrAbsolute, out _))
         {
             return false;
         }
 
-        try
-        {
-            urlToValidate = urlToValidate.ToUriComponents();
-        }
-        catch (UriFormatException)
-        {
-            return false;
-        }
+        // The sanitizer removes the href attribute when the URL scheme is not allowed. Only its presence
+        // is checked since the sanitizer may serialize an allowed URL differently than it was authored.
+        var sanitizedLink = sanitizer.Sanitize($"<a href=\"{HtmlEncoder.Default.Encode(url)}\"></a>");
 
-        var link = $"<a href=\"{HtmlEncoder.Default.Encode(urlToValidate)}\"></a>";
-        return string.Equals(link, sanitizer.Sanitize(link), StringComparison.OrdinalIgnoreCase);
+        return sanitizedLink.Contains(" href=", StringComparison.OrdinalIgnoreCase);
     }
 
     internal static ContentItem CreateSafeMenuItem(

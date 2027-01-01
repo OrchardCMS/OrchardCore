@@ -30,7 +30,7 @@ public class MediaFieldResizeUrlQueryTests
         Assert.Contains("width=100", resizeUrl);
         Assert.Contains("height=80", resizeUrl);
 
-        // Fetch the generated URL and confirm the image-processing middleware (NetVips by default)
+        // Fetch the generated URL and confirm the image-processing middleware (ImageSharp by default)
         // serves a processed image, proving the GraphQL-produced URL is consumable end to end.
         var response = await context.Client.GetAsync(resizeUrl, TestContext.Current.CancellationToken);
 

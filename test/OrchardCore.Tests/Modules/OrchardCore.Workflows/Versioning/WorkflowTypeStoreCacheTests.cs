@@ -68,6 +68,66 @@ public sealed class WorkflowTypeStoreCacheTests : IAsyncLifetime
         }
     }
 
+    [Fact]
+    public async Task GetByStartActivityAsync_NoWorkflowTypeStartsWithActivity_QueriesOncePerScope()
+    {
+        var (session, _, store) = _database.CreateStores();
+
+        Assert.Empty(await store.GetByStartActivityAsync("SignalEvent"));
+
+        // A disposed session throws when it is used.
+        await session.DisposeAsync();
+
+        Assert.Empty(await store.GetByStartActivityAsync("SignalEvent"));
+        Assert.Empty(await store.GetByStartActivityAsync("TimerEvent"));
+    }
+
+    [Fact]
+    public async Task GetByStartActivityAsync_WorkflowTypeChangedInSameScope_ReturnsEnabledWorkflowTypes()
+    {
+        var (session, _, types) = _database.CreateStores();
+
+        await using (session)
+        {
+            Assert.Empty(await types.GetByStartActivityAsync("ScriptTask"));
+
+            var type = NewType("type-1");
+            await types.SaveAsync(type);
+            Assert.Single(await types.GetByStartActivityAsync("ScriptTask"));
+
+            type.IsEnabled = false;
+            await types.SaveAsync(type);
+            Assert.Empty(await types.GetByStartActivityAsync("ScriptTask"));
+
+            type.IsEnabled = true;
+            await types.SaveAsync(type);
+            Assert.Single(await types.GetByStartActivityAsync("ScriptTask"));
+
+            await types.DeleteAsync(type);
+            Assert.Empty(await types.GetByStartActivityAsync("ScriptTask"));
+        }
+    }
+
+    [Fact]
+    public async Task GetByStartActivityAsync_WorkflowTypeSavedInPreviousScope_ReturnsWorkflowType()
+    {
+        var (session, _, types) = _database.CreateStores();
+
+        await using (session)
+        {
+            await types.SaveAsync(NewType("type-1"));
+            await session.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
+        var (reading, _, store) = _database.CreateStores();
+
+        await using (reading)
+        {
+            Assert.Single(await store.GetByStartActivityAsync("ScriptTask"));
+            Assert.Empty(await store.GetByStartActivityAsync("SignalEvent"));
+        }
+    }
+
     private static WorkflowType NewType(string workflowTypeId)
         => new()
         {

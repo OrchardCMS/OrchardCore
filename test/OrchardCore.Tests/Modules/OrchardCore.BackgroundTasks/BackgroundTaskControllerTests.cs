@@ -96,6 +96,25 @@ public class BackgroundTaskControllerTests
     }
 
     [Fact]
+    public async Task Disable_RequiredTask_LeavesItEnabledAndNotifies()
+    {
+        var notifier = new TestNotifier();
+        var controller = CreateController(monitor: null, notifier, additionalTasks: [new RequiredTestBackgroundTask()]);
+        var name = typeof(RequiredTestBackgroundTask).FullName;
+
+        await controller.Disable(name, null);
+        await controller.IndexBulkActionPOST(new AdminIndexOptions { BulkAction = BackgroundTaskBulkAction.Disable }, [name]);
+        var edit = await controller.Edit(name);
+
+        Assert.IsType<RedirectToActionResult>(edit);
+        Assert.Equal(3, notifier.Entries.Count(entry => entry.Type == NotifyType.Warning));
+
+        var details = Assert.IsType<BackgroundTaskDetailsViewModel>(Assert.IsType<ViewResult>(await controller.Details(name)).Model);
+        Assert.True(details.IsRequired);
+        Assert.True(details.Enable);
+    }
+
+    [Fact]
     public async Task Run_WithoutMonitor_NotifiesError()
     {
         var notifier = new TestNotifier();
@@ -448,7 +467,8 @@ public class BackgroundTaskControllerTests
         INotifier notifier,
         bool authorized = true,
         IStringLocalizerFactory localizerFactory = null,
-        BackgroundTaskDocument document = null)
+        BackgroundTaskDocument document = null,
+        IEnumerable<IBackgroundTask> additionalTasks = null)
     {
         if (document is null)
         {
@@ -504,7 +524,7 @@ public class BackgroundTaskControllerTests
 
         return new BackgroundTaskController(
             authorizationService.Object,
-            [new FirstTestBackgroundTask(), new SecondTestBackgroundTask()],
+            [new FirstTestBackgroundTask(), new SecondTestBackgroundTask(), .. additionalTasks ?? []],
             new BackgroundTaskManager(documentManager.Object, Mock.Of<ISignal>()),
             monitor is null ? [] : [monitor],
             new ShellSettings { Name = Tenant },
@@ -541,6 +561,12 @@ public class BackgroundTaskControllerTests
     {
         public static LocalizationSource Title { get; } = LocalizationSource.Create<SecondTestBackgroundTask>("Second test task");
 
+        public Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken) => Task.CompletedTask;
+    }
+
+    [BackgroundTask(Title = "Required test task", Schedule = "* * * * *", IsRequired = true)]
+    private sealed class RequiredTestBackgroundTask : IBackgroundTask
+    {
         public Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken) => Task.CompletedTask;
     }
 

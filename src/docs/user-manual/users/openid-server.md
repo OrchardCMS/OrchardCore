@@ -60,6 +60,8 @@ Each option turns on one address on your site. Turn on only what your applicatio
 
 Tick the flows the server accepts: **Allow authorization code flow**, **Allow implicit flow**, **Allow hybrid flow**, **Allow password flow**, **Allow refresh token flow** and **Allow client credentials flow**. Each has a link to its specification. At least one flow must be on. The refresh token flow needs the password, authorization code or hybrid flow. Each application then picks among the flows you allow here.
 
+The password flow has low security, so this page and the application pages show a warning when you tick **Allow password flow**. Turn it on only when an older application requires it, and use the authorization code flow otherwise.
+
 ### Proof Key for Code Exchange and Pushed Authorization Requests
 
 - **Require proof key for code exchange** forces PKCE, an extra safety check, for every application, even those that don't have their own **Require proof key for code exchange** box ticked.

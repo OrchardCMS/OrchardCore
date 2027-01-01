@@ -540,6 +540,7 @@ public sealed class ElasticsearchIndexManager : IIndexManager
             {
                 elasticTopDocs.TopDocs.Add(new ElasticsearchRecord(document)
                 {
+                    Id = hit.Id,
                     Score = hit.Score,
                     Highlights = hit.Highlight,
                 });
@@ -554,6 +555,7 @@ public sealed class ElasticsearchIndexManager : IIndexManager
 
             elasticTopDocs.TopDocs.Add(new ElasticsearchRecord(topDoc)
             {
+                Id = hit.Id,
                 Score = hit.Score,
                 Highlights = hit.Highlight,
             });
