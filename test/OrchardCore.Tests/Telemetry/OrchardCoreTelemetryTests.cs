@@ -197,6 +197,9 @@ public class OrchardCoreTelemetryTests
         using var context = new SiteContext();
         await context.InitializeAsync();
 
+        // A tenant can't be removed while a background job is using it, such as the ones that its setup started.
+        await context.WaitForHttpBackgroundJobsAsync(TestContext.Current.CancellationToken);
+
         var reasons = new ConcurrentQueue<string>();
         using var meterListener = new MeterListener
         {

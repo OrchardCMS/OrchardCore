@@ -101,6 +101,42 @@ public sealed class ContentIndexingBackgroundTaskTests
     }
 
     [Fact]
+    public async Task InitializeIndexesAsync_LocalAndSharedIndexes_OnlyUpdatesTheLocalOne()
+    {
+        // Arrange
+        var site = new TestSite(SharedIndex(), LocalIndex());
+
+        // Act
+        await ContentIndexInitializerService.InitializeIndexesAsync(site.Services);
+
+        // Assert
+        site.Tasks.Verify(manager => manager.GetIndexingTasksAsync(LocalCursor, It.IsAny<int>(), IndexingConstants.ContentsIndexSource), Times.Once);
+        site.SharedDocuments.Verify(manager => manager.GetLastTaskIdAsync(It.IsAny<IndexProfile>()), Times.Never);
+
+        // The indexes exist, so they continue from the last task they processed.
+        site.LocalDocuments.Verify(manager => manager.SetLastTaskIdAsync(It.IsAny<IndexProfile>(), It.IsAny<long>()), Times.Never);
+        site.SharedDocuments.Verify(manager => manager.SetLastTaskIdAsync(It.IsAny<IndexProfile>(), It.IsAny<long>()), Times.Never);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task InitializeIndexesAsync_MissingSharedIndex_ResetsItsLastTaskWhenCreated(bool created)
+    {
+        // Arrange
+        var site = new TestSite(SharedIndex());
+        site.SharedIndexes.Setup(manager => manager.ExistsAsync(It.IsAny<string>())).ReturnsAsync(false);
+        site.SharedIndexes.Setup(manager => manager.CreateAsync(It.IsAny<IndexProfile>())).ReturnsAsync(created);
+
+        // Act
+        await ContentIndexInitializerService.InitializeIndexesAsync(site.Services);
+
+        // Assert: another server can create the index first, and may already be updating it.
+        site.SharedIndexes.Verify(manager => manager.CreateAsync(It.IsAny<IndexProfile>()), Times.Once);
+        site.SharedDocuments.Verify(manager => manager.SetLastTaskIdAsync(It.IsAny<IndexProfile>(), 0), created ? Times.Once() : Times.Never());
+    }
+
+    [Fact]
     public async Task ProcessRecords_CanceledWhileProcessingABatch_StopsBeforeTheNextOne()
     {
         // Arrange
@@ -152,6 +188,7 @@ public sealed class ContentIndexingBackgroundTaskTests
         {
             var store = new Mock<IIndexProfileStore>();
             store.Setup(x => x.GetByTypeAsync(IndexingConstants.ContentsIndexSource)).Returns(() => ValueTask.FromResult<IEnumerable<IndexProfile>>(indexProfiles));
+            store.Setup(x => x.GetAllAsync()).Returns(() => ValueTask.FromResult<IEnumerable<IndexProfile>>(indexProfiles));
 
             // There is no task to index by default.
             Tasks.Setup(manager => manager.GetIndexingTasksAsync(It.IsAny<long>(), It.IsAny<int>(), It.IsAny<string>())).ReturnsAsync([]);

@@ -51,7 +51,13 @@ public static class HttpBackgroundJob
         // A background context, such as the one of a background task or of a job run, has no request whose end
         // to wait for, and is released when its work ends, which can take longer than the timeout below: the job is
         // executed once the current scope ends, as it would be after a request.
-        if (httpContextAccessor.HttpContext.Items.ContainsKey("IsBackground"))
+        var isBackground = httpContextAccessor.HttpContext.Items.ContainsKey("IsBackground");
+
+        // Except while the tenant is being activated: the requests wait for the current scope and its deferred tasks, so
+        // the job is executed in its own flow, once the tenant is activated.
+        var isActivating = scope.ShellContext.Settings.IsRunning() && !scope.ShellContext.IsActivated;
+
+        if (isBackground && !isActivating)
         {
             ShellScope.AddDeferredTask(async scope =>
             {
@@ -79,7 +85,7 @@ public static class HttpBackgroundJob
         Interlocked.Increment(ref s_activeJobsCount);
 
         // Fire and forget in an isolated child scope.
-        _ = ShellScope.UsingChildScopeAsync(async scope =>
+        _ = UsingIsolatedScopeAsync(scope, isBackground, async scope =>
         {
             scope.RegisterBeforeDispose(scope =>
             {
@@ -153,6 +159,23 @@ public static class HttpBackgroundJob
         });
 
         return Task.CompletedTask;
+    }
+
+    private static Task UsingIsolatedScopeAsync(ShellScope scope, bool isBackground, Func<ShellScope, Task> execute)
+    {
+        if (!isBackground)
+        {
+            return ShellScope.UsingChildScopeAsync(execute);
+        }
+
+        var shellHost = scope.ServiceProvider.GetRequiredService<IShellHost>();
+        var shellSettings = scope.ShellContext.Settings;
+
+        // Don't let the job inherit the background context, which is still used, and which it would wait for.
+        using (ExecutionContext.SuppressFlow())
+        {
+            return Task.Run(async () => await (await shellHost.GetScopeAsync(shellSettings)).UsingAsync(execute));
+        }
     }
 
     /// <summary>
