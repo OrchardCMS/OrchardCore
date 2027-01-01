@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { nextTick } from "vue";
 
 // ── Mocks (must be declared before any import that triggers main.ts) ────────
 
@@ -478,6 +479,216 @@ describe("main.ts", () => {
       await flushMutations();
 
       expect(config.__openMediaPicker).toBe(main.openMediaPicker);
+    });
+  });
+
+  // ── __uploadMediaFile ─────────────────────────────────────────────────────
+
+  describe("__uploadMediaFile", () => {
+    type UploadConfigElement = HTMLElement & {
+      __uploadMediaFile?: (
+        file: File,
+        folder: string,
+        options?: { onProgress?: (bytesUploaded: number, bytesTotal: number) => void },
+      ) => Promise<unknown>;
+    };
+
+    type Listener = (event: { lengthComputable?: boolean; loaded?: number; total?: number }) => void;
+
+    // An XMLHttpRequest sending nothing, answered by the respond function of the test once sent.
+    class FakeXhr {
+      static instances: FakeXhr[] = [];
+      static respond: (xhr: FakeXhr) => void = () => {};
+
+      method = "";
+      url = "";
+      headers: Record<string, string> = {};
+      body: FormData | null = null;
+      status = 0;
+      responseText = "";
+      private listeners: Record<string, Listener[]> = {};
+      private uploadListeners: Record<string, Listener[]> = {};
+
+      upload = {
+        addEventListener: (type: string, listener: Listener) => {
+          (this.uploadListeners[type] ??= []).push(listener);
+        },
+      };
+
+      addEventListener(type: string, listener: Listener) {
+        (this.listeners[type] ??= []).push(listener);
+      }
+
+      open(method: string, url: string) {
+        this.method = method;
+        this.url = url;
+      }
+
+      setRequestHeader(name: string, value: string) {
+        this.headers[name] = value;
+      }
+
+      send(body: FormData) {
+        this.body = body;
+        FakeXhr.instances.push(this);
+        queueMicrotask(() => FakeXhr.respond(this));
+      }
+
+      progress(loaded: number, total: number, lengthComputable = true) {
+        this.uploadListeners.progress?.forEach((l) => l({ lengthComputable, loaded, total }));
+      }
+
+      reply(status: number, body: unknown) {
+        this.status = status;
+        this.responseText = typeof body === "string" ? body : JSON.stringify(body);
+        this.listeners.load?.forEach((l) => l({}));
+      }
+    }
+
+    function replyWith(status: number, body: unknown) {
+      FakeXhr.respond = (xhr) => xhr.reply(status, body);
+    }
+
+    const uploadedBody = {
+      files: [{ name: "pasted-1.png", filePath: "upload/pasted/pasted-1.png", url: "/media/upload/pasted/pasted-1.png?v=1" }],
+    };
+
+    function createConfigEl(attrs: Record<string, string> = {}): UploadConfigElement {
+      const el = document.createElement("div") as UploadConfigElement;
+      el.dataset.mediaPickerConfig = "";
+      el.dataset.uploadFilesUrl = "/tenant/api/media/Upload";
+      Object.entries(attrs).forEach(([k, v]) => {
+        el.dataset[k] = v;
+      });
+      document.body.appendChild(el);
+      return el;
+    }
+
+    function addAntiForgeryToken(value = "token-123") {
+      const input = document.createElement("input");
+      input.name = "__RequestVerificationToken";
+      input.value = value;
+      document.body.appendChild(input);
+    }
+
+    // Imports a fresh main.ts with a mocked authentication module.
+    async function importWithAuth(token: string | null = null) {
+      const configureMediaAuth = vi.fn();
+      vi.doMock("@media-gallery-auth", () => ({
+        configureMediaAuth,
+        isAuthConfigured: () => token !== null,
+        getAccessToken: async () => token,
+      }));
+      vi.resetModules();
+      resetObserveAndInit();
+      await import("../main");
+      return configureMediaAuth;
+    }
+
+    const pngFile = () => new File(["png"], "pasted-1.png", { type: "image/png" });
+
+    beforeEach(() => {
+      FakeXhr.instances = [];
+      replyWith(200, uploadedBody);
+      vi.stubGlobal("XMLHttpRequest", FakeXhr);
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      vi.doUnmock("@media-gallery-auth");
+    });
+
+    it("registers an upload function bound to the upload URL of its config element", async () => {
+      addAntiForgeryToken();
+      const config = createConfigEl();
+
+      await flushMutations();
+      const result = await config.__uploadMediaFile!(pngFile(), "upload/pasted");
+
+      expect(result).toEqual({
+        filePath: "upload/pasted/pasted-1.png",
+        url: "/media/upload/pasted/pasted-1.png?v=1",
+        name: "pasted-1.png",
+      });
+      expect(FakeXhr.instances).toHaveLength(1);
+      const xhr = FakeXhr.instances[0];
+      expect(xhr.url).toBe("/tenant/api/media/Upload?path=upload%2Fpasted");
+      expect(xhr.method).toBe("POST");
+      expect(xhr.headers).toEqual({});
+      expect((xhr.body!.get("files") as File).name).toBe("pasted-1.png");
+      expect(xhr.body!.get("__RequestVerificationToken")).toBe("token-123");
+    });
+
+    it("shows the uploads of the registered function in the upload toast, with their progress", async () => {
+      const config = createConfigEl({
+        translations: JSON.stringify({ Uploads: "Envois", Errors: "Erreurs", ClearErrors: "Effacer" }),
+      });
+      const onProgress = vi.fn();
+      let release: () => void = () => {};
+      FakeXhr.respond = (xhr) => {
+        xhr.progress(50, 200);
+        release = () => xhr.reply(200, uploadedBody);
+      };
+
+      await flushMutations();
+      const upload = config.__uploadMediaFile!(pngFile(), "upload/pasted", { onProgress });
+      await flushMutations();
+      const toast = document.querySelector<HTMLElement>(".mf-upload-toast")!;
+
+      expect(onProgress).toHaveBeenCalledWith(50, 200);
+      expect(toast.querySelector<HTMLElement>(".mf-upload-toast-progress-bar")!.style.width).toBe("25%");
+      expect(toast.textContent).toContain("Envois");
+      expect(toast.textContent).toContain("pasted-1.png");
+
+      release();
+      await upload;
+      await nextTick();
+
+      expect(toast.querySelector(".fa-check")).not.toBeNull();
+    });
+
+    it("shows the errors of the registered function in the upload toast", async () => {
+      const config = createConfigEl();
+      replyWith(200, { files: [{ name: "pasted-1.png", error: "A file with this name already exists." }] });
+
+      await flushMutations();
+      await expect(config.__uploadMediaFile!(pngFile(), "upload/pasted")).rejects.toThrow("A file with this name already exists.");
+      await nextTick();
+
+      expect(document.querySelector(".mf-upload-toast-error")?.textContent).toContain("A file with this name already exists.");
+    });
+
+    it("sends the bearer token in bearer mode", async () => {
+      document.body.innerHTML = "";
+      const config = createConfigEl({ apiAuthScheme: "Bearer" });
+      await importWithAuth("access-token");
+
+      await config.__uploadMediaFile!(pngFile(), "upload/pasted");
+
+      expect(FakeXhr.instances[0].headers).toEqual({ Authorization: "Bearer access-token" });
+    });
+
+    it("configures the bearer authentication from a config element in bearer mode", async () => {
+      document.body.innerHTML = "";
+      createConfigEl({ apiAuthScheme: "Bearer", basePath: "/tenant/" });
+
+      const configureMediaAuth = await importWithAuth();
+
+      expect(configureMediaAuth).toHaveBeenCalledWith({ basePath: "/tenant/" });
+    });
+
+    it("lets a media field decide the mode when a config element doesn't render it", async () => {
+      document.body.innerHTML = "";
+      createConfigEl();
+
+      const configureMediaAuth = await importWithAuth();
+
+      expect(configureMediaAuth).not.toHaveBeenCalled();
+
+      createMountEl("basic", { apiAuthScheme: "Bearer", basePath: "/" });
+      await flushMutations();
+
+      expect(configureMediaAuth).toHaveBeenCalledWith({ basePath: "/" });
     });
   });
 });

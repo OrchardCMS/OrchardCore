@@ -2648,6 +2648,7 @@ __metadata:
     "@vue/test-utils": "npm:^2.4.11"
     axios: "npm:^1.21.0"
     debug: "npm:^4.3.4"
+    easymde: "npm:2.18.0"
     jsdom: "npm:^29.1.1"
     mitt: "npm:^3.0.0"
     monaco-editor: "npm:0.52.2"
