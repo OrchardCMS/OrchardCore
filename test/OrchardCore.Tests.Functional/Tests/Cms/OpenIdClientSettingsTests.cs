@@ -11,28 +11,17 @@ namespace OrchardCore.Tests.Functional.Tests.Cms;
 // Implicit flows, which set useClientSecret = false server-side, matching refreshFlows()'s
 // showSecret computation client-side).
 //
-// Writing this test caught a real, previously-unshipped regression from the Vue2->Vue3
-// migration (PR #19774): OpenIdClientSettings.Edit.cshtml's script tag declared
-// depends-on="parametersEditor" - but "parametersEditor" is only a CSS (Sass) resource
-// (see OrchardCore.OpenId/Assets.json), never registered as a script resource. Because
-// ResourceManager.ExpandDependenciesImplementation's FindResource() silently no-ops on an
-// unresolved dependency name (see ResourceManager.cs), the real "vuejs"/"vue-draggable"
-// script dependencies this component actually needs (the same ones every other
-// options-table-editor.ts consumer, e.g. SeoMetaPart.Edit.cshtml, correctly declares) were
-// simply never loaded. The module's own script then threw `ReferenceError: vuedraggable is
-// not defined` on the very first statement inside initOptionsTableEditor() - before the
-// change-event listeners that drive the whole flow-selection state machine were ever
-// attached, silently breaking the entire page's interactivity. No console-error assertion
-// in a full page-load smoke test would have caught this either, since Playwright's
-// page.EvaluateAsync(dynamic import) was needed to surface the real thrown error - the
-// browser's own module error reporting for a `<script type="module">` tag doesn't
-// necessarily surface as a page "pageerror"/console entry in every environment. Fixed by
-// correcting depends-on to "vuejs, vue-draggable", matching every sibling consumer.
+// Writing this test caught a regression from the Vue2->Vue3 migration (PR #19774): the
+// script of the page declared a dependency that was never registered as a script, so the
+// Vue parameters table threw before the change listeners of the flow checkboxes were
+// attached, silently breaking the page. The parameters are now plain server-rendered rows,
+// and the script has no dependency left.
 public sealed class OpenIdClientSettingsTests : CmsTestBase<BlogFixture>, IClassFixture<BlogFixture>
 {
     public OpenIdClientSettingsTests(BlogFixture fixture) : base(fixture) { }
 
-    private const string SettingsUrl = "/Admin/Settings/OrchardCore.OpenId.Client";
+    // The editor of a new client, the same as the editor of an existing one.
+    private const string SettingsUrl = "/Admin/OpenId/ClientRegistrations/Create";
 
     private static async Task EnsureFeatureEnabledAsync(IPage page)
     {
@@ -40,25 +29,10 @@ public sealed class OpenIdClientSettingsTests : CmsTestBase<BlogFixture>, IClass
         if (!await page.FeatureToggle("OrchardCore.OpenId.Client").IsCheckedAsync())
         {
             await page.EnableFeatureAsync(string.Empty, "OrchardCore.OpenId.Client");
-
-            // Enabling the feature with no configuration yet triggers a background
-            // "OpenID client settings are invalid" warning as soon as any request resolves
-            // OpenIdClientConfiguration - fill in the minimum required fields once so the
-            // shared BlogFixture's AssertNoLoggedIssues() (checked once per fixture, not
-            // per test) doesn't fail on unrelated log noise for every test in this class.
-            // This also means every test below loads the page with Code flow ALREADY
-            // checked server-side, so each test must establish its own known baseline
-            // rather than assume "nothing checked yet".
-            await page.GotoAndAssertOkAsync(SettingsUrl);
-            await page.Locator("input#Authority, input[name$='Authority']").First.FillAsync("https://example.test/");
-            await page.Locator(".openid-use-code-flow").ClickAsync();
-            await page.Locator(".btn.save").ClickAsync();
-            await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         }
     }
 
-    // Every flow checkbox on this page starts server-checked from EnsureFeatureEnabledAsync
-    // (Code flow, to satisfy the settings validator) - Playwright's CheckAsync() is a no-op
+    // A new client starts with the Code flow checked server-side - Playwright's CheckAsync() is a no-op
     // (fires no "change" event) on an already-checked box, so every test must first uncheck
     // ALL flow checkboxes to establish a real "nothing selected" baseline that a subsequent
     // click will genuinely trigger the change listener for. ClickAsync() (not CheckAsync/

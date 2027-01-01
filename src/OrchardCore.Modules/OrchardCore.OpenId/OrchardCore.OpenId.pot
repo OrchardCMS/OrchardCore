@@ -43,7 +43,12 @@ msgstr ""
 
 #: ClientAdminMenu.cs
 msgctxt "OrchardCore.OpenId.ClientAdminMenu"
-msgid "Authentication client"
+msgid "Access control"
+msgstr ""
+
+#: ClientAdminMenu.cs
+msgctxt "OrchardCore.OpenId.ClientAdminMenu"
+msgid "Authentication clients"
 msgstr ""
 
 #: ServerAdminMenu.cs
@@ -87,6 +92,21 @@ msgctxt "OrchardCore.OpenId.Controllers.ApplicationController"
 msgid "There are no registered services to provide roles."
 msgstr ""
 
+#: Controllers/ClientRegistrationController.cs
+msgctxt "OrchardCore.OpenId.Controllers.ClientRegistrationController"
+msgid "The authentication client has been created successfully."
+msgstr ""
+
+#: Controllers/ClientRegistrationController.cs
+msgctxt "OrchardCore.OpenId.Controllers.ClientRegistrationController"
+msgid "The authentication client has been deleted successfully."
+msgstr ""
+
+#: Controllers/ClientRegistrationController.cs
+msgctxt "OrchardCore.OpenId.Controllers.ClientRegistrationController"
+msgid "The authentication client has been updated successfully."
+msgstr ""
+
 #: Controllers/ScopeController.cs
 msgctxt "OrchardCore.OpenId.Controllers.ScopeController"
 msgid "The name is already taken by another scope."
@@ -109,9 +129,11 @@ msgctxt "OrchardCore.OpenId.Controllers.ValidationConfigurationController"
 msgid "OpenID validation configuration successfully updated."
 msgstr ""
 
+#. Format arguments: {0}: registration.DisplayName ?? registration.Name
 #: Drivers/OpenIdClientSecretMigrationDisplayDriver.cs
+#, csharp-format
 msgctxt "OrchardCore.OpenId.Drivers.OpenIdClientSecretMigrationDisplayDriver"
-msgid "Client secret"
+msgid "Client secret of '{0}'"
 msgstr ""
 
 #: Drivers/OpenIdClientSecretMigrationDisplayDriver.cs
@@ -119,14 +141,11 @@ msgctxt "OrchardCore.OpenId.Drivers.OpenIdClientSecretMigrationDisplayDriver"
 msgid "OpenID Connect"
 msgstr ""
 
+#. Format arguments: {0}: registration.DisplayName ?? registration.Name
 #: Drivers/OpenIdClientSecretMigrationDisplayDriver.cs
+#, csharp-format
 msgctxt "OrchardCore.OpenId.Drivers.OpenIdClientSecretMigrationDisplayDriver"
-msgid "OpenID Connect: client secret"
-msgstr ""
-
-#: Drivers/OpenIdClientSettingsDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.OpenIdClientSettingsDisplayDriver"
-msgid "The parameters are written in an incorrect format."
+msgid "OpenID Connect: client secret of '{0}'"
 msgstr ""
 
 #: ManagementAdminMenu.cs
@@ -226,6 +245,12 @@ msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
 msgid "OpenID Connect"
 msgstr ""
 
+#. Deployment step title.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "OpenID Connect authentication clients"
+msgstr ""
+
 #: OpenIdLocalizationSources.cs
 msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
 msgid "OpenID tokens pruning"
@@ -234,6 +259,52 @@ msgstr ""
 #: OpenIdLocalizationSources.cs
 msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
 msgid "Removes the tokens that are no longer valid, and the authorizations that have no valid token anymore."
+msgstr ""
+
+#. Format arguments: {0}: RecipeStepName
+#: Recipes/OpenIdClientRegistrationsStep.cs
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Recipes.OpenIdClientRegistrationsStep"
+msgid "A client registration of the {0} step has no name."
+msgstr ""
+
+#. Format arguments: {0}: item.Name; {1}: string.Join(" ", errors)
+#: Recipes/OpenIdClientRegistrationsStep.cs
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Recipes.OpenIdClientRegistrationsStep"
+msgid "The client registration '{0}' is invalid: {1}"
+msgstr ""
+
+#. Format arguments: {0}: string.Join(" ", errors)
+#: Recipes/OpenIdClientSettingsStep.cs
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Recipes.OpenIdClientSettingsStep"
+msgid "The OpenID Connect client settings are invalid: {0}"
+msgstr ""
+
+#: Services/OpenIdClientRegistrationService.cs
+msgctxt "OrchardCore.OpenId.Services.OpenIdClientRegistrationService"
+msgid "The client identifier is required."
+msgstr ""
+
+#: Services/OpenIdClientRegistrationService.cs
+msgctxt "OrchardCore.OpenId.Services.OpenIdClientRegistrationService"
+msgid "The display name is required."
+msgstr ""
+
+#: Services/OpenIdClientRegistrationService.cs
+msgctxt "OrchardCore.OpenId.Services.OpenIdClientRegistrationService"
+msgid "The name is already used by another authentication provider."
+msgstr ""
+
+#: Services/OpenIdClientRegistrationService.cs
+msgctxt "OrchardCore.OpenId.Services.OpenIdClientRegistrationService"
+msgid "The name is required."
+msgstr ""
+
+#: Services/OpenIdClientRegistrationService.cs
+msgctxt "OrchardCore.OpenId.Services.OpenIdClientRegistrationService"
+msgid "The name must start with a letter and contain only letters, digits, dashes and underscores."
 msgstr ""
 
 #: Services/OpenIdClientService.cs
@@ -269,58 +340,6 @@ msgstr ""
 #: Services/OpenIdClientService.cs
 msgctxt "OrchardCore.OpenId.Services.OpenIdClientService"
 msgid "Unknown response type."
-msgstr ""
-
-#. Format arguments: {0}: "[ { name: 'First parameter', value: 'parameter1' }, { name: 'Second parameter', value: 'parameter2' } ]"
-#: Services/OpenIdJSLocalizer.cs
-#, csharp-format
-msgctxt "OrchardCore.OpenId.Services.OpenIdJSLocalizer"
-msgid "A JSON representation of the allowed values, e.g. {0}"
-msgstr ""
-
-#: Services/OpenIdJSLocalizer.cs
-msgctxt "OrchardCore.OpenId.Services.OpenIdJSLocalizer"
-msgid "Add a parameter"
-msgstr ""
-
-#: Services/OpenIdJSLocalizer.cs
-msgctxt "OrchardCore.OpenId.Services.OpenIdJSLocalizer"
-msgid "Edit data"
-msgstr ""
-
-#: Services/OpenIdJSLocalizer.cs
-msgctxt "OrchardCore.OpenId.Services.OpenIdJSLocalizer"
-msgid "Enter a parameter"
-msgstr ""
-
-#: Services/OpenIdJSLocalizer.cs
-msgctxt "OrchardCore.OpenId.Services.OpenIdJSLocalizer"
-msgid "Enter a value"
-msgstr ""
-
-#: Services/OpenIdJSLocalizer.cs
-msgctxt "OrchardCore.OpenId.Services.OpenIdJSLocalizer"
-msgid "OK"
-msgstr ""
-
-#: Services/OpenIdJSLocalizer.cs
-msgctxt "OrchardCore.OpenId.Services.OpenIdJSLocalizer"
-msgid "Parameter name"
-msgstr ""
-
-#: Services/OpenIdJSLocalizer.cs
-msgctxt "OrchardCore.OpenId.Services.OpenIdJSLocalizer"
-msgid "Parameters"
-msgstr ""
-
-#: Services/OpenIdJSLocalizer.cs
-msgctxt "OrchardCore.OpenId.Services.OpenIdJSLocalizer"
-msgid "Remove parameter from list"
-msgstr ""
-
-#: Services/OpenIdJSLocalizer.cs
-msgctxt "OrchardCore.OpenId.Services.OpenIdJSLocalizer"
-msgid "Value"
 msgstr ""
 
 #: Services/OpenIdServerService.cs
@@ -506,11 +525,6 @@ msgctxt "OrchardCore.OpenId.Views.Access.Authorize"
 msgid "Do you want to grant <strong>{0}</strong> access to your data? (scopes requested: {1})"
 msgstr ""
 
-#: Views/Access/Error.cshtml
-msgctxt "OrchardCore.OpenId.Views.Access.Error"
-msgid "Oops, something went really wrong! :("
-msgstr ""
-
 #: Views/Access/Logout.cshtml
 msgctxt "OrchardCore.OpenId.Views.Access.Logout"
 msgid "Are you sure you want to log out?"
@@ -564,6 +578,93 @@ msgstr ""
 #: Views/Application/Index.cshtml
 msgctxt "OrchardCore.OpenId.Views.Application.Index"
 msgid "New application"
+msgstr ""
+
+#: Views/ClientRegistration/Create.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Create"
+msgid "Authentication clients"
+msgstr ""
+
+#: Views/ClientRegistration/Create.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Create"
+msgid "Cancel"
+msgstr ""
+
+#: Views/ClientRegistration/Create.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Create"
+msgid "New authentication client"
+msgstr ""
+
+#: Views/ClientRegistration/Create.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Create"
+msgid "Save"
+msgstr ""
+
+#: Views/ClientRegistration/Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Edit"
+msgid "Authentication clients"
+msgstr ""
+
+#: Views/ClientRegistration/Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Edit"
+msgid "Cancel"
+msgstr ""
+
+#. Format arguments: {0}: Model.DisplayName
+#: Views/ClientRegistration/Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Edit"
+msgid "Edit '{0}' authentication client"
+msgstr ""
+
+#: Views/ClientRegistration/Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Edit"
+msgid "Save"
+msgstr ""
+
+#: Views/ClientRegistration/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
+msgid "<strong>Nothing here!</strong> No authentication client matches the search."
+msgstr ""
+
+#: Views/ClientRegistration/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
+msgid "Actions"
+msgstr ""
+
+#: Views/ClientRegistration/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
+msgid "Authentication clients"
+msgstr ""
+
+#: Views/ClientRegistration/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
+msgid "Authority"
+msgstr ""
+
+#: Views/ClientRegistration/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
+msgid "Clear"
+msgstr ""
+
+#: Views/ClientRegistration/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
+msgid "Display name"
+msgstr ""
+
+#: Views/ClientRegistration/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
+msgid "Name"
+msgstr ""
+
+#: Views/ClientRegistration/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
+msgid "New client"
+msgstr ""
+
+#: Views/ClientRegistration/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.ClientRegistration.Index"
+msgid "Search"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationAuthorization.Edit.cshtml
@@ -1059,6 +1160,31 @@ msgctxt "OrchardCore.OpenId.Views.EditOpenIdScopeGeneral.Edit"
 msgid "Display name"
 msgstr ""
 
+#: Views/Items/OpenIdClientRegistrationsDeploymentStep.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.Items.OpenIdClientRegistrationsDeploymentStep.Edit"
+msgid "The client secrets are not exported. The target site keeps its own client secrets, and secrets stored in the Secrets module are referenced by their name."
+msgstr ""
+
+#: Views/Items/OpenIdClientRegistrationsDeploymentStep.Summary.cshtml
+msgctxt "OrchardCore.OpenId.Views.Items.OpenIdClientRegistrationsDeploymentStep.Summary"
+msgid "Adds the OpenID Connect authentication clients, the default one included, to the plan."
+msgstr ""
+
+#: Views/Items/OpenIdClientRegistrationsDeploymentStep.Summary.cshtml
+msgctxt "OrchardCore.OpenId.Views.Items.OpenIdClientRegistrationsDeploymentStep.Summary"
+msgid "OpenID Connect authentication clients"
+msgstr ""
+
+#: Views/Items/OpenIdClientRegistrationsDeploymentStep.Thumbnail.cshtml
+msgctxt "OrchardCore.OpenId.Views.Items.OpenIdClientRegistrationsDeploymentStep.Thumbnail"
+msgid "Exports the OpenID Connect authentication clients, without their client secrets."
+msgstr ""
+
+#: Views/Items/OpenIdClientRegistrationsDeploymentStep.Thumbnail.cshtml
+msgctxt "OrchardCore.OpenId.Views.Items.OpenIdClientRegistrationsDeploymentStep.Thumbnail"
+msgid "OpenID Connect authentication clients"
+msgstr ""
+
 #: Views/Items/OpenIdServerDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.Items.OpenIdServerDeploymentStep.Edit"
 msgid "OpenID server settings"
@@ -1109,11 +1235,31 @@ msgctxt "OrchardCore.OpenId.Views.Items.OpenIdValidationDeploymentStep.Thumbnail
 msgid "OpenID validation settings"
 msgstr ""
 
-#. Format arguments: {0}: "[ { name: 'First parameter', value: 'parameter1' }, { name: 'Second parameter', value: 'parameter2' } ]"
-#: Views/OpenIdClientSettings-Advanced.Edit.cshtml
+#: Views/OpenIdClientRegistration.Buttons.SummaryAdmin.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdClientRegistration.Buttons.SummaryAdmin"
+msgid "Delete"
+msgstr ""
+
+#: Views/OpenIdClientRegistration.Buttons.SummaryAdmin.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdClientRegistration.Buttons.SummaryAdmin"
+msgid "Edit"
+msgstr ""
+
+#: Views/OpenIdClientRegistration.DefaultTags.SummaryAdmin.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdClientRegistration.DefaultTags.SummaryAdmin"
+msgid "Name"
+msgstr ""
+
+#: Views/OpenIdClientRegistrationName.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdClientRegistrationName.Edit"
+msgid "Name"
+msgstr ""
+
+#. Format arguments: {0}: "/signin-oidc-{name}"; {1}: "/signout-callback-oidc-{name}"
+#: Views/OpenIdClientRegistrationName.Edit.cshtml
 #, csharp-format
-msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
-msgid "A JSON representation of the allowed values, e.g. {0}"
+msgctxt "OrchardCore.OpenId.Views.OpenIdClientRegistrationName.Edit"
+msgid "The unique name of the client, made of letters, digits, dashes and underscores. It identifies the identity provider of the user accounts linked to it, so it can't be changed once the client is created. The default callback paths are '{0}' and '{1}'."
 msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
@@ -1124,11 +1270,6 @@ msgstr ""
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
 msgid "Advanced parameters"
-msgstr ""
-
-#: Views/OpenIdClientSettings-Advanced.Edit.cshtml
-msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
-msgid "Advanced parameters that can be sent with the authorization request."
 msgstr ""
 
 #. Format arguments: {0}: "http://openid.net/specs/openid-connect-core-1_0.html#ImplicitAuthResponse"
@@ -1143,34 +1284,16 @@ msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
 msgid "Disable"
 msgstr ""
 
+#. Format arguments: {0}: "ui_locales"
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
+#, csharp-format
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
-msgid "Edit data"
-msgstr ""
-
-#: Views/OpenIdClientSettings-Advanced.Edit.cshtml
-msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
-msgid "OK"
-msgstr ""
-
-#: Views/OpenIdClientSettings-Advanced.Edit.cshtml
-msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
-msgid "Parameter name"
-msgstr ""
-
-#: Views/OpenIdClientSettings-Advanced.Edit.cshtml
-msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
-msgid "Parameters"
+msgid "Extra parameters sent to the identity provider with each sign-in request, for example '{0}'."
 msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
 msgid "Pushed authorization"
-msgstr ""
-
-#: Views/OpenIdClientSettings-Advanced.Edit.cshtml
-msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
-msgid "Remove parameter from list"
 msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
@@ -1186,11 +1309,6 @@ msgstr ""
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
 msgid "Use if available (default)"
-msgstr ""
-
-#: Views/OpenIdClientSettings-Advanced.Edit.cshtml
-msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
-msgid "Value"
 msgstr ""
 
 #. Format arguments: {0}: "https://datatracker.ietf.org/doc/html/rfc9126"
@@ -1246,6 +1364,18 @@ msgstr ""
 #: Views/OpenIdClientSettings-HybridFlow.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-HybridFlow.Edit"
 msgid "Client secret"
+msgstr ""
+
+#. Format arguments: {0}: "private_key_jwt"
+#: Views/OpenIdClientSettings-HybridFlow.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-HybridFlow.Edit"
+msgid "Optional. An RSA key or X.509 certificate secret used to sign the client assertions sent to the identity provider ({0} client authentication), when the identity provider supports them."
+msgstr ""
+
+#: Views/OpenIdClientSettings-HybridFlow.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-HybridFlow.Edit"
+msgid "Signing key"
 msgstr ""
 
 #. Format arguments: {0}: "client_secret"
@@ -1791,6 +1921,26 @@ msgstr ""
 #: Views/ServerConfiguration/Index.cshtml
 msgctxt "OrchardCore.OpenId.Views.ServerConfiguration.Index"
 msgid "The website might be restarted upon saving the settings, potentially leading to temporary unresponsiveness during the process."
+msgstr ""
+
+#: Views/Shared/OpenIdClientParameterRow.cshtml
+msgctxt "OrchardCore.OpenId.Views.Shared.OpenIdClientParameterRow"
+msgid "Name"
+msgstr ""
+
+#: Views/Shared/OpenIdClientParameterRow.cshtml
+msgctxt "OrchardCore.OpenId.Views.Shared.OpenIdClientParameterRow"
+msgid "Remove"
+msgstr ""
+
+#: Views/Shared/OpenIdClientParameterRow.cshtml
+msgctxt "OrchardCore.OpenId.Views.Shared.OpenIdClientParameterRow"
+msgid "Value"
+msgstr ""
+
+#: Views/Shared/OpenIdError.cshtml
+msgctxt "OrchardCore.OpenId.Views.Shared.OpenIdError"
+msgid "Oops, something went really wrong! :("
 msgstr ""
 
 #: Views/ValidationConfiguration/Index.cshtml

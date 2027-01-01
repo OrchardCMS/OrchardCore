@@ -1,0 +1,13 @@
+@using OrchardCore.OpenId.Settings
+@model (ParameterSetting Parameter, string Index)
+@{
+    // The full name, such as "OpenIdClientRegistration.Parameters[0]", so the row binds to the editor of the client.
+    var prefix = Html.Name($"Parameters[{Model.Index}]");
+}
+
+<div class="input-group input-group-sm mb-2 openid-parameter">
+    <input name="@(prefix).Name" value="@Model.Parameter.Name" class="form-control font-monospace" style="max-width: 14rem" aria-label="@T["Name"]" placeholder="@T["Name"]" />
+    <span class="input-group-text">=</span>
+    <input name="@(prefix).Value" value="@Model.Parameter.Value" class="form-control" aria-label="@T["Value"]" placeholder="@T["Value"]" />
+    <button type="button" class="btn btn-outline-danger openid-parameter-remove" title="@T["Remove"]"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+</div>

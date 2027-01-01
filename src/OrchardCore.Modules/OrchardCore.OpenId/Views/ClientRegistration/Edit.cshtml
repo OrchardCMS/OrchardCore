@@ -1,0 +1,18 @@
+@using OrchardCore.OpenId.ViewModels
+@model OpenIdClientRegistrationEditorViewModel
+
+<zone Name="Title">
+    <breadcrumb name="OpenIdClientRegistrationsEdit" title="@T["Edit '{0}' authentication client", Model.DisplayName]">
+        <breadcrumb-item id="OpenIdClientRegistrations" action="Index" controller="ClientRegistration" area="OrchardCore.OpenId" permission="@OpenIdPermissions.ManageClientSettings.Name">@T["Authentication clients"]</breadcrumb-item>
+    </breadcrumb>
+</zone>
+
+<form asp-action="Edit" asp-route-name="@Model.Name" method="post" class="no-multisubmit">
+    @Html.ValidationSummary(true)
+    @await DisplayAsync(Model.Editor)
+
+    <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel" role="button" asp-action="Index">@T["Cancel"]</a>
+        <button class="btn btn-primary save" type="submit">@T["Save"]</button>
+    </div>
+</form>

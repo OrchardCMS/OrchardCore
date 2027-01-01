@@ -1,146 +1,139 @@
-using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
+using System.Security.Cryptography;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-using Microsoft.AspNetCore.DataProtection;
-using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using OrchardCore.Environment.Shell;
+using Microsoft.IdentityModel.Tokens;
+using OpenIddict.Client;
+using OpenIddict.Client.AspNetCore;
+using OpenIddict.Client.DataProtection;
+using OrchardCore.OpenId.Handlers;
 using OrchardCore.OpenId.Services;
-using OrchardCore.OpenId.Settings;
-using OrchardCore.Secrets;
+using static OpenIddict.Abstractions.OpenIddictConstants;
 
 namespace OrchardCore.OpenId.Configuration;
 
+/// <summary>
+/// Configures the OpenIddict client with the registrations of all the <see cref="IOpenIdClientRegistrationProvider"/>:
+/// the client registration of the site settings, the registrations managed in the admin and the ones added by
+/// other features, e.g. with the OpenIddict web providers.
+/// </summary>
 public sealed class OpenIdClientConfiguration :
     IConfigureOptions<AuthenticationOptions>,
-    IConfigureNamedOptions<OpenIdConnectOptions>
+    IConfigureOptions<OpenIddictClientOptions>,
+    IConfigureOptions<OpenIddictClientDataProtectionOptions>,
+    IConfigureNamedOptions<OpenIddictClientAspNetCoreOptions>
 {
-    private readonly IOpenIdClientService _clientService;
+    private readonly OpenIdClientRegistrationResolver _registrationResolver;
     private readonly IServiceProvider _serviceProvider;
-    private readonly IDataProtectionProvider _dataProtectionProvider;
-    private readonly ShellSettings _shellSettings;
-    private readonly ILogger _logger;
 
     public OpenIdClientConfiguration(
-        IOpenIdClientService clientService,
-        IServiceProvider serviceProvider,
-        IDataProtectionProvider dataProtectionProvider,
-        ShellSettings shellSettings,
-        ILogger<OpenIdClientConfiguration> logger)
+        OpenIdClientRegistrationResolver registrationResolver,
+        IServiceProvider serviceProvider)
     {
-        _clientService = clientService;
+        _registrationResolver = registrationResolver;
         _serviceProvider = serviceProvider;
-        _dataProtectionProvider = dataProtectionProvider;
-        _shellSettings = shellSettings;
-        _logger = logger;
     }
 
     public void Configure(AuthenticationOptions options)
     {
-        var settings = GetClientSettingsAsync().GetAwaiter().GetResult();
-        if (settings == null)
+        ArgumentNullException.ThrowIfNull(options);
+
+        // Note: the OpenIddict client handler is only registered when at least one valid client registration
+        // exists, as the OpenIddict client options can't be built without one and would throw at runtime.
+        var registrations = _registrationResolver.GetRegistrationsAsync().GetAwaiter().GetResult();
+        if (registrations.Count == 0)
         {
             return;
         }
 
-        // Register the OpenID Connect client handler in the authentication handlers collection.
-        options.AddScheme<OpenIdConnectHandler>(OpenIdConnectDefaults.AuthenticationScheme, settings.DisplayName);
+        options.AddScheme<OpenIddictClientAspNetCoreHandler>(
+            OpenIddictClientAspNetCoreDefaults.AuthenticationScheme, displayName: null);
+
+        // Each client registration gets its own authentication scheme, named after its provider name,
+        // that is forwarded to the OpenIddict client handler and listed on the login page.
+        foreach (var scheme in _serviceProvider.GetRequiredService<IOptionsMonitor<OpenIddictClientAspNetCoreOptions>>()
+            .CurrentValue.ForwardedAuthenticationSchemes)
+        {
+            options.AddScheme<OpenIddictClientAspNetCoreForwarder>(scheme.Name, scheme.DisplayName);
+        }
     }
 
-    public void Configure(string name, OpenIdConnectOptions options)
+    public void Configure(OpenIddictClientOptions options)
     {
-        // Ignore OpenID Connect client handler instances that don't correspond to the instance managed by the OpenID module.
-        if (!string.Equals(name, OpenIdConnectDefaults.AuthenticationScheme, StringComparison.Ordinal))
+        ArgumentNullException.ThrowIfNull(options);
+
+        var registrations = _registrationResolver.GetRegistrationsAsync().GetAwaiter().GetResult();
+        if (registrations.Count == 0)
         {
             return;
         }
 
-        var settings = GetClientSettingsAsync().GetAwaiter().GetResult();
-        if (settings == null)
-        {
-            return;
-        }
+        // Note: the flows that are allowed to be negotiated by OpenIddict are not configurable globally:
+        // the code, hybrid and implicit flows are always enabled, and each registration restricts the
+        // response type and response mode it uses.
+        options.CodeChallengeMethods.Add(CodeChallengeMethods.Plain);
+        options.CodeChallengeMethods.Add(CodeChallengeMethods.Sha256);
 
-        options.Authority = settings.Authority.AbsoluteUri;
-        options.ClientId = settings.ClientId;
-        options.SignedOutRedirectUri = settings.SignedOutRedirectUri ?? options.SignedOutRedirectUri;
-        options.SignedOutCallbackPath = settings.SignedOutCallbackPath ?? options.SignedOutCallbackPath;
-        options.RequireHttpsMetadata = string.Equals(settings.Authority.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase);
-        options.GetClaimsFromUserInfoEndpoint = true;
-        options.ResponseMode = settings.ResponseMode;
-        options.ResponseType = settings.ResponseType;
-        options.SaveTokens = settings.StoreExternalTokens;
+        options.GrantTypes.Add(GrantTypes.AuthorizationCode);
+        options.GrantTypes.Add(GrantTypes.Implicit);
 
-        options.PushedAuthorizationBehavior = settings.PushedAuthorizationBehavior switch
-        {
-            OpenIdPushedAuthorizationBehavior.Disable => PushedAuthorizationBehavior.Disable,
-            OpenIdPushedAuthorizationBehavior.Require => PushedAuthorizationBehavior.Require,
-            _ => PushedAuthorizationBehavior.UseIfAvailable,
-        };
+        options.ResponseModes.Add(ResponseModes.FormPost);
+        options.ResponseModes.Add(ResponseModes.Fragment);
+        options.ResponseModes.Add(ResponseModes.Query);
 
-        options.CallbackPath = settings.CallbackPath ?? options.CallbackPath;
+        options.ResponseTypes.Add(ResponseTypes.Code);
+        options.ResponseTypes.Add(ResponseTypes.Code + ' ' + ResponseTypes.IdToken);
+        options.ResponseTypes.Add(ResponseTypes.Code + ' ' + ResponseTypes.IdToken + ' ' + ResponseTypes.Token);
+        options.ResponseTypes.Add(ResponseTypes.Code + ' ' + ResponseTypes.Token);
+        options.ResponseTypes.Add(ResponseTypes.IdToken);
+        options.ResponseTypes.Add(ResponseTypes.IdToken + ' ' + ResponseTypes.Token);
+        options.ResponseTypes.Add(ResponseTypes.Token);
 
-        if (settings.Scopes != null)
-        {
-            foreach (var scope in settings.Scopes)
-            {
-                options.Scope.Add(scope);
-            }
-        }
+        // Note: the ASP.NET Core Data Protection integration is always used to generate and validate the
+        // state tokens produced by the OpenIddict client, so they are protected by the keys of the tenant.
+        // To ensure no exception is thrown when no IdentityModel signing/encryption credentials were registered,
+        // random symmetric signing and encryption keys are generated and registered here. They are never used
+        // to protect a token. The keys used to authenticate the client are attached to each registration.
+        options.EncryptionCredentials.Add(new EncryptingCredentials(new SymmetricSecurityKey(
+            RandomNumberGenerator.GetBytes(256 / 8)), SecurityAlgorithms.Aes256KW, SecurityAlgorithms.Aes256CbcHmacSha512));
 
-        var clientSecret = _serviceProvider.GetSecretValueAsync(
-            settings.ClientSecretSecretName,
-            settings.ClientSecret,
-            _dataProtectionProvider.CreateProtector(nameof(OpenIdClientConfiguration)),
-            _logger)
-            .GetAwaiter()
-            .GetResult();
+        options.SigningCredentials.Add(new SigningCredentials(new SymmetricSecurityKey(
+            RandomNumberGenerator.GetBytes(256 / 8)), SecurityAlgorithms.HmacSha256));
 
-        if (!string.IsNullOrEmpty(clientSecret))
-        {
-            options.ClientSecret = clientSecret;
-        }
+        options.Handlers.Add(OpenIdChallengeEventHandler.Descriptor);
 
-        if (settings.Parameters != null && settings.Parameters.Length > 0)
-        {
-            var parameters = settings.Parameters;
-            options.Events.OnRedirectToIdentityProvider = (context) =>
-            {
-                foreach (var parameter in parameters)
-                {
-                    context.ProtocolMessage.SetParameter(parameter.Name, parameter.Value);
-                }
-
-                return Task.CompletedTask;
-            };
-        }
+        options.Registrations.AddRange(registrations);
     }
 
-    public void Configure(OpenIdConnectOptions options) => Debug.Fail("This infrastructure method shouldn't be called.");
-
-    private async Task<OpenIdClientSettings> GetClientSettingsAsync()
+    public void Configure(OpenIddictClientDataProtectionOptions options)
     {
-        var settings = await _clientService.GetSettingsAsync();
+        ArgumentNullException.ThrowIfNull(options);
 
-        var result = await _clientService.ValidateSettingsAsync(settings);
-
-        if (result.Any(x => x != ValidationResult.Success))
-        {
-            if (_shellSettings.IsRunning())
-            {
-                if (_logger.IsEnabled(LogLevel.Warning))
-                {
-                    var errors = result.Where(x => x != ValidationResult.Success)
-                        .Select(x => x.ErrorMessage);
-
-                    _logger.LogWarning("The OpenID client settings are invalid: {Errors}", string.Join(System.Environment.NewLine, errors));
-                }
-
-                return null;
-            }
-        }
-
-        return settings;
+        // Note: only the ASP.NET Core Data Protection format is used for the tokens produced by the OpenIddict client.
+        options.PreferDefaultStateTokenFormat = false;
     }
+
+    public void Configure(string name, OpenIddictClientAspNetCoreOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+
+        // Note: the OpenID module handles the redirection requests in its dedicated
+        // ASP.NET Core MVC controller, which requires enabling the pass-through mode.
+        options.EnableRedirectionEndpointPassthrough = true;
+        options.EnablePostLogoutRedirectionEndpointPassthrough = true;
+
+        // Note: error pass-through is enabled to allow the actions of the MVC callback controller
+        // to handle the errors returned by the interactive endpoints without relying on the generic
+        // status code pages middleware to rewrite the response later in the request processing.
+        options.EnableErrorPassthrough = true;
+
+        // Note: in Orchard, transport security is usually configured via the dedicated HTTPS module.
+        // To make configuration easier and avoid having to configure it in two different features,
+        // the transport security requirement enforced by OpenIddict by default is always turned off.
+        options.DisableTransportSecurityRequirement = true;
+    }
+
+    public void Configure(OpenIddictClientAspNetCoreOptions options)
+        => Debug.Fail("This infrastructure method shouldn't be called.");
 }

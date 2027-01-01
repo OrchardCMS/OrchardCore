@@ -1,11 +1,16 @@
 using System.Text.Json.Nodes;
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using OpenIddict.Abstractions;
+using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
+using OpenIddict.Client;
 using OrchardCore.Environment.Shell;
+using OrchardCore.OpenId;
 using OrchardCore.OpenId.Configuration;
 using OrchardCore.OpenId.Recipes;
 using OrchardCore.OpenId.Services;
 using OrchardCore.OpenId.Settings;
 using OrchardCore.Recipes.Models;
+using static OpenIddict.Client.OpenIddictClientEvents;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.OpenId;
 
@@ -19,22 +24,28 @@ public class OpenIdClientPushedAuthorizationTests
     public async Task OpenIdClientSettingsStep_SetsPushedAuthorizationBehavior(string stepValue, OpenIdPushedAuthorizationBehavior expected)
     {
         // Arrange
-        var settings = new OpenIdClientSettings
+        var existing = new OpenIdClientRegistration
         {
+            Name = OpenIdConstants.Client.DefaultProviderName,
+
             // Start from a value the step must overwrite, or reset to the default when the property is omitted.
             PushedAuthorizationBehavior = OpenIdPushedAuthorizationBehavior.Require,
         };
 
         OpenIdClientSettings updatedSettings = null;
 
-        var clientService = new Mock<IOpenIdClientService>();
-        clientService
-            .Setup(m => m.LoadSettingsAsync())
-            .ReturnsAsync(settings);
+        var registrationService = new Mock<IOpenIdClientRegistrationService>();
+        registrationService
+            .Setup(m => m.GetRegistrationAsync(OpenIdConstants.Client.DefaultProviderName))
+            .ReturnsAsync(existing);
 
-        clientService
-            .Setup(m => m.UpdateSettingsAsync(It.IsAny<OpenIdClientSettings>()))
-            .Callback<OpenIdClientSettings>(value => updatedSettings = value)
+        registrationService
+            .Setup(m => m.ValidateRegistrationAsync(It.IsAny<OpenIdClientRegistration>(), It.IsAny<string>()))
+            .ReturnsAsync(System.Collections.Immutable.ImmutableArray<System.ComponentModel.DataAnnotations.ValidationResult>.Empty);
+
+        registrationService
+            .Setup(m => m.UpdateRegistrationAsync(It.IsAny<OpenIdClientRegistration>()))
+            .Callback<OpenIdClientRegistration>(value => updatedSettings = value)
             .Returns(Task.CompletedTask);
 
         var step = new JsonObject
@@ -56,7 +67,12 @@ public class OpenIdClientPushedAuthorizationTests
         };
 
         // Act
-        await new OpenIdClientSettingsStep(clientService.Object).ExecuteAsync(recipeContext);
+        await new OpenIdClientSettingsStep(
+            registrationService.Object,
+            new EphemeralDataProtectionProvider(),
+            Mock.Of<IShellReleaseManager>(),
+            new StringLocalizer<OpenIdClientSettingsStep>(new ResourceManagerStringLocalizerFactory(Options.Create(new LocalizationOptions()), NullLoggerFactory.Instance)))
+            .ExecuteAsync(recipeContext);
 
         // Assert
         Assert.NotNull(updatedSettings);
@@ -64,14 +80,59 @@ public class OpenIdClientPushedAuthorizationTests
     }
 
     [Theory]
-    [InlineData(OpenIdPushedAuthorizationBehavior.UseIfAvailable, PushedAuthorizationBehavior.UseIfAvailable)]
-    [InlineData(OpenIdPushedAuthorizationBehavior.Disable, PushedAuthorizationBehavior.Disable)]
-    [InlineData(OpenIdPushedAuthorizationBehavior.Require, PushedAuthorizationBehavior.Require)]
-    public void OpenIdClientConfiguration_BindsPushedAuthorizationBehavior(OpenIdPushedAuthorizationBehavior behavior, PushedAuthorizationBehavior expected)
+    [InlineData(OpenIdPushedAuthorizationBehavior.UseIfAvailable, false)]
+    [InlineData(OpenIdPushedAuthorizationBehavior.Disable, true)]
+    [InlineData(OpenIdPushedAuthorizationBehavior.Require, false)]
+    public void OpenIdClientConfiguration_BindsPushedAuthorizationBehavior(OpenIdPushedAuthorizationBehavior behavior, bool disabled)
     {
-        var options = ConfigureOptions(behavior);
+        var registration = Assert.Single(ConfigureOptions(behavior).Registrations);
 
-        Assert.Equal(expected, options.PushedAuthorizationBehavior);
+        Assert.Equal(disabled, registration.DisablePushedAuthorizationRequests);
+    }
+
+    [Theory]
+    [InlineData(OpenIdPushedAuthorizationBehavior.UseIfAvailable, false, false)]
+    [InlineData(OpenIdPushedAuthorizationBehavior.Disable, false, false)]
+    [InlineData(OpenIdPushedAuthorizationBehavior.Require, true, false)]
+    [InlineData(OpenIdPushedAuthorizationBehavior.Require, false, true)]
+    public async Task OpenIdClientChallenge_PushedAuthorizationBehavior_FailsWhenRequiredEndpointIsMissing(
+        OpenIdPushedAuthorizationBehavior behavior,
+        bool hasEndpoint,
+        bool fails)
+    {
+        // Arrange
+        var options = ConfigureOptions(behavior);
+        var descriptor = Assert.Single(options.Handlers, x => x.ServiceDescriptor.ServiceType.Assembly == typeof(OpenIdClientConfiguration).Assembly).ServiceDescriptor;
+
+        var services = new ServiceCollection();
+        services.Add(descriptor);
+        await using var serviceProvider = services.BuildServiceProvider();
+
+        var handler = (IOpenIddictClientHandler<ProcessChallengeContext>)serviceProvider.GetRequiredService(descriptor.ServiceType);
+
+        var context = new ProcessChallengeContext(new OpenIddictClientTransaction
+        {
+            Configuration = new OpenIddictConfiguration
+            {
+                PushedAuthorizationEndpoint = hasEndpoint ? new Uri("https://identity.example.com/par") : null,
+            },
+            Logger = NullLogger.Instance,
+            Options = options,
+            Registration = Assert.Single(options.Registrations),
+        });
+
+        // Act
+        var exception = await Record.ExceptionAsync(() => handler.HandleAsync(context).AsTask());
+
+        // Assert
+        if (fails)
+        {
+            Assert.IsType<InvalidOperationException>(exception);
+        }
+        else
+        {
+            Assert.Null(exception);
+        }
     }
 
     [Fact]
@@ -80,10 +141,11 @@ public class OpenIdClientPushedAuthorizationTests
         Assert.Equal(OpenIdPushedAuthorizationBehavior.UseIfAvailable, new OpenIdClientSettings().PushedAuthorizationBehavior);
     }
 
-    private static OpenIdConnectOptions ConfigureOptions(OpenIdPushedAuthorizationBehavior behavior)
+    private static OpenIddictClientOptions ConfigureOptions(OpenIdPushedAuthorizationBehavior behavior)
     {
-        var settings = new OpenIdClientSettings
+        var settings = new OpenIdClientRegistration
         {
+            Name = OpenIdConstants.Client.DefaultProviderName,
             DisplayName = "Identity provider",
             Authority = new Uri("https://identity.example.com/", UriKind.Absolute),
             ClientId = "orchard",
@@ -92,24 +154,37 @@ public class OpenIdClientPushedAuthorizationTests
             PushedAuthorizationBehavior = behavior,
         };
 
-        var clientService = new Mock<IOpenIdClientService>();
-        clientService
-            .Setup(m => m.GetSettingsAsync())
-            .ReturnsAsync(settings);
+        var registrationService = new Mock<IOpenIdClientRegistrationService>();
+        registrationService
+            .Setup(m => m.GetRegistrationsAsync())
+            .ReturnsAsync([settings]);
 
+        var clientService = new Mock<IOpenIdClientService>();
         clientService
             .Setup(m => m.ValidateSettingsAsync(It.IsAny<OpenIdClientSettings>()))
             .ReturnsAsync([]);
 
-        var configuration = new OpenIdClientConfiguration(
-            clientService.Object,
-            new ServiceCollection().BuildServiceProvider(),
-            new EphemeralDataProtectionProvider(),
-            new ShellSettings(),
-            NullLogger<OpenIdClientConfiguration>.Instance);
+        var serviceProvider = new ServiceCollection().BuildServiceProvider();
 
-        var options = new OpenIdConnectOptions();
-        configuration.Configure(OpenIdConnectDefaults.AuthenticationScheme, options);
+        var factory = new OpenIdClientRegistrationFactory(
+            serviceProvider,
+            new EphemeralDataProtectionProvider(),
+            NullLogger<OpenIdClientRegistrationFactory>.Instance);
+
+        var provider = new StoredOpenIdClientRegistrationProvider(
+            registrationService.Object,
+            clientService.Object,
+            factory,
+            NullLogger<StoredOpenIdClientRegistrationProvider>.Instance);
+
+        var resolver = new OpenIdClientRegistrationResolver(
+            [provider],
+            NullLogger<OpenIdClientRegistrationResolver>.Instance);
+
+        var configuration = new OpenIdClientConfiguration(resolver, serviceProvider);
+
+        var options = new OpenIddictClientOptions();
+        configuration.Configure(options);
 
         return options;
     }

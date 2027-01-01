@@ -25,7 +25,6 @@ public class CredentialMigrationTests
         "AzureSms",
         "AzureEmail",
         "Smtp",
-        "OpenIdClient",
         "AzureAI",
     ];
 
@@ -185,7 +184,6 @@ public class CredentialMigrationTests
         "AzureSms" => new(typeof(global::OrchardCore.Sms.Azure.Drivers.AzureSmsSecretMigrationDisplayDriver), "AzureSmsSettings", "ConnectionString", "ConnectionStringSecretName", global::OrchardCore.Sms.Azure.Services.AzureSmsOptionsConfiguration.ProtectorName, null),
         "AzureEmail" => new(typeof(global::OrchardCore.Azure.Email.Drivers.AzureEmailSecretMigrationDisplayDriver), "AzureEmailSettings", "ConnectionString", "ConnectionStringSecretName", global::OrchardCore.Email.Services.AzureEmailOptionsConfiguration.ProtectorName, null),
         "AzureAI" => new(typeof(global::OrchardCore.AzureAI.Drivers.AzureAISearchSecretMigrationDisplayDriver), "AzureAISearchDefaultSettings", "ApiKey", "ApiKeySecretName", global::OrchardCore.AzureAI.Services.AzureAISearchDefaultOptionsConfigurations.ProtectorName, null),
-        "OpenIdClient" => new(typeof(global::OrchardCore.OpenId.Drivers.OpenIdClientSecretMigrationDisplayDriver), "OpenIdClientSettings", "ClientSecret", "ClientSecretSecretName", "OpenIdClientConfiguration", null),
         _ => throw new ArgumentOutOfRangeException(nameof(integration)),
     };
 
@@ -218,7 +216,6 @@ public class CredentialMigrationTests
                 .AddSingleton(dataProtectionProvider)
                 .AddSingleton(authorization.Object)
                 .AddSingleton<IHttpContextAccessor>(new HttpContextAccessor { HttpContext = new DefaultHttpContext() })
-                .AddSingleton<global::OrchardCore.OpenId.Services.IOpenIdClientService, global::OrchardCore.OpenId.Services.OpenIdClientService>()
                 .BuildServiceProvider();
 
             _driver = (IDisplayDriver<SecretMigration>)ActivatorUtilities.CreateInstance(services, scenario.Driver);

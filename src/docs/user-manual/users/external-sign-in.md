@@ -24,7 +24,7 @@ Instead of a password kept by your site, people can sign in with an account they
 | Facebook | **Settings → Security → Authentication → Meta** | *View and edit the Facebook app.* | **Meta Login** (`OrchardCore.Facebook.Login`) |
 | GitHub | **Settings → Security → Authentication → GitHub** | *Manage GitHub Authentication settings* | **GitHub Authentication** (`OrchardCore.GitHub.Authentication`) |
 | X | **Settings → Security → Authentication → Sign In with X (Twitter)** | *Manage Sign in with X (Twitter) settings* | **Sign in with X (Twitter)** (`OrchardCore.Twitter.Signin`) |
-| Any OpenID Connect provider | **Settings → OpenID Connect → Authentication Client** | *View and edit the OpenID Connect client settings.* | **OpenID Connect Client Integration** (`OrchardCore.OpenId.Client`) |
+| Any OpenID Connect provider | **Access control → OpenID Connect → Authentication clients** | *View and edit the OpenID Connect client settings.* | **OpenID Connect Client Integration** (`OrchardCore.OpenId.Client`) |
 
 Each of these features turns on **External Authentication** (`OrchardCore.Users.ExternalAuthentication`), which holds the shared options described in [Decide what happens at the first sign-in](#decide-what-happens-at-the-first-sign-in).
 
@@ -33,7 +33,7 @@ Each of these features turns on **External Authentication** (`OrchardCore.Users.
 
 ## What people see
 
-Once a service is set up, the login page shows a column **Use another service to log in** with one button per service: **Microsoft Account**, **Google**, **Facebook**, **GitHub**, **X (Twitter)**, and the display name you choose for Microsoft Entra ID and for an OpenID Connect provider. Clicking a button takes the person to the service to sign in, then back to your site. A signed-in person finds **External logins** in their user menu to link or remove services, see [Signing in](../getting-started/signing-in.md#manage-linked-services).
+Once a service is set up, the login page shows a column **Use another service to log in** with one button per service: **Microsoft Account**, **Google**, **Facebook**, **GitHub**, **X (Twitter)**, and the display name you choose for Microsoft Entra ID and for each OpenID Connect provider. Clicking a button takes the person to the service to sign in, then back to your site. A signed-in person finds **External logins** in their user menu to link or remove services, see [Signing in](../getting-started/signing-in.md#manage-linked-services).
 
 A button appears only when its settings are complete. If a button is missing after you save, check that the ID and the secret are both filled in.
 
@@ -133,16 +133,18 @@ Sign-in with X uses the keys of your X app.
 
 Many identity providers, such as Okta, Auth0, Keycloak or another Orchard Core site acting as a server, speak OpenID Connect. Setting this up usually takes a developer or the provider's administrator next to you: the right flow depends on the provider.
 
-1. Open **Settings → OpenID Connect → Authentication client**.
-2. Fill in the fields and click **Save**. The site checks the values and shows an error if something is missing, for example *The authority cannot be null or empty.*
+1. Open **Access control → OpenID Connect → Authentication clients**.
+2. Click **New client**, or **Edit** next to a client you already have.
+3. Fill in the fields and click **Save**. The site checks the values and shows an error if something is missing, for example *The authority cannot be null or empty.*
 
 | Field | What it does |
 | --- | --- |
+| **Name** | The name of the client, made of letters, digits, dashes and underscores, starting with a letter. It can't be changed later: the accounts linked through the client are tied to it. |
 | **Display name** | The text of the button on the login page. |
 | **Authority** | The address of the provider, given by the provider. Required; it must be a full address without `?` or `#` parts. |
 | **ClientId** | The client ID the provider gave your site. |
-| **CallbackPath** | Where the provider sends people back. Empty means `/signin-oidc`. |
-| **SignedOut CallbackPath** | Where the provider sends people after they sign out there. Empty means `/signout-callback-oidc`. |
+| **CallbackPath** | Where the provider sends people back. Empty means `/signin-oidc-` followed by the name. |
+| **SignedOut CallbackPath** | Where the provider sends people after they sign out there. Empty means `/signout-callback-oidc-` followed by the name. |
 | **SignedOut redirect URI** | The page people land on after signing out. Empty means the home page. |
 | **Scopes** | Extra information to request, separated by spaces, beyond `openid` and `profile`, for example `email roles`. |
 | **Store tokens?** | Keeps the provider's tokens with the user's account. |
@@ -151,6 +153,14 @@ Many identity providers, such as Okta, Auth0, Keycloak or another Orchard Core s
 | **Response mode** | How the provider returns the answer: `form_post` or `query`. |
 | **Pushed authorization** | Whether the sign-in request is sent to the provider first (PAR). **Use if available** is the default; it does so when the provider supports it. Choose **Disable** if every sign-in fails with an error about the pushed authorization, or **Require** to refuse providers without it. |
 | **Advanced parameters** | Extra name and value pairs sent to the provider with each sign-in request. Click **Add a parameter** to add a row. |
+
+## Connect more OpenID Connect providers
+
+To let people sign in with several OpenID Connect providers, add a client for each one, as described above. Each client shows its own button on the login page.
+
+Give the provider the callback paths of the client. Unless you enter others, they are `/signin-oidc-` followed by the name, and `/signout-callback-oidc-` followed by the name, for example `/signin-oidc-partners` for a client named `partners`. A client named `OpenIdConnect` uses `/signin-oidc` and `/signout-callback-oidc`. A site that was connected to a provider before clients could be added has its settings in a client named `OpenIdConnect`, so the provider and the people who signed in through it keep working.
+
+To change a client, click **Edit** next to it. To remove one, click **Delete** and confirm: people who signed in through it can no longer use its button, but keep their account.
 
 ## Decide what happens at the first sign-in
 

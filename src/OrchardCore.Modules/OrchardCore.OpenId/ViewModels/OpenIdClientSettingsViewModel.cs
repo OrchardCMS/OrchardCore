@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using OrchardCore.OpenId.Settings;
 using OrchardCore.Secrets;
 
@@ -19,6 +20,11 @@ public class OpenIdClientSettingsViewModel
 
     public SecretInputViewModel ClientSecret { get; set; } = new();
 
+    public string SigningKeySecretName { get; set; }
+
+    [BindNever]
+    public bool SecretsEnabled { get; set; }
+
     [RegularExpression(@"\/[-A-Za-z0-9+&@#\/%?=~_|!:,.;]+[-A-Za-z0-9+&@#\/%=~_|]", ErrorMessage = "Invalid path")]
     public string CallbackPath { get; set; }
 
@@ -27,6 +33,12 @@ public class OpenIdClientSettingsViewModel
 
     [RegularExpression(@"\/[-A-Za-z0-9+&@#\/%?=~_|!:,.;]+[-A-Za-z0-9+&@#\/%=~_|]", ErrorMessage = "Invalid path")]
     public string SignedOutCallbackPath { get; set; }
+
+    [BindNever]
+    public string DefaultCallbackPath { get; set; }
+
+    [BindNever]
+    public string DefaultSignedOutCallbackPath { get; set; }
 
     public string Scopes { get; set; }
     public string ResponseMode { get; set; }
@@ -38,5 +50,5 @@ public class OpenIdClientSettingsViewModel
     public bool UseCodeTokenFlow { get; set; }
     public bool UseIdTokenFlow { get; set; }
     public bool UseIdTokenTokenFlow { get; set; }
-    public string Parameters { get; set; }
+    public ParameterSetting[] Parameters { get; set; } = [];
 }

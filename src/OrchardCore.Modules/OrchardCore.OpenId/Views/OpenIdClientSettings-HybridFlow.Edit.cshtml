@@ -37,10 +37,32 @@
     </div>
 </div>
 
-<div class="ocat-wrapper collapse openid-client-secret" asp-validation-class-for="ClientSecret">
-    <label asp-for="ClientSecret" class="ocat-label">@T["Client secret"]</label>
-    <div class="ocat-end">
-        <secret-input asp-for="ClientSecret" secret-name="@OpenIdConstants.SecretNames.ClientSecret" />
-        <span class="hint">@T["The '{0}' assigned by the identity provider.", "client_secret"]</span>
+@* The client secret and the signing key are only used by the flows that call the token endpoint. *@
+<div class="collapse openid-client-secret">
+    <div class="ocat-wrapper" asp-validation-class-for="ClientSecret">
+        <label asp-for="ClientSecret" class="ocat-label">@T["Client secret"]</label>
+        <div class="ocat-end">
+            <secret-input asp-for="ClientSecret" secret-name="@OpenIdConstants.SecretNames.ClientSecret" />
+            <span class="hint">@T["The '{0}' assigned by the identity provider.", "client_secret"]</span>
+        </div>
     </div>
+
+    @if (Model.SecretsEnabled)
+    {
+        <div class="ocat-wrapper" asp-validation-class-for="SigningKeySecretName">
+            <label asp-for="SigningKeySecretName" class="ocat-label">@T["Signing key"]</label>
+            <div class="ocat-end">
+                @await Component.InvokeAsync("SelectSecret", new
+                {
+                    secretTypes = new[] { "RsaKeySecret", "X509Secret" },
+                    selectedSecret = Model.SigningKeySecretName,
+                    htmlId = Html.IdFor(m => m.SigningKeySecretName),
+                    htmlName = Html.NameFor(m => m.SigningKeySecretName),
+                    required = false,
+                })
+                <span asp-validation-for="SigningKeySecretName"></span>
+                <span class="hint">@T["Optional. An RSA key or X.509 certificate secret used to sign the client assertions sent to the identity provider ({0} client authentication), when the identity provider supports them.", "private_key_jwt"]</span>
+            </div>
+        </div>
+    }
 </div>
