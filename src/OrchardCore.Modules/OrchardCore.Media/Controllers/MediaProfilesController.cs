@@ -43,7 +43,7 @@ public sealed class MediaProfilesController : Controller
         IAuthorizationService authorizationService,
         MediaProfilesManager mediaProfilesManager,
         IOptions<MediaOptions> mediaOptions,
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         INotifier notifier,
         IShapeFactory shapeFactory,
         IDisplayManager<MediaProfileViewModel> displayManager,
@@ -57,7 +57,7 @@ public sealed class MediaProfilesController : Controller
         _authorizationService = authorizationService;
         _mediaProfilesManager = mediaProfilesManager;
         _mediaOptions = mediaOptions.Value;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
         _notifier = notifier;
         _shapeFactory = shapeFactory;
         _displayManager = displayManager;

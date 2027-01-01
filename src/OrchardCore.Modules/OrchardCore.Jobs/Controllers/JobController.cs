@@ -43,7 +43,7 @@ public sealed class JobController : Controller
         IJobManager jobManager,
         IJobScheduleManager scheduleManager,
         JobDisplayService displayService,
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         IShapeFactory shapeFactory,
         IDisplayManager<JobRunNowViewModel> displayManager,
         IUpdateModelAccessor updateModelAccessor,
@@ -56,7 +56,7 @@ public sealed class JobController : Controller
         _jobManager = jobManager;
         _scheduleManager = scheduleManager;
         _displayService = displayService;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
         _shapeFactory = shapeFactory;
         _displayManager = displayManager;
         _updateModelAccessor = updateModelAccessor;

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
+using OrchardCore.Environment.Shell;
 using OrchardCore.ResourceManagement;
 using OrchardCore.Settings;
 
@@ -9,9 +10,12 @@ namespace OrchardCore.Resources;
 public sealed class ResourceManagementOptionsConfiguration
     : IConfigureOptions<ResourceManagementOptions>
 {
-    private readonly ResourceOptions _resourceOptions;
+    private readonly IOptionsMonitor<ResourceOptions> _resourceOptions;
     private readonly IHostEnvironment _env;
-    private readonly PathString _pathBase;
+    private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly ShellSettings _shellSettings;
+
+    private PathString? _pathBase;
 
     // Versions
     private const string CodeMirrorVersion = "5.65.7";
@@ -22,14 +26,16 @@ public sealed class ResourceManagementOptionsConfiguration
     private const string CodeMirrorUrl = CloudflareUrl + "codemirror/" + CodeMirrorVersion + "/";
 
     public ResourceManagementOptionsConfiguration(
-        IOptions<ResourceOptions> resourceOptions,
+        IOptionsMonitor<ResourceOptions> resourceOptions,
         IHostEnvironment env,
-        IHttpContextAccessor httpContextAccessor
+        IHttpContextAccessor httpContextAccessor,
+        ShellSettings shellSettings
     )
     {
-        _resourceOptions = resourceOptions.Value;
+        _resourceOptions = resourceOptions;
         _env = env;
-        _pathBase = httpContextAccessor.HttpContext.Request.PathBase;
+        _httpContextAccessor = httpContextAccessor;
+        _shellSettings = shellSettings;
     }
 
     private static ResourceManifest BuildManifest()
@@ -1220,9 +1226,11 @@ public sealed class ResourceManagementOptionsConfiguration
 
     public void Configure(ResourceManagementOptions options)
     {
+        var resourceOptions = _resourceOptions.CurrentValue;
+
         options.ResourceManifests.Add(BuildManifest());
 
-        switch (_resourceOptions.ResourceDebugMode)
+        switch (resourceOptions.ResourceDebugMode)
         {
             case ResourceDebugMode.Enabled:
                 options.DebugMode = true;
@@ -1237,9 +1245,30 @@ public sealed class ResourceManagementOptionsConfiguration
                 break;
         }
 
-        options.UseCdn = _resourceOptions.UseCdn;
-        options.CdnBaseUrl = _resourceOptions.CdnBaseUrl;
-        options.AppendVersion = _resourceOptions.AppendVersion;
-        options.ContentBasePath = _pathBase.Value;
+        options.UseCdn = resourceOptions.UseCdn;
+        options.CdnBaseUrl = resourceOptions.CdnBaseUrl;
+        options.AppendVersion = resourceOptions.AppendVersion;
+        options.ContentBasePath = GetPathBase().Value;
+    }
+
+    private PathString GetPathBase()
+    {
+        // The options may be rebuilt outside of a request of this tenant, e.g. when another node updated them,
+        // so the path base, which may include a virtual path, is only read from the first actual request.
+        if (_pathBase is null &&
+            _httpContextAccessor.HttpContext is { } httpContext &&
+            !httpContext.Items.ContainsKey("IsBackground"))
+        {
+            _pathBase = httpContext.Request.PathBase;
+        }
+
+        if (_pathBase is not null)
+        {
+            return _pathBase.Value;
+        }
+
+        return string.IsNullOrWhiteSpace(_shellSettings.RequestUrlPrefix)
+            ? PathString.Empty
+            : new PathString("/" + _shellSettings.RequestUrlPrefix);
     }
 }

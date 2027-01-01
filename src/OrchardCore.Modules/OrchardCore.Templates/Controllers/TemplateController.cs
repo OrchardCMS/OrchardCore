@@ -46,7 +46,7 @@ public sealed class TemplateController : Controller
         IShapeFactory shapeFactory,
         IDisplayManager<TemplateViewModel> templateDisplayManager,
         IUpdateModelAccessor updateModelAccessor,
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         IStringLocalizer<TemplateController> stringLocalizer,
         IHtmlLocalizer<TemplateController> htmlLocalizer,
         INotifier notifier,
@@ -60,7 +60,7 @@ public sealed class TemplateController : Controller
         _shapeFactory = shapeFactory;
         _templateDisplayManager = templateDisplayManager;
         _updateModelAccessor = updateModelAccessor;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
         _notifier = notifier;
         S = stringLocalizer;
         H = htmlLocalizer;

@@ -10,6 +10,7 @@ using OrchardCore.DynamicCache.EventHandlers;
 using OrchardCore.Environment.Cache;
 using OrchardCore.Telemetry;
 using OrchardCore.Tests.Apis.Context;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Telemetry;
 
@@ -79,7 +80,7 @@ public class ShapeTelemetryTests
             cacheService.Object,
             Mock.Of<ICacheScopeManager>(),
             HtmlEncoder.Default,
-            Options.Create(new CacheOptions()));
+            new StaticOptionsMonitor<CacheOptions>(new CacheOptions()));
 
         var shape = new Shape();
         shape.Metadata.Type = shapeType;

@@ -27,7 +27,7 @@ public sealed class TermPartContentDriver : ContentDisplayDriver
     private IContentsTaxonomyListQueryService _contentsTaxonomyListQueryService;
 
     public TermPartContentDriver(
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         IHttpContextAccessor httpContextAccessor,
         IOptions<AutorouteOptions> autorouteOptions,
         IServiceProvider serviceProvider,
@@ -36,7 +36,7 @@ public sealed class TermPartContentDriver : ContentDisplayDriver
         _serviceProvider = serviceProvider;
         _httpContextAccessor = httpContextAccessor;
         _autorouteOptions = autorouteOptions.Value;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
         _contentManager = contentManager;
     }
 

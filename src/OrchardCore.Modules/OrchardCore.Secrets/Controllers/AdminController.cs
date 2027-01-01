@@ -45,7 +45,7 @@ public sealed class AdminController : Controller
         IAuthorizationService authorizationService,
         INotifier notifier,
         IShapeFactory shapeFactory,
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer,
         IDisplayManager<SecretEditViewModel> secretDisplayManager,
@@ -58,7 +58,7 @@ public sealed class AdminController : Controller
         _authorizationService = authorizationService;
         _notifier = notifier;
         _shapeFactory = shapeFactory;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
         S = stringLocalizer;
         H = htmlLocalizer;
         _secretDisplayManager = secretDisplayManager;

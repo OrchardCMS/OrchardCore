@@ -44,7 +44,7 @@ public sealed class RemoteClientController : Controller
         IDataProtectionProvider dataProtectionProvider,
         RemoteClientService remoteClientService,
         IAuthorizationService authorizationService,
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         IShapeFactory shapeFactory,
         IStringLocalizer<RemoteClientController> stringLocalizer,
         IHtmlLocalizer<RemoteClientController> htmlLocalizer,
@@ -56,7 +56,7 @@ public sealed class RemoteClientController : Controller
     {
         _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
         _shapeFactory = shapeFactory;
         S = stringLocalizer;
         H = htmlLocalizer;

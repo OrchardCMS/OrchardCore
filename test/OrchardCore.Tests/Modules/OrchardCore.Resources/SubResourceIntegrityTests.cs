@@ -1,6 +1,8 @@
 using System.Security.Cryptography;
+using OrchardCore.Environment.Shell;
 using OrchardCore.ResourceManagement;
 using OrchardCore.Resources;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Resources;
 
@@ -10,7 +12,7 @@ public class SubResourceIntegrityTests
     public static async Task SavedSubResourceIntegritiesShouldMatchCurrentResources()
     {
         // Arrange
-        var resourceOptions = Options.Create(new ResourceOptions());
+        var resourceOptions = new StaticOptionsMonitor<ResourceOptions>(new ResourceOptions());
         var httpContextAccessorMock = new Mock<IHttpContextAccessor>();
         httpContextAccessorMock
             .Setup(a => a.HttpContext)
@@ -18,7 +20,8 @@ public class SubResourceIntegrityTests
         var configurationOptions = new ResourceManagementOptionsConfiguration(
             resourceOptions,
             Mock.Of<IHostEnvironment>(),
-            httpContextAccessorMock.Object);
+            httpContextAccessorMock.Object,
+            new ShellSettings());
         var resourceManagementOptions = new ResourceManagementOptions();
 
         // Act

@@ -53,7 +53,7 @@ public sealed class JobRunController : Controller
         IJobManager jobManager,
         IJobScheduleManager scheduleManager,
         JobDisplayService displayService,
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         IShapeFactory shapeFactory,
         INotifier notifier,
         IStringLocalizer<JobRunController> stringLocalizer,
@@ -64,7 +64,7 @@ public sealed class JobRunController : Controller
         _jobManager = jobManager;
         _scheduleManager = scheduleManager;
         _displayService = displayService;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
         _shapeFactory = shapeFactory;
         _notifier = notifier;
         S = stringLocalizer;

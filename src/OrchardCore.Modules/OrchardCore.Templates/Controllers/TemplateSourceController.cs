@@ -54,7 +54,7 @@ public sealed class TemplateSourceController : Controller
         ShapeTemplateFiles shapeTemplateFiles,
         ActiveThemes activeThemes,
         IShapeFactory shapeFactory,
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         INotifier notifier,
         IStringLocalizer<TemplateSourceController> stringLocalizer,
         IHtmlLocalizer<TemplateSourceController> htmlLocalizer,
@@ -67,7 +67,7 @@ public sealed class TemplateSourceController : Controller
         _shapeTemplateFiles = shapeTemplateFiles;
         _activeThemes = activeThemes;
         _shapeFactory = shapeFactory;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
         _notifier = notifier;
         S = stringLocalizer;
         H = htmlLocalizer;

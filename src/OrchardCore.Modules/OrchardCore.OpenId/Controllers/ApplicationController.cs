@@ -43,7 +43,7 @@ public sealed class ApplicationController : Controller
 
     public ApplicationController(
         IShapeFactory shapeFactory,
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         IStringLocalizer<ApplicationController> stringLocalizer,
         IAuthorizationService authorizationService,
         IOpenIdApplicationManager applicationManager,
@@ -56,7 +56,7 @@ public sealed class ApplicationController : Controller
         IUpdateModelAccessor updateModelAccessor)
     {
         _shapeFactory = shapeFactory;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
         S = stringLocalizer;
         H = htmlLocalizer;
         _authorizationService = authorizationService;

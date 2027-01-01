@@ -26,6 +26,7 @@ using OrchardCore.Templates.Models;
 using OrchardCore.Templates.Services;
 using OrchardCore.Templates.ViewModels;
 using OrchardCore.Themes.Services;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Templates;
 
@@ -665,7 +666,7 @@ public sealed class SourceTemplatesTests : IDisposable
             CreateShapeTemplateFiles(),
             CreateActiveThemes(),
             Mock.Of<IShapeFactory>(),
-            Options.Create(new PagerOptions()),
+            new StaticOptionsMonitor<PagerOptions>(new PagerOptions()),
             Mock.Of<INotifier>(),
             localizer.Object,
             htmlLocalizer.Object,

@@ -9,7 +9,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Shapes;
-using OrchardCore.Environment.Shell;
+using OrchardCore.Environment.Options;
 using OrchardCore.Localization;
 using OrchardCore.ResourceManagement;
 using OrchardCore.Settings;
@@ -193,10 +193,14 @@ public sealed class SettingsBehaviorTests
                 It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
             .ReturnsAsync(AuthorizationResult.Success());
 
+        // The driver chains the update requests, so the notifier has to return itself.
+        var optionsUpdateNotifier = new Mock<IOptionsUpdateNotifier>();
+        optionsUpdateNotifier.SetReturnsDefault(optionsUpdateNotifier.Object);
+
         return new DefaultSiteSettingsDisplayDriver(
             new HttpContextAccessor { HttpContext = new DefaultHttpContext() },
             authorizationService.Object,
-            Mock.Of<IShellReleaseManager>(),
+            optionsUpdateNotifier.Object,
             new StringLocalizer<DefaultSiteSettingsDisplayDriver>(new NullStringLocalizerFactory()));
     }
 

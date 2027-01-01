@@ -56,7 +56,7 @@ public sealed class BackgroundTaskController : Controller
         BackgroundTaskManager backgroundTaskManager,
         IEnumerable<IBackgroundTaskMonitor> backgroundTaskMonitors,
         ShellSettings shellSettings,
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         IShapeFactory shapeFactory,
         IDisplayManager<BackgroundTaskViewModel> backgroundTaskDisplayManager,
         IUpdateModelAccessor updateModelAccessor,
@@ -73,7 +73,7 @@ public sealed class BackgroundTaskController : Controller
         // The monitor is registered at the host level with the background service, which may not be registered.
         _backgroundTaskMonitor = backgroundTaskMonitors.LastOrDefault();
         _shellSettings = shellSettings;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
         _notifier = notifier;
         _shapeFactory = shapeFactory;
         _backgroundTaskDisplayManager = backgroundTaskDisplayManager;

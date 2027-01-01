@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Extensions.Logging;
 using OrchardCore.ResourceManagement;
 using OrchardCore.Resources.Services;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Resources;
 
@@ -134,7 +135,7 @@ public sealed class ResourcesTagHelperProcessorTests
             .Setup(x => x.AddFileVersionToPath(It.IsAny<PathString>(), It.IsAny<string>()))
             .Returns((PathString _, string path) => path);
 
-        var resourceManager = new ResourceManager(Options.Create(new ResourceManagementOptions()), fileVersionProvider.Object);
+        var resourceManager = new ResourceManager(new StaticOptionsMonitor<ResourceManagementOptions>(new ResourceManagementOptions()), fileVersionProvider.Object);
         var logger = new CapturingLogger<ResourcesTagHelperProcessor>();
         var processor = new ResourcesTagHelperProcessor(resourceManager, logger);
 

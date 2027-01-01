@@ -1,4 +1,5 @@
 using OrchardCore.Navigation;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Navigation;
 
@@ -40,7 +41,7 @@ public class PageSizeSelectorTests
     private static ServiceProvider CreateServices(HttpContext httpContext, bool allowSelection)
         => new ServiceCollection()
             .AddSingleton<IHttpContextAccessor>(new HttpContextAccessor { HttpContext = httpContext })
-            .AddSingleton(Options.Create(new PagerOptions
+            .AddSingleton<IOptionsMonitor<PagerOptions>>(new StaticOptionsMonitor<PagerOptions>(new PagerOptions
             {
                 AllowPageSizeSelection = allowSelection,
                 PageSizeOptions = [10, 25],

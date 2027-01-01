@@ -42,7 +42,7 @@ public sealed class MenuController : Controller
     public MenuController(
         IAuthorizationService authorizationService,
         IAdminMenuService adminMenuService,
-        IOptions<PagerOptions> pagerOptions,
+        IOptionsMonitor<PagerOptions> pagerOptions,
         IShapeFactory shapeFactory,
         IDisplayManager<AdminMenuCreateViewModel> createDisplayManager,
         IDisplayManager<AdminMenuEditViewModel> editDisplayManager,
@@ -56,7 +56,7 @@ public sealed class MenuController : Controller
         _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _adminMenuService = adminMenuService;
-        _pagerOptions = pagerOptions.Value;
+        _pagerOptions = pagerOptions.CurrentValue;
         _shapeFactory = shapeFactory;
         _createDisplayManager = createDisplayManager;
         _editDisplayManager = editDisplayManager;
