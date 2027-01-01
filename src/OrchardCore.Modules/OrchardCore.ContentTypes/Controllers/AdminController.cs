@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.Extensions.Localization;
@@ -23,6 +24,8 @@ namespace OrchardCore.ContentTypes.Controllers;
 
 public sealed class AdminController : Controller
 {
+    private const string ListName = "ContentTypes";
+
     private readonly IContentDefinitionService _contentDefinitionService;
     private readonly IContentDefinitionManager _contentDefinitionManager;
     private readonly IAuthorizationService _authorizationService;
@@ -35,6 +38,8 @@ public sealed class AdminController : Controller
     private readonly IDisplayManager<AddFieldViewModel> _addFieldDisplayManager;
     private readonly IDisplayManager<AddPartsViewModel> _addPartsDisplayManager;
     private readonly IDisplayManager<AddReusablePartViewModel> _addReusablePartDisplayManager;
+    private readonly IShapeFactory _shapeFactory;
+    private readonly ContentTypesCookieOptions _cookieOptions;
     private readonly IEnumerable<Type> _contentPartTypes;
     private readonly IEnumerable<Type> _contentFieldTypes;
 
@@ -56,7 +61,9 @@ public sealed class AdminController : Controller
         IDisplayManager<CreatePartViewModel> createPartDisplayManager,
         IDisplayManager<AddFieldViewModel> addFieldDisplayManager,
         IDisplayManager<AddPartsViewModel> addPartsDisplayManager,
-        IDisplayManager<AddReusablePartViewModel> addReusablePartDisplayManager)
+        IDisplayManager<AddReusablePartViewModel> addReusablePartDisplayManager,
+        IShapeFactory shapeFactory,
+        IOptions<ContentTypesCookieOptions> cookieOptions)
     {
         _notifier = notifier;
         _contentDefinitionDisplayManager = contentDefinitionDisplayManager;
@@ -70,6 +77,8 @@ public sealed class AdminController : Controller
         _addFieldDisplayManager = addFieldDisplayManager;
         _addPartsDisplayManager = addPartsDisplayManager;
         _addReusablePartDisplayManager = addReusablePartDisplayManager;
+        _shapeFactory = shapeFactory;
+        _cookieOptions = cookieOptions.Value;
         _contentPartTypes = contentOptions.Value.ContentPartOptions.Select(cpo => cpo.Type);
         _contentFieldTypes = contentOptions.Value.ContentFieldOptions.Select(cfo => cfo.Type);
 
@@ -79,13 +88,13 @@ public sealed class AdminController : Controller
 
     public Task<ActionResult> Index()
     {
-        return List();
+        return List(groupByCategory: null);
     }
 
     #region Types
 
     [Admin("ContentTypes/List", "ListContentTypes")]
-    public async Task<ActionResult> List()
+    public async Task<ActionResult> List(bool? groupByCategory)
     {
         if (!await _authorizationService.AuthorizeAsync(User, ContentTypesPermissions.ViewContentTypes))
         {
@@ -97,13 +106,90 @@ public sealed class AdminController : Controller
             Types = await GetTypesAsync(),
         };
 
-        // The AdminList shape renders the types with the configured layout (List, Grid, ...).
-        model.List = new AdminListContext<ContentTypeEntry>
+        var entries = model.Types.Select(type => new ContentTypeEntry { Name = type.Name, DisplayName = type.DisplayName, TypeDefinition = type.TypeDefinition }).ToArray();
+
+        var isGrouped = IsGroupedByCategory(groupByCategory);
+        var grouping = await _shapeFactory.CreateAsync("ContentTypesListGrouping", Arguments.From(new
         {
-            Source = model.Types.Select(type => new ContentTypeEntry { Name = type.Name, DisplayName = type.DisplayName, TypeDefinition = type.TypeDefinition }).ToArray(),
-        };
+            GroupByCategory = isGrouped,
+        }));
+
+        if (!isGrouped || entries.Length == 0)
+        {
+            // The AdminList shape renders the types with the configured layout (List, Grid, ...).
+            model.List = new AdminListContext<ContentTypeEntry>
+            {
+                Source = entries,
+                ToolbarActions = grouping,
+            };
+
+            return View("List", model);
+        }
+
+        // The categories share one toolbar and one layout, so the page renders them once, above its lists.
+        model.Toolbar = await _shapeFactory.CreateAsync(AdminListConstants.ToolbarShapeType, Arguments.From(new
+        {
+            ListName,
+            ItemsCount = entries.Length,
+            ShowSelectAll = false,
+            Actions = grouping,
+        }));
+
+        model.LayoutSelector = await _shapeFactory.CreateAsync(AdminListConstants.LayoutSelectorShapeType, Arguments.From(new
+        {
+            ListName,
+        }));
+
+        // The types without a category come last.
+        var groups = entries
+            .GroupBy(entry => entry.TypeDefinition.GetSettings<ContentTypeSettings>().Category?.Trim() ?? string.Empty, StringComparer.OrdinalIgnoreCase)
+            .OrderBy(group => group.Key.Length == 0)
+            .ThenBy(group => group.Key, StringComparer.OrdinalIgnoreCase);
+
+        foreach (var group in groups)
+        {
+            model.Groups.Add(new AdminListContext<ContentTypeEntry>
+            {
+                Source = group.ToArray(),
+                ShowLayoutSelector = false,
+                Toolbar = await _shapeFactory.CreateAsync("ContentTypesGroupHeader", Arguments.From(new
+                {
+                    Category = group.Key,
+                })),
+            });
+        }
 
         return View("List", model);
+    }
+
+    // The choice of the user is remembered in a cookie, like the layout of the admin lists.
+    private bool IsGroupedByCategory(bool? groupByCategory)
+    {
+        if (groupByCategory is null)
+        {
+            return Request.Cookies.ContainsKey(_cookieOptions.ListGrouping);
+        }
+
+        var cookieOptions = new CookieOptions
+        {
+            HttpOnly = true,
+            IsEssential = true,
+            SameSite = SameSiteMode.Lax,
+            Secure = Request.IsHttps,
+            Path = "/",
+        };
+
+        if (groupByCategory.Value)
+        {
+            cookieOptions.Expires = DateTimeOffset.UtcNow.AddYears(1);
+            Response.Cookies.Append(_cookieOptions.ListGrouping, "category", cookieOptions);
+        }
+        else
+        {
+            Response.Cookies.Delete(_cookieOptions.ListGrouping, cookieOptions);
+        }
+
+        return groupByCategory.Value;
     }
 
     [Admin("ContentTypes/Create", "CreateType")]

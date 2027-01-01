@@ -41,6 +41,7 @@ public class DataLocalizationProviderTests
                 new ContentTypeDefinitionBuilder()
                     .WithName("BlogPost")
                     .WithDisplayName("Blog Post")
+                    .WithCategory("Publishing")
                     .WithPart("BlogPost", blogPostPart, part => { })
                     .WithPart("TitlePart", titlePart, part => part.WithDisplayName("Title"))
                     .WithPart("Services", bagPart, part => part.WithDisplayName("Our services"))
@@ -55,7 +56,7 @@ public class DataLocalizationProviderTests
         var dataLocalizationProvider = new ContentTypeDataLocalizationProvider(contentDefinitionManager.Object);
         var localizedStrings = await dataLocalizationProvider.GetDescriptorsAsync();
 
-        Assert.Equal(["Blog Post", "Title", "Subject", "Our services", "Bag", "Page"], localizedStrings.Select(s => s.Name));
+        Assert.Equal(["Blog Post", "Publishing", "Title", "Subject", "Our services", "Bag", "Page"], localizedStrings.Select(s => s.Name));
         Assert.All(localizedStrings, s => Assert.Equal("Content Types", s.Context));
     }
 

@@ -22,10 +22,12 @@ public class ContentTypeDataLocalizationProvider : ILocalizationDataProvider
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .Select(name => new DataLocalizedString(DataLocalizationContext.ContentType, name, string.Empty));
 
-    // The display names of the parts are localized with the same context as the ones of the content types.
+    // The categories and the display names of the parts are localized with the same context as the display names of the
+    // content types.
     private static IEnumerable<string> GetDisplayNames(ContentTypeDefinition typeDefinition)
     {
         yield return typeDefinition.DisplayName;
+        yield return typeDefinition.GetSettings<ContentTypeSettings>().Category;
 
         foreach (var part in typeDefinition.Parts)
         {

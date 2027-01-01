@@ -1,0 +1,20 @@
+@*
+    The selector grouping the content types by category, rendered at the end of the toolbar of the content types admin list.
+
+    Properties:
+        GroupByCategory  Whether the content types are grouped by category.
+*@
+@{
+    bool groupByCategory = Model.GroupByCategory;
+}
+
+@* The class of the layout selector gives the button the colors of the List and Grid buttons beside it, on any toolbar. *@
+<div class="dropdown admin-list-layout-selector content-types-grouping">
+    <button class="btn btn-sm dropdown-toggle @(groupByCategory ? "btn-primary active" : "btn-outline-secondary")" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="@T["Group by"]" aria-label="@T["Group by"]">
+        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item @(groupByCategory ? null : "active")" href="@Url.Action("List", new { groupByCategory = false })" aria-current="@(groupByCategory ? null : "true")">@T["None"]</a></li>
+        <li><a class="dropdown-item @(groupByCategory ? "active" : null)" href="@Url.Action("List", new { groupByCategory = true })" aria-current="@(groupByCategory ? "true" : null)">@T["Category"]</a></li>
+    </ul>
+</div>
