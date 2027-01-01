@@ -142,7 +142,7 @@ public sealed class DefaultIndexProfileStore : IIndexProfileStore
 
         if (!string.IsNullOrEmpty(context.Name))
         {
-            query = query.Where(x => x.Name.Contains(context.Name));
+            query = query.Where(x => x.Name.Contains(context.Name, StringComparison.OrdinalIgnoreCase));
         }
 
         if (context.Sorted)

@@ -86,11 +86,11 @@
     <PackageVersion Include="Testcontainers.Azurite" Version="4.17.0" />
     <PackageVersion Include="Testcontainers.LocalStack" Version="4.17.0" />
     <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.4" />
-    <PackageVersion Include="YesSql" Version="6.3.0" />
-    <PackageVersion Include="YesSql.Abstractions" Version="6.3.0" />
-    <PackageVersion Include="YesSql.Core" Version="6.3.0" />
-    <PackageVersion Include="YesSql.Filters.Abstractions" Version="6.3.0" />
-    <PackageVersion Include="YesSql.Filters.Query" Version="6.3.0" />
+    <PackageVersion Include="YesSql" Version="7.0.0" />
+    <PackageVersion Include="YesSql.Abstractions" Version="7.0.0" />
+    <PackageVersion Include="YesSql.Core" Version="7.0.0" />
+    <PackageVersion Include="YesSql.Filters.Abstractions" Version="7.0.0" />
+    <PackageVersion Include="YesSql.Filters.Query" Version="7.0.0" />
     <PackageVersion Include="ZString" Version="2.6.0" />
   </ItemGroup>
   <!-- Microsoft.CodeAnalysis packages must be equal to or lower than the version supported by the Roslyn 

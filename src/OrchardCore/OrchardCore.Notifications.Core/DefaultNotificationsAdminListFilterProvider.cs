@@ -107,8 +107,8 @@ public sealed class DefaultNotificationsAdminListFilterProvider : INotificationA
             )
             .WithDefaultTerm("text", builder => builder
                 .ManyCondition(
-                        (val, query) => query.With<NotificationIndex>(x => x.Content.Contains(val)),
-                        (val, query) => query.With<NotificationIndex>(x => x.Content.NotContains(val))
+                        (val, query) => query.With<NotificationIndex>(x => x.Content.Contains(val, StringComparison.OrdinalIgnoreCase)),
+                        (val, query) => query.With<NotificationIndex>(x => x.Content.NotContains(val, StringComparison.OrdinalIgnoreCase))
                 )
             )
             // Always filter by owner to ensure we only query notification that belong to the current user.

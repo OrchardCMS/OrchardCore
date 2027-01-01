@@ -569,7 +569,7 @@ For example, lets say we want list all content items of a content types that use
 
 Starting with version 1.7, a new options have been introduced to enable control over the behavior of the full-text search in the administration user interface for content items.
 
-For instance, consider a content type called `Product.` Currently, when a user performs a search, the default behavior is to check if the search terms are present in the `DisplayText` column of the `ContentItemIndex` for the content item. However, what if a user wants to search for a product using its serial number, which is not part of the `DisplayText` field?
+For instance, consider a content type called `Product.` Currently, when a user performs a search, the default behavior is to check if the search terms are present in the `DisplayText` column of the `ContentItemIndex` for the content item, ignoring the case. However, what if a user wants to search for a product using its serial number, which is not part of the `DisplayText` field?
 
 With the newly added options, we can now allow searching for products based on either the display text or the serial number. To modify the default behavior, two steps need to be taken:
 
@@ -584,12 +584,12 @@ With the newly added options, we can now allow searching for products based on e
                 .WithNamedTerm("producttext", builder => builder
                     .ManyCondition(
                         (val, query) => query.Any(
-                            (q) => q.With<ContentItemIndex>(i => i.DisplayText != null && i.DisplayText.Contains(val)),
-                            (q) => q.With<ProductIndex>(i => i.SerialNumber != null && i.SerialNumber.Contains(val))
+                            (q) => q.With<ContentItemIndex>(i => i.DisplayText != null && i.DisplayText.Contains(val, StringComparison.OrdinalIgnoreCase)),
+                            (q) => q.With<ProductIndex>(i => i.SerialNumber != null && i.SerialNumber.Contains(val, StringComparison.OrdinalIgnoreCase))
                         ),
                         (val, query) => query.All(
-                            (q) => q.With<ContentItemIndex>(i => i.DisplayText == null || i.DisplayText.NotContains(val)),
-                            (q) => q.With<ProductIndex>(i => i.SerialNumber == null || i.SerialNumber.NotContains(val))
+                            (q) => q.With<ContentItemIndex>(i => i.DisplayText == null || i.DisplayText.NotContains(val, StringComparison.OrdinalIgnoreCase)),
+                            (q) => q.With<ProductIndex>(i => i.SerialNumber == null || i.SerialNumber.NotContains(val, StringComparison.OrdinalIgnoreCase))
                         )
                     )
                 );
@@ -605,6 +605,8 @@ With the newly added options, we can now allow searching for products based on e
         options.DefaultTermNames.Add("Product", "producttext");
     });
     ```
+
+The `StringComparison` makes the search ignore the case on every database, see [Ignoring the case of a text](../../../topics/data/yessql.md#ignoring-the-case-of-a-text).
 
 Now, when a user searches for a product's serial number in the administration UI, we will utilize the `producttext` filter instead of the default `text` filter to perform the search.
 

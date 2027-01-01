@@ -193,7 +193,7 @@ public sealed class SharedLinkManager : ISharedLinkManager
         if (!string.IsNullOrWhiteSpace(search))
         {
             var text = search.Trim();
-            query = query.Where(index => index.Title.Contains(text) || index.SourceName.Contains(text));
+            query = query.Where(index => index.Title.Contains(text, StringComparison.OrdinalIgnoreCase) || index.SourceName.Contains(text, StringComparison.OrdinalIgnoreCase));
         }
 
         var count = await query.CountAsync(cancellationToken);

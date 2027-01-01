@@ -49,7 +49,7 @@ Each row shows the title, the content type, the status badges, when it was last 
 
 To narrow the list:
 
-- Type words of the title in **Search** and press **Enter**.
+- Type words of the title in **Search** and press **Enter**. Upper and lower case don't matter: `about` finds *About*. On a site with a SQLite database, this doesn't apply to letters with accents.
 - Use the menus above the rows:
 
 | Menu | Options |

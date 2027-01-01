@@ -163,7 +163,7 @@ Links to other content items, such as related articles or the author's page.
 
 | Editor | How it searches |
 | --- | --- |
-| **Standard** | Searches the titles and content type names of the latest versions. |
+| **Standard** | Searches the titles and content type names of the latest versions. Upper and lower case don't matter. |
 | **Lucene** | Searches a Lucene index. Needs the **Lucene Content Picker** feature (`OrchardCore.Search.Lucene.ContentPicker`). |
 | **Elasticsearch** | Searches an Elasticsearch index. Needs the **Elasticsearch Content Picker** feature (`OrchardCore.Search.Elasticsearch.ContentPicker`). |
 
