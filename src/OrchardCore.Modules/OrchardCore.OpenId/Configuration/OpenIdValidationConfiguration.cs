@@ -67,6 +67,9 @@ public sealed class OpenIdValidationConfiguration : IConfigureOptions<Authentica
         // this using block won't be disposed until the service scope itself is released.
         CreateTenantScope(settings.Tenant).UsingAsync(async scope =>
         {
+            // Done first, so that this tenant is also rebuilt once a server that is currently unavailable is released.
+            await DependOnTenantAsync(scope);
+
             var service = scope.ServiceProvider.GetService<IOpenIdServerService>();
             if (service == null)
             {
@@ -118,37 +121,23 @@ public sealed class OpenIdValidationConfiguration : IConfigureOptions<Authentica
                 options.TokenValidationParameters.TypeValidator = (type, token, parameters)
                     => JsonWebTokenTypes.AccessToken;
             }
+
+            return;
         }
 
         // Note: the shell host guarantees that the OpenID server service resolved inside
         // this using block won't be disposed until the service scope itself is released.
         CreateTenantScope(settings.Tenant).UsingAsync(async scope =>
         {
-            var service = scope.ServiceProvider.GetService<IOpenIdServerService>();
-            if (service == null)
-            {
-                return;
-            }
-
-            var configuration = await GetServerSettingsAsync(service);
-            if (configuration == null)
-            {
-                return;
-            }
-
-            options.Configuration = new OpenIddictConfiguration();
-
-            options.Issuer = configuration.Authority;
+            // The keys are copied to these options, so they must be rebuilt when the server tenant is released.
+            await DependOnTenantAsync(scope);
 
             // The server options also contain the keys that are not managed by the server service, such as the ones selected from secrets.
             var serverOptions = scope.ServiceProvider.GetRequiredService<IOptionsMonitor<OpenIddictServerOptions>>().CurrentValue;
 
-            // The keys are copied to these options, so they must be rebuilt when the server tenant is released.
-            if (!string.IsNullOrEmpty(settings.Tenant) &&
-                !string.Equals(settings.Tenant, _shellSettings.Name, StringComparison.Ordinal))
-            {
-                await scope.ShellContext.AddDependentShellAsync(await _shellHost.GetOrCreateShellContextAsync(_shellSettings));
-            }
+            options.Configuration = new OpenIddictConfiguration();
+
+            options.Issuer = serverOptions.Issuer;
 
             // Import the signing keys from the OpenID server configuration.
             foreach (var credentials in serverOptions.SigningCredentials)
@@ -165,13 +154,13 @@ public sealed class OpenIdValidationConfiguration : IConfigureOptions<Authentica
             options.Audiences.Add(OpenIdConstants.Prefixes.Tenant + _shellSettings.Name);
 
             // Note: token entry validation must be enabled to be able to validate reference tokens.
-            options.EnableTokenEntryValidation = configuration.UseReferenceAccessTokens;
+            options.EnableTokenEntryValidation = serverOptions.UseReferenceAccessTokens;
 
             // If an authority was explicitly set in the OpenID server options,
             // prefer it to the dynamic tenant comparison as it's more efficient.
-            if (configuration.Authority != null)
+            if (serverOptions.Issuer != null)
             {
-                options.TokenValidationParameters.ValidIssuer = configuration.Authority.AbsoluteUri;
+                options.TokenValidationParameters.ValidIssuer = serverOptions.Issuer.AbsoluteUri;
             }
             else
             {
@@ -213,7 +202,7 @@ public sealed class OpenIdValidationConfiguration : IConfigureOptions<Authentica
                 // relies on a data protection provider whose lifetime is managed by the other tenant.
                 // To make sure the other tenant is not disposed before all the pending requests are
                 // processed by the current tenant, a tenant dependency is manually added.
-                await scope.ShellContext.AddDependentShellAsync(await _shellHost.GetOrCreateShellContextAsync(_shellSettings));
+                await DependOnTenantAsync(scope);
 
                 // Note: the data protection provider is always registered as a singleton and thus will
                 // survive the current scope, which is mainly used to prevent the other tenant from being
@@ -244,6 +233,14 @@ public sealed class OpenIdValidationConfiguration : IConfigureOptions<Authentica
         }
 
         return _shellHost.GetScopeAsync(tenant).GetAwaiter().GetResult();
+    }
+
+    private async Task DependOnTenantAsync(ShellScope scope)
+    {
+        if (!string.Equals(scope.ShellContext.Settings.Name, _shellSettings.Name, StringComparison.Ordinal))
+        {
+            await scope.ShellContext.AddDependentShellAsync(await _shellHost.GetOrCreateShellContextAsync(_shellSettings));
+        }
     }
 
     private async Task<OpenIdServerSettings> GetServerSettingsAsync(IOpenIdServerService service)

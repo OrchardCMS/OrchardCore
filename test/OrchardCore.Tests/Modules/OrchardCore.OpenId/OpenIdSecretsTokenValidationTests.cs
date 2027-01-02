@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text.Json.Nodes;
+using OpenIddict.Validation;
 using OrchardCore.Entities;
 using OrchardCore.Environment.Shell;
 using OrchardCore.OpenId.Secrets;
@@ -22,6 +23,7 @@ public class OpenIdSecretsTokenValidationTests
     private const string ScopeName = "tenant-api";
     private const string SigningSecretName = "SigningKey";
     private const string EncryptionSecretName = "EncryptionKey";
+    private const string RemoteAuthority = "https://idp.example.com/";
 
     [Theory]
     [InlineData(false, false, false)]
@@ -63,6 +65,90 @@ public class OpenIdSecretsTokenValidationTests
         // Assert
         Assert.Equal(HttpStatusCode.Forbidden, statusCode);
     }
+
+    [Fact]
+    public async Task ValidateToken_JwtAfterKeysOfAnotherTenantAreReplaced_UsesTheNewKeys()
+    {
+        // Arrange
+        using var serverContext = new SiteContext();
+        await serverContext.InitializeAsync();
+        using var apiContext = CreateContextWithoutPermissions();
+        await apiContext.InitializeAsync();
+        await SetupServerAsync(serverContext, audienceTenantName: apiContext.TenantName, disableAccessTokenEncryption: false);
+        await SetupValidationAsync(apiContext, serverTenantName: serverContext.TenantName);
+
+        // Build the validation options before the keys change.
+        await CallApiWithoutPermissionsAsync(apiContext, await RequestAccessTokenAsync(serverContext));
+        await SelectSecretsAsync(serverContext, useSigningSecret: true, useEncryptionSecret: true, useRsaKeys: false);
+        var replacedKeyToken = await RequestAccessTokenAsync(serverContext);
+        Assert.Equal(HttpStatusCode.Forbidden, await CallApiWithoutPermissionsAsync(apiContext, replacedKeyToken));
+
+        // Act, this creates new keys under the same secret names.
+        await SelectSecretsAsync(serverContext, useSigningSecret: true, useEncryptionSecret: true, useRsaKeys: false);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.Unauthorized, await CallApiWithoutPermissionsAsync(apiContext, replacedKeyToken));
+        Assert.Equal(HttpStatusCode.Forbidden, await CallApiWithoutPermissionsAsync(apiContext, await RequestAccessTokenAsync(serverContext)));
+    }
+
+    [Fact]
+    public async Task ValidateToken_JwtAfterServerFeatureOfAnotherTenantIsEnabledAgain_IsAccepted()
+    {
+        // Arrange
+        using var serverContext = new SiteContext();
+        await serverContext.InitializeAsync();
+        using var apiContext = CreateContextWithoutPermissions();
+        await apiContext.InitializeAsync();
+        await SetupServerAsync(serverContext, audienceTenantName: apiContext.TenantName, disableAccessTokenEncryption: false);
+        await SetupValidationAsync(apiContext, serverTenantName: serverContext.TenantName);
+        await CallApiWithoutPermissionsAsync(apiContext, await RequestAccessTokenAsync(serverContext));
+
+        // Act, the validating tenant is used while the server is unavailable.
+        await SetServerFeatureAsync(serverContext, enable: false);
+        await CallApiWithoutPermissionsAsync(apiContext, "token");
+        await SetServerFeatureAsync(serverContext, enable: true);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.Forbidden, await CallApiWithoutPermissionsAsync(apiContext, await RequestAccessTokenAsync(serverContext)));
+    }
+
+    [Fact]
+    public async Task ValidationOptions_RemoteAuthorityInTenantWithServer_KeepTheRemoteAuthority()
+    {
+        // Arrange
+        using var context = new SiteContext();
+        await context.InitializeAsync();
+        await SetupServerAsync(context, audienceTenantName: context.TenantName, disableAccessTokenEncryption: false);
+        await SetupValidationAsync(context, new JsonObject { ["Authority"] = RemoteAuthority, ["Audience"] = ScopeName });
+
+        await context.UsingTenantScopeAsync(scope =>
+        {
+            // Act
+            var options = scope.ServiceProvider.GetRequiredService<IOptionsMonitor<OpenIddictValidationOptions>>().CurrentValue;
+
+            // Assert
+            Assert.Equal(new Uri(RemoteAuthority), options.Issuer);
+            Assert.Null(options.Configuration);
+
+            return Task.CompletedTask;
+        });
+    }
+
+    private static Task SetServerFeatureAsync(SiteContext context, bool enable)
+        => context.UsingTenantScopeAsync(async scope =>
+        {
+            var featuresManager = scope.ServiceProvider.GetRequiredService<IShellFeaturesManager>();
+            var features = (await featuresManager.GetAvailableFeaturesAsync()).Where(feature => feature.Id == "OrchardCore.OpenId.Server");
+
+            if (enable)
+            {
+                await featuresManager.EnableFeaturesAsync(features, force: true);
+            }
+            else
+            {
+                await featuresManager.DisableFeaturesAsync(features, force: true);
+            }
+        });
 
     // The API answers 403 to an accepted token without permissions and 401 to a rejected token.
     private static SiteContext CreateContextWithoutPermissions()
@@ -113,7 +199,13 @@ public class OpenIdSecretsTokenValidationTests
         });
 
     private static Task SetupValidationAsync(SiteContext context, string serverTenantName)
-        => RecipeHelpers.RunRecipeAsync(context, new JsonObject
+        => SetupValidationAsync(context, new JsonObject { ["Tenant"] = serverTenantName });
+
+    private static Task SetupValidationAsync(SiteContext context, JsonObject settings)
+    {
+        settings["name"] = nameof(OpenIdValidationSettings);
+
+        return RecipeHelpers.RunRecipeAsync(context, new JsonObject
         {
             ["steps"] = new JsonArray
             {
@@ -122,13 +214,10 @@ public class OpenIdSecretsTokenValidationTests
                     ["name"] = "Feature",
                     ["enable"] = new JsonArray("OrchardCore.OpenId", "OrchardCore.OpenId.Validation"),
                 },
-                new JsonObject
-                {
-                    ["name"] = nameof(OpenIdValidationSettings),
-                    ["Tenant"] = serverTenantName,
-                },
+                settings,
             },
         });
+    }
 
     private static Task SelectSecretsAsync(SiteContext context, bool useSigningSecret, bool useEncryptionSecret, bool useRsaKeys)
         => context.UsingTenantScopeAsync(async scope =>
